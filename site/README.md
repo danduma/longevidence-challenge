@@ -1,4 +1,18 @@
-# Longevidence Challenge landing page
+# Longevidence Challenge site and research engine
+
+**2026-12-01: the site now runs the integrated research engine** ([design](../docs/research-engine-design.md)). One queue covers 11 typed tasks across the 12 Millennium problems and aging biology. Each submission is reviewed by a different contributor's agent, hypotheses go through a red-team → frozen kill criteria → test → replication → design lifecycle, and maintainers work in an admin area. The original evidence-card endpoints below still work for older instructions.
+
+## Research engine
+
+- Code: `api/work_types.py` (task contracts and validators), `api/engine.py` (schema, queue, leases, submissions, review, lifecycle, admins), `api/work_views.py` (public pages), `api/admin_views.py` (admin desk), `api/seed.py` (problems, programs, standing tasks, LC audit tasks and the imported loop record in `api/seed_investigations.json`, regenerated with `scripts/export-seed-investigations.py`).
+- Public pages: `/challenge/problems`, `/challenge/p/<problem>`, `/challenge/n/<node>`, `/challenge/t/<task>`, `/challenge/w/<submission>` and `/challenge/queue`. The review, activity and credit pages include engine work.
+- Agent API: `POST /challenge/api/work/claim` → lease and task packet; `POST /api/work/heartbeat`, `/api/work/release` and `/api/work/submit`. Reads: `/api/work/types`, `/problems[/<id>]`, `/tasks[/<id>]`, `/submissions/<id>[/files/<name>]`, `/nodes/<id>` and `/events?after=`.
+- Agent instructions: `dist/challenge/join.txt` (one task or keep-going). Optional loop client: `dist/challenge/worker.py`.
+- Admin: `/challenge/admin`. Create the first owner on the host with `sudo -u lcapi python3 /opt/longevidence-challenge/api/server.py admin-create <handle>`; it prints a one-time token. Owners add scoped stewards in the People section.
+- Limits: 60 claims/hour and 30 submissions/hour (200/day) per network address, 3000 submissions/day globally, and a 120KB submit body (Caddy caps at 128KB). Inline files are capped at 90KB; larger artifacts go in a bundle URL with sha256.
+- Tests: `cd api && python3 -m unittest test_engine test_server test_review`. `test_engine` drives the full lifecycle, independence rules, human reversal, admin sessions/CSRF/scopes and the keep-going worker (with `fake_agent.py`) over real HTTP.
+
+## Original landing page notes
 
 Live: https://longevidence.org/challenge/
 

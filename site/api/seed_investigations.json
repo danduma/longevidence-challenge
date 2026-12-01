@@ -1,0 +1,488 @@
+{
+ "source": "standalone research loop ledger",
+ "generated": "2026-12-01T08:26:41.327966+00:00",
+ "meaning": "Verified means fresh executable checks plus separate agent review; no human acceptance or novelty guarantee.",
+ "investigations": [
+  {
+   "key": "protease-held-position-calibration",
+   "problem": "mp-08",
+   "question": "Does pair-specific reporter AUC add predictive value beyond appropriately matched position-context baselines?",
+   "counted": true,
+   "claim": "Equal-weight mean position RMSE was 0.33742 for the context baseline, 0.29354 for linear reporter calibration and 0.28897 for isotonic calibration. Training-only weight selection reduced these to 0.31298, 0.26544 and 0.26354. The fixed 0.75 context blend gave 0.24675, 0.22113 and 0.22313 respectively.",
+   "summary": "On 780 affinity-tag assay pairs, both reporter calibrations improved mean held-position RMSE with equal training weights and independently sourced graded priors. Training-only reweighting lowered error further, while a strong fixed blend exposed sensitivity to how context strength was selected.",
+   "limitations": "One retrospective panel, seven overlapping training sets, shared canonical controls, and illustrative numerical anchors. The fixed 0.75 sensitivity is exploratory. Changing the source of context and the rule form together leaves their effects unresolved. Reporter models require held-pair corrected AUC, and upstream AUC correction was taken from the frozen table.",
+   "receipts": [
+    "protease-external-position-context-sensitivity",
+    "protease-unseen-context-baseline"
+   ]
+  },
+  {
+   "key": "rubisco-table3-input-reconstruction",
+   "problem": "mp-04",
+   "question": "Which feature path reconstructs Table 3 and what changes after the specific CGA009 sequence repair?",
+   "counted": true,
+   "claim": "With historical metadata and final-layer ESM2-t12 residue-mean features, maximum archived prediction errors were 0.00001425 for S and 0.00000817 for KC. The t33 candidate errors were 0.965 and 1.130. Replacing the focal vector increased focal absolute log10 errors by 0.04667 for S and 0.03512 for KC with either archived settings or retuning. KC Spearman decreased by 0.006144 with archived settings and by a further 0.001103 with retuning.",
+   "summary": "Final-layer ESM2-t12 residue means and historical metadata reproduce both Table 3 endpoints within 0.000015 log10 prediction units and recover all ten fold parameter choices. Replacing only the focal vector lowers KC Spearman from 0.605059 to 0.598916 with archived settings and to 0.597812 with retuning. Specificity remains 0.753 at publication precision, and both focal errors increase under either fit.",
+   "limitations": "The historical launch command and serialized cache remain unverified. The paired comparison uses regenerated CPU features, the archived target definitions and seed-0 row splits. Nested turnover exceeds the replay tolerance. The result concerns this benchmark and provides no estimate for species-grouped holdouts or biological validation.",
+   "receipts": [
+    "rubisco-repair-feature-path"
+   ]
+  },
+  {
+   "key": "rubisco-screen-candidate-confirmation",
+   "problem": "mp-04",
+   "question": "Which measured Rubisco candidate choice survives assay-label influence and available calibration uncertainty?",
+   "counted": true,
+   "claim": "The nonreference graph connects the leaders through a shortest three-label path and survives all 127 single-label omissions. CA187 and CA188 are the only disconnecting pair, with or without the reference. The full RBC2_36 minus RBC8_39 log-raw contrast is −0.09328 without Rr and +0.05272 with Rr. Both signs survive every single-label deletion. The released reference-normalized mean gap is +0.07143 s⁻¹ before global calibration.",
+   "summary": "RBC2_36 and RBC8_39 are connected through other candidates even after excluding the R. rubrum reference, and no single assay-label omission breaks that connection. The peer-only log-rate fit favors RBC8_39, while the reference-inclusive fit favors RBC2_36. Each sign survives all single-label omissions in its own model.",
+   "limitations": "The fixed-effects model assumes common label effects on the selected scale and weights each released reading equally. The candidates differ in preparation format. Rounded readings, unknown preparation dependence and possible candidate-by-assay interactions limit kinetic inference. The raw additive fit also shows scale sensitivity. Deletion ranges are descriptive.",
+   "receipts": [
+    "rubisco-assay-overlap-ranking",
+    "rubisco-selection-decision"
+   ]
+  },
+  {
+   "key": "CRYO-A-uniform-versus-graded-thermomechanical-benchmark",
+   "problem": "mp-02",
+   "question": "Does graded loading offer a resolved thermomechanical advantage over a tuned mass-matched uniform surround under physical stopping and adequate numerical controls?",
+   "counted": true,
+   "claim": "At the finest tested cadence on 1.4 and 1.2 mm grids, the reset gaps are 0.108918 and 0.120726 MPa, and the inherited gaps are 0.108184 and 0.120306 MPa. The paired shift on the finer spatial grid is −0.420 kPa, below the 0.484 kPa additive comparison of observed refinement discrepancies. RF staging retains the lower modeled peak in every case.",
+   "summary": "Early throttling lowered peak tensile stress by 0.107–0.120 MPa with the cooling state carried forward, at exactly matched spatial iron loading. Inheriting the state raised both schedules' absolute peaks by about 0.012–0.015 MPa, shrinking the staged-versus-full-power gap by 0.41–0.74 kPa through the coldest-heart −35 °C endpoint.",
+   "limitations": "This is a one-way simulation on two voxelized resolutions with one transferred chamber protocol and an extrapolated low-temperature SAR. I operationalized the holds with a 0.01 °C all-active-voxel tolerance, tested 0.001 °C, and projected the equilibrated field to uniform −150 °C in one mechanical update. The hold lengths follow those thermal tolerances. The model assumes compliant bag mechanics and homogeneous VS55 mechanical properties. It provides no validation of fracture, vitrification or recovery. The refinement differences are empirical sensitivity measures, and the combined discrepancy is not a formal continuum error bound.",
+   "receipts": [
+    "cryo-cooling-history-rf-staging",
+    "cryo-fitted-common-physical-stress-sampling",
+    "cryo-fitted-map-conditioning-controlled-rescore",
+    "cryo-fixed-interface-coupled-stress-event",
+    "cryo-fixed-shape-interface-volume-check",
+    "cryo-heart-wall-contact-continuous-gap",
+    "cryo-interface-fitted-mechanics-paired-stress",
+    "cryo-margin-grid-origin-sensitivity",
+    "cryo-objective-and-endpoint",
+    "cryo-phase-overlap-transfer-stress-convergence",
+    "cryo-regular-map-frozen-thermal-forcing",
+    "cryo-uniform-robust-margin"
+   ]
+  },
+  {
+   "key": "rubisco-table3-relatedness-and-baselines",
+   "problem": "mp-04",
+   "question": "What generalization remains in Table 3 after relatedness-aware splits and feasible sequence/context baselines?",
+   "counted": true,
+   "claim": "After omitting Kubien from scoring, exact averaging gives equal-publication KC concordances of 0.60084 for tree alone, 0.63681 for tree plus ESM2 and 0.65225 for tree plus trimer. The seeded 4,096-draw ensemble gives the same scores for those seven publications. Trimer neighbors lead equal-pair scoring at 0.66449 versus 0.63251 for exact tree plus ESM2.",
+   "summary": "Validation receipt for rubisco-table3-relatedness-and-baselines, with zero additional investigation count. On the fixed cohort, the equal-publication ESM2 gain over tree alone after omitting Kubien from scoring falls from +0.05026 to +0.03597 under both seeded sampling and exact edge averaging.",
+   "limitations": "Conditional on the archived t12 vectors, fixed backbone and alignment, independent normalized profile likelihoods, one best grid graft per edge and single-graft training bandwidth units. Kubien is omitted from scoring only. Eight overlapping retrospective publication holdouts give limited external validity.",
+   "receipts": [
+    "rubisco-embedding-increment-over-phylogeny",
+    "rubisco-external-common-assay-matched-endpoint-transfer",
+    "rubisco-fragment-placement-marginal-kernel",
+    "rubisco-kc-donor-group-weighting",
+    "rubisco-kc-equal-group-inner-selection",
+    "rubisco-kc-equal-heldout-group-scoring",
+    "rubisco-kc-inner-group-rmse-selection",
+    "rubisco-kc-trimer-group-balanced-loss",
+    "rubisco-matched-study-heldout-enzyme-ranking",
+    "rubisco-phylogeny-fixed-row-tree-sensitivity",
+    "rubisco-table3-direct-purge-size-control",
+    "rubisco-table3-genus-and-sequence-distance-holdout",
+    "rubisco-table3-kc-neighbor-transfer-attribution",
+    "rubisco-table3-sequence-grouped-replay"
+   ]
+  },
+  {
+   "key": "rubisco-assay-temperature-identifiability",
+   "problem": "mp-04",
+   "question": "Can historical construct identity and matched measurements separate assay-format and temperature effects?",
+   "counted": false,
+   "claim": null,
+   "summary": null,
+   "limitations": null,
+   "receipts": [
+    "rubrum-prr1-sequence-lineage"
+   ]
+  },
+  {
+   "key": "CRYO-B-EMG308-temperature-window-transfer",
+   "problem": "mp-02",
+   "question": "Do released EMG308 temperature-resolved traces improve cross-volume warming-time prediction, and which physical explanations are identifiable?",
+   "counted": true,
+   "claim": "With temperature-dependent density on −80 to 0 °C, the published proxy at fixed power yields 1.906 s held-out MAE versus 1.714 s for the best tested constant and 0.465 s for the 1 L linear fit. It overpredicts −80 to −60 °C by 3.46 s and underpredicts −20 to 0 °C by 1.88 s. The observed late-to-early duration ratio exceeds the proxy ratio by a factor of 1.473, independent of fitted scale.",
+   "summary": "A fixed-power proxy scaled on the 0.5 and 1 L bags predicts the released 2 L trace with 1.56 s mean absolute error over −140 to 0 °C, versus 1.97 s for the best tested constant and 0.87 s for direct 1 L transfer. Over −80 to 0 °C, the density-adjusted proxy predicts a last-to-first window duration ratio of 1.021 versus 1.504 observed. At fixed power, the bag would require a 47.3% larger late-to-early integrated heat-capacity ratio than the proxy supplies.",
+   "limitations": "Phatak's M22 calorimetry used LM5 and the EMG308 bags used water in place of LM5. The full span assumes constant density and piecewise-linear specific heat, including across the sparsely tabulated glass transition. The variable-density sensitivity is confined to complete windows within the published density range. The retrospective grid has one released curve per volume, dependent windows and one-second sampling. The result tests a literature proxy and cannot identify actual bag calorimetry, particle SAR, boundary exchange or independent-run performance.",
+   "receipts": [
+    "cryo-emg308-cp-only-window-explanation",
+    "cryo-emg308-equal-loading-window-transfer"
+   ]
+  },
+  {
+   "key": "rubisco-repeat-cell-reference-calibration",
+   "problem": "mp-04",
+   "question": "Can repeat-cell and reference-peer information improve prediction of held-out screen measurements?",
+   "counted": true,
+   "claim": "On 375 matched cells, equal-candidate natural-log RMSE was 0.25756 with all peers, 0.26510 with a single connected peer and 0.26529 for direct Rr ratios. Of 4,239 singleton masks, 215 disconnected the peer graph, affecting 127 cells. Zero peers disconnected all 375 under the inherited support rule. On all 385 eligible cells the one-peer midpoint with direct fallback scored 0.26220 versus 0.26342 for direct ratios.",
+   "summary": "On the same 375 held-out purified cells, reducing the available same-label peers to one raised the fixed midpoint log-RMSE from 0.25756 to 0.26510 on connected masks. The direct Rr ratio scored 0.26529. A direct fallback kept all 385 ratio-eligible cells covered.",
+   "limitations": "Finite-workbook simulation with equal-probability singleton choices within a cell. The component rule requires a candidate-only path before Rr enters the joint fit. Preparation is inferred from form. Cells share labels, histories and fit data. Gains are descriptive and their transfer to real missingness, new batches, true rates or rankings is unresolved.",
+   "receipts": [
+    "rubisco-heldout-label-transfer",
+    "rubisco-peer-availability-stress-test",
+    "rubisco-reference-peer-shrinkage-label-holdback"
+   ]
+  },
+  {
+   "key": "protease-independent-benchmark-eligibility",
+   "problem": "mp-08",
+   "question": "Can the released PERRC reporter and biochemical panels support an external held-position calibration benchmark with a comparator fitted only on training positions?",
+   "counted": true,
+   "claim": "ACS Figshare item 29104880 v1 contains four biochemical enzyme–substrate pairs matching PERRC Table 1. Both noncanonical pairs vary P1, giving zero trainable held-position folds. The replayed same-concentration RFU slope ratio varies with concentration.",
+   "summary": "The four biochemical pairs in the PERRC workbook match manuscript Table 1. Both noncanonical pairs vary P1, leaving zero trainable held-position folds. For the parent, the same-concentration noncanonical-to-canonical RFU slope ratio is 1.3934 at 50 µM and 0.5602 at 25 µM.",
+   "limitations": "Reporter and biochemical data can be linked at the recognition-site level. Full construct identity across assays is unestablished. The RFU slope replay illustrates concentration sensitivity, leaving quantitative endpoint equivalence unresolved. The Yi supplement was inaccessible and the public search was bounded. Calibration performance, human acceptance and biological validation were unevaluated.",
+   "receipts": [
+    "protease-reporter-calibration-independent-benchmark-inventory"
+   ]
+  },
+  {
+   "key": "rubisco-hoff-sequential-acquisition",
+   "problem": "mp-04",
+   "question": "At 1,400 assays on the archived Hoffmann screen, does the released greedy policy improve feasible hit coverage or the best feasible score over a label-reveal additive policy?",
+   "counted": true,
+   "claim": "At 1,400 revealed variants, released-style and disjoint out-of-bag stopping recovered 14 versus 14 of 80 feasible hits for seed 100000 and 14 versus 13 for seed 100001. The best observed feasible O₂-minus-N₂ fitness was 2.772265672683716 in all four arms.",
+   "summary": "A matched two-start computational receipt for the existing HOFF sequential-acquisition investigation. It adds zero independent investigations.",
+   "limitations": "Two starts from one retrospective library, one validation draw per fit, an indicator model, and a fixed WT gate and archived assay-quality weights. Changing validation also changes row multiplicities and realized weights. The measured outcomes are cellular fitness proxies. Transfer to the ESM2 workflow or prospective assays remains unverified.",
+   "receipts": [
+    "rubisco-figure6-additive-acquisition-control",
+    "rubisco-hoff-acquisition-feature-attribution",
+    "rubisco-hoff-bootstrap-validation-separation",
+    "rubisco-hoff-out-of-bag-closed-loop-budget",
+    "rubisco-hoff-out-of-bag-stopping-control"
+   ]
+  },
+  {
+   "key": "rubisco-cross-ortholog-residue-ranking",
+   "problem": "mp-04",
+   "question": "Does apparent Vmax from the Rhodospirillum rubrum screen improve within-site ranking of the same alternative residues in the selected Gallionella CbbM CL_N2 panel beyond position-independent donor substitution preferences?",
+   "counted": true,
+   "claim": "The aligned donor score exceeded EVmutation by 4.35 percentage points (95% interval 1.71 to 6.88) on the complete-case panel. Its lead over the strongest starting-residue-conditioned donor baseline was 0.61 points (−1.81 to +2.97), or 0.11 points (−2.20 to +2.42) across 69 sites without the EVmutation requirement.",
+   "summary": "Across 7,566 EVmutation-complete pairs at 60 sites, equal-site concordance was 62.32% for aligned Prywes apparent Vmax, 61.71% for the strongest position-independent donor baseline, and 57.97% for released EVmutation. The donor lead over the baseline was 0.61 percentage points (95% site-bootstrap interval −1.81 to +2.97).",
+   "limitations": "One selected Gallionella CL_N2 panel, two sequence backgrounds and different hosts and assays. EVmutation covered 974 of 1,127 overlapping alternatives and only four of seven shared-reference sites. The strictest donor fit-quality filter also made the EVmutation contrast uncertain. Site resampling does not propagate cultivation uncertainty or donor fit error. Apparent Vmax depends on enzyme abundance as well as catalytic function.",
+   "receipts": [
+    "rubisco-cross-ortholog-residue-ranking"
+   ]
+  },
+  {
+   "key": "protease-zn5-apo-density-support",
+   "problem": "mp-08",
+   "question": "How precisely do the deposited apo Zn5 diffraction observations distinguish the published side-chain placements and donor geometry from plausible alternatives?",
+   "counted": true,
+   "claim": "The apo Zn5 observations favor coarse Glu75 and His107 side-chain placement. The His111 result is mixed. Tested distal conformers with different donor distances remain compatible with the apo observations.",
+   "summary": "At 3.57 Å, apo omit and residual maps favor the reported Glu75 and His107 placements over screened χ1 alternatives. His111 shows density in the reported region and mixed evidence on exact placement. Flipping His107 shifts the fitted histidine donor distance from 3.506 to 3.897 Å with local residual RMS changing from 1.046σ to 1.045σ. Paired ΔR-free is −0.050 percentage points (95% interval −0.237 to +0.139). Holo shows clearer coarse placement at both cutoffs.",
+   "limitations": "The conformers and restraint settings sample a bounded set. Map phases depend on the surrounding model. The stratified bootstrap describes paired global fit differences over the deposited holdout. Holo zinc occupancies of 1.00 and 0.50 are fixed sensitivity settings. The wrapper replays the native baselines and decisive distal-flip pairs, and recomputes the broader metrics from the prior fit archive. Inference is limited to these deposited Zn5 crystals.",
+   "receipts": [
+    "protease-zn5-apo-density-support"
+   ]
+  },
+  {
+   "key": "cryo-rat-fig4c-clearance-identifiability",
+   "problem": "mp-02",
+   "question": "What can the released rat-kidney Fig. 4 data establish about timed urinary creatinine clearance and excretion across preservation protocols?",
+   "counted": true,
+   "claim": "Direct parsing of the stored XLSX decimals gives 102 exact concentration sums of 50 among 140 rows and a maximum absolute residual of 3.7 × 10⁻¹⁵. Arterial flow per gram × (1 − venous-labeled creatinine / 50) reproduces all raw Fig. 4c clearance cells within 7.22 × 10⁻¹⁵. Under the 31–41 timing and mg/dL assumptions, the V–N minus VMP-only excretion difference is −0.01097 mg/min/g with an exploratory 95% interval of [−0.01981, −0.00213].",
+   "summary": "The urine- and venous-labeled creatinine cells sum to 50 within 3.7 × 10⁻¹⁵ across 140 observations, with 102 exact sums. At minute 41, replacing arterial flow with the 31–41 timed urine flow changes the conditional V–N deficit versus VMP-only from 25.0% to 47.9% and versus fresh from 55.7% to 21.1%. V–N shifts from 38.4% below to 23.8% above cold storage and remains above VS55 at a smaller ratio, 3.90 versus 35.34. Timed urine flow alone places V–N 4.9% above fresh at the point-estimate level.",
+   "limitations": "The statistical workbook identifies minute 41 as the caption’s minute-40 comparison. The figure and workbook support the volume and mass scale. The mg/dL convention, the aliquot’s coverage of the 31–41 window, and contemporaneous inlet concentrations remain unverified. The workbook does not establish how either concentration column was generated. Intervals address sampling variation under the scenarios with four kidneys per arm. Protocols are bundled, and the audit is restricted to ex vivo perfusion.",
+   "receipts": [
+    "cryo-rat-clearance-urine-flow-reconstruction"
+   ]
+  },
+  {
+   "key": "delivery-sleeq-cell-transfer-baselines",
+   "problem": "mp-09",
+   "question": "On the fixed-dose SLEEQ panel, given measured HeLa association and GFP controls, does pooling HEK293 corrections by charge class predict HeLa cytosolic fold change more accurately than transferring fusion-specific corrections?",
+   "counted": true,
+   "claim": "HEK293-to-HeLa charge-class and fusion-specific MAEs were 0.13955 and 0.20894, respectively, using three complete experiment rows and equal weight for each of eight fusions. Their RMSEs were 0.18304 and 0.24377. All 15 whole-row omissions preserved the MAE ordering with either HeLa control scheme.",
+   "summary": "With HeLa total association and GFP controls available, HEK293 charge-class corrections gave 0.140 mean absolute log10 error across eight GFP–HiBiT fusions at 1 µM for 4 h. Fusion-specific corrections gave 0.209. The charge-class advantage survived every complete-row omission, but reached a numerical tie when 5.3 was removed from scoring and source fitting and all five HeLa GFP controls were used.",
+   "limitations": "Three complete experiment rows per line support descriptive sensitivity. Cross-line trial pairing is unknown. The reported workbook folds and some figure summaries disagree with the normalized radiances, and the cytosolic equation omits the supernatant subtraction described in prose. Reverse transfer favors the pooled source mean, and the both-adjusted forward comparison favors the fusion-specific correction. Dose panels share measurements. Total association includes surface-bound material. The inference is conditional on the measured panel and target controls, with no mechanistic escape, target-engagement, new-scaffold or population claim.",
+   "receipts": [
+    "delivery-sleeq-cell-transfer-baselines"
+   ]
+  },
+  {
+   "key": "nitrogenase-shared-label-benchmark-audit",
+   "problem": "mp-12",
+   "question": "Does the released evidence support the shared Nostoc high-activity labels on the stated protein-mass basis, and does Table 6 identify classifier ordering after those test labels are excluded from scoring?",
+   "counted": true,
+   "claim": "The 19 nonzero central values at Carmna Sheet1!B1221 average 110.842105…, reproducing 110.842. Including six literal zeros gives 84.24. The number is assigned with class 1 to 34 distinct triplets across 33 genomes. NFEmbed-C minus Carmna remaining-row balanced accuracy is bounded by −3.125 and +7.8125 percentage points from Table 6.",
+   "summary": "One fresh-biomass Nostoc aggregate supplies 27 training and seven test labels across the two pinned releases. The stated protein-mass basis is unsupported by the available provenance. After excluding the seven rows from scoring, both balanced-accuracy orderings and a tie are compatible with Table 6, including its rounded AUCs.",
+   "limitations": "The primary strain-level assay table was inaccessible. Individual assay conditions, censoring, strain-to-protein links and protein mass remain unresolved. The verified bound describes fixed-model scoring under released labels. Observed subset performance, specific class flips, retrained performance, purified-enzyme activity and direct N₂-to-ammonia turnover remain unestablished.",
+   "receipts": [
+    "nitrogenase-shared-label-benchmark-audit"
+   ]
+  },
+  {
+   "key": "rubisco-hoff-hit-replicability",
+   "problem": "mp-04",
+   "question": "How often do reconstructed feasible top-5% Hoffmann Rubisco hits retain that status across disjoint sets of whole cultivation channels within the same screen?",
+   "counted": true,
+   "claim": "42 reconstructed hits carried over across halves, versus 4.6022 expected under the joint-feasibility and starting-depth null. Of 80 archived hits, 45 appeared in the odd half, 39 in the even half and 29 in both.",
+   "summary": "Odd and even whole-cultivation sets shared 42 feasible top-5% hits from lists of 77 and 74 on the fixed 14,331-variant pool. Uniform random lists would share 0.40 hits on average. Preserving hit counts by starting-depth decile among jointly feasible variants raised the expectation to 4.60. Four hits in each direction became infeasible. Most other losses came from feasible variants falling below the rank cutoff.",
+   "limitations": "One odd/even split shares library and preculture history. Starting count correlations were 0.980 and 0.990. Gas condition is confounded with cultivation round. The reconstruction uses exact aerobic barcode matching, authors' read-derived anaerobic counts and an approximate fitness estimator. The reconstructed pooled fit recovers 52 of 80 archived hits versus 73 for the authors' later pooled export. A stricter starting-depth sensitivity shared 33 of 72 and 69 hits, with five and one missing held-out scores. The primary hit lists had zero missing held-out scores. Repeatability across independent precultures remains unknown.",
+   "receipts": [
+    "rubisco-hoff-hit-replicability"
+   ]
+  },
+  {
+   "key": "bartus-wf-yf-feedback-versus-light-dependent-loss",
+   "problem": "mp-10",
+   "question": "Can a shared-source closed-pair model with independent constant losses, or the published square-root-loss feedback model, account for the released CaM-containing WF–YF trajectories?",
+   "counted": true,
+   "claim": "Under S17 and shared nonnegative linear-plus-quadratic spontaneous synthesis, independent time-constant losses cannot match the middle- and high-light one-SD boxes. With boxed starting concentrations, the high-light 1 h cap is 0.0503 µM at the 3.80 middle label or 0.0626 µM at 3.3, versus a 0.2213 µM lower observed bound. Independently, the entire published square-root-loss feedback family fails at least one post-zero observation within 1.5 plotted SDs under either tested label and either starting convention.",
+   "summary": "The middle-light rise limits how much spontaneous synthesis can account for the high-light trajectory, even with one nonnegative constant loss per light setting. A separate parameter-wide feasibility check also excludes the published feedback law within 1.5 plotted SDs. Both results survive the middle-light label discrepancy and require no low-light observations.",
+   "limitations": "The result applies to this one dimer under S17 pair closure, shared nonnegative linear-plus-quadratic synthesis and constant nominal light. The feedback model also assumes square-root loss. The actual middle-light label, provenance of all eleven 0.00348 µM low-light values, applicable censor threshold, reaction-level trajectories and serial covariance are unresolved. SDs are descriptive weights and tolerances. The 2023 protein-free spike measures net loss under different conditions and provides no verified numerical transfer. Weighted fits use both the stated zero start and the measured starts as fixed anchors.",
+   "receipts": [
+    "bartus-wf-yf-feedback-versus-light-dependent-loss"
+   ]
+  },
+  {
+   "key": "lopez-fig3r-bilateral-digit-recovery-bounds",
+   "problem": "mp-06",
+   "question": "Among hypophysectomized axolotls represented by scored day-42 forelimbs, what do the published limb counts identify about the GH+PRL1 versus saline difference in the fraction with at least one digit outline on each forelimb?",
+   "counted": true,
+   "claim": "The sharp complete-scoring difference is [4/15, 7/9]. At the first nonpositive tipping budget of four singleton records, every observed singleton must have a digit outline. Two per arm reach equality only with both treated mates zero and both saline mates positive. Four treated singletons reach −2/55 only with all four mates zero.",
+   "summary": "Among hypophysectomized axolotls represented by scored day-42 forelimbs, the empirical GH+PRL1 minus saline difference in forming at least one digit outline on each forelimb is +26.7 to +77.8 percentage points under complete bilateral scoring. Up to two singleton records leave at least +10 points. Four can erase positivity, with equality at two singletons per arm or a reversal at four treated singletons. The plotted HPS limb estimates are 15/18 versus 4/10 with any outline and 1.83 versus 0.70 mean outlines. The sham hormone plot totals 17 versus 18 in the caption. The reported within-HPS p=0.0418 remains unresolved. Probability-ordered enumeration gives 0.092683 for the plotted within-HPS 2×5 table and 0.440977 for the distinct global 4×5 null. Exploratory animal-level Fisher p-values span 0.020979–0.580420 across the six compatible complete-scoring tables.",
+   "limitations": "The denominator includes only animals represented by at least one plotted limb. The bounds assume distinct and valid forelimb records, one arm per animal, at most two forelimbs per animal and unconstrained binary outcomes for missing mates. Completeness, linkage, exclusions, wholly unobserved animals and clutch-by-arm allocation are undocumented. The exploratory Fisher calculations assume exchangeability of animal labels. The interval describes an empirical cohort contrast and supports no population-level causal inference.",
+   "receipts": [
+    "lopez-fig3r-bilateral-digit-recovery-bounds"
+   ]
+  },
+  {
+   "key": "cryo-rat-transplant-creatinine-recovery-burden",
+   "problem": "mp-02",
+   "question": "How large was the cumulative excess serum creatinine during early recovery after nanowarmed versus fresh rat kidney transplantation, and how sensitive was that contrast to any one recipient?",
+   "counted": false,
+   "claim": null,
+   "summary": null,
+   "limitations": null,
+   "receipts": [
+    "cryo-rat-transplant-creatinine-recovery-burden"
+   ]
+  },
+  {
+   "key": "shi-2026-ysdc-cleavage-depth-bounds",
+   "problem": "mp-03",
+   "question": "Can a shared LC–MS/MS response explain Figure 2B under reciprocal 9:3 release, and how large a substrate-specific response contrast is required to reconcile the panel with that interpretation?",
+   "counted": true,
+   "claim": "With negligible additive background, the R/Q effective response in the R-rich reaction must be at least 49.88-fold higher than in the Q-rich reaction at the digitized means, or at least 9.66-fold higher under the combined descriptive stress case, for reciprocal 9:3 release to fit. If each response ratio is constrained within a symmetric factor of a common response, the combined-case threshold for that factor is 3.11.",
+   "summary": "Two traces of Shi et al. Figure 2B give dominant-to-minority ratio products of 449 and 469. Reciprocal 9:3 release predicts 9 under shared multiplicative R/Q response and negligible additive background. The lowest descriptive products across traces are 265.83 with pixel shifts, 344.88 with one-SD excursions and 86.95 with both. Complete conversion and zero completion each have explicit mass-balance witnesses under different recovery assumptions.",
+   "limitations": "Both traces use the same raster. The ±2-pixel range is a chosen stress case. Marginal SDs describe three replicates, with no paired observations for a covariance-aware interval or formal test. Overnight background, matrix-matched relative and absolute recovery, analyte stability, dilution back-calculation and peptide mass balance are unverified. The computed examples establish conditional measurement consistency. Digestion depth and binding history remain unidentified.",
+   "receipts": [
+    "shi-2026-ysdc-cleavage-depth-bounds"
+   ]
+  },
+  {
+   "key": "lambert-2025-main-cohort-incremental-ranking",
+   "problem": "mp-01",
+   "question": "On the selected measured Azoarcus T37C libraries, how much top-decile precision do frozen DCA and SB scores add over feasible rankings under genotype-disjoint generator holdouts?",
+   "counted": true,
+   "claim": "Among 23,334 exact genotypes in nine pre-existing T37C generator holdouts, the frozen-score model gained at least five percentage points at the fixed top-decile budget in 7/9 folds against matched distance and depth and 8/9 against 20-nearest labeled genotypes (median gains +6.12 and +44.33 points), and against both together in 7/9. It cleared all six references in 1/9 folds (median gain over the best reference +0.48 points). Attainable precision alone prevented a five-point gain over at least one reference in 3/9 folds. The paired majority decision across all references was indeterminate.",
+   "summary": "On nine fixed T37C holdouts, the two-score fit cleared five points against distance/depth and labeled neighbors together in seven folds, and against all six prespecified references in one. The paired majority against all six was indeterminate. In an exploratory matched DCA-only control, adding SB cleared five points in zero folds and tied or lost in six.",
+   "limitations": "Retrospective pooled self-splicing positivity in score-selected measured T37C libraries. Reference depth was available before reaction in this archive and enters eligibility and activity normalization. Related sequence clusters can be large. Paired intervals approximate local test dependence conditional on fixed fitted rankings and ignore retraining variability, shared training across folds and further dependence. Where headroom allows five points, the primary simultaneous bounds leave the majority indeterminate. The matched DCA-only contrast is exploratory and reports descriptive held-out effects and headroom.",
+   "receipts": [
+    "lambert-2025-main-cohort-incremental-ranking"
+   ]
+  },
+  {
+   "key": "rubisco-table3-within-study-ranking",
+   "problem": "mp-04",
+   "question": "Does the archived Table 3 specificity advantage persist when the same predictions are scored against publication-local measurements on matched enzyme pairs?",
+   "counted": true,
+   "claim": "The endpoint-specific equal-publication scores were 0.768 for specificity across 23 studies and 0.667 for KC across 18. On matched panels the equal-publication margin was +0.086 and the joint-untied margin was +0.084, with single-publication deletion margins of +0.023 to +0.112 for the latter. The matched joint-untied equal-pair margin was −0.010 and the equal-publication margin for panels of three or more enzymes was −0.052.",
+   "summary": "Using unchanged out-of-fold predictions, specificity led the CO₂ Michaelis constant under equal publication weighting on the same 139 enzyme labels and 16 publications (0.739 vs 0.653 concordance). Pooled concordance on the same labels was 0.781 vs 0.713. On the exact same 2,364 pairs untied for both endpoints, equal-pair concordance was 0.618 vs 0.628. Two one-pair publications favored specificity by the maximum margin, and equal-publication concordance reversed to 0.652 vs 0.705 in the 12 matched publications with at least three enzymes.",
+   "limitations": "OOF fits may use labels from study peers, and pair members may receive scores from different fits. Publication is a provenance proxy that can contain multiple conditions. Species keys proxy enzyme identity and inherit mapping limitations. Seven duplicate prediction species were excluded in the main analysis to preserve one unchanged score per enzyme. A median-score sensitivity and a shared-accession exclusion check preserve the equal-publication lead, while the small pair-weighted contrast varies. Leave-one-publication ranges are descriptive sensitivities.",
+   "receipts": [
+    "rubisco-table3-within-study-ranking"
+   ]
+  },
+  {
+   "key": "rubisco-s1-cyanobacterial-strain-label-provenance",
+   "problem": "mp-04",
+   "question": "Which strain and preparation supplied the Andrews 1985 Figure 3 specificity datum in S1, and how does its donor assignment affect the released species-level targets?",
+   "counted": true,
+   "claim": "The Figure 3 triangle (67 ± 2 in print) is the native ACMM 323 preparation with endogenous large and small subunits. Preparation and collection records resolve ACMM 323 to RRIMP N1/ANACC CS-94, distinct from both PCC candidates.",
+   "summary": "S1 row 7 (7002_S_andrews1985, specificity 67.2, SD 2) traces to the undissociated native Synechococcus ACMM 323 holoenzyme in Figure 3. The strain is RRIMP N1, catalogued as ANACC CS-94. Giving this row its own donor key reduces the PCC 6301 median from 42.5 to 42.0 across 9 to 8 primary nonmutant measurements. PCC 7002 stays at 46.0 across one measurement.",
+   "limitations": "The figure legend prints 67 ± 2, so the extra S1 decimal is retained as a transcription. The calculations preserve the released eligibility rule and isolate one specificity row. An authenticated CS-94 rbcL accession and model impact remain unverified.",
+   "receipts": [
+    "rubisco-s1-cyanobacterial-strain-label-provenance"
+   ]
+  },
+  {
+   "key": "rubisco-acmm323-rate-derivative-provenance",
+   "problem": "mp-04",
+   "question": "Which published PCC 7002 rate and affinity labels derive from homologously reassembled ACMM 323, and which separately reported PCC 7002 assay series remain after accounting for shared provenance?",
+   "counted": true,
+   "claim": "S1 11.6 s⁻¹/185 µM/69.6 µM and the historical 13.4 s⁻¹/246 µM pair trace to homologously reassembled ACMM 323. Audited vC, KC and KRuBP evidence counts fall from 8, 8 and 2 records to 3, 3 and 1 separate verified PCC 7002 study-level series. The S1 primary/WT counts fall from 1, 1 and 1 to 0, 0 and 0.",
+   "summary": "Eight audited published rate–CO₂-affinity records contain five numerical pairs but only three separately reported PCC 7002 assay series. Five historical records trace to one homologously reassembled ACMM 323 preparation. A 2026 preprint also reuses the inherited pair as model input. The S1 benchmark contains zero verified PCC 7002 rows for these endpoints after donor correction.",
+   "limitations": "Counts apply to the audited records and use one estimate per study-level assay series. The three recombinant series have overlapping author groups and different preparations and assays. Zhang explicitly documents CABP-normalized turnover. Cai 2025 documents CABP assays but gives no panel-specific divisor. The Savir supplement could not be retrieved directly. The S1 annotation, Tcherkez, Cummins and Tlusty's later seminar support the historical pair, while the exact pKa transformation and oxygen-side provenance remain unresolved.",
+   "receipts": [
+    "rubisco-acmm323-rate-derivative-provenance"
+   ]
+  },
+  {
+   "key": "rubisco-saldivar-pcc7002-model-input-sensitivity",
+   "problem": "mp-04",
+   "question": "Does the positive association in Saldivar v1 Figure 4C survive substitution of the traceable PCC 7002 kinetic pairs, and can the modeled oxygenation regression distinguish the two reactions at fixed dissolved oxygen?",
+   "counted": true,
+   "claim": "Under the published simple OLS setup, each of the three paired substitutions preserves a positive slope with a conventional t-statistic above 4.9 for the same observations. At fixed dissolved oxygen, the model makes oxygenation an affine function of carboxylation, forcing identical R² for regressions with an intercept on the same rows and unrounded predictors.",
+   "summary": "In Saldivar v1, the PCC 7002 model and regression appear in Figure 4. All three verified assay-pair substitutions preserve the gas-condition ordering and positive OLS association within bounds derived from the published regression and predictor intervals. The highest Table 1 anchor falls from 9.60 to 5.53 s⁻¹ with Cai 2014. The printed equations make the unrounded carboxylation and oxygenation regressions equivalent at fixed dissolved oxygen.",
+   "limitations": "The printed Table 1 gas percentages and rates cannot be jointly reproduced under a common Henry scale with constant dissolved oxygen. Figure 4C's highest plotted predictor is near 9.0, versus 9.6 in Table 1. I used table-anchored sensitivity calculations at 150 µM O₂ and bounded the regression with intervals covering both sources. Bounds are conditional on one predictor per gas condition, the original outcomes and ordinary OLS. Exact refits, author inputs and batch-adjusted uncertainty require replicate data and model provenance. The three assay pairs represent distinct reported preparations with different assay conditions.",
+   "receipts": [
+    "rubisco-saldivar-pcc7002-model-input-sensitivity"
+   ]
+  },
+  {
+   "key": "rubisco-co2-titration-affinity-baseline",
+   "problem": "mp-04",
+   "question": "Does the published five-dose growth fit improve ranking by purified R. rubrum Rubisco K_C over a fixed two-dose growth contrast, and how does their coverage differ?",
+   "counted": true,
+   "claim": "On common Figure 3f support the five-dose fit and two-dose ratio rank the five entries identically. Coverage on the figure is 7/7 versus 5/7 and becomes 5/7 for each when the released full-fit variability cutoff is applied. Across seven biochemical series there is no error-separated matched pair on which the full fit alone gives the correct measured order.",
+   "summary": "Reproduced Figure 3f’s Spearman ρ of 0.964 on seven entries. On the five entries eligible for the fixed 0.2%–5% ratio, both scores gave the same ranks (ρ = 0.90, 9/10 point-estimate orders and 6/6 error-separated orders). The full fit scored two additional entries, both above its usual variability cutoff.",
+   "limitations": "Small selected retrospective panel, uneven replicate allocation, and heterogeneous reported errors. Several biochemical series share variants. Removing the documented screen examples leaves no error-separated pair in the Savage or Oliver series. The exact two-sided permutation P is 0.002778 versus 0.002 printed. WT is a normalization anchor. The conclusion is conditional on the specified endpoint eligibility rule and does not establish prospective equivalence or equal-cost performance.",
+   "receipts": [
+    "rubisco-co2-titration-affinity-baseline"
+   ]
+  },
+  {
+   "key": "rubisco-held-dose-prediction",
+   "problem": "mp-04",
+   "question": "How accurately do the 0.2% and 5% CO₂ endpoint measurements predict normalized enrichment at omitted intermediate doses in the released Rubisco screen, relative to replicate disagreement and feasible comparators?",
+   "counted": true,
+   "claim": "Four pinned objects totaling 6,519,717,586 bytes reproduce their S3 multipart ETags and fully decode to the per-run ENA read and base totals. SRR31209173 contains 1,884,206 /ccs names, 23,071 /ccs/fwd names and 23,088 /ccs/rev names.",
+   "summary": "All four staged SRA deposits passed multipart checksum and VDB validation. Their complete decodes matched ENA totals of 32,591,835 reads and 13,963,618,293 bases. The verifier matched 383,733 ENA prefix records and 3,250 earlier SRA prefix records. This supporting receipt adds zero investigations.",
+   "limitations": "ENA agreement covers complete reported totals and cached FASTQ prefixes. Full export identity, historical barcode joins, raw anchor scores and biological conclusions remain untested. VDB flagged missing embedded checksums. The separate S3 multipart checksum spans every object byte. PacBio name patterns do not recover BAM tags or historical read weights.",
+   "receipts": [
+    "rubisco-co2-stage-four-range-verified-sra-objects",
+    "rubisco-held-dose-normalization-audit",
+    "rubisco-held-dose-prediction"
+   ]
+  },
+  {
+   "key": "rubisco-fixed-rbcl-holoenzyme-error-floor",
+   "problem": "mp-04",
+   "question": "How much affinity and specificity error is unavoidable when an RbcL-only predictor must assign one value to matched preparations with different small-subunit compositions?",
+   "counted": true,
+   "claim": "Penta versus Penta/ABSO gives an oxygen-free KC measured-mean floor of 0.23094 log10 units, a 1.70-fold minimum worst error. Its one-SD sensitivity range is 0.17401–0.29626 and its pairwise 95% interval is 0.04633–0.57397, spanning the archived RMSE of 0.23953. The native Chlamydomonas pair gives 0.07985. Atkinson maxima are 0.04378 for oxygen-free KC, 0.03883 for KC in air, and 0.02007 for specificity. The largest Chlamydomonas specificity floor is 0.02037, below the archived specificity median absolute error of 0.02288.",
+   "summary": "Matched published preparations give a largest measured-mean floor of 0.23094 log10 units for oxygen-free CO₂ affinity in engineered Chlamydomonas Penta versus Penta/ABSO, 96% of the archived Table 3 affinity RMSE. The Arabidopsis panel has smaller floors, and all specificity point estimates are below the archived median absolute specificity error.",
+   "limitations": "The benchmark aggregates species-level wild-type labels with heterogeneous assay context, while the largest contrast uses an engineered RbcL. The pair's 95% interval spans the benchmark RMSE and assumes approximately normal preparation replicates. Atkinson's Col-0 RbcL identity follows the reported construct backgrounds, and specificity has only technical repeatability. Growth temperature changes several plant traits. These panels cannot estimate the fraction of pooled benchmark error attributable to small subunits.",
+   "receipts": [
+    "rubisco-fixed-rbcl-holoenzyme-error-floor"
+   ]
+  },
+  {
+   "key": "cryo-preexisting-ice-growth-ordering",
+   "problem": "mp-02",
+   "question": "For the fixed equal-command ramp and constant-duty schedules in the clamped-SAR VS55 heart phantom replay, which classes of shared temperature-dependent growth laws order cumulative growth exposure for preexisting ice at matched myocardial locations?",
+   "counted": true,
+   "claim": "Across −100 to −40 °C neither schedule has universally shorter residence at any paired myocardial voxel. In the finest run the first sign-change brackets span −96.5 to −80.5 °C, covering all 3,700 voxels or 462.5 mm³. The 0.90 and 0.75 mm released meshes and the 0.50 mm timestep check preserve the two signs. Every nonempty warm tail starting at a tested bin edge favors the ramp, as does each half-degree bin in the −80 to −70 °C isothermal measurement interval.",
+   "summary": "Both directions of the residence-time difference occur at every paired myocardial voxel over −100 to −40 °C on all checked meshes. At 0.50 mm and 0.005 s, the ramp spends 0.618–0.995 s less in the full window at every voxel, but spends longer at its cold end. The ramp has shorter residence in every half-degree bin from −80 to −70 °C. In the −85 to −60 °C sensitivity window, 5.6–6.8% of modeled volume has both signs across the tested grids.",
+   "limitations": "A conditional thermal comparison of an existing crystal under a shared temperature-only growth law. The clamped high-loading case is C01's replay of an upstream design archived under extrapolated SAR. The broad hazard interval does not establish appreciable growth throughout. Narrow-window dominance and warm-tail ordering apply to the tested half-degree bins. Grid sensitivity is reported without a continuum bound. Tissue-specific kinetics, nucleation, organ ice fraction, stress and recovery remain unmeasured.",
+   "receipts": [
+    "cryo-preexisting-ice-growth-ordering"
+   ]
+  },
+  {
+   "key": "rubisco-hoff-replicated-sign-epistasis",
+   "problem": "mp-04",
+   "question": "Does adding the same substitution reverse the direction of measured growth fitness across two genetic backgrounds, and do both directions recur in held cultivation channels of the Gallionella nitrogen screen?",
+   "counted": true,
+   "claim": "At one starting read, 53 of 97 parent discovery calls had covered complementary partitions in the tested family and 40 agreed at least once. Among the 15 originally unanimous contrasts, four had coverage and agreed at least once, with zero agreeing across every discovery-preserving assignment. Two of the four agreed at least once with distinct singleton barcodes. None of the 15 had disjoint coverage at ten reads.",
+   "summary": "Verified computational control within rubisco-hoff-replicated-sign-epistasis. It adds zero independent investigations. Four of the 15 previously unanimous contrasts had usable disjoint barcode assignments. All four agreed under some partitions and failed under others that preserved both discovery directions.",
+   "limitations": "Retrospective orientations, shared preculture and channel-local normalization using all barcode identities. Exhaustive complementary splits for non-reference genotypes and singleton-versus-complement for the 30 reference barcodes. Split fractions are descriptive and depend on barcode coverage and depth. Exact shared-singleton and distinct-singleton comparisons match the number of barcodes per score, with differing eligible assignments and read depths.",
+   "receipts": [
+    "rubisco-hoff-replicated-sign-epistasis",
+    "rubisco-hoff-sign-epistasis-barcode-holdout-control"
+   ]
+  },
+  {
+   "key": "rubisco-hoff-fitness-time-transfer",
+   "problem": "mp-04",
+   "question": "How well does early WT-relative enrichment forecast a nonoverlapping late interval in held Gallionella CbbM cultivation channels, and how much residual correction transfers across disjoint barcode sets?",
+   "counted": true,
+   "claim": "On supported starting-depth bands, WT pools had a mean held-fold RMS apparent early-to-late rate change of 0.155 natural-log units per generation (mutants 0.220). Mean residual Pearson r was 0.315 with reused barcodes and 0.066 with disjoint barcodes (mutants 0.297 and 0.047). WT quarter-residual correction moved mean RMSE from 0.2532 to 0.2289 with reuse and to 0.2531 with disjoint history.",
+   "summary": "Negative-control receipt within rubisco-hoff-fitness-time-transfer. Adds zero independent investigations. The released WT-labeled barcode pools reproduced the size of reused-barcode residual recurrence seen in mutant pools on shared starting-depth bands.",
+   "limitations": "One shared-preculture batch, coarse two-start depth matching covering 42.4% of paired mutant rows on average, and 3–13 WT pools per test fold. Pool count was chosen after inspecting eligibility. The 32 re-partitions reuse the same barcodes. WT means a released assignment to the CbbM library base. Random disjoint WT pairing cannot reproduce mutant-specific shared assay effects or bound a protein-specific component.",
+   "receipts": [
+    "rubisco-hoff-fitness-time-transfer",
+    "rubisco-hoff-fitness-time-transfer-wt-lineage-control"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "key": "rubisco-assay-identifiability",
+   "problem": "mp-04",
+   "title": "Identify evidence that separates temperature and assay calibration effects",
+   "question": "Do released matched measurements identify assay-format and temperature effects separately, and what exact additional comparison would resolve the remaining ambiguity?",
+   "missing_data": "Per-preparation raw carboxylation readouts and active-site estimates for both formats at both temperatures, with verified construct and condition correspondence.",
+   "minimum_design": "Measure direct and coupled turnover at 25 and 30 °C on split aliquots of independently prepared material. Include Rr and a sequence-verified nonreference anchor such as PCC 6301. Four cells identify the interaction. Three genuinely matched cells identify additive contrasts under a no-interaction assumption.",
+   "supports": "Tightly estimated compatible direct/coupled ratios at both temperatures, stable across tested preparations and constructs, would support a common format correction over that sampled range. Compare each within-format temperature ratio with sqrt(2.2).",
+   "refutes": "A material ratio-of-ratios departure from one or material construct heterogeneity would refute a shared temperature-independent correction over the sampled conditions. A precise within-format temperature ratio incompatible with sqrt(2.2) would refute that temperature adjustment locally."
+  },
+  {
+   "key": "cryo-measurement-bridge",
+   "problem": "mp-02",
+   "title": "Find the measurement bridge from particle maps to model inputs",
+   "question": "Do existing public matched organ measurements identify the volumetric particle loading and temperature-dependent heating terms required by the model, or which measurements specifically remain missing?",
+   "missing_data": "A specimen-keyed absolute prewarming Fe map in mg/mL of bulk voxel, registered segmentation and probe locations, loaded regional dry mass per volume with Fe background, matched particle/CPA/field SAR across the observed temperature range, and measured bag loading, geometry, initial state and boundary history.",
+   "minimum_design": "Start with existing records if available. Couple a calibrated prewarming image to core, peripheral and bag thermometry in common coordinates with run metadata. Independently calibrate SAR and boundary terms. Hold out complete organs and compare against uniform loading at the same total Fe and a mass-matched two-region reconstruction when region volumes are known.",
+   "supports": "On held-out organs the registered map plus independently fixed SAR and boundary terms predicts prespecified spatial gradients and temperature crossings beyond propagated uncertainty and outperforms a mass-matched uniform baseline.",
+   "refutes": "With adequate precision the map-based prediction misses measured gradients or crossings or fails to improve on the mass-matched baseline under the same fixed SAR and boundary terms."
+  },
+  {
+   "key": "delivery-cd9-recipient-association-coverage",
+   "problem": "mp-09",
+   "title": "Check whether CD9 extracellular-vesicle data support a held-out recipient comparison",
+   "question": "Does the CD9 data deposit contain matched total association and live-cell readouts for the same cargo variants in 293T and HeLa recipient cells?",
+   "missing_data": "Accessible file inventory, panel map, raw endpoint RLU, recipient and condition labels, preparation and well identifiers, control measurements, and same-well timing.",
+   "minimum_design": "Map raw files to Figures 4 and 5. On common conditions and identical held-out observations, compare mean absolute log2 fold errors for association-only, same-condition transfer and the combined predictor. Call a repeatable advantage only if the paired precision interval across independent preparations excludes zero in the winning direction and the direction survives the declared condition omission check.",
+   "supports": "An accessible archive with run-indexed live and total records, linked by preparation and assay controls, supports a paired repeatability analysis.",
+   "refutes": "A complete Figure 5 file map containing live RLU alone rules out a matched-endpoint comparison for that panel."
+  },
+  {
+   "key": "shi-2026-figure2b-quantitation-provenance",
+   "problem": "mp-03",
+   "title": "Trace Figure 2B concentrations to deposited assay records",
+   "question": "Can existing assay records establish the dilution and matrix-specific response corrections for the two mixed reactions?",
+   "missing_data": "Reaction-to-injection map, paired Δ8/Δ0 peak integrations and acquisition settings, actual applied dilutions and lot values, plus matched R/Q calibration for both endpoint matrices.",
+   "minimum_design": "Recover the original run map and quantitation inputs and regenerate the two paired replicate series. Evaluate matrix response using documented standards or standard additions in both matched matrices over the measured concentration range.",
+   "supports": "Mapped rerunning of the calculation reproduces the plotted replicate summaries and matched calibration quantifies any differential response.",
+   "refutes": "A reproducible mapping or dilution correction changes the plotted ratios, or matched calibration and blanks constrain differential response below what the stoichiometric interpretation requires."
+  },
+  {
+   "key": "rubisco-public-barcode-join-replay",
+   "problem": "mp-04",
+   "title": "Recover the public barcode-to-count join",
+   "question": "Can the deposited long- and short-read runs reproduce the original anchor scores and per-replicate normalized enrichments?",
+   "missing_data": "Raw reads or provenance-matched barcode counts for NP_11_66_19 through NP_11_66_36 and NP_11_66_40. Exact replay also needs the experiment-specific linearized reference and feature types or an independently validated reconstruction, the original scoring settings, and raw anchor outputs for comparison.",
+   "minimum_design": "Replay a deposited pair with the original settings and WT-only filter first. Extend to all scored samples once the missing inputs are mapped.",
+   "supports": "A provenance-backed join and agreement on raw anchors and normalized scores for each matched replicate.",
+   "refutes": "A reproducible disagreement after confirming common inputs, settings, variant identities and release precision."
+  },
+  {
+   "key": "cryo-cooldown-held-out-probe-transfer",
+   "problem": "mp-02",
+   "title": "Check if the phantom predicts held-out rat-heart cooling probes",
+   "question": "Can a convective boundary model calibrated on one published probe predict the other ventricle and surface histories through the storage ramp within the resolution of Figure 3?",
+   "missing_data": "The scaled SolidWorks bag and heart mesh with probe positions and modeled boundary faces, or calibrated filled-bag and heart geometry registered to synchronized chamber and probe records from the Figure 3a run.",
+   "minimum_design": "Replay the experimental cooldown with fixed registered geometry and common synchronized chamber forcing. Fit one coefficient only to LV, freeze it before RV and surface scoring, and compare against fixed 80. Independent cooldowns are needed for an across-run claim.",
+   "supports": "At fixed geometry, the spatial model fitted only on LV predicts both held-out channels within combined observational and numerical uncertainty. Discrimination additionally requires a resolvable difference between the two candidates.",
+   "refutes": "The LV-only candidate misses a held-out channel beyond combined uncertainty over a coherent interval with geometry and discretization fixed."
+  },
+  {
+   "key": "cryo-vs55-kinetics-shape-bounds",
+   "problem": "mp-02",
+   "title": "Test the schedule ordering against published VS55 growth-curve bounds",
+   "question": "Do published solution growth curves allow enough cold-end weight to reverse the ramp's exposure advantage?",
+   "missing_data": "Coating-, concentration- and history-matched rate bounds, including nondetection limits, on the cold side below −85 °C and the warm side above −75 °C for the coldest anchored CA and PEG comparisons. For myocardial inference the corresponding local CPA composition and particle formulation or an explicit transfer check are also needed.",
+   "minimum_design": "Measure tracked seeded-crystal growth across the cold positive-residence intervals and the remaining warm intervals for one matched formulation and preparation history. Report temperature, tracked size over time and loss of visibility, then propagate rate bounds through the paired residence calculation.",
+   "supports": "A matched admissible growth curve whose lower uncertainty bound for ramp minus flat is positive at a prespecified paired voxel or region would support reversal for that endpoint.",
+   "refutes": "A matched curve envelope with strictly negative upper score at every paired voxel would rule out reversal for that endpoint. Under the cold-anchor monotone constraint, the finest-grid CA and PEG cases would also be resolved by full warm-tail floors above 0.0615 and 0.0948 μm/s respectively."
+  }
+ ]
+}

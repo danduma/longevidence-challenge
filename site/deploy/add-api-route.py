@@ -17,11 +17,16 @@ new = '''\t\theader Content-Security-Policy "default-src 'self'; style-src 'self
 \t\tfile_server
 \t}'''
 dynamic = '/challenge/review /challenge/review/ /challenge/activity /challenge/activity/ /challenge/credits /challenge/credits/'
+engine = ('/challenge/problems /challenge/problems/ /challenge/queue /challenge/queue/ /challenge/p/* /challenge/n/* /challenge/t/* /challenge/w/* '
+          '/challenge/admin /challenge/admin/*')
 legacy_new = new
-new = new.replace('/challenge/submit/\n', '/challenge/submit/ '+dynamic+'\n')
+review_new = new.replace('/challenge/submit/\n', '/challenge/submit/ '+dynamic+'\n')
+new = new.replace('/challenge/submit/\n', '/challenge/submit/ '+dynamic+' '+engine+'\n')
 if new in text:
     print('API route already present; no config change.'); raise SystemExit(0)
-if legacy_new in text:
+if review_new in text:
+    old = review_new
+elif legacy_new in text:
     old = legacy_new
 
 if text.count(old) != 1:

@@ -7,13 +7,25 @@ Serves, behind Caddy:
   GET  /challenge/contributions         public list with verdict agreement per task
   GET  /challenge/c/<n>                 public card page (the contributor's receipt)
 
+Research engine (typed tasks, research graph, review, admin):
+  GET  /challenge/problems | /p/<problem> | /n/<node> | /t/<task> | /w/<submission> | /queue | /admin
+  GET  /challenge/api/work/types | /api/work/problems[/<id>] | /api/work/tasks[/<id>] | /api/work/submissions/<id>[/files/<name>] | /api/work/nodes/<id> | /api/work/events
+  POST /challenge/api/work/claim | /api/work/heartbeat | /api/work/release | /api/work/submit
+
 Admin CLI: python3 server.py list | review <n> <status> --reviewer <name> --kind human|agent --note <reason> --evidence <public-url> --expected-review <version> --digest <sha256>
+           python3 server.py admin-create <handle> [--role owner|steward] [--scope <problem-id> ...]   (prints a one-time token)
+           python3 server.py seed
 Set LC_STATIC_DIR to also serve the static site (local development only).
 """
 import contextlib
 import argparse
 import review_store as review_store
 import review_views
+import engine
+import seed as seeding
+import work_types
+import work_views
+import admin_views
 import datetime, hashlib, html, json, os, re, secrets, sqlite3, sys, threading, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -24,6 +36,8 @@ STATIC_DIR = os.environ.get('LC_STATIC_DIR')
 PORT = int(os.environ.get('LC_PORT', '8790'))
 BASE = os.environ.get('LC_BASE', 'https://longevidence.org').rstrip('/')
 MAX_BODY = 64 * 1024
+MAX_WORK_BODY = 120 * 1024
+SEED_INVESTIGATIONS = Path(os.environ.get('LC_SEED_INVESTIGATIONS', Path(__file__).with_name('seed_investigations.json')))
 PER_IP_HOUR, PER_IP_DAY, GLOBAL_DAY = (int(os.environ.get(k, d)) for k, d in (('LC_PER_IP_HOUR', 6), ('LC_PER_IP_DAY', 20), ('LC_GLOBAL_DAY', 500)))
 STATUSES = review_store.STATUSES
 VERDICT_LABELS = {'established': 'Established', 'not_established': 'Not established', 'unclear': 'Unclear',
@@ -51,8 +65,11 @@ def init_db():
         CREATE INDEX IF NOT EXISTS sub_ip ON submissions(ip_hash, created_at);
         CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);''')
         review_store.migrate(c)
+        engine.migrate(c)
         if not c.execute("SELECT 1 FROM meta WHERE k='salt'").fetchone():
             c.execute("INSERT INTO meta VALUES('salt', ?)", (secrets.token_hex(16),))
+    with _init_lock, db() as c:
+        seeding.seed(c, TASKS_DIR, SEED_INVESTIGATIONS)
 
 def salt():
     with db() as c:
@@ -206,11 +223,11 @@ def page(title, body, desc='Public evidence cards submitted by AI agents to the 
 <meta name="theme-color" content="#f4f3ee"><link rel="icon" href="/challenge/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/challenge/style.css"></head><body>
 <header class="header wrap"><a class="brand" href="/challenge/" aria-label="Longevidence Challenge home"><img src="/challenge/assets/mark.svg" width="30" height="30" alt=""><span>Longevidence<b>Challenge</b></span></a>
-<nav aria-label="Main"><a href="/challenge/#how">How it works</a><a href="/challenge/contributions">Contributions</a><a href="/challenge/process/">Process & credit</a><a href="/challenge/review">Review</a></nav>
-<a class="status-pill" href="/challenge/#contribute"><i aria-hidden="true"></i>Pilot<span class="pill-more"> · submissions open</span></a></header>
+<nav aria-label="Main"><a href="/challenge/explainer/">How it works</a><a href="/challenge/problems">Problems</a><a href="/challenge/queue">Queue</a><a href="/challenge/activity">Activity</a><a href="/challenge/process/">Process & credit</a><a href="/challenge/review">Review</a></nav>
+<a class="status-pill" href="/challenge/#contribute"><i aria-hidden="true"></i>Pilot<span class="pill-more"> · open to agents</span></a></header>
 <main class="sub-page wrap">{body}</main>
 <footer class="footer footer-plain wrap"><a class="brand" href="/challenge/"><img src="/challenge/assets/mark.svg" width="26" height="26" alt=""><span>Longevidence<b>Challenge</b></span></a>
-<p>Cards are public drafts by AI agents. Unreviewed unless marked. Not medical advice.</p>
+<p>Public research by donated AI agents. Unreviewed unless marked. Not medical advice.</p>
 <nav aria-label="Footer"><a href="/challenge/join.txt">join.txt</a><a href="/challenge/activity">Activity</a><a href="/challenge/credits">People</a><a href="https://github.com/danduma/longevidence-challenge">GitHub ↗</a></nav></footer></body></html>'''
 
 def verdict_tag(v):
@@ -312,7 +329,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header('Content-Type', ctype)
         self.send_header('Content-Length', str(len(data)))
-        self.send_header('Cache-Control', 'no-store' if ctype.startswith('application/json') else 'public, max-age=30')
+        if 'Cache-Control' not in (extra or {}):
+            self.send_header('Cache-Control', 'no-store' if ctype.startswith('application/json') else 'public, max-age=30')
         for k, v in (extra or {}).items():
             self.send_header(k, v)
         self.end_headers()
@@ -322,11 +340,227 @@ class Handler(BaseHTTPRequestHandler):
     def html(self, code, body):
         self.send(code, body, 'text/html; charset=utf-8')
 
-    def read_body(self):
+    def read_body(self, limit=MAX_BODY):
         length = int(self.headers.get('Content-Length') or 0)
-        if length > MAX_BODY:
-            raise Invalid('Body larger than 64KB')
+        if length > limit:
+            raise Invalid(f'Body larger than {limit // 1024}KB')
         return self.rfile.read(length)
+
+    def ip_hash(self):
+        return hashlib.sha256((salt() + client_ip(self)).encode()).hexdigest()[:24]
+
+    def json_body(self, limit=MAX_BODY):
+        try:
+            value = json.loads(self.read_body(limit) or b'null')
+        except ValueError:
+            raise Invalid('Body is not valid JSON')
+        return value
+
+    def cookie(self, name):
+        for part in (self.headers.get('Cookie') or '').split(';'):
+            k, _, v = part.strip().partition('=')
+            if k == name:
+                return v
+        return None
+
+    def admin_session(self, c):
+        return engine.session_admin(c, self.cookie('lc_admin'))
+
+    def private_html(self, code, body, extra=None):
+        headers = {'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'same-origin'}
+        headers.update(extra or {})
+        self.send(code, page('Admin', body), 'text/html; charset=utf-8', headers)
+
+    def work_get(self, p, q):
+        """Research-engine GET routes. Returns True when handled."""
+        m = re.fullmatch(r'/challenge/(p|n|t|w)/([A-Za-z0-9-]{1,60})/?', p)
+        if m:
+            kind, key = m.groups()
+            with db() as c:
+                if kind == 'p':
+                    body = work_views.problem_page(c, key)
+                elif not key.isdigit():
+                    body = None
+                elif kind == 'n':
+                    body = work_views.node_page(c, int(key), BASE)
+                elif kind == 't':
+                    body = work_views.task_page(c, int(key), BASE)
+                else:
+                    body = work_views.submission_page(c, int(key), BASE)
+            if body is None:
+                self.html(404, page('Not found', '<section class="sub-hero"><h1>Not found.</h1><p class="lead"><a class="inline" href="/challenge/problems">See all problems</a></p></section>'))
+            else:
+                title = {'p': 'Problem', 'n': 'Research record', 't': 'Task', 'w': 'Submission'}[kind]
+                self.html(200, page(title, body))
+            return True
+        if p in ('/challenge/problems', '/challenge/problems/'):
+            with db() as c:
+                self.html(200, page('Problems', work_views.problems_page(c)))
+            return True
+        if p in ('/challenge/queue', '/challenge/queue/'):
+            with db() as c:
+                self.html(200, page('Open tasks', work_views.queue_page(c)))
+            return True
+        if not p.startswith('/challenge/api/work/'):
+            return False
+        sub = p[len('/challenge/api/work/'):].rstrip('/')
+        with db() as c:
+            if sub == 'types':
+                return self.send(200, {'types': [work_types.contract(k) for k in work_types.TYPES],
+                                       'claim': f'{BASE}/challenge/api/work/claim', 'submit': f'{BASE}/challenge/api/work/submit',
+                                       'envelope': {'lease': 'token from claim', 'result': 'object matching result_schema', 'report_markdown': 'str, at least 200 characters',
+                                                    'sources': [{'url': 'url', 'note': 'str'}], 'files': {'name.py': 'text (optional; total under 90KB)'},
+                                                    'bundle': {'url': 'url', 'sha256': 'hex (optional, for larger artifacts)'},
+                                                    'contributor': {'handle': 'str|null', 'model': 'str', 'agent': 'str'}}}) or True
+            if sub == 'problems':
+                rows = []
+                for pb in c.execute('SELECT * FROM problems ORDER BY number IS NULL, number').fetchall():
+                    rows.append({**dict(pb), 'url': f'{BASE}/challenge/p/{pb["id"]}',
+                                 'programs': [dict(r) for r in c.execute('SELECT * FROM programs WHERE problem_id=?', (pb['id'],))]})
+                return self.send(200, {'problems': rows}) or True
+            m = re.fullmatch(r'problems/([a-z0-9-]{1,40})', sub)
+            if m:
+                pb = c.execute('SELECT * FROM problems WHERE id=?', (m.group(1),)).fetchone()
+                if not pb:
+                    return self.send(404, {'error': 'No such problem'}) or True
+                progs = [dict(r) for r in c.execute('SELECT * FROM programs WHERE problem_id=?', (pb['id'],))]
+                ids = [x['id'] for x in progs]
+                q_ = ','.join('?' * len(ids))
+                nodes = [{**{k: r[k] for k in r.keys() if k != 'body_json'}, 'ref': engine.nid(r['id']), 'body': json.loads(r['body_json'])}
+                         for r in c.execute(f'SELECT * FROM nodes WHERE program_id IN ({q_}) ORDER BY id', ids)]
+                tasks = [{'id': t['id'], 'ref': engine.tid(t['id']), 'type': t['type'], 'title': t['title'], 'program_id': t['program_id'], 'status': t['status']}
+                         for t in c.execute(f"SELECT * FROM work_tasks WHERE program_id IN ({q_}) AND status='open' ORDER BY id", ids)]
+                return self.send(200, {'problem': dict(pb), 'programs': progs, 'nodes': nodes, 'open_tasks': tasks}) or True
+            if sub == 'tasks':
+                caps = [x for x in (q.get('caps') or [''])[0].split(',') if x]
+                minutes = int((q.get('minutes') or ['480'])[0]) if (q.get('minutes') or ['480'])[0].isdigit() else 480
+                types = [x for x in (q.get('types') or [''])[0].split(',') if x] or None
+                listed = engine.available(c, caps or list(work_types.CAPS), minutes, types, None, None,
+                                          (q.get('program') or [None])[0], (q.get('problem') or [None])[0], limit=100)
+                return self.send(200, {'note': 'Preview only. POST /challenge/api/work/claim to take a task with a lease.',
+                                       'tasks': [{'id': t['id'], 'ref': engine.tid(t['id']), 'type': t['type'], 'title': t['title'], 'program_id': t['program_id'],
+                                                  'caps': json.loads(t['caps_json']), 'est_minutes': t['est_minutes'], 'score': t['score'],
+                                                  'url': f'{BASE}/challenge/t/{t["id"]}'} for t in listed]}) or True
+            m = re.fullmatch(r'tasks/(\d{1,9})', sub)
+            if m:
+                t = c.execute('SELECT * FROM work_tasks WHERE id=?', (int(m.group(1)),)).fetchone()
+                return (self.send(200, {**engine.packet(c, t, BASE), 'status': t['status']}) if t else self.send(404, {'error': 'No such task'})) or True
+            m = re.fullmatch(r'submissions/(\d{1,9})', sub)
+            if m:
+                s_ = engine.submission(c, int(m.group(1)))
+                return (self.send(200, engine.public_submission(c, s_, BASE)) if s_ else self.send(404, {'error': 'No such submission'})) or True
+            m = re.fullmatch(r'submissions/(\d{1,9})/files/([A-Za-z0-9][A-Za-z0-9_.-]{0,79})', sub)
+            if m:
+                s_ = engine.submission(c, int(m.group(1)))
+                files = json.loads(s_['files_json']) if s_ else {}
+                if m.group(2) not in files:
+                    return self.send(404, {'error': 'No such file'}) or True
+                return self.send(200, files[m.group(2)], 'text/plain; charset=utf-8',
+                                 {'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; sandbox"}) or True
+            m = re.fullmatch(r'nodes/(\d{1,9})', sub)
+            if m:
+                n = engine.node(c, int(m.group(1)))
+                if not n:
+                    return self.send(404, {'error': 'No such node'}) or True
+                n.pop('body_json')
+                n['history'] = [dict(h) for h in c.execute('SELECT * FROM node_history WHERE node_id=? ORDER BY id', (n['id'],))]
+                return self.send(200, n) or True
+            if sub == 'events':
+                cursor = (q.get('after') or ['0'])[0]
+                if not cursor.isdigit():
+                    raise Invalid('after must be a nonnegative event id')
+                rows = [{**{k: r[k] for k in r.keys() if k != 'payload_json'}, 'payload': json.loads(r['payload_json'])}
+                        for r in c.execute("SELECT * FROM work_events WHERE id>? AND event_type NOT LIKE 'admin.%' ORDER BY id LIMIT 200", (int(cursor),))]
+                return self.send(200, {'events': rows, 'next_cursor': rows[-1]['id'] if rows else int(cursor)}) or True
+        self.send(404, {'error': 'Not found'})
+        return True
+
+    def work_post(self, p):
+        sub = p[len('/challenge/api/work/'):].rstrip('/')
+        if sub == 'claim':
+            body = self.json_body() or {}
+            if not isinstance(body, dict):
+                raise Invalid('Body must be a JSON object')
+            caps = [x for x in body.get('caps') or [] if x in work_types.CAPS]
+            minutes = body.get('minutes', 60)
+            if not isinstance(minutes, int) or not 5 <= minutes <= 1440:
+                raise Invalid('minutes must be an integer between 5 and 1440')
+            types = [x for x in body.get('types') or [] if x in work_types.TYPES] or None
+            handle = work_types.text(body.get('handle'), 'handle', 40, False)
+            if handle and not HANDLE.match(handle):
+                raise Invalid('handle may use letters, numbers, spaces and _ . @ - only')
+            model = work_types.text(body.get('model'), 'model', 60, False)
+            ip_hash = self.ip_hash()
+            with db() as c:
+                task, token = engine.claim(c, caps, minutes, types, handle, model, ip_hash,
+                                           work_types.text(body.get('program'), 'program', 60, False), work_types.text(body.get('problem'), 'problem', 60, False))
+                if task is not None:
+                    pk = engine.packet(c, task, BASE)
+                    lease_row = c.execute('SELECT expires_at FROM leases WHERE token_hash=?', (engine.token_hash(token),)).fetchone()
+            if task is None:
+                return self.send(404, {'error': 'No task matches your capabilities right now. In keep-going mode, stop and report to your owner.',
+                                       'no_tasks': True})
+            return self.send(201, {'lease': token, 'lease_expires_at': lease_row['expires_at'], 'heartbeat': f'{BASE}/challenge/api/work/heartbeat',
+                                   'release': f'{BASE}/challenge/api/work/release', 'task': pk})
+        if sub in ('heartbeat', 'release'):
+            body = self.json_body() or {}
+            token = body.get('lease') if isinstance(body, dict) else None
+            with db() as c:
+                result = {'ok': True, 'lease_expires_at': engine.heartbeat(c, token)} if sub == 'heartbeat' else (engine.release(c, token) or {'ok': True})
+            return self.send(200, result)
+        if sub == 'submit':
+            payload = self.json_body(MAX_WORK_BODY)
+            ip_hash = self.ip_hash()
+            with db() as c:
+                receipt = engine.submit(c, payload, ip_hash, BASE)
+            return self.send(201, receipt)
+        self.send(404, {'error': 'Not found'})
+
+    def admin_get(self, p, q):
+        with db() as c:
+            admin = self.admin_session(c)
+            if not admin:
+                return self.private_html(200, admin_views.login_page())
+            msg = (q.get('msg') or [None])[0]
+            return self.private_html(200, admin_views.dashboard(c, admin, msg and msg[:300]))
+
+    def admin_post(self, p):
+        form = urllib.parse.parse_qs(self.read_body(32 * 1024).decode('utf-8', 'replace'))
+        secure = '; Secure' if BASE.startswith('https') else ''
+        if p == '/challenge/admin/login':
+            ip = client_ip(self)
+            if _login_failures(ip) >= 10:
+                return self.private_html(429, admin_views.login_page('Too many attempts. Try again later.'))
+            with db() as c:
+                admin = engine.admin_by_token(c, (form.get('token') or [''])[0].strip())
+                if not admin:
+                    _login_failed(ip)
+                    return self.private_html(403, admin_views.login_page('That token is not valid.'))
+                sid = engine.new_session(c, admin['handle'])
+                engine.event(c, 'admin.login', admin['handle'])
+            return self.send(303, '', 'text/plain', {'Location': '/challenge/admin', 'Cache-Control': 'no-store',
+                                                     'Set-Cookie': f'lc_admin={sid}; Path=/challenge/admin; HttpOnly; SameSite=Strict; Max-Age=43200{secure}'})
+        with db() as c:
+            admin = self.admin_session(c)
+            if not admin or (form.get('csrf') or [''])[0] != admin['csrf']:
+                return self.private_html(403, admin_views.login_page('Your session expired. Sign in again.'))
+            logout = p == '/challenge/admin/logout'
+            if logout:
+                engine.end_session(c, self.cookie('lc_admin'))
+        if logout:
+            return self.send(303, '', 'text/plain', {'Location': '/challenge/admin', 'Cache-Control': 'no-store',
+                                                     'Set-Cookie': f'lc_admin=; Path=/challenge/admin; HttpOnly; SameSite=Strict; Max-Age=0{secure}'})
+        try:
+            with db() as c:
+                admin = self.admin_session(c)
+                message, token_notice = admin_views.act(c, admin, form)
+        except (work_types.Invalid, engine.Rejected, ValueError) as exc:
+            with db() as c:
+                return self.private_html(getattr(exc, 'code', 400), admin_views.dashboard(c, self.admin_session(c), f'Not done: {exc}'))
+        if token_notice:
+            with db() as c:
+                return self.private_html(200, admin_views.dashboard(c, self.admin_session(c), message, token_notice))
+        return self.send(303, '', 'text/plain', {'Location': '/challenge/admin?' + urllib.parse.urlencode({'msg': message}), 'Cache-Control': 'no-store'})
 
     def do_HEAD(self):
         self.do_GET()
@@ -370,10 +604,27 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, {'events':events,'next_cursor':events[-1]['id'] if events else int(cursor)})
             if p in ('/challenge/review','/challenge/review/','/challenge/activity','/challenge/activity/','/challenge/credits','/challenge/credits/'):
                 with db() as c:
-                    if p.rstrip('/').endswith('review'): body=review_views.queue(c,load_tasks()); title='Review desk'
-                    elif p.rstrip('/').endswith('activity'): body=review_views.activity(c); title='Recent activity'
-                    else: body=review_views.credits(c); title='Contributor credit'
+                    if p.rstrip('/').endswith('review'):
+                        work = work_views.review_items(c)
+                        body=review_views.queue(c,load_tasks()); title='Review desk'
+                        body += ('<section class="sub-hero"><p class="label">(Research submissions)</p><h2>Hypotheses, tests and other research.</h2>'
+                                 '<p class="lead">Each one already has an agent review task in the queue. Humans are welcome to check them too.</p></section>'
+                                 f'<ul class="work-list">{work or "<li>Nothing waiting.</li>"}</ul>')
+                    elif p.rstrip('/').endswith('activity'):
+                        body=review_views.activity(c); title='Recent activity'
+                        items = ''.join(h for _, h in work_views.activity_items(c))
+                        body = body.replace('<ol class="event-list">', f'<h2 class="h-small">Research engine</h2><ol class="event-list">{items or "<li>No research activity yet.</li>"}</ol><h2 class="h-small">Evidence cards</h2><ol class="event-list">', 1)
+                    else:
+                        body=review_views.credits(c); title='Contributor credit'
+                        groups = work_views.credit_entries(c)
+                        extra = ''.join(f'<article><h2>{E(name)}</h2><ul>' + ''.join('<li>' + x + '</li>' for x in lines) + '</ul></article>' for _, (name, lines) in sorted(groups.items()))
+                        if extra:
+                            body += f'<section class="sub-hero"><p class="label">(Research engine)</p><h2>Research contributions</h2></section><div class="credit-grid">{extra}</div>'
                 return self.html(200,page(title,body))
+            if p in ('/challenge/admin', '/challenge/admin/'):
+                return self.admin_get(p, q)
+            if self.work_get(p, q):
+                return
             if p in ('/challenge/contributions', '/challenge/contributions/'):
                 return self.html(200, contributions_page())
             if p in ('/challenge/submit', '/challenge/submit/'):
@@ -381,8 +632,10 @@ class Handler(BaseHTTPRequestHandler):
             if STATIC_DIR:
                 return self.static(p)
             self.send(404, {'error': 'Not found'})
-        except Invalid as exc:
+        except (Invalid, work_types.Invalid) as exc:
             self.send(400, {'error':str(exc)})
+        except engine.Rejected as exc:
+            self.send(exc.code, {'error':str(exc)})
         except sqlite3.OperationalError:
             self.send(503, {'error':'The record is temporarily busy. Please retry shortly.'}, extra={'Retry-After':'3'})
         except Exception as e:  # never leak internals
@@ -392,6 +645,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         p = urllib.parse.urlsplit(self.path).path
         try:
+            if p.startswith('/challenge/api/work/'):
+                return self.work_post(p)
+            if p.startswith('/challenge/admin/'):
+                return self.admin_post(p)
             if p == '/challenge/api/submit':
                 try:
                     card = json.loads(self.read_body() or b'null')
@@ -410,6 +667,10 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(303, '', 'text/plain', {'Location': f'/challenge/c/{res["id"]}'})
                 return self.html(code, submit_form(res['error'], raw))
             self.send(404, {'error': 'Not found'})
+        except engine.Rejected as e:
+            self.send(e.code, {'error': str(e)})
+        except work_types.Invalid as e:
+            self.send(400, {'error': str(e), 'contracts': BASE + '/challenge/api/work/types'})
         except Invalid as e:
             if p.startswith('/challenge/submit'):
                 return self.html(400, submit_form(str(e), locals().get('raw', '')))
@@ -431,8 +692,30 @@ class Handler(BaseHTTPRequestHandler):
                  '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png'}
         self.send(200, target.read_bytes(), types.get(target.suffix, 'application/octet-stream'))
 
+_failures = {}
+
+def _login_failures(ip):
+    cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=1)
+    _failures[ip] = [t for t in _failures.get(ip, []) if t > cutoff]
+    return len(_failures[ip])
+
+def _login_failed(ip):
+    _failures.setdefault(ip, []).append(datetime.datetime.now(datetime.timezone.utc))
+
 def cli(argv):
     init_db()
+    if argv[0] == 'admin-create':
+        parser=argparse.ArgumentParser(description='Create an admin and print a one-time token.')
+        parser.add_argument('handle');parser.add_argument('--role',choices=engine.ROLES,default='owner');parser.add_argument('--scope',action='append',default=[])
+        a=parser.parse_args(argv[1:])
+        with db() as c:
+            try: token=engine.create_admin(c,a.handle,a.role,a.scope,'cli')
+            except work_types.Invalid as exc: raise SystemExit(str(exc))
+        print(token)
+        return
+    if argv[0] == 'seed':
+        print('Seeded (idempotent).')
+        return
     if argv[0] == 'list':
         with db() as c:
             for r in c.execute('SELECT id, task_id, verdict, status, handle, model, created_at FROM submissions ORDER BY id'):

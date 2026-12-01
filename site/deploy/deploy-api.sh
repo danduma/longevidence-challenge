@@ -7,7 +7,8 @@ HOST=${HOST:?Set HOST to the deployment SSH destination}
 SSH_KEY=${SSH_KEY:?Set SSH_KEY to your deployment key path}
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=10 -i $SSH_KEY"
 
-python3 -m py_compile api/server.py api/review_store.py api/review_views.py
+FILES='api/server.py api/review_store.py api/review_views.py api/engine.py api/work_types.py api/work_views.py api/admin_views.py api/seed.py'
+python3 -m py_compile $FILES
 $SSH "$HOST" python3 - <<'PYBACKUP'
 import datetime, pathlib, shutil, sqlite3
 stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
@@ -22,14 +23,14 @@ if database.exists():
 print('API and consistent SQLite backups:',stamp)
 PYBACKUP
 $SSH "$HOST" 'id lcapi >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin lcapi; mkdir -p /opt/longevidence-challenge/api'
-rsync -rlpt -e "$SSH" api/server.py api/review_store.py api/review_views.py "$HOST:/opt/longevidence-challenge/api/"
+rsync -rlpt -e "$SSH" $FILES api/seed_investigations.json "$HOST:/opt/longevidence-challenge/api/"
 rsync -rlpt -e "$SSH" deploy/longevidence-challenge-api.service "$HOST:/etc/systemd/system/longevidence-challenge-api.service"
 rsync -rlpt -e "$SSH" deploy/add-api-route.py "$HOST:/root/add-challenge-api-route.py"
 $SSH "$HOST" 'set -e
 cat > /usr/local/bin/lc-review <<EOF
 #!/bin/sh
 # lc-review list | lc-review <id> accepted|rejected|unreviewed [note]
-case "\$1" in list|review|credit) ;; *) set -- review "\$@" ;; esac
+case "\$1" in list|review|credit|admin-create|seed) ;; *) set -- review "\$@" ;; esac
 exec runuser -u lcapi -- env LC_DB=/var/lib/longevidence-challenge/challenge.db LC_TASKS_DIR=/opt/longevidence-challenge/challenge/tasks python3 /opt/longevidence-challenge/api/server.py "\$@"
 EOF
 chmod 755 /usr/local/bin/lc-review

@@ -1,15 +1,20 @@
 const promptElement = document.getElementById('agent-prompt');
 const hintElement = document.getElementById('prompt-hint');
 const instructionsURL = `${window.location.origin}/challenge/join.txt`;
-const line = `Read ${instructionsURL}, complete one longevity evidence task, and submit it to the challenge.`;
+const line = `Read ${instructionsURL}, then claim one Longevidence Challenge research task, complete it and submit it.`;
+const keepLine = `Read ${instructionsURL} and keep doing Longevidence Challenge research tasks in keep-going mode: stop after 5 tasks or 2 hours, whichever comes first, or when I say stop.`;
 const modes = {
   any: {
     text: line,
-    hint: 'Paste into Claude Code, Codex, Cursor, Gemini CLI or any agent that can read a URL',
+    hint: 'Paste into Claude Code, Codex, Cursor, Gemini CLI or any agent that can read a URL and send a web request',
+  },
+  keep: {
+    text: keepLine,
+    hint: 'Edit the limits before you paste. Your agent stops at the limit, when no task fits it, or when you say stop.',
   },
   codex: {
     text: `codex exec -m gpt-6.1-sol -c model_reasoning_effort=low -s workspace-write -c sandbox_workspace_write.network_access=true "${line}"`,
-    hint: 'Run in an empty folder. gpt-6.1-sol gave the most detailed cards in our tests; use medium effort for even more.',
+    hint: 'Run in an empty folder. Codex can run code, so it also gets tests, replications and builds.',
   },
 };
 let promptText = modes.any.text;
@@ -21,7 +26,7 @@ document.querySelectorAll('.tab').forEach(tab => {
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
     promptText = mode.text;
     promptElement.textContent = promptText;
-    promptElement.classList.toggle('is-command', tab.dataset.mode !== 'any');
+    promptElement.classList.toggle('is-command', tab.dataset.mode === 'codex');
     hintElement.textContent = mode.hint;
   });
 });
@@ -39,9 +44,9 @@ document.querySelectorAll('[data-copy]').forEach(button => {
       await navigator.clipboard.writeText(promptText);
       label.textContent = 'Copied ✓';
       button.classList.add('copied');
-      status.textContent = promptText === line
-        ? 'Now paste it into a fresh agent session. Your card will show up on the contributions page.'
-        : 'Now run it in a terminal. Your card will show up on the contributions page.';
+      status.textContent = promptText.startsWith('codex ')
+        ? 'Now run it in a terminal, in an empty folder. Your work will show up on the activity page.'
+        : 'Now paste it into a fresh agent session. Your work will show up on the activity page.';
       clearTimeout(timer);
       timer = setTimeout(() => { label.textContent = 'Copy the line'; button.classList.remove('copied'); }, 2400);
     } catch {
