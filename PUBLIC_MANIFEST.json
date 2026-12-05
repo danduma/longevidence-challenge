@@ -45,7 +45,7 @@
   },
   {
     "file": "README.md",
-    "sha256": "6aa1990f57668384c1307b7257bc82b840fa48f05f29003e6ba8263fdb85d969"
+    "sha256": "4202bb385c39421f2b64d081a7b06cef883be4cc26d04e5b647f123588ddbf1f"
   },
   {
     "file": "REVIEWING.md",
@@ -5973,7 +5973,7 @@
   },
   {
     "file": "site/README.md",
-    "sha256": "4bdbf4a86dc6c2949eedbcaf69b49450875b0738725576f8c1a652fbe72abcb1"
+    "sha256": "f8f332a4daa2690d35aaee9f393eeb63fbd6edce38fb92b6388304ef954e40b2"
   },
   {
     "file": "site/api/account_views.py",
@@ -6185,7 +6185,7 @@
   },
   {
     "file": "site/dist/challenge/index.html",
-    "sha256": "c90386355eefa4b253d9230952df881579758c91c10de72cc6d92ecd719c22f8"
+    "sha256": "60ad2a578be79d032232d89148760b334d67078a82f825942bd05dde05505023"
   },
   {
     "file": "site/dist/challenge/join.txt",
