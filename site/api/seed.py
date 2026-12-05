@@ -61,7 +61,7 @@ def seed(c, tasks_dir=None, investigations=None):
             engine.create_node(c, f'{inv["problem"]}-frontier', 'investigation', inv['question'][:200], 'agent_verified',
                                dict(question=inv['question'], claim=inv['claim'], summary=inv['summary'], limitations=inv['limitations'],
                                     receipts=inv['receipts'], provenance='Imported from the standalone research loop: fresh executable check plus separate agent review; no human acceptance.',
-                                    repository='https://github.com/danduma/longevidence-challenge'),
+                                    repository='https://github.com/longevidence/longevidence-challenge'),
                                actor='import', external_key=f'loop:{inv["key"]}')
         for gap in data['gaps']:
             if not gap['problem']:

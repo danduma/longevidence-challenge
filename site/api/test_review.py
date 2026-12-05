@@ -24,7 +24,7 @@ class ReviewWorkflow(unittest.TestCase):
     def record(self, status='accepted', **kw):
         args = dict(connect=self.connect, card_id=1, status=status, reviewer='bob', kind='human',
                     note='Checked source table and sample counts; acceptance applies only to this card.',
-                    evidence_url='https://github.com/danduma/longevidence-challenge/issues/1',
+                    evidence_url='https://github.com/longevidence/longevidence-challenge/issues/1',
                     expected_review_id=0, expected_digest='abc')
         args.update(kw)
         return store.record_review(**args)

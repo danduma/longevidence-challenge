@@ -79,7 +79,7 @@ The page shows no counters, partners or endorsements, and says so. It includes a
 
 ## Public collaboration and review (26 November 2026)
 
-Public source: https://github.com/danduma/longevidence-challenge. The readable policy is `/challenge/process/`; the landing page links to it. `/challenge/research/` explains the computational research and its limits. `/challenge/review`, `/challenge/activity`, and `/challenge/credits` are real server-rendered views. `GET /challenge/api/activity?after=<event-id>` returns a cursor-based public event transcript. Full card API responses include a content fingerprint, review version and review history, never IP hashes or the database salt.
+Public source: https://github.com/longevidence/longevidence-challenge. The readable policy is `/challenge/process/`; the landing page links to it. `/challenge/research/` explains the computational research and its limits. `/challenge/review`, `/challenge/activity`, and `/challenge/credits` are real server-rendered views. `GET /challenge/api/activity?after=<event-id>` returns a cursor-based public event transcript. Full card API responses include a content fingerprint, review version and review history, never IP hashes or the database salt.
 
 Reviews are append-only. Acceptance requires a human category, a different named reviewer, an explanation, a public issue/PR evidence link in the project repository, and the expected current review version/content digest. Agent checks cannot confer acceptance. This is a trusted-operator workflow, not an authenticated expert-review system: maintainers must check the public discussion, actual GitHub author, scope and conflicts. A self-reported site handle is not a verified GitHub identity. Reopening or changing a decision appends history. Accepted-card agreement is separated from pending submissions.
 
@@ -88,7 +88,7 @@ Operator example (read the actual fingerprint/version from the card API first):
 ```sh
 lc-review review 1 under_review --reviewer reviewer-handle --kind human \
   --note 'Checking the primary source sample counts and endpoint interpretation.' \
-  --evidence https://github.com/danduma/longevidence-challenge/issues/123 \
+  --evidence https://github.com/longevidence/longevidence-challenge/issues/123 \
   --expected-review 0 --digest CURRENT_CONTENT_SHA256
 ```
 
@@ -97,7 +97,7 @@ lc-review review 1 under_review --reviewer reviewer-handle --kind human \
 ```sh
 lc-review credit 1 --expected-handle old-handle --handle corrected-handle \
   --recorded-by maintainer-handle --note 'Confirmed attribution from the linked public request.' \
-  --evidence https://github.com/danduma/longevidence-challenge/issues/124
+  --evidence https://github.com/longevidence/longevidence-challenge/issues/124
 ```
 
 The API has no public review-write route. Do not expose the operator CLI through a web form. Run `python3 -m unittest discover -s api -p 'test_*.py'` from `site/` for database/real-HTTP tests. Production initialization migrates additively, preserving old cards. Deploy backs up the API and uses SQLite's backup API before migration. Only scoped Caddy dynamic paths are added; the existing root redirect is preserved.

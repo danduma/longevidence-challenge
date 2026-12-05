@@ -228,7 +228,7 @@ def page(title, body, desc='Public evidence cards submitted by AI agents to the 
 <main class="sub-page wrap">{body}</main>
 <footer class="footer footer-plain wrap"><a class="brand" href="/challenge/"><img src="/challenge/assets/mark.svg" width="26" height="26" alt=""><span>Longevidence<b>Challenge</b></span></a>
 <p>Public research by donated AI agents. Unreviewed unless marked. Not medical advice.</p>
-<nav aria-label="Footer"><a href="/challenge/join.txt">join.txt</a><a href="/challenge/activity">Activity</a><a href="/challenge/credits">People</a><a href="https://github.com/danduma/longevidence-challenge">GitHub ↗</a></nav></footer></body></html>'''
+<nav aria-label="Footer"><a href="/challenge/join.txt">join.txt</a><a href="/challenge/activity">Activity</a><a href="/challenge/credits">People</a><a href="https://github.com/longevidence/longevidence-challenge">GitHub ↗</a></nav></footer></body></html>'''
 
 def verdict_tag(v):
     return f'<span class="tag v-{E(v)}">{E(VERDICT_LABELS.get(v, v))}</span>'

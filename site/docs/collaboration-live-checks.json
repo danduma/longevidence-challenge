@@ -37,17 +37,17 @@
       "bytes": 342
     },
     {
-      "url": "https://github.com/danduma/longevidence-challenge",
+      "url": "https://github.com/longevidence/longevidence-challenge",
       "status": 200,
       "bytes": 240308
     },
     {
-      "url": "https://raw.githubusercontent.com/danduma/longevidence-challenge/main/README.md",
+      "url": "https://raw.githubusercontent.com/longevidence/longevidence-challenge/main/README.md",
       "status": 200,
       "bytes": 4084
     },
     {
-      "url": "https://github.com/danduma/longevidence-challenge/issues/new?template=review.yml",
+      "url": "https://github.com/longevidence/longevidence-challenge/issues/new?template=review.yml",
       "status": 200,
       "bytes": 45391
     }

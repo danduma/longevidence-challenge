@@ -5,7 +5,7 @@ import json
 import re
 import sqlite3
 
-REPOSITORY = 'https://github.com/danduma/longevidence-challenge'
+REPOSITORY = 'https://github.com/longevidence/longevidence-challenge'
 STATUSES = ('unreviewed', 'under_review', 'changes_requested', 'accepted', 'rejected')
 STATUS_LABELS = {'unreviewed':'Awaiting review','under_review':'Review in progress',
                  'changes_requested':'Changes requested','accepted':'Accepted for this task','rejected':'Not accepted'}
