@@ -72,7 +72,7 @@ const dish = document.querySelector('.dish');
 if (dish) {
   const ctx = dish.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const N = 45, C = 22, RAD = 21.4, RATE = 5.2, TRACE = 2.2, HOLD = 3.2, FADE = .7;
+  const N = 45, C = 22, RAD = 21.4, RATE = 5.2, TRACE = 1.4, HOLD = 3.2, FADE = .7;
   const INK = '#141414', DEAD = '#d4d2cb', BAD = '#d9442e', GOOD = '#1f8a45', SIGNAL = '#62e58a';
   const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const clamp = v => Math.max(0, Math.min(1, v));
@@ -121,7 +121,11 @@ if (dish) {
     const maxR = new Float32Array(step + 2);
     for (const c of order) { const s = Math.ceil(born[c]); maxR[s] = Math.max(maxR[s], dist(c)); }
     for (let s = 1; s < maxR.length; s++) maxR[s] = Math.max(maxR[s], maxR[s - 1]);
-    return {born, par, end, jx, jy, order, died, rim, path, steps: step, maxR};
+    // start tracing while the maze is still filling in: the trace chases growth along its path (never ahead of it)
+    // and reaches the rim right as its last cell appears, not after the last stragglers stop
+    const when = Array.from(order, c => born[c]).sort((a, b) => a - b);
+    const ready = Math.max(when[Math.floor(when.length * .7)], born[best] - TRACE * RATE * .8);
+    return {born, par, end, jx, jy, order, died, rim, path, steps: step, maxR, ready};
   };
 
   let W = 0, H = 0, dpr = 1, mz = grow(7), seed = 7, clock = 0, zoom = 0;
@@ -129,7 +133,7 @@ if (dish) {
     const b = dish.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
     W = b.width; H = b.height; dish.width = Math.round(W * dpr); dish.height = Math.round(H * dpr);
   };
-  const total = () => mz.steps / RATE + TRACE + HOLD + FADE;
+  const total = () => Math.max(mz.steps / RATE, mz.ready / RATE + TRACE, mz.born[mz.path[mz.path.length - 1]] / RATE) + .35 + HOLD + FADE;
 
   const render = t => {
     const s = t * RATE, {born, par, end, jx, jy, order} = mz;
@@ -185,17 +189,20 @@ if (dish) {
     const qa = 1 - clamp((s - 4) / 4);
     if (qa > 0) { ctx.globalAlpha = fadeOut * qa; label('one big question', ox, oy - k * 1.6 - 8); ctx.globalAlpha = fadeOut; }
     // once the dish is full, trace the path that held up all the way
-    const tt = t - mz.steps / RATE;
+    const tt = t - mz.ready / RATE;
     if (tt > 0) {
-      const P = mz.path, n = clamp(tt / TRACE) * (P.length - 1), m = Math.floor(n);
+      const P = mz.path;
+      let grown = 0; while (grown < P.length - 1 && born[P[grown + 1]] <= s) grown++;
+      const n = Math.min(clamp(tt / TRACE) * (P.length - 1), grown), m = Math.floor(n);
       ctx.strokeStyle = GOOD; ctx.lineWidth = Math.max(3, k * .42);
       ctx.beginPath(); ctx.moveTo(X(P[0]), Y(P[0]));
       for (let i = 1; i <= m; i++) ctx.lineTo(X(P[i]), Y(P[i]));
       if (m < P.length - 1) { const a = P[m], b = P[m + 1], f = n - m; ctx.lineTo(X(a) + (X(b) - X(a)) * f, Y(a) + (Y(b) - Y(a)) * f); }
       ctx.stroke();
       ctx.beginPath(); ctx.arc(ox + jx[P[0]] * k, oy + jy[P[0]] * k, Math.max(4, k * .45), 0, 6.283); ctx.fillStyle = INK; ctx.fill();
-      if (tt > TRACE) {
-        const e = P[P.length - 1], ex = X(e), ey = Y(e), sa = clamp((tt - TRACE) / .35), R = Math.max(9, k * .9) * (sa < 1 ? .4 + sa * .75 : 1);
+      const arrived = Math.max(TRACE, (born[P[P.length - 1]] - mz.ready) / RATE);
+      if (n >= P.length - 1 && tt > arrived) {
+        const e = P[P.length - 1], ex = X(e), ey = Y(e), sa = clamp((tt - arrived) / .35), R = Math.max(9, k * .9) * (sa < 1 ? .4 + sa * .75 : 1);
         ctx.beginPath();
         for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R * .45 : R; ctx.lineTo(ex + Math.cos(a) * rr, ey + Math.sin(a) * rr); }
         ctx.closePath(); ctx.fillStyle = SIGNAL; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke();

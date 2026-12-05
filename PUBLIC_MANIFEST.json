@@ -6081,7 +6081,7 @@
   },
   {
     "file": "site/dist/challenge/app.js",
-    "sha256": "abc454ee4df722e538e29a90ef1799d5c8018bd4930b868f8609b6450a5d5823"
+    "sha256": "43a0cc0b0c9bb4776e06dbd557998bdf3d054ed1049687e6114380e4dfbd6287"
   },
   {
     "file": "site/dist/challenge/assets/apple-touch-icon.png",
@@ -6177,7 +6177,7 @@
   },
   {
     "file": "site/dist/challenge/index.html",
-    "sha256": "28896efbe3ae179c7e4e86b791ff6f4f9cde756017de8f9c5a374e6c0640216a"
+    "sha256": "29bc95eb9597756388c960870960f31c119d4838a858dd5346d5260e81587e30"
   },
   {
     "file": "site/dist/challenge/join.txt",
