@@ -4893,7 +4893,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/README.md",
-    "sha256": "fba88acf535f978e8119269aa172805be72bedc224b398d7b6f250f314f124f5"
+    "sha256": "e1ff4699edccb7ead1fb7afc3c0feef8b0c1503dad06184871826ba6658ec84b"
   },
   {
     "file": "research/standalone-2026-11-27/audits/cryo/assessment.json",
@@ -5037,7 +5037,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-emg308-cp-only-window-explanation-1-1795749771865661000/PUBLIC_STATUS.md",
-    "sha256": "923c41b3224a8378126cf0a77fdf6e15edbe61a73d30ec90446ce1bdb99a9c17"
+    "sha256": "c9602e00e6e7e5751f2d64279fb40e372717c96082002f0171b7a51fdd7160ef"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-emg308-cp-only-window-explanation-1-1795749771865661000/analysis.py",
@@ -5077,7 +5077,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-emg308-equal-loading-window-transfer-2-1795745878994968000/PUBLIC_STATUS.md",
-    "sha256": "2b005ee95a913c857489ccedb4ed64edb593c29141c31e5542582dc3c18cf523"
+    "sha256": "ba15c0304045e65711c9d2abb67e27cac58707e63e8355e28cd9423ee690fb5f"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-emg308-equal-loading-window-transfer-2-1795745878994968000/analysis.py",
@@ -5117,7 +5117,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-common-physical-stress-sampling-1-1795759119436103000/PUBLIC_STATUS.md",
-    "sha256": "29f8fa6cb6c7b561fff286dee4017f1ca03a085aaba6d0f2e48cc1eb680dc06e"
+    "sha256": "6be7ad91461a27daa54cd9b44b905f985734e5bfd98cded026a1ad3e44cc1e06"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-common-physical-stress-sampling-1-1795759119436103000/analysis.py",
@@ -5201,7 +5201,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/PUBLIC_STATUS.md",
-    "sha256": "4f5c991c6047b422ffe4a3cd3bf257d929612ea712e6b4a105d18afbf6e6cace"
+    "sha256": "29908c2b0dad48638170a69ec225bac1207c3dbd9d9effcba442fa4e9b1c33a8"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/analysis.py",
@@ -5301,7 +5301,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/PUBLIC_STATUS.md",
-    "sha256": "9e90c0236d89d78cbb5d1de7e19afdca05122d93b0537a24d81627650c682a4a"
+    "sha256": "a7e8307ae91c63a8753a6a8cf52ea30a871864ad3c13a25c1e1847422480f30c"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/analysis.py",
@@ -5385,7 +5385,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/PUBLIC_STATUS.md",
-    "sha256": "1b9f14dae523b9b3746601d62ce8cb128dd5add375e23f56432b5d6227fc3e7c"
+    "sha256": "a7f8f7cf9df60c7e2b43738c8fa56d125bcf1f2b6cee294a038c63e384b7e8c9"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/analysis.py",
@@ -5461,7 +5461,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/PUBLIC_STATUS.md",
-    "sha256": "bbd5444ca1fe13cc9acf84160c938eb9c5b8ac846dbd865c34e57bca430710bf"
+    "sha256": "cc1e7189b8c1db608dba751b31cca0f81ccadf0709e0f1bcb537eb12bfaf822f"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/analysis.py",
@@ -5529,7 +5529,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-interface-fitted-mechanics-paired-stress-1-1795758181811175000/PUBLIC_STATUS.md",
-    "sha256": "b055a4f04c7eb9f56c402d6fd41645e3a9baaa08841dde5d50ad1f31ffe584b1"
+    "sha256": "78432edb6562898f5b857f953df279e1070aff7756266628e4729f9f22c67560"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-interface-fitted-mechanics-paired-stress-1-1795758181811175000/analysis.py",
@@ -5605,7 +5605,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/PUBLIC_STATUS.md",
-    "sha256": "242174d44a5a83085c863bf18a51990eca2695b96960fef14885bc5c492aff7d"
+    "sha256": "30e6bc44b13fc713de4681181c2af55871e6454225900e1fea8a934789101143"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/analysis.py",
@@ -5685,7 +5685,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-objective-and-endpoint-2-1795740524601560000/PUBLIC_STATUS.md",
-    "sha256": "a6cb1dc06e3230d0634a851e7a2097176027e89b5daddd3678dfd058db0535ee"
+    "sha256": "cf875642d138953ddabc63726cfdab4b0a8a885e2284596a2a7b12421c525ad5"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-objective-and-endpoint-2-1795740524601560000/analysis.py",
@@ -5741,7 +5741,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/PUBLIC_STATUS.md",
-    "sha256": "bde32b9678c6089d8b0430e0b91ebb69e356f31128b7e798603d90a640522e9e"
+    "sha256": "3ca312d81365f695282bca897449e8fa7a95b7ead6b808de2ec26b83141efffd"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/analysis.py",
@@ -6105,7 +6105,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/PUBLIC_STATUS.md",
-    "sha256": "5583e8044281dbebe5590d058d6b9c954235798a4fe83f7e3152abb0199a34e1"
+    "sha256": "ae655dd1282f5835cf4ac27028b6226da99d914071009a83536499a4d32e1952"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/analysis.py",
@@ -6361,7 +6361,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/protease-external-position-context-sensitivity-1-1795742732589119000/PUBLIC_STATUS.md",
-    "sha256": "c74ee13f527f63c0825ad1ad2d6eba6008c390c2eac1479bc04041f238ac9f34"
+    "sha256": "20415d28e332bdd36da54ba9ccfcf58157217bb602e05575d6a175e6f17b2001"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/protease-external-position-context-sensitivity-1-1795742732589119000/analysis.py",
@@ -6401,7 +6401,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/protease-reporter-calibration-independent-benchmark-inventory-1-1795763737490782000/PUBLIC_STATUS.md",
-    "sha256": "55abeafc26a1be0220b99f216157fc6fa1c7564f1f5d22c42508304f7a2d7bd6"
+    "sha256": "a146290d480bedbc5ea042eb0cc9d39b4ffd5cbf1f5dd3378ef5106098469429"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/protease-reporter-calibration-independent-benchmark-inventory-1-1795763737490782000/analysis.py",
@@ -6437,7 +6437,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/protease-unseen-context-baseline-4-1795738443929731000/PUBLIC_STATUS.md",
-    "sha256": "37edc1d397721802e6b61792db34d8559ad72c87b899c2594b0aea95221cfd4d"
+    "sha256": "06750b845bb43318c494dfcf2d2f1643dad442272f414bfc78c7b68b02985091"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/protease-unseen-context-baseline-4-1795738443929731000/analysis.py",
@@ -6589,7 +6589,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-assay-overlap-ranking-1-1795743601599975000/PUBLIC_STATUS.md",
-    "sha256": "d21c6651df1396547d4185a644117c1559bcdfe393a8291e025d20ca6119cbf4"
+    "sha256": "7b9c59176118df5b8e2d9439d29a93ee1dbfef37a3de53d29ddd2e5e08ee91a8"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-assay-overlap-ranking-1-1795743601599975000/analysis.py",
@@ -7057,7 +7057,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-heldout-label-transfer-2-1795746882869077000/PUBLIC_STATUS.md",
-    "sha256": "f30f3e2118c0d98498b1db0302782cf4edca3d9f18391e6251fd15b714111940"
+    "sha256": "2b7d36b0e4b092da6f6ecb341c916bcf8203c898a6dc06e795453dee7e8c7000"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-heldout-label-transfer-2-1795746882869077000/analysis.py",
@@ -7533,7 +7533,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-donor-group-weighting-1-1795752241031637000/PUBLIC_STATUS.md",
-    "sha256": "7e520a73340e53db344539afa0e8a92b1e2f26d2a7980c715d5b5f8b4de69fd3"
+    "sha256": "76c979febabaf485930aba4ce0dff1dcc4723b648ba1c8c60256ded46c57ea05"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-donor-group-weighting-1-1795752241031637000/analysis.py",
@@ -7569,7 +7569,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-group-inner-selection-1-1795757842950459000/PUBLIC_STATUS.md",
-    "sha256": "ebbc47645f2fd267ba4f33437012d63d8967ba96deeb26e12f34cc3701086c45"
+    "sha256": "bc8b29c68f334449ea7276ef7b387ea77d5dae6d9175f71f02ec5281dfafa404"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-group-inner-selection-1-1795757842950459000/analysis.py",
@@ -7605,7 +7605,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-heldout-group-scoring-2-1795755970618333000/PUBLIC_STATUS.md",
-    "sha256": "e36d2023033156e30bc5904d66b54bc96314cf357e5cb58a8db57477640775bf"
+    "sha256": "f8d86a5983dc03c8da639b0915580cab61bad204d312b2590b05b2e4b7b5035a"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-heldout-group-scoring-2-1795755970618333000/analysis.py",
@@ -7641,7 +7641,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-inner-group-rmse-selection-1-1795758900990224000/PUBLIC_STATUS.md",
-    "sha256": "82fcd82397c14067567871bf06f5e3a819692f8490c075a52596a9cdd2d0754f"
+    "sha256": "a2b2a3874eb64887c5d57c0a50b93732da57beeebd9103bad17162468b805c6e"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-inner-group-rmse-selection-1-1795758900990224000/analysis.py",
@@ -7677,7 +7677,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-trimer-group-balanced-loss-1-1795754474534774000/PUBLIC_STATUS.md",
-    "sha256": "22ccd2b4a0385601b82ec7b9af2e91ca8201c949f898fbfb85d7fa382747d5f5"
+    "sha256": "6a2f360cbce38e017d1ddee6c066780c3e7b16b45475b111294722b208f2c456"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-trimer-group-balanced-loss-1-1795754474534774000/analysis.py",
@@ -7757,7 +7757,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-peer-availability-stress-test-1-1795751846802515000/PUBLIC_STATUS.md",
-    "sha256": "92e558b6674c8a176dad79fef0a0f4820495a5991de62e732a39685ddfe85581"
+    "sha256": "e2ac1d0e4ab3b8eb7040eba065d0904fb7fac8264fb34efb3b206e45c1994be1"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-peer-availability-stress-test-1-1795751846802515000/analysis.py",
@@ -7873,7 +7873,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-reference-peer-shrinkage-label-holdback-1-1795750677704222000/PUBLIC_STATUS.md",
-    "sha256": "0d96140c910ea4b67f25cdf6f94f61f3d06a6555b58985145cece09e3f7a3375"
+    "sha256": "dc68ec95a0c6d9e851c41c37bd0f1441bc6a91801180c878702799e60ac43b15"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-reference-peer-shrinkage-label-holdback-1-1795750677704222000/analysis.py",
@@ -7913,7 +7913,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-repair-feature-path-2-1795738707035958000/PUBLIC_STATUS.md",
-    "sha256": "03b2604279004b9ff2d49720fc81f443588369f32b198a6fdf40ae042e3c87f1"
+    "sha256": "7a4af058ef3d95496e4783ba8fe15e3ee74fd6455363749803bd74e3f95ec350"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-repair-feature-path-2-1795738707035958000/analysis.py",
@@ -8025,7 +8025,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-selection-decision-1-1795738998090854000/PUBLIC_STATUS.md",
-    "sha256": "5de982b38e4e3690bbd236888c29baa33e5c4517bd2230d36a83d9681227f17b"
+    "sha256": "141cf3c4c3247511ef5e8e826dd38b765a45ad2c684acdde3fef169f0fd22d30"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-selection-decision-1-1795738998090854000/analysis.py",
@@ -8065,7 +8065,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-direct-purge-size-control-1-1795750116063429000/PUBLIC_STATUS.md",
-    "sha256": "e60c1ba312b021595d764b67ed492729581f754db2766ccadac21c9a81667834"
+    "sha256": "339ae6304bf694abef131f13a1bfad55ba0963cbb78a66e320dbaaddac8b725c"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-direct-purge-size-control-1-1795750116063429000/analysis.py",
@@ -8121,7 +8121,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-genus-and-sequence-distance-holdout-1-1795746129959066000/PUBLIC_STATUS.md",
-    "sha256": "9aef66341034c8dc0a5706449e2863f441e7dd2f8d87fc15e39df1885b9a2814"
+    "sha256": "541e438e4acd216e74d9fbf7df013d39607984996d05db13fcefc673b8ebfe0b"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-genus-and-sequence-distance-holdout-1-1795746129959066000/analysis.py",
@@ -8173,7 +8173,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-kc-neighbor-transfer-attribution-1-1795751248744098000/PUBLIC_STATUS.md",
-    "sha256": "7e66d051fe1c5d204813eb03418343258e2b2d2459b8f1bafa4d5ef2e68b6961"
+    "sha256": "f086a9f74036a01a2f132bfb5b47f626b284b15c15b7d3e371a1c63d648adc32"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-kc-neighbor-transfer-attribution-1-1795751248744098000/analysis.py",
@@ -8209,7 +8209,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-sequence-grouped-replay-1-1795743045206544000/PUBLIC_STATUS.md",
-    "sha256": "263c2f585f7cf88ec1ff37d89e1f84ab805da6207e602281d0a35fbe721637c0"
+    "sha256": "eefc5eea5250d7f99a9b015f6c0a8a7cdc9919f8ba1eb53797d7a05c9c4b6495"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-sequence-grouped-replay-1-1795743045206544000/analysis.py",
@@ -8289,7 +8289,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubrum-prr1-sequence-lineage-1-1795743997590911000/PUBLIC_STATUS.md",
-    "sha256": "cf527a2c81e4c6a386946a42989c18576232144c86c192a6c6de7f3cc1f5ae4a"
+    "sha256": "524576c490cd9cb261e6eb6044be3016c4e5bea077dfe141cc0d175ce6242267"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubrum-prr1-sequence-lineage-1-1795743997590911000/analysis.py",
@@ -8361,7 +8361,7 @@
   },
   {
     "file": "site/README.md",
-    "sha256": "4368c7d5426187a586c907a1c1134580fcafb60b3e59a188427e06cb9f2a7654"
+    "sha256": "212300eec1bbedc92ff6bc32108c830e56f83011e67e6e43acc597976bb86931"
   },
   {
     "file": "site/api/account_views.py",
@@ -8381,7 +8381,7 @@
   },
   {
     "file": "site/api/doodles.py",
-    "sha256": "93beef94a1d5e48fc5bce53d399d558350f601706c43ccdbf60bb3732637e83c"
+    "sha256": "fb4656b75966703a0244b3af125eca80ee2255b44d5292342b06816980cae814"
   },
   {
     "file": "site/api/engine.py",
@@ -8417,7 +8417,7 @@
   },
   {
     "file": "site/api/server.py",
-    "sha256": "91ce3b5bf71f447106bf7bcdec52a075365f736991fe8a916eac8945e67d0a3b"
+    "sha256": "bf6bae8c131c218f2f0903a3949ad2a8e9a7c992ee27b4f026a1e00b2e7fc60f"
   },
   {
     "file": "site/api/test_accounts.py",
@@ -8425,7 +8425,7 @@
   },
   {
     "file": "site/api/test_engine.py",
-    "sha256": "13ee137897511c3d12d9f01cbbccb805229c0386d1d4ec3f6734a58a1bd875a5"
+    "sha256": "261965d5707b9f28ae12c2c4bfbea23f8eee3b476b0523677bd61ff146b5d8e1"
   },
   {
     "file": "site/api/test_launcher.py",
@@ -8445,11 +8445,11 @@
   },
   {
     "file": "site/api/work_views.py",
-    "sha256": "3a40e74bdff6efffc1eb346f9ec3d493813a46aa51713bd9e8378e8dfc313a55"
+    "sha256": "38126edc80ecd53d2a7b4af4f667281f576ac8fce7191354ba61213b5dd4e7e7"
   },
   {
     "file": "site/deploy/add-api-route.py",
-    "sha256": "fe5c3bcd7e5e412419cd7043e186227605f205e1cbc12d09d63e6cc00da5edc0"
+    "sha256": "676e032caa769f83f18b4f7c4dcdbc5bb58c8914cbe5fc849b71a2c7f84eddc8"
   },
   {
     "file": "site/deploy/add-caddy-route.py",
@@ -8477,7 +8477,7 @@
   },
   {
     "file": "site/dist/challenge/about/index.html",
-    "sha256": "0718256a20035d14094f0f9841e86593b95d60a3a177419ed76e6449a272ac6d"
+    "sha256": "93faae48808b68793033b5552f2370fc80bae36bad357b7525933cef37a1674b"
   },
   {
     "file": "site/dist/challenge/app.js",
@@ -8540,6 +8540,18 @@
     "sha256": "c1645306fa55a23fe0531a35185995760dcbbafa4464640c85405fc2b913c73a"
   },
   {
+    "file": "site/dist/challenge/assets/og-how.png",
+    "sha256": "b2be684f4b760a11dd48be51b8feb0c0e36973c6af66c213f85c4468cb6f83e3"
+  },
+  {
+    "file": "site/dist/challenge/assets/og-leaderboard.png",
+    "sha256": "800aeb9d3ba5effcba4efaee5f74623d5bc7cb22f5791da89d001431a4594dce"
+  },
+  {
+    "file": "site/dist/challenge/assets/og-problems.png",
+    "sha256": "0eea625da60f38905deae3f4c2c0c355ce495358d6706dcf85cfa3434f1894ec"
+  },
+  {
     "file": "site/dist/challenge/assets/og.png",
     "sha256": "0499e495c8df74742eeaa35477b203581d2460b26fe3229b46e4305f77919d6a"
   },
@@ -8573,11 +8585,11 @@
   },
   {
     "file": "site/dist/challenge/how/index.html",
-    "sha256": "7ef2fa8968f77028f48dca49f43aa66e0ce0644dcc1b3f1ee9d4baa576d86f53"
+    "sha256": "b68fe790159f7f201501cff2aac491c962a34fc1ae6a0ea167df9a01193ee935"
   },
   {
     "file": "site/dist/challenge/index.html",
-    "sha256": "032ea1d48d2abc9e96cd6d270c60d707959d38211202a902b51ceee3ea6b58ca"
+    "sha256": "16abdf00679ed3dfce83a567dcdb6d28eb21e927587605853f293ee5273286e2"
   },
   {
     "file": "site/dist/challenge/join.txt",
@@ -8585,15 +8597,15 @@
   },
   {
     "file": "site/dist/challenge/process/index.html",
-    "sha256": "c730655da03b3ee8907a0bf0a35b54e108df2b9db79cc8384a99ac575f74cdf7"
+    "sha256": "c00c93fb2a669643ec270e0a54a97ce905f0741f6d0fc328e7e6318f27d8a1f4"
   },
   {
     "file": "site/dist/challenge/research/index.html",
-    "sha256": "9d452a48fd5818dcf3e8ab91750aadc9ce7f5b17f49cc8cbf0f91f33eec9dad2"
+    "sha256": "1732f8316b63c8b48910e5cf63208ad8ffb1d20367b101f44c5913f855b37127"
   },
   {
     "file": "site/dist/challenge/style.css",
-    "sha256": "aad5e72c18e73d43e6d77540fb76a6cf02ffa3c87a4c55e20ce340af28df717e"
+    "sha256": "5d6b8b82899a5f15b0d2ee825cd8010e9a5bcd7c0615f0e02ad5e5f24848f584"
   },
   {
     "file": "site/dist/challenge/tasks/index.json",

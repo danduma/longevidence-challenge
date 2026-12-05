@@ -288,6 +288,26 @@ def problem(pid):
     return p.svg(200, 120, 'dood')
 
 
+def podium():
+    """Leaderboard doodle: three stick figures on a podium, the winner holding up a star."""
+    p = Pen(4242)
+    p.box(20, 110, 70, 50)
+    p.box(90, 80, 70, 80)
+    p.box(160, 125, 70, 35)
+    p.text(55, 142, '2', 22)
+    p.text(125, 128, '1', 26)
+    p.text(195, 150, '3', 20)
+    p.figure(55, 110, [(42, 94)], [(68, 94)])
+    p.figure(125, 80, [(110, 48), (113, 18)], [(140, 48), (137, 18)])
+    p.figure(195, 125, [(182, 109)], [(208, 109)])
+    star = [(125 + math.cos(-math.pi / 2 + i * math.pi / 5) * (13 if i % 2 == 0 else 5.5),
+             4 + math.sin(-math.pi / 2 + i * math.pi / 5) * (13 if i % 2 == 0 else 5.5)) for i in range(11)]
+    p.poly(star, 's', .4)
+    p.line(107, 0, 99, -6, 'thin', .3)
+    p.line(143, 0, 151, -6, 'thin', .3)
+    p.line(125, -14, 125, -22, 'thin', .3)
+    return p.svg(250, 165, 'dood', 'Three people on a podium; the winner holds up a star')
+
 # --- activity icons: 24 x 24 ----------------------------------------------------------------------------------------------
 
 def _i_map(p):

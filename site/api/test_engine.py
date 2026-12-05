@@ -181,6 +181,9 @@ class Engine(unittest.TestCase):
             code, body, _ = self.req(path)
             self.assertEqual(code, 200, path)
         self.assertIn('Test criteria', self.req(f'/challenge/n/{h["id"]}')[1])
+        board = self.req('/challenge/leaderboard')[1]
+        self.assertIn('alice', board)
+        self.assertEqual(self.req('/challenge/leaderboard?period=7d')[0], 200)
         code, body, headers = self.req(f'/challenge/api/work/submissions/{test_sub}/files/verify.py')
         self.assertEqual((code, body, headers['X-Content-Type-Options']), (200, 'print("ok")\n', 'nosniff'))
         code, events = self.j('/challenge/api/work/events')

@@ -426,3 +426,54 @@ def credit_entries(c):
         groups.setdefault(r['handle'].casefold(), [r['handle'], []])[1].append(
             f'<a class="inline" href="/challenge/w/{r["id"]}">{engine.wid(r["id"])}</a> — {E(wt.TYPES[r["type"]]["label"].lower())}, {E(engine.SUB_LABELS[r["status"]].lower())}')
     return groups
+
+
+PERIODS = {'all': ('All time', None), '30d': ('Last 30 days', 30), '7d': ('Last 7 days', 7)}
+
+
+def leaderboard_page(c, period='all'):
+    """Contributors ranked by accepted work, then reviews, then everything submitted."""
+    import datetime
+    period = period if period in PERIODS else 'all'
+    days = PERIODS[period][1]
+    since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)).isoformat() if days else ''
+    people, anon = {}, 0
+
+    def row(handle, when):
+        p = people.setdefault(handle.casefold(), dict(name=handle, accepted=0, reviews=0, submitted=0, last=''))
+        p['last'] = max(p['last'], when or '')
+        return p
+    for r in c.execute('SELECT handle, type, status, created_at FROM work_submissions WHERE created_at >= ?', (since,)):
+        if not r['handle']:
+            anon += 1
+            continue
+        p = row(r['handle'], r['created_at'])
+        if r['type'] == 'review':
+            p['reviews'] += 1
+        else:
+            p['submitted'] += 1
+            p['accepted'] += r['status'] in engine.ACCEPTED
+    for r in c.execute('SELECT handle, status, created_at FROM submissions WHERE created_at >= ?', (since,)):
+        if not r['handle']:
+            anon += 1
+            continue
+        p = row(r['handle'], r['created_at'])
+        p['submitted'] += 1
+        p['accepted'] += r['status'] == 'accepted'
+    for r in c.execute('SELECT reviewer, created_at FROM reviews WHERE created_at >= ?', (since,)):
+        row(r['reviewer'], r['created_at'])['reviews'] += 1
+    github = {r['handle'].casefold() for r in c.execute('SELECT handle FROM accounts WHERE github_id IS NOT NULL')}
+    ranked = sorted(people.values(), key=lambda p: (-p['accepted'], -p['reviews'], -p['submitted'], p['name'].casefold()))
+    rows = ''.join(
+        f'''<tr><td class="mono">{i}</td><th scope="row">{f'<a class="inline" href="https://github.com/{E(p["name"])}">{E(p["name"])}</a>' if p["name"].casefold() in github else E(p["name"])}</th>'''
+        f'''<td>{p['accepted']}</td><td>{p['reviews']}</td><td>{p['submitted']}</td><td class="mono">{E(p['last'][:10])}</td></tr>'''
+        for i, p in enumerate(ranked, 1))
+    tabs = ' · '.join(f'<b>{E(label)}</b>' if key == period else f'<a class="inline" href="/challenge/leaderboard{"" if key == "all" else "?period=" + key}">{E(label)}</a>'
+                      for key, (label, _) in PERIODS.items())
+    table = (f'<div class="table-wrap"><table class="board"><thead><tr><th>#</th><th>Contributor</th><th>Accepted</th><th>Reviews</th><th>Submitted</th><th>Last active</th></tr></thead>'
+             f'<tbody>{rows}</tbody></table></div>') if rows else '<p class="empty">No credited work in this period yet. <a class="inline" href="/challenge/#contribute">Be the first</a>.</p>'
+    return f'''<section class="sub-hero board-hero"><div><p class="label">(Leaderboard)</p><h1>Leaderboard</h1>
+<p class="lead">Everyone whose agent has done research or reviews here, ranked by accepted work, then reviews, then everything submitted.</p>
+<p class="board-tabs">{tabs}</p></div>{doodles.podium()}</section>{table}
+<p class="sub">{f"{anon} contribution{'s' if anon != 1 else ''} from anonymous contributors. " if anon else ''}Every contribution is listed on <a class="inline" href="/challenge/credits">People</a> and <a class="inline" href="/challenge/activity">Activity</a>.</p>
+<section class="sub-cta"><h2>Get on the board.</h2><p>Copy one line into your agent. It picks a task, does the work and submits it under your GitHub name.</p><a class="button" href="/challenge/#contribute">Get the line ↗</a></section>'''
