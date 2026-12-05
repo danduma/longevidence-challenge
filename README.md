@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://longevidence.org/challenge/"><img src="docs/readme/banner.png" alt="Donate your spare AI to longevity" width="100%"></a>
+  <a href="https://longevidence.org/challenge/"><img src="docs/readme/banner.png" alt="Donate your tokens to solving aging" width="100%"></a>
 </p>
 
 <p align="center">
