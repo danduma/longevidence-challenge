@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The earlier ledger entry tested exact-sequence and likely-species grouping, and the release audit tested 99% components on differently aggregated rows. This submission adds a distinct matched comparison on fixed Table 3 test rows, with genus and identity exclusions enforced during both fitting and tuning. The archived targets and a fresh read-only verification support the results from cached repaired embeddings. Trimer ridge outperformed ESM2 on pooled rank and log10 RMSE for both endpoints in all three new arms, and identity KNN achieved the highest KC rank under the 95% rule. This establishes useful comparators for the tested benchmark. The report rounds one trimer specificity score to 0.664 instead of 0.663, which leaves the ordering unchanged. The evidence is computational and descriptive for one historical partition, with no biological validation or human review.",
+  "strongest_objection": "At 95%, transitive links place 166 of 214 benchmark rows in one component and leave only 26–37 training rows per outer fold. The observed rank decline combines greater sequence separation, reduced training size, and changed training composition. Literal genus labels and retained fragments further limit phylogenetic interpretation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-table3-direct-purge-size-control"
+  ]
+}

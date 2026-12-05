@@ -1,0 +1,26 @@
+{
+  "graded": {
+    "mean_surrounding_mg_ml": 9.294089235379994,
+    "stop_s": 68.33362534490911,
+    "max_heart_c": -13.889411932735781,
+    "all_specimen_min_rate_c_min": 51.27325749968891,
+    "heart_min_rate_glass_to_stop_c_min": 57.22339021715558,
+    "mechanics_step_s": 0.23503905499946662,
+    "peak_mpa": 1.1811151752868438,
+    "peak_time_s": 8.461405979980798,
+    "objective_mpa": 1.2469212248922505,
+    "steps": 291
+  },
+  "uniform_matched": {
+    "mean_surrounding_mg_ml": 9.294089235379994,
+    "stop_s": 68.27118465958006,
+    "max_heart_c": -13.941774648345765,
+    "all_specimen_min_rate_c_min": 51.27654198763621,
+    "heart_min_rate_glass_to_stop_c_min": 57.25925164424478,
+    "mechanics_step_s": 0.23503905499946662,
+    "peak_mpa": 1.1828097749080448,
+    "peak_time_s": 8.461405979980798,
+    "objective_mpa": 1.2484065998843041,
+    "steps": 291
+  }
+}

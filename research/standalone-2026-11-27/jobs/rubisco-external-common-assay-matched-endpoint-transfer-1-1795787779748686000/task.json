@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13644767/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6686151/"
+  ],
+  "depends_on": [
+    "rubisco-matched-study-heldout-enzyme-ranking"
+  ],
+  "id": "rubisco-external-common-assay-matched-endpoint-transfer",
+  "increment": "Screen public post-S1 supplements for joint coverage and verify assay and construct identity. If comparable panels exist, lock the scoring design and compare both methods on jointly untied pairs after excluding test identities from S1.",
+  "question": "How do trimer nearest neighbors and trimer ridge compare on KC in later panels measuring both endpoints under documented common conditions?",
+  "title": "Test endpoint ordering in an independent common-assay panel",
+  "watches": [],
+  "why_useful": "An external common-assay test can distinguish transfer from dependence on the historical S1 study mix. Stop at a coverage assessment if available panels lack comparable paired endpoints."
+}

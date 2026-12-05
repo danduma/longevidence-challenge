@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "Independent exact-rational parsing confirmed that the urine- and venous-labeled creatinine values sum to 50 exactly in 102 of 140 rows and within 3.7 × 10⁻¹⁵ in every row. Arterial flow and the venous-labeled column alone reproduce Fig. 4c within 7.22 × 10⁻¹⁵. The read-only replay matched the saved results and all ten archived minute-41 contrasts. The scout already reproduced the arterial-flow formula and the basic timed-flow substitution. The useful increment is showing that the released urine-labeled values add effectively no independent numerical information. The strongest directly supported comparator, recorded timed urine flow alone, places vitrified and nanowarmed kidneys 4.9% above fresh controls at the point-estimate level. The concentration-weighted scenario places them 21.1% below. The cited urine-based method establishes the appropriate calculation, and the targeted prior-art check found no earlier report of the workbook dependency beyond the prior candidate. This is an ex vivo computational audit without human review or biological validation. [Han et al., Fig. 4 and methods](https://www.nature.com/articles/s41467-023-38824-8)",
+  "strongest_objection": "The numerical identity cannot establish which column was derived, how the samples were handled, or whether an independently measured urine concentration exists upstream. The magnitude of the conditional clearance and excretion contrasts remains unresolved because the released concentrations lack verified units and collection-window provenance, and clearance also lacks matched inlet concentrations. The offered archival follow-up names the right records but identifies no concrete unexamined public source likely to contain them.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "cryo-rat-fig4c-clearance-identifiability",
+    "question": "What can the released rat-kidney Fig. 4 data establish about timed urinary creatinine clearance and excretion across preservation protocols?",
+    "relation": "independent",
+    "rationale": "This is the first accepted receipt for the Fig. 4c endpoint-identifiability investigation, which has no entry in the ledger's investigations list. It reuses the ID assigned in the previous review. The raw-cell result supersedes that unaccepted draft's claim of exact equality in all 140 rows, with the earlier receipt preserved. The scout, the prior attempt, and this revision belong to one investigation."
+  }
+}

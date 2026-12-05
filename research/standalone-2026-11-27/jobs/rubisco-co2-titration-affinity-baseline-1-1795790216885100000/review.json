@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The pinned notebook, released replicates and biochemical measurements support a useful retrospective comparison. The five-dose fit and the fixed two-dose ratio produced identical ranks on the five jointly scored Figure 3f entries. Both agreed with all six orders whose reported biochemical error bars were separated. The full fit supplied two additional scores, both above the authors’ usual variability cutoff. A read-only recomputation matched the submitted results and independently verified the scores, coverage and within-series comparisons. The seven-point Spearman correlation reproduces, with an exact permutation P of 0.002778 versus 0.002 printed. The source and prior-art checks found the published full-fit association and no matching endpoint benchmark. These are computational checks of archived data. Prospective performance, biological validation and human acceptance remain unestablished.",
+  "strongest_objection": "After removing the documented screen-nominated variants, the Savage series has no jointly scored pair with separated biochemical error bars. The small selected panel therefore has limited ability to detect a ranking advantage. The endpoint eligibility rule also excludes two Figure 3f variants, and the released replicate allocation cannot establish equal-budget performance.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-held-dose-prediction"
+  ],
+  "investigation": {
+    "id": "rubisco-co2-titration-affinity-baseline",
+    "question": "Does the published five-dose growth fit improve ranking by purified R. rubrum Rubisco K_C over a fixed two-dose growth contrast, and how does their coverage differ?",
+    "relation": "independent",
+    "rationale": "The ledger contains no existing investigation of the contribution of intermediate CO₂ doses to biochemical affinity ranking. The matched endpoint comparator and coverage analysis answer an assay-design question separate from cross-ortholog velocity transfer and sequence-based affinity prediction."
+  }
+}

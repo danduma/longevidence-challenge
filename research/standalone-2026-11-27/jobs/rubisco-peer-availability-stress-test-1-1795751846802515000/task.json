@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC12663927.1/pnas.2501433122.sd02.xlsx"
+  ],
+  "depends_on": [
+    "rubisco-reference-peer-shrinkage-label-holdback"
+  ],
+  "id": "rubisco-peer-availability-stress-test",
+  "increment": "Replay masked test-label peer availability with the same remaining candidate repeats and Rr readings, while reporting both matched errors and losses of connectivity.",
+  "question": "Does the fixed midpoint still improve missing purified readings when fewer contemporaneous peers are available?",
+  "title": "Test whether the fixed blend helps with sparse contemporaneous peers",
+  "watches": [],
+  "why_useful": "Tests whether the midpoint advantage relies on peer coverage and quantifies when the direct ratio remains the only available endpoint."
+}

@@ -1,0 +1,16 @@
+{
+  "context": [
+    "https://doi.org/10.1126/sciadv.aee9222",
+    "https://github.com/ute-hoffmann/CbbMLargeLibrary/blob/main/code/epistasis.py",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12501145/"
+  ],
+  "depends_on": [
+    "rubisco-hoff-hit-replicability"
+  ],
+  "id": "rubisco-hoff-replicated-sign-epistasis",
+  "increment": "Use the released combinatorial genotypes and the cultivation-level scores already reconstructed for the hit-replicability analysis. Enumerate complete two-substitution genotype sets before inspecting fitness. Use one set of whole cultivation channels to flag candidate sign reversals and the disjoint channels to test both directions. Report the number of eligible and confirmed contrasts, accounting for shared genotypes and cultivation-level uncertainty. A reproducible reversal rules out a single monotone transformation of additive effects for that contrast.",
+  "question": "Within the continuous-light, nitrogen condition, does adding the same substitution reproducibly increase measured growth fitness on one genetic background and decrease it on another?",
+  "title": "Test for reproducible sign epistasis in the Gallionella Rubisco screen",
+  "watches": [],
+  "why_useful": "The published epistasis calculation compares fitness magnitudes on a chosen normalization scale. A replicated sign reversal would establish background dependence in the measured growth phenotype even if that scale is nonlinear. The result would determine whether the released panel supports a benchmark for detecting background-dependent effects."
+}

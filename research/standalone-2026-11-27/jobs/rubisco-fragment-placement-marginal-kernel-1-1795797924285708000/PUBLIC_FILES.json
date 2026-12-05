@@ -1,0 +1,17 @@
+{
+ "report.md": "ab8b48fb19fea2906017eee37bcd204c231428ae2f3c21f017ca599a5bdd8255",
+ "analysis.py": "ade29de0ffb936abba46f10aaa28aa750c9027371bdc5579dc67ed0f87741733",
+ "verify.py": "83521381aeaa8407f0e41ab07c4976e45036e6c67d604663b8fac2fd7cabc1ce",
+ "verify-environment.sh": "d532307f008234e07846211bed451526e54fcf40ab8b9ec381fe6c0a134ee0bb",
+ "results.json": "780db60da32c82c8c307fa95cf7a6f45e75a9b1f5f8c0441f3de049a07afc6b9",
+ "requirements.txt": "dbe7e60344905362ef7ff19b9a4a89359fd3078a497fa01f4ef088353231a794",
+ "prepare.py": "b5b5cadae8d686ab8a16a1d7cbecee904df362923b4e0d1b9ba25f7384b448f7",
+ "matched.py": "31b0dde3ec4c23461883baeb7f5651affd276346c457390dd03afa357d12541b",
+ "inherited.py": "57dfb3f586d074240eb521915d6de1c6fa0918f79ec4f0e4ca08eba5881da385",
+ "placement.py": "bb6b44a53c4a673f62cdbf2b9fad3a73ef2a6b6d5255950aa785dd4c8b6310f4",
+ "cohort.json": "260385a579ac41a5a6d3cb8d794596496387658ee5f12f10d66ffb4399709bb9",
+ "placements.json": "39a5175ba12213335b88016bff91806c0ed3254e4227bca6cbd8823ef9d2aef7",
+ "review.json": "b8c1cee65818b0fc91cf51a1e195bcba53e0d4e8080b7cd46362e23701c9fd1c",
+ "task.json": "77caaf35d77fd6faf155a15b2c38e9a5d1ff6da9c95cac619d93cdd0f8e60eaa",
+ "verification-0.log": "2963137cd0d53435113247a780e820c4e330c1e8fc26ef2fd278dc713b136901"
+}

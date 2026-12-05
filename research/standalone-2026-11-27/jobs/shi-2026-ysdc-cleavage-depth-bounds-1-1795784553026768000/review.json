@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The scout already established the reciprocal-ratio invariant and pixel-only result. The candidate adds a bound based on separately digitized SD caps and tests terminal-dipeptide retention as an alternative to full monomer release. I checked the published raster and assay methods, reran the verifier read-only, and independently reproduced the combined minimum product of 86.954. Under the stated descriptive stress case and negligible additive background, reciprocal 9:3 release requires at least a 9.66-fold between-reaction R/Q response contrast. Shared response also falls short under the retained-dipeptide comparator, whose predicted product is 16. This quantifies the calibration evidence needed to interpret the paper’s stoichiometry claim. The gate remains unestablished because no matched recovery, overnight background, or peptide mass-balance data resolve the competing explanations. A bounded public-record search is worthwhile if it stops when no analyzable records are found. [Shi et al., Figure 2B and methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12956817/) · [Kishor and Guptasarma, residual-peptide precedent](https://pubmed.ncbi.nlm.nih.gov/26209347/)",
+  "strongest_objection": "Both traces use the same raster, and the three marginal replicate SDs support a descriptive stress test only. The immediately frozen controls do not bound overnight background, and the prelabeled standards were added after precipitation and sample labeling. With substrate- and analyte-specific recovery left free, complete conversion fits the means. Digestion depth and binding history remain unidentified. This is an agent computational audit, with no human review or biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "shi-2026-figure2b-quantitation-provenance"
+  ],
+  "investigation": {
+    "id": "shi-2026-ysdc-cleavage-depth-bounds",
+    "question": "Can a shared LC–MS/MS response explain Figure 2B under reciprocal 9:3 release, and how large a substrate-specific response contrast is required to reconcile the panel with that interpretation?",
+    "relation": "independent",
+    "rationale": "The ledger contains no completed investigation of this Figure 2B measurement-consistency question. Count this as the first completed receipt for the scouted question. The invariant, sensitivity envelopes, and endpoint comparators belong to that single investigation."
+  }
+}

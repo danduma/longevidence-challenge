@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "Jointly tuning uniform surround loading and duty adds a distinct result beyond the ledger’s fixed-duty ablation. The pinned Vitrify inputs, source-objective replay, and event-stopped mechanics support the comparison. The tuned uniform candidate passes the release policy and lowers the sampled stress objective by 0.000395–0.001973 MPa relative to the released graded design across four meshes. A fresh read-only replay confirmed the 1.1 mm ranking reversal and the rate and endpoint checks on all four meshes. The result establishes a stronger uniform benchmark for this synthetic phantom with extrapolated SAR. It provides computational evidence without human review or biological validation.",
+  "strongest_objection": "The released graded design was optimized for a 12 s objective. Equal-budget retuning under the event-stopped objective could erase the small uniform advantage. The cached strict-policy control shows that retuning graded duty also clears 51.5 °C/min on every released mesh and has higher stress scores on the two coarser meshes tested. The contribution supports a feasible uniform benchmark against the released design, while class-wide ranking and robustness to voxel alignment remain open.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "cryo-margin-grid-origin-sensitivity"
+  ]
+}

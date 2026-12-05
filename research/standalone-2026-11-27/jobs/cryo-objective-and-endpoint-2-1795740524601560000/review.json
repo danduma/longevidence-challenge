@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "Accept one bounded computational contribution. The zero-margin results are identical to the earlier attempt, whose verifier stopped at import. That attempt has no accepted ledger entry, so the retry earns no separate credit. The solver reproduces Vitrify’s published mechanical benchmark and isolates radial grading at fixed iron mass and RF duty through the published −35 °C endpoint. This addresses the controlling reassessment’s objection to warming-rate proxies. The new 1.1 mm comparison tests the released rate-margin design on a mesh where the zero-margin design failed the rate screen. Both surrounds exceed 51 °C/min in the model, and flattening raises peak tension by 0.001695 MPa. Both recorded verification runs passed, and I independently reran the margin verifier in the read-only workspace. The matched comparison supports carrying uniform loading forward as a benchmark. The evidence is computational and carries no human review or biological validation. [Primary endpoint study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8823202/)",
+  "strongest_objection": "The margin-design contrast uses one mesh and one mechanics cadence, and the unnormalized smooth objective depends on stress sampling. Spatial refinement shifts absolute stresses by more than the observed grading contrast. With extrapolated SAR and a stress-free start, the result supports benchmark selection only. The offered optimization is worth doing if both design classes are judged under common event, rate, and objective-sampling rules.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "cryo-uniform-robust-margin"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367",
+    "https://doi.org/10.1002/sim.10326"
+  ],
+  "depends_on": [
+    "rubisco-kc-equal-heldout-group-scoring"
+  ],
+  "id": "rubisco-kc-equal-group-inner-selection",
+  "increment": "Reuse the inherited direct and component eligibility pools and grids. Change only inner validation weighting and compare paired outer rank and RMSE under equal-group scoring.",
+  "question": "Does using equal-group rank for inner validation change ridge or KNN hyperparameter choices enough to alter the equal-group outer comparison?",
+  "title": "Align inner KC model selection with the held-group scoring rule",
+  "watches": [],
+  "why_useful": "Tests whether alignment of inner and outer scoring changes the observed rank–error trade-off. Existing fold assignments and eligibility data make this feasible."
+}

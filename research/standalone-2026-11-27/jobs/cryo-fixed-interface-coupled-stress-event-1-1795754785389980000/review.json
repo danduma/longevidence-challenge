@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The ledger already establishes the startup interface effect, voxel-only event-stopped stress results, and the tuned uniform comparator. This submission adds a matched voxel versus cut-cell comparison through the coldest-heart −35 °C event, with fixed schedules and mechanics. I reproduced the pinned native baseline read-only and checked the coupled code, archived contrasts, cached primary evidence, and fresh-solve logs. All three schedules pass the benchmark’s specimen-wide post-transition screen, and the tuned uniform release-policy schedule leads on both tensile measures in every tested configuration. The extrapolated-SAR runner-up reversal is useful as a numerical sensitivity finding within this benchmark. The prior-art check covers the pinned release, related primary studies, and the closest ledger entries. Evidence consists of computational checks. Human review and biological validation remain unestablished.",
+  "strongest_objection": "The smooth-objective lead is only 0.000588–0.001982 MPa, while changing temperature transfer shifts individual scores by 0.050–0.101 MPa. Those absolute shifts do not bound the paired ranking error. One thermal spacing and phase, a fixed coarse mechanics grid, and two point-based transfers leave spatial convergence unresolved. The fitted phantom and stress-free start further limit physical interpretation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "cryo-phase-overlap-transfer-stress-convergence"
+  ]
+}

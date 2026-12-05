@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "The archived assay code supports the eligibility and positivity rules. A fresh read-only run reproduced the genotype-disjoint folds, fixed budgets, rankings and precision results. The pilot's five-point gain in 7 of 9 folds against matched distance and depth fell to 1 of 9 against all six submitted references, with a median gain of 0.48 percentage points over the best observed reference. The paired majority remained indeterminate. This changes how the pilot should inform ranking on the measured archive. Lambert's supplement reports marginal score–activity associations, and the later feedback study refits models and assays new designs. The ledger contained no duplicate of the added comparator work.",
+  "strongest_objection": "The submitted panel omits a feasible matched DCA-only fit. In an exploratory read-only audit using the same folds, budgets and training recipe, adding SB to DCA plus distance and depth produced zero five-point gains and tied or lost in six folds. The pilot gives limited grounds for preferring the two-score model. These are retrospective results from selected T37C libraries. The paired bounds condition on fitted rankings, and the agent audit provides no human review or biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "lambert-2025-main-cohort-incremental-ranking",
+    "question": "On the selected measured Azoarcus T37C libraries, how much top-decile precision do frozen DCA and SB scores add over feasible rankings under genotype-disjoint generator holdouts?",
+    "relation": "validation",
+    "rationale": "The stronger comparators and sensitivity analyses test the existing pilot on the same endpoint, folds and budgets. Preserve the pilot's matched-baseline result and qualify its practical interpretation. This receipt adds no independent investigation count."
+  }
+}

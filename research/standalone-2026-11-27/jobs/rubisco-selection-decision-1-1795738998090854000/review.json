@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The distinct contribution is the candidate-level replay of the published assay observations. The paper already named ANC_3 the point leader, and C08 bounded form-level hit fractions. Neither establishes that ANC_3 remains first after each of 131 single-label omissions or that the extant leader changes after eight omissions. I checked the cached primary evidence, code, outputs, verification log, reassessment and ledger, regenerated the outputs in memory, and reran the verifier. An exploratory candidate-plus-assay fixed-effects comparison on the normalized readings also ranked ANC_3 first and RBC2_36 as the leading extant candidate. Together these checks support prioritizing ANC_3 for confirmation on the screened endpoint when ancestors are eligible. This is an agent computational review. Biological validation and human review remain separate.",
+  "strongest_objection": "Robustness to single-label omissions and a shared multiplier leaves candidate-specific and preparation-specific bias unbounded. The SD and SD/√N scenarios have no confidence-coverage interpretation and exclude 79 singleton candidates. The 182 unresolved records also lack ranking bounds. The recommendation therefore applies to confirmation among measured candidates on the released screen.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-assay-overlap-ranking"
+  ]
+}

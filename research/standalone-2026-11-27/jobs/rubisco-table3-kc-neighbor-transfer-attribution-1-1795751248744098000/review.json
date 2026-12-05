@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The ledger already credits the fixed-small-k result against size-matched draws. The distinct contribution is tracing all 115 donor switches to changed labels and quantifying how held-out groups influence the rank gap. Swapping the six Limonium predictions recovers 0.0701 of the 0.2028 pooled Spearman gap. Omitting those rows leaves a gap of 0.1214, and a fresh tie-inclusive check gives a similar swap effect of 0.0695. Read-only recomputation matched the saved results. The archived labels and tuner matched the cached Version 3 deposit byte for byte, and the trimer and tuned KNN vectors matched the predecessor outputs. The full direct pool and matched draws test the exclusion contrast, while direct-pool trimer ridge scores 0.3788 and beats every reported direct-pool KNN setting. Earlier holdout and benchmark-splitting work establishes methodological precedent. The offered follow-up tests a separate, feasible question about repeated donor groups that could change the choice of baseline.",
+  "strongest_objection": "The groups were selected retrospectively on one fixed, row-weighted historical partition. The swaps measure influence on pooled Spearman and can rerank every row, so the gains do not provide an additive or causal decomposition. The gap reverses at k=10. The audit replays cached alignments and fits and provides computational evidence only, without human review or biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-kc-donor-group-weighting"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "The analysis reproduced results.json byte for byte, and the separate verifier passed. The cached primary tables and figures support the assay inputs and predictor intervals. The substantive increment goes beyond preserving gas-condition ranks: for all three paired substitutions, the published regression summaries imply a positive slope and a conventional OLS t-statistic above 4.9 under the stated assumptions. The strongest comparator check is the exact fixed-oxygen identity: unrounded carboxylation and oxygenation predictors must give equal R² on the same rows with an intercept. The reported fit difference therefore cannot distinguish the reactions under that model. Figure 4D remains separate intervention evidence. The primary-source, code-release, and ledger checks found no duplicate of this downstream analysis.",
+  "strongest_objection": "The original predictor construction and replicate-level outcomes remain unresolved. Table 1's gas percentages and rates fail the common-scale reconstruction, and the highest Figure 4C predictor differs from Table 1. The bounds are conditional on one predictor per gas condition, unchanged outcomes, and simple OLS. They establish neither an exact refit nor batch-adjusted significance, human review, or biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "rubisco-saldivar-pcc7002-model-input-sensitivity",
+    "question": "Does the positive association in Saldivar v1 Figure 4C survive substitution of the traceable PCC 7002 kinetic pairs, and can the modeled oxygenation regression distinguish the two reactions at fixed dissolved oxygen?",
+    "relation": "independent",
+    "rationale": "The registered ACMM 323 investigation traced the origin of the inherited constants and identified separate PCC 7002 assay series. This investigation uses those established inputs to answer a downstream question about the robustness and identifiability of a different study's regression. The conditional slope bound and the oxygenation comparator result stand on their own. The three substitutions belong to one investigation."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://github.com/Marc-Dvci/Vitrify/blob/1d498ee5c583e0112a762e60892d576ec2e27f57/tesseracts/mechanics/solver.py"
+  ],
+  "depends_on": [
+    "cryo-interface-fitted-mechanics-paired-stress"
+  ],
+  "id": "cryo-fitted-common-physical-stress-sampling",
+  "increment": "Evaluate both mapped Q1 displacement and DG0 history fields on a fixed interior quadrature cloud at the existing time samples. Compare a volume-weighted log-sum-exp and a hard peak on that cloud with the original per-mesh summaries.",
+  "question": "Does the fitted-mesh paired reversal persist when both solves are scored at identical physical points?",
+  "title": "Compare fitted stress histories at common physical sample points",
+  "watches": [],
+  "why_useful": "This can use the existing analytic map and thermal paths to test how much of the reversal comes from changing stress sample locations and weights. A reversal on the shared cloud would direct attention to the deformation and cellwise temperature fields."
+}

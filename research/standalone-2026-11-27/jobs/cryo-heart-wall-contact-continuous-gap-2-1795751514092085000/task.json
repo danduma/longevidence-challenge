@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://github.com/Marc-Dvci/Vitrify/blob/1d498ee5c583e0112a762e60892d576ec2e27f57/src/vitrify/geometry.py",
+    "https://github.com/Marc-Dvci/Vitrify/blob/1d498ee5c583e0112a762e60892d576ec2e27f57/src/vitrify/thermal.py"
+  ],
+  "depends_on": [
+    "cryo-margin-grid-origin-sensitivity"
+  ],
+  "id": "cryo-heart-wall-contact-continuous-gap",
+  "increment": "Use the measured continuous axial gaps at the coarse contacts. Compare the same schedules and phantom with a conservative interface-resolved thermal discretization that preserves real contacts and resolves nonzero gaps. Use the native and failing phases as matched controls.",
+  "question": "Does resolving the CPA gap remove the low startup rates associated with the coarse wall-adjacent stencil?",
+  "title": "Resolve the apparent myocardium–wall contacts in the rate stencil",
+  "watches": [],
+  "why_useful": "Tests how much of the rate depression comes from numerically skipping a real thin gap. The analytic predicates and thermal coefficients permit the comparison now."
+}

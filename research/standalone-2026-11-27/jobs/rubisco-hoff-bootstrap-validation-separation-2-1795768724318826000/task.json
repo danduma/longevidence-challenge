@@ -1,0 +1,12 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367"
+  ],
+  "depends_on": [],
+  "id": "rubisco-hoff-bootstrap-validation-separation",
+  "increment": "Measure overlap directly from the simulator bootstrap streams, then split unique revealed rows before bootstrapping training only and compare paired coverage under the two split protocols.",
+  "question": "Does preventing duplicate assay rows from crossing the bootstrap training and early-stopping split alter greedy coverage?",
+  "title": "Test bootstrap leakage in greedy early stopping",
+  "watches": [],
+  "why_useful": "Separates a potentially optimistic early-stopping signal from representation value. The overlap check needs only released code and candidate order."
+}

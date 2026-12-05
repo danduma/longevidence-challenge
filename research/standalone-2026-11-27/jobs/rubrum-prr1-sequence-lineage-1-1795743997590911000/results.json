@@ -1,0 +1,39 @@
+{
+  "reference": "WP_011390153.1",
+  "length": 466,
+  "removed_descendant_suffix": "TSRRRRRRRRRRLEHHHHHH",
+  "comparisons": {
+    "K01999.1": {
+      "identical_residues": 466,
+      "mismatches": []
+    },
+    "X00286.1": {
+      "identical_residues": 465,
+      "mismatches": [
+        [
+          91,
+          "H",
+          "D"
+        ]
+      ]
+    },
+    "P04718": {
+      "identical_residues": 465,
+      "mismatches": [
+        [
+          91,
+          "H",
+          "D"
+        ]
+      ]
+    },
+    "WP_011390153.1": {
+      "identical_residues": 466,
+      "mismatches": []
+    },
+    "Frey_R10_core": {
+      "identical_residues": 466,
+      "mismatches": []
+    }
+  }
+}

@@ -1,0 +1,43 @@
+graded {'time_s': 65.8588615334147, 'cold_heart_c': -35.0, 'min_c_min': 58.848135724250874, 'min_location': {'time_s': 65.85000000000001, 'temp_c': -13.341435436406739, 'phase': 1, 'xyz_mm': [19.875, 9.0, 6.375]}, 'hot_c': -13.3327440243882, 'hot_phase': 1, 'hot_xyz_mm': [19.875, 9.0, 6.375], 'hot_any_c': -13.3327440243882, 'passed': True, 'residual': np.float64(1.5694417301332882e-12), 'heat_balance': np.float64(7.738451919498781e-15)}
+uniform_released_policy {'time_s': 65.83379432145469, 'cold_heart_c': -35.0, 'min_c_min': 58.62519871226325, 'min_location': {'time_s': 65.8, 'temp_c': -13.654746022365869, 'phase': 1, 'xyz_mm': [19.875, 9.0, 6.375]}, 'hot_c': -13.616776759067772, 'hot_phase': 1, 'hot_xyz_mm': [3.375, 9.0, 6.375], 'hot_any_c': -13.616776759067772, 'passed': True, 'residual': np.float64(1.5723670079561602e-12), 'heat_balance': np.float64(7.660678217792934e-15)}
+uniform_strict {'time_s': 65.82221306318101, 'cold_heart_c': -35.0, 'min_c_min': 58.56528306342458, 'min_location': {'time_s': 65.8, 'temp_c': -13.68678873891976, 'phase': 1, 'xyz_mm': [19.875, 9.0, 6.375]}, 'hot_c': -13.66090088932195, 'hot_phase': 1, 'hot_xyz_mm': [3.375, 9.0, 6.375], 'hot_any_c': -13.66090088932195, 'passed': True, 'residual': np.float64(1.576088064746692e-12), 'heat_balance': np.float64(7.899608282674552e-15)}
+native graded idw8 {'peak_mpa': 1.151620975915858, 'peak_time_s': 8.4, 'objective_mpa': 1.1979047466497585, 'steps': 220}
+coarse graded idw8 {'peak_mpa': 1.151803281197887, 'peak_time_s': 8.4, 'objective_mpa': 1.198140207133573, 'steps': 220}
+medium graded idw8 {'peak_mpa': 1.098543923963346, 'peak_time_s': 8.4, 'objective_mpa': 1.1403163643386767, 'steps': 220}
+native graded overlap_constant {'peak_mpa': 1.1883260297725633, 'peak_time_s': 8.1, 'objective_mpa': 1.2397593813677805, 'steps': 220}
+coarse graded overlap_constant {'peak_mpa': 1.1883694508337042, 'peak_time_s': 8.1, 'objective_mpa': 1.2399698089440871, 'steps': 220}
+fine graded idw8 {'peak_mpa': 1.1142990132920678, 'peak_time_s': 8.4, 'objective_mpa': 1.1697342189176911, 'steps': 220}
+native graded overlap_affine {'peak_mpa': 1.2044934399479765, 'peak_time_s': 8.1, 'objective_mpa': 1.245535799922146, 'steps': 220}
+coarse graded overlap_affine {'peak_mpa': 1.20457730070148, 'peak_time_s': 8.1, 'objective_mpa': 1.2456237282300615, 'steps': 220}
+medium graded overlap_constant {'peak_mpa': 1.1733954847707166, 'peak_time_s': 8.4, 'objective_mpa': 1.2155163695122282, 'steps': 220}
+native uniform_released_policy idw8 {'peak_mpa': 1.1508743548125255, 'peak_time_s': 8.700000000000001, 'objective_mpa': 1.1969869821806771, 'steps': 220}
+coarse uniform_released_policy idw8 {'peak_mpa': 1.1510587003928932, 'peak_time_s': 8.700000000000001, 'objective_mpa': 1.1972336193679267, 'steps': 220}
+fine graded overlap_constant {'peak_mpa': 1.1491529120382307, 'peak_time_s': 8.1, 'objective_mpa': 1.2125474586341032, 'steps': 220}
+medium graded overlap_affine {'peak_mpa': 1.112937513813518, 'peak_time_s': 7.2, 'objective_mpa': 1.1801566496461207, 'steps': 220}
+fine_quadrature graded overlap_affine {'peak_mpa': 1.1714678575042214, 'peak_time_s': 8.1, 'objective_mpa': 1.2399008194426313, 'steps': 220}
+native uniform_released_policy overlap_constant {'peak_mpa': 1.186315237771573, 'peak_time_s': 8.1, 'objective_mpa': 1.2376351203743179, 'steps': 220}
+coarse uniform_released_policy overlap_constant {'peak_mpa': 1.186376454986845, 'peak_time_s': 8.1, 'objective_mpa': 1.2378433726634206, 'steps': 220}
+native uniform_released_policy overlap_affine {'peak_mpa': 1.202979649391388, 'peak_time_s': 8.4, 'objective_mpa': 1.2437522708145847, 'steps': 220}
+medium uniform_released_policy idw8 {'peak_mpa': 1.0971482820815024, 'peak_time_s': 8.4, 'objective_mpa': 1.1389483335703006, 'steps': 220}
+coarse uniform_released_policy overlap_affine {'peak_mpa': 1.2030673849500815, 'peak_time_s': 8.4, 'objective_mpa': 1.2438544583611986, 'steps': 220}
+fine graded overlap_affine {'peak_mpa': 1.1712887054874026, 'peak_time_s': 8.1, 'objective_mpa': 1.2397565566531605, 'steps': 220}
+fine_quadrature uniform_released_policy overlap_affine {'peak_mpa': 1.1689944402083634, 'peak_time_s': 8.4, 'objective_mpa': 1.2386290401742504, 'steps': 220}
+native uniform_strict idw8 {'peak_mpa': 1.152457478400652, 'peak_time_s': 8.700000000000001, 'objective_mpa': 1.1988214945953843, 'steps': 220}
+coarse uniform_strict idw8 {'peak_mpa': 1.1526428175551149, 'peak_time_s': 8.700000000000001, 'objective_mpa': 1.1990701329347804, 'steps': 220}
+medium uniform_released_policy overlap_constant {'peak_mpa': 1.1728098468147512, 'peak_time_s': 8.700000000000001, 'objective_mpa': 1.2140167524676222, 'steps': 220}
+native uniform_strict overlap_constant {'peak_mpa': 1.1885219956992423, 'peak_time_s': 8.1, 'objective_mpa': 1.2394133147643291, 'steps': 220}
+coarse uniform_strict overlap_constant {'peak_mpa': 1.188584255184523, 'peak_time_s': 8.1, 'objective_mpa': 1.2396189100486128, 'steps': 220}
+fine uniform_released_policy idw8 {'peak_mpa': 1.1135544245390179, 'peak_time_s': 8.4, 'objective_mpa': 1.1691204016572427, 'steps': 220}
+fine_quadrature uniform_strict overlap_affine {'peak_mpa': 1.1707457528267726, 'peak_time_s': 8.1, 'objective_mpa': 1.2403810684334717, 'steps': 220}
+native uniform_strict overlap_affine {'peak_mpa': 1.2048953593868001, 'peak_time_s': 8.4, 'objective_mpa': 1.2457587332865825, 'steps': 220}
+coarse uniform_strict overlap_affine {'peak_mpa': 1.2049840785690753, 'peak_time_s': 8.4, 'objective_mpa': 1.2458621655191668, 'steps': 220}
+medium uniform_released_policy overlap_affine {'peak_mpa': 1.1057729685167208, 'peak_time_s': 7.5, 'objective_mpa': 1.177560272163697, 'steps': 220}
+fine uniform_released_policy overlap_constant {'peak_mpa': 1.1465524732444454, 'peak_time_s': 8.4, 'objective_mpa': 1.2109122180334542, 'steps': 220}
+medium uniform_strict idw8 {'peak_mpa': 1.098687533473973, 'peak_time_s': 8.4, 'objective_mpa': 1.1405182511425525, 'steps': 220}
+medium uniform_strict overlap_constant {'peak_mpa': 1.1747859098290199, 'peak_time_s': 8.700000000000001, 'objective_mpa': 1.2157638695890756, 'steps': 220}
+fine uniform_released_policy overlap_affine {'peak_mpa': 1.1688192150675492, 'peak_time_s': 8.4, 'objective_mpa': 1.2384871851897743, 'steps': 220}
+medium uniform_strict overlap_affine {'peak_mpa': 1.107146108978184, 'peak_time_s': 8.1, 'objective_mpa': 1.1790863548473007, 'steps': 220}
+fine uniform_strict idw8 {'peak_mpa': 1.1155653122069282, 'peak_time_s': 8.4, 'objective_mpa': 1.170921532638222, 'steps': 220}
+fine uniform_strict overlap_constant {'peak_mpa': 1.1480782782164232, 'peak_time_s': 8.1, 'objective_mpa': 1.2125385628318777, 'steps': 220}
+fine uniform_strict overlap_affine {'peak_mpa': 1.170566243146817, 'peak_time_s': 8.1, 'objective_mpa': 1.2402393809985148, 'steps': 220}
+Verified fresh trajectories, overlap patches, coupled stresses and signed contrasts.

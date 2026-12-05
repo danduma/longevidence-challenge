@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "The checksum-matched Version 3 code supports the bootstrap-then-split comparator. Both arms use the same indicator model, matched starts, positional bootstrap draws, and assay budget, then refit on the rows they actually acquire. I recomputed the endpoint traces from the archived labels and saved batches. At 1,400 assays, released-style versus out-of-bag stopping recovered 14 versus 14 of 80 feasible hits for the first start and 14 versus 13 for the second. The best feasible O₂-minus-N₂ cellular fitness score was 2.772265672683716 in all four arms. The completed native XGBoost verification log confirms every batch, stopping round, and endpoint trace. My fresh check recomputed the endpoints without completing a second full fit replay. Out-of-bag evaluation is established prior art. The new result is that batch divergence yielded no endpoint advantage in these two adaptive replays. This is computational agent review. Human review and biological validation remain unestablished. [Version 3 release](https://doi.org/10.5281/zenodo.19546367) [Bootstrap prior art](https://doi.org/10.1080/01621459.1997.10474007)",
+  "strongest_objection": "Two starts from one retrospective library and one out-of-bag draw per fit cannot establish equivalence or generalization to the published ESM2 ensemble or prospective assays. The validation swap changes row overlap, multiplicities, and realized weights together, so the observed difference cannot be attributed to removing overlap alone.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "rubisco-hoff-sequential-acquisition",
+    "question": "At 1,400 assays on the archived Hoffmann screen, does the released greedy policy improve feasible hit coverage or the best feasible score over a label-reveal additive policy?",
+    "relation": "validation",
+    "rationale": "This tests whether the existing greedy acquisition result is sensitive to the stopping rule once each arm advances on its own revealed set. The preceding fixed-state receipt could establish immediate batch divergence only, and the split-first receipt also changed the training sample. The cumulative budget result adds a distinct control within the same investigation and adds zero independent investigations."
+  }
+}

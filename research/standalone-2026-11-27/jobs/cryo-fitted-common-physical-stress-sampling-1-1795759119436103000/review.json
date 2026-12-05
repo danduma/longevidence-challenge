@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "A fresh read-only rerun regenerated all three donor histories and all 12 fitted solves. The alternate stress evaluator reproduced the archived results. Scoring the same solved fields at identical physical points preserved the native graded-versus-strict reversal only for the two-node hard peak. Both three-node scores favored uniform strict on both meshes. The tuned uniform release-policy comparator, which led on both native metrics, lost that lead on the fine two-node smooth score and on both three-node metrics. This changes how the schedules can be used as benchmarks. The ledger records the native reversal but no duplicate of this fixed-field rescore. The pinned Vitrify grid study changes both grids together, while the checked literature establishes principal-stress sampling and common-refinement integration as prior methods. This is an agent-verified computational finding with no human review or biological validation.",
+  "strongest_objection": "The two clouds change point locations and weights together, and the fitted solutions retain mesh-dependent thermal transfer, cellwise history and nodal constraints. The three-node peaks occur near corners with Jacobian condition numbers around 462. A separate analytic check also found rank loss at sampled edge points. The results establish sensitivity for these two meshes and scoring rules. The cause and continuum ranking remain unresolved. The approved follow-up earns its value from a shape-regular solve on matched physical support, with conditioning checked along edges as well as at corners.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "cryo-fitted-map-conditioning-controlled-rescore"
+  ]
+}

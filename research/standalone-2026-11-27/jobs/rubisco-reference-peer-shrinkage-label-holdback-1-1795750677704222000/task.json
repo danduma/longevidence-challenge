@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC12663927.1/pnas.2501433122.sd02.xlsx"
+  ],
+  "depends_on": [
+    "rubisco-heldout-label-transfer"
+  ],
+  "id": "rubisco-reference-peer-shrinkage-label-holdback",
+  "increment": "Tune the blend of the direct Rr ratio and Rr-inclusive predictions on separate labels, then score held-out cells on common evaluation support.",
+  "question": "Does a reference-plus-peer blend trained on other recorded labels improve purified-candidate rate prediction under candidate-weighted loss?",
+  "title": "Test a partially pooled correction on separate evaluation labels",
+  "watches": [],
+  "why_useful": "Tests whether tuning on other labels improves equal-candidate RMSE over both fixed endpoints on purified cells."
+}

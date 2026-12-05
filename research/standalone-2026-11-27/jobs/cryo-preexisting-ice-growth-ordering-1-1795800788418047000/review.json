@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The paired residence analysis answers a question left open by C01's minimum-rate and aggregate transit comparisons. Across all four mesh and timestep configurations, every paired myocardial voxel has cold and warm bands that favor opposite schedules, even though unweighted hazard-window residence favors the ramp throughout. Every tested warm tail also favors the ramp, which establishes the ordering for nonnegative, nondecreasing half-degree-bin weights. I independently recomputed the key comparisons from the 9,139 archived paired rows, inspected the passive observer and the separate segment-overlap verifier, and checked the logged eight-case replay. I did not rerun the compiler-based verifier in the read-only workspace. The primary sources support the window choices and the limitations of transferring solution kinetics to myocardium. The ledger and prior-art check found earlier rate and transit analyses, but no duplicate of the paired growth-law dominance test.",
+  "strongest_objection": "The reversal witnesses demonstrate mathematical possibilities under a shared temperature-only growth law. The broad hazard window does not establish appreciable growth in the cold witness band, and the available solution measurements do not constrain a full-range law for incompletely equilibrated myocardium. The numerical checks cover the released phantom replay and tested discretizations. They provide neither a continuum bound nor human review, biological validation, or an overall preservation recommendation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "cryo-vs55-kinetics-shape-bounds"
+  ],
+  "investigation": {
+    "id": "cryo-preexisting-ice-growth-ordering",
+    "question": "For the fixed equal-command ramp and constant-duty schedules in the clamped-SAR VS55 heart phantom replay, which classes of shared temperature-dependent growth laws order cumulative growth exposure for preexisting ice at matched myocardial locations?",
+    "relation": "independent",
+    "rationale": "Opposing same-voxel witness bands show why shorter total residence and higher post-glass minimum rates cannot establish unconditional growth-exposure dominance. The warm-tail inequalities identify a class for which the schedule choice is resolved. This answers a substantive question separate from the ledger's graded-versus-uniform stress benchmark and EMG308 transfer investigation. The offered kinetics follow-up belongs under this same ID and can test condition-specific bounds while leaving unsupported temperatures unconstrained."
+  }
+}

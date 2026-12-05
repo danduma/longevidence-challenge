@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "This is a distinct numerical finding. The closest ledger predecessor found reversals on stair-stepped domains. The new fitted solves hold the analytic outer boundary and donor histories fixed and still reverse the runner-up order. A fresh read-only rerun reproduced all 12 solves. At 20 transfer points per coordinate, the graded-minus-strict gap changed from +1.339 to −1.119 kPa for the release-style smooth score and from +1.294 to −0.951 kPa for the sampled tensile peak. Both signs persisted at the other transfer order and in the common 12 s window. The tuned uniform release-policy comparator scored lowest throughout. This supports retaining that benchmark reference and leaving the runner-up order unresolved. The report has one minor factual error: the coarse 20-point run used the donor fallback for about 3.0 × 10⁻⁸ of overlap weight. This is an agent-verified computational result with no human review or biological validation.",
+  "strongest_objection": "Fixing the outer geometry still leaves center-assigned internal phases, cellwise temperature averages, and stress sample locations changing together. The curved Q1 point constraints may also affect the small gaps, and the archived Cartesian comparator includes a weak wall and exterior while the fitted model uses a traction-free boundary. The reversal is established for these two meshes. Its cause in the earlier Cartesian runs and the continuum ranking remain unresolved. The shared-point follow-up can test the effect of scoring location and weight while holding the solved fields fixed.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "cryo-fitted-common-physical-stress-sampling"
+  ]
+}

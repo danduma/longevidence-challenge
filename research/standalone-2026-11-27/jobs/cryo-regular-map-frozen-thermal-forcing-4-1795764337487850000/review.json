@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "Accept the matched dilation-reference control as a validation receipt. Its trajectories are byte-identical to those in the earlier attempt whose coordinator check stopped at the NumPy import. This receipt establishes reproducibility for that previously unverified control. The original pointwise-forcing results and element-average baselines are inherited. The coordinator log covers all 12 matched trajectories, and fresh read-only runs reproduced all three schedules at coarse order 3 and fine order 4. Separate aggregation confirmed that matching the baseline dilation reference changes the graded-minus-strict gaps by at most 0.01527 kPa, preserves every tested sign, and leaves tuned uniform ahead by at least 0.415 kPa. This rules out the tested reference mismatch as an explanation for the reversal and supports retaining tuned uniform as the benchmark comparator. Pinned Vitrify code supplies the constitutive and objective context. Prior studies establish precedent for transient cryobag stress scoring and integration-point transfer. [Joshi and Rabin](https://doi.org/10.1371/journal.pone.0290063), [Dureisseix and Bavestrello](https://doi.org/10.1016/j.cma.2006.02.003).",
+  "strongest_objection": "Against the element-average baseline, equilibrium loading and scoring-point Maxwell history recovery still change together. On one synthetic, stress-free-start benchmark, the fine retained-cloud hard gap moves from −2.261 to +10.335 kPa between stiffness rules. Two rules and two displacement levels provide no convergence bound or resolved physical schedule ranking. Verification shares the donor histories, geometry and baseline overlap operator. This is agent-checked computational evidence with no human review or biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "CRYO-A-uniform-versus-graded-thermomechanical-benchmark",
+    "question": "Does graded loading offer a resolved thermomechanical advantage over a tuned mass-matched uniform surround under physical stopping and adequate numerical controls?",
+    "relation": "validation",
+    "rationale": "The matched-reference rerun isolates one numerical confound in the existing schedule comparison using the same phantom, donor histories, scoring cloud and endpoint. It adds a verified control to CRYO-A and adds zero investigations to the count."
+  }
+}

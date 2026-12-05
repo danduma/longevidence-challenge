@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://github.com/Marc-Dvci/Vitrify/blob/1d498ee5c583e0112a762e60892d576ec2e27f57/results/optimization_margin.json"
+  ],
+  "depends_on": [
+    "cryo-objective-and-endpoint"
+  ],
+  "id": "cryo-uniform-robust-margin",
+  "increment": "Replace the fixed-duty ablation with constrained optimization in the uniform-loading design class. Compare with the same graded rate-margin design using the released mesh levels and event-stopped mechanics.",
+  "question": "Can reoptimizing duty and uniform surround loading close the small objective gap while satisfying the same rate margin across the released validation meshes?",
+  "title": "Optimize the uniform surround under the same feasibility margin",
+  "watches": [],
+  "why_useful": "Tests whether the small simulated advantage for grading persists after tuning the simpler design under the same feasibility rules. Public inputs support the extrapolated-SAR comparison now."
+}

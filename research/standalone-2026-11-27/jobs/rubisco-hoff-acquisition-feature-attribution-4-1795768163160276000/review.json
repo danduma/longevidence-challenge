@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "A fresh read-only rerun reproduced all 780 archived outcome rows and the saved coverage counts. Under the seed-compatible replay, the manifest random traces leave 26 of 80 feasible top-5% hits outside every novelty query and reference. Pooling both archives still leaves seven. The released novelty calculation only uses sampled rows, so swapping an unseen hit's transformed geometry row with an unseen feasible nonhit's row preserves every replayed random novelty statistic. This quantifies a blind spot that the prior offset reconstruction, substitution-distance control, and archive sensitivity analysis did not measure. The existing substitution ridge comparison changes the learner and weights, so the feature effect at 1,400 assays remains unresolved. The result is retrospective and limited to one growth-fitness library. It received computational agent review only.",
+  "strongest_objection": "Matching aggregate budgets, best scores, and recovery does not authenticate historical selected IDs. The coverage counts and transposition therefore apply to the seed-compatible replay and already transformed geometry. Even a full greedy aggregate trace match would remain weaker evidence than historical selected IDs or the original ordered feature matrix.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-hoff-greedy-first-batch-offset-screen"
+  ],
+  "investigation": {
+    "id": "rubisco-hoff-sequential-acquisition",
+    "question": "At 1,400 assays on the archived Hoffmann screen, does the released greedy policy improve feasible hit coverage or the best feasible score over a label-reveal additive policy?",
+    "relation": "validation",
+    "rationale": "The contribution establishes how much of the relevant geometry the random-trace preflight leaves unchecked. It supports a stronger replay check before the matched feature comparison and adds zero independent investigations."
+  }
+}

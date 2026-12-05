@@ -1,0 +1,322 @@
+{
+  "visual": {
+    "ticks": [
+      111,
+      76,
+      41,
+      6
+    ],
+    "edges": {
+      "Q12 Q": [
+        93.5,
+        92
+      ],
+      "R12 R": [
+        49.5,
+        49
+      ],
+      "RRRQ R": [
+        50.5,
+        49
+      ],
+      "RRRQ Q": [
+        97,
+        96
+      ],
+      "QQQR R": [
+        82.5,
+        81
+      ],
+      "QQQR Q": [
+        35.5,
+        35
+      ]
+    },
+    "log10_axis": [
+      -0.02857142857142857,
+      3.1714285714285717
+    ],
+    "concentrations": {
+      "Q12 Q": {
+        "mean_uM": 3.1622776601683826,
+        "sd_uM": 0.32797721879120045
+      },
+      "R12 R": {
+        "mean_uM": 57.16666501913621,
+        "sd_uM": 1.9117140967432817
+      },
+      "RRRQ R": {
+        "mean_uM": 53.526818228471086,
+        "sd_uM": 5.551560887408407
+      },
+      "RRRQ Q": {
+        "mean_uM": 2.5118864315095824,
+        "sd_uM": 0.17080936377014488
+      },
+      "QQQR R": {
+        "mean_uM": 6.520572293428618,
+        "sd_uM": 0.676284436582911
+      },
+      "QQQR Q": {
+        "mean_uM": 143.59617019622158,
+        "sd_uM": 4.802008700535026
+      }
+    },
+    "sensitivity": {
+      "means": {
+        "extreme_uM_dominant_minority_order": [
+          53.526818228471086,
+          2.5118864315095824,
+          143.59617019622158,
+          6.520572293428618
+        ],
+        "product_lower": 469.2762459348838,
+        "required_relative_response_contrast_9": 52.141805103875974,
+        "required_symmetric_factor_9": 7.220928271619652,
+        "required_relative_response_contrast_16": 29.329765370930236
+      },
+      "pixel_only": {
+        "extreme_uM_dominant_minority_order": [
+          46.92762459348841,
+          2.8651202696637816,
+          125.89254117941688,
+          7.437527275659054
+        ],
+        "product_lower": 277.2407996741776,
+        "required_relative_response_contrast_9": 30.804533297130845,
+        "required_symmetric_factor_9": 5.550183176898835,
+        "required_relative_response_contrast_16": 17.3275499796361
+      },
+      "sd_only": {
+        "extreme_uM_dominant_minority_order": [
+          47.97525734106268,
+          2.6826957952797272,
+          138.79416149568655,
+          7.196856730011529
+        ],
+        "product_lower": 344.8849354085099,
+        "required_relative_response_contrast_9": 38.320548378723316,
+        "required_symmetric_factor_9": 6.190359309339266,
+        "required_relative_response_contrast_16": 21.555308463031867
+      },
+      "combined": {
+        "extreme_uM_dominant_minority_order": [
+          26.4689775066673,
+          3.059949687207199,
+          82.51842085504614,
+          8.208914159638262
+        ],
+        "product_lower": 86.95370133375347,
+        "required_relative_response_contrast_9": 9.661522370417053,
+        "required_symmetric_factor_9": 3.108298951262097,
+        "required_relative_response_contrast_16": 5.434606333359592
+      }
+    },
+    "examples": {
+      "RRRQ": {
+        "unit_recovery_complete_fraction_max": 0.00523309673231163,
+        "unit_recovery_terminal_dipeptide_fraction_max": 0.007849645098467445,
+        "unit_recovery_zero_completion_prefix_0_3_4_uM": [
+          142.1577272571763,
+          15.330386311314113,
+          2.5118864315095824
+        ],
+        "unit_recovery_max_completion_prefix_0_3_12_uM": [
+          143.83231821151603,
+          15.330386311314113,
+          0.8372954771698607
+        ],
+        "full_conversion_recovery_dominant_minority": [
+          0.03717140154754937,
+          0.00523309673231163
+        ],
+        "terminal_retention_recovery_dominant_minority": [
+          0.04181782674099303,
+          0.007849645098467445
+        ]
+      },
+      "QQQR": {
+        "unit_recovery_complete_fraction_max": 0.013584525611309621,
+        "unit_recovery_terminal_dipeptide_fraction_max": 0.02037678841696443,
+        "unit_recovery_zero_completion_prefix_0_3_4_uM": [
+          112.13460993459282,
+          41.34481777197857,
+          6.520572293428618
+        ],
+        "unit_recovery_max_completion_prefix_0_3_12_uM": [
+          116.4816581302119,
+          41.344817771978576,
+          2.173524097809539
+        ],
+        "full_conversion_recovery_dominant_minority": [
+          0.09971956263626498,
+          0.013584525611309621
+        ],
+        "terminal_retention_recovery_dominant_minority": [
+          0.11218450796579811,
+          0.02037678841696443
+        ]
+      }
+    }
+  },
+  "intensity": {
+    "ticks": [
+      111.20277777777778,
+      76.06837606837607,
+      40.917142857142856,
+      5.759420289855073
+    ],
+    "edges": {
+      "Q12 Q": [
+        93.33333333333333,
+        92.11028416779432
+      ],
+      "R12 R": [
+        48.865196078431374,
+        48.80636461704423
+      ],
+      "RRRQ R": [
+        49.801886792452834,
+        49.12465753424657
+      ],
+      "RRRQ Q": [
+        96.70360824742268,
+        96.03123175715119
+      ],
+      "QQQR R": [
+        81.71261682242991,
+        81.07095926412615
+      ],
+      "QQQR Q": [
+        35.39402173913044,
+        34.88314447592068
+      ]
+    },
+    "log10_axis": [
+      -0.02845101463368027,
+      3.164012479922063
+    ],
+    "concentrations": {
+      "Q12 Q": {
+        "mean_uM": 3.225406430330731,
+        "sd_uM": 0.26906454118848044
+      },
+      "R12 R": {
+        "mean_uM": 59.394751715734415,
+        "sd_uM": 0.2293550630086827
+      },
+      "RRRQ R": {
+        "mean_uM": 55.85965769054413,
+        "sd_uM": 2.534060490174994
+      },
+      "RRRQ Q": {
+        "mean_uM": 2.5864060443955887,
+        "sd_uM": 0.11647230754547477
+      },
+      "QQQR R": {
+        "mean_uM": 6.905666851515164,
+        "sd_uM": 0.29647103091381055
+      },
+      "QQQR Q": {
+        "mean_uM": 143.55444665346315,
+        "sd_uM": 4.8857858676599335
+      }
+    },
+    "sensitivity": {
+      "means": {
+        "extreme_uM_dominant_minority_order": [
+          55.85965769054413,
+          2.5864060443955887,
+          143.55444665346315,
+          6.905666851515164
+        ],
+        "product_lower": 448.96510750585,
+        "required_relative_response_contrast_9": 49.88501194509445,
+        "required_symmetric_factor_9": 7.062932248372092,
+        "required_relative_response_contrast_16": 28.060319219115627
+      },
+      "pixel_only": {
+        "extreme_uM_dominant_minority_order": [
+          49.00001813228998,
+          2.948483731141426,
+          125.92577147463052,
+          7.872409055219815
+        ],
+        "product_lower": 265.8302948105325,
+        "required_relative_response_contrast_9": 29.536699423392502,
+        "required_symmetric_factor_9": 5.434767651279354,
+        "required_relative_response_contrast_16": 16.61439342565828
+      },
+      "sd_only": {
+        "extreme_uM_dominant_minority_order": [
+          53.32559720036914,
+          2.7028783519410635,
+          138.6686607858032,
+          7.202137882428975
+        ],
+        "product_lower": 379.8622337394965,
+        "required_relative_response_contrast_9": 42.20691485994406,
+        "required_symmetric_factor_9": 6.496684913087909,
+        "required_relative_response_contrast_16": 23.74138960871853
+      },
+      "combined": {
+        "extreme_uM_dominant_minority_order": [
+          31.431630105081382,
+          3.081261298944623,
+          82.63077748447077,
+          8.210383834275968
+        ],
+        "product_lower": 102.66366262856644,
+        "required_relative_response_contrast_9": 11.407073625396272,
+        "required_symmetric_factor_9": 3.3774359542996923,
+        "required_relative_response_contrast_16": 6.416478914285403
+      }
+    },
+    "examples": {
+      "RRRQ": {
+        "unit_recovery_complete_fraction_max": 0.005388345925824143,
+        "unit_recovery_terminal_dipeptide_fraction_max": 0.008082518888736215,
+        "unit_recovery_zero_completion_prefix_0_3_4_uM": [
+          141.38011410315195,
+          16.033479852452455,
+          2.5864060443955887
+        ],
+        "unit_recovery_max_completion_prefix_0_3_12_uM": [
+          143.10438479941567,
+          16.033479852452455,
+          0.8621353481318629
+        ],
+        "full_conversion_recovery_dominant_minority": [
+          0.03879142895176676,
+          0.005388345925824143
+        ],
+        "terminal_retention_recovery_dominant_minority": [
+          0.0436403575707376,
+          0.008082518888736215
+        ]
+      },
+      "QQQR": {
+        "unit_recovery_complete_fraction_max": 0.014386805940656592,
+        "unit_recovery_terminal_dipeptide_fraction_max": 0.021580208910984888,
+        "unit_recovery_zero_completion_prefix_0_3_4_uM": [
+          112.14851778217894,
+          40.94581536630589,
+          6.905666851515164
+        ],
+        "unit_recovery_max_completion_prefix_0_3_12_uM": [
+          116.75229568318905,
+          40.94581536630589,
+          2.3018889505050546
+        ],
+        "full_conversion_recovery_dominant_minority": [
+          0.09969058795379385,
+          0.014386805940656592
+        ],
+        "terminal_retention_recovery_dominant_minority": [
+          0.11215191144801809,
+          0.021580208910984888
+        ]
+      }
+    }
+  }
+}

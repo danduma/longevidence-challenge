@@ -1,0 +1,47 @@
+Collecting numpy==2.5.5 (from -r requirements.txt (line 1))
+  Downloading numpy-2.5.5-cp315-cp315-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting scipy==1.18.1 (from -r requirements.txt (line 2))
+  Downloading scipy-1.18.1-cp315-cp315-macosx_14_0_arm64.whl.metadata (62 kB)
+Downloading numpy-2.5.5-cp315-cp315-macosx_14_0_arm64.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 5.7 MB/s  0:00:00
+Downloading scipy-1.18.1-cp315-cp315-macosx_14_0_arm64.whl (20.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.5/20.5 MB 5.7 MB/s  0:00:03
+Installing collected packages: numpy, scipy
+
+Successfully installed numpy-2.5.5 scipy-1.18.1
+graded {'time_s': 65.8588615334147, 'cold_heart_c': -35.0, 'min_c_min': 58.848135724250874, 'min_location': {'time_s': 65.85000000000001, 'temp_c': -13.341435436406739, 'phase': 1, 'xyz_mm': [19.875, 9.0, 6.375]}, 'hot_c': -13.3327440243882, 'hot_phase': 1, 'hot_xyz_mm': [19.875, 9.0, 6.375], 'hot_any_c': -13.3327440243882, 'passed': True, 'residual': np.float64(1.5694417301332882e-12), 'heat_balance': np.float64(7.738451919498781e-15)}
+uniform_released_policy {'time_s': 65.83379432145469, 'cold_heart_c': -35.0, 'min_c_min': 58.62519871226325, 'min_location': {'time_s': 65.8, 'temp_c': -13.654746022365869, 'phase': 1, 'xyz_mm': [19.875, 9.0, 6.375]}, 'hot_c': -13.616776759067772, 'hot_phase': 1, 'hot_xyz_mm': [3.375, 9.0, 6.375], 'hot_any_c': -13.616776759067772, 'passed': True, 'residual': np.float64(1.5723670079561602e-12), 'heat_balance': np.float64(7.660678217792934e-15)}
+uniform_strict {'time_s': 65.82221306318101, 'cold_heart_c': -35.0, 'min_c_min': 58.56528306342458, 'min_location': {'time_s': 65.8, 'temp_c': -13.68678873891976, 'phase': 1, 'xyz_mm': [19.875, 9.0, 6.375]}, 'hot_c': -13.66090088932195, 'hot_phase': 1, 'hot_xyz_mm': [3.375, 9.0, 6.375], 'hot_any_c': -13.66090088932195, 'passed': True, 'residual': np.float64(1.576088064746692e-12), 'heat_balance': np.float64(7.899608282674552e-15)}
+(8, 6, 4) 12 graded {'peak_mpa': 1.123228833187367, 'peak_time_s': 7.800000000000001, 'objective_mpa': 1.188838880808392, 'steps': 220, 'release_12s': {'peak_mpa': 1.123228833187367, 'peak_time_s': 7.800000000000001, 'objective_mpa': 1.1888388808083585, 'steps': 40}}
+(8, 6, 4) 12 uniform_released_policy {'peak_mpa': 1.120397568978064, 'peak_time_s': 7.800000000000001, 'objective_mpa': 1.1858391948281422, 'steps': 220, 'release_12s': {'peak_mpa': 1.120397568978064, 'peak_time_s': 7.800000000000001, 'objective_mpa': 1.1858391948280944, 'steps': 40}}
+(8, 6, 4) 12 uniform_strict {'peak_mpa': 1.1219507659926173, 'peak_time_s': 7.800000000000001, 'objective_mpa': 1.1875153453039233, 'steps': 220, 'release_12s': {'peak_mpa': 1.1219507659926173, 'peak_time_s': 7.800000000000001, 'objective_mpa': 1.187515345303879, 'steps': 40}}
+(8, 6, 4) 20 graded {'peak_mpa': 1.1229947611153603, 'peak_time_s': 7.800000000000001, 'objective_mpa': 1.1899129281417637, 'steps': 220, 'release_12s': {'peak_mpa': 1.1229947611153603, 'peak_time_s': 7.800000000000001, 'objective_mpa': 1.1899129281417309, 'steps': 40}}
+(8, 6, 4) 20 uniform_released_policy {'peak_mpa': 1.1201480550549359, 'peak_time_s': 7.800000000000001, 'objective_mpa': 1.1869003706248369, 'steps': 220, 'release_12s': {'peak_mpa': 1.1201480550549359, 'peak_time_s': 7.800000000000001, 'objective_mpa': 1.1869003706247903, 'steps': 40}}
+(8, 6, 4) 20 uniform_strict {'peak_mpa': 1.1217008210304598, 'peak_time_s': 7.800000000000001, 'objective_mpa': 1.1885740384683336, 'steps': 220, 'release_12s': {'peak_mpa': 1.1217008210304598, 'peak_time_s': 7.800000000000001, 'objective_mpa': 1.1885740384682904, 'steps': 40}}
+(16, 12, 8) 12 graded {'peak_mpa': 1.1784974450003234, 'peak_time_s': 8.4, 'objective_mpa': 1.252211513862018, 'steps': 220, 'release_12s': {'peak_mpa': 1.1784974450003234, 'peak_time_s': 8.4, 'objective_mpa': 1.2522115137826553, 'steps': 40}}
+(16, 12, 8) 20 graded {'peak_mpa': 1.179287062916394, 'peak_time_s': 8.1, 'objective_mpa': 1.2530617818026788, 'steps': 220, 'release_12s': {'peak_mpa': 1.179287062916394, 'peak_time_s': 8.1, 'objective_mpa': 1.2530617817238465, 'steps': 40}}
+(16, 12, 8) 12 uniform_released_policy {'peak_mpa': 1.1779074307496187, 'peak_time_s': 8.4, 'objective_mpa': 1.2514160148511158, 'steps': 220, 'release_12s': {'peak_mpa': 1.1779074307496187, 'peak_time_s': 8.4, 'objective_mpa': 1.2514160147555151, 'steps': 40}}
+(16, 12, 8) 20 uniform_released_policy {'peak_mpa': 1.178383906363516, 'peak_time_s': 8.4, 'objective_mpa': 1.2522577200029834, 'steps': 220, 'release_12s': {'peak_mpa': 1.178383906363516, 'peak_time_s': 8.4, 'objective_mpa': 1.2522577199079519, 'steps': 40}}
+(16, 12, 8) 12 uniform_strict {'peak_mpa': 1.179781993978308, 'peak_time_s': 8.4, 'objective_mpa': 1.2533365093522009, 'steps': 220, 'release_12s': {'peak_mpa': 1.179781993978308, 'peak_time_s': 8.4, 'objective_mpa': 1.2533365092763546, 'steps': 40}}
+(16, 12, 8) 20 uniform_strict {'peak_mpa': 1.1802377696341488, 'peak_time_s': 8.4, 'objective_mpa': 1.2541802932445874, 'steps': 220, 'release_12s': {'peak_mpa': 1.1802377696341488, 'peak_time_s': 8.4, 'objective_mpa': 1.2541802931692192, 'steps': 40}}
+Staircase graded minus strict, kPa
+ [[-0.23843729 -0.40677787]
+ [ 1.0702948   5.79140484]
+ [-0.48282435  0.72246234]]
+Fitted graded minus strict, kPa
+ [[ 1.3235355   1.27806719]
+ [ 1.33888967  1.29394008]
+ [-1.12499549 -1.28454898]
+ [-1.11851144 -0.95070672]]
+Fitted leads over tuned reference, kPa
+ [[[2.99968598 2.83126421]
+  [1.67615048 1.55319701]]
+
+ [[3.01255752 2.84670606]
+  [1.67366784 1.55276598]]
+
+ [[0.79549901 0.59001425]
+  [1.9204945  1.87456323]]
+
+ [[0.8040618  0.90315655]
+  [1.92257324 1.85386327]]]

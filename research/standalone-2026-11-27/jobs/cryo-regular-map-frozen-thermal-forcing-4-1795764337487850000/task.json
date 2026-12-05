@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://github.com/Marc-Dvci/Vitrify/blob/1d498ee5c583e0112a762e60892d576ec2e27f57/tesseracts/mechanics/solver.py"
+  ],
+  "depends_on": [
+    "cryo-fitted-map-conditioning-controlled-rescore"
+  ],
+  "id": "cryo-regular-map-frozen-thermal-forcing",
+  "increment": "Reuse the cached donor time series to evaluate the same physical temperature field at stiffness quadrature points in both regular levels and carry the Maxwell history at those points. Compare the resulting paired gaps with the current element-average and center-history baseline under the same cloud, quadrature checks and horizon.",
+  "question": "Does the paired reversal on the seven-block map persist when mechanical quadrature points draw their full temperature history from one fixed, phase-aware reconstruction?",
+  "title": "Freeze the physical thermal forcing across regular-mesh levels",
+  "watches": [],
+  "why_useful": "The current refinement changes the displacement space and the projected element temperatures together. A fixed physical forcing with quadrature-point history tests whether the paired switch depends on the piecewise-constant thermal and memory representation."
+}

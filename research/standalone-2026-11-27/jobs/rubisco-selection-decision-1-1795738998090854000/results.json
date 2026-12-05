@@ -1,0 +1,268 @@
+{
+  "cohorts": {
+    "representative": {
+      "total": 423,
+      "numeric": 221,
+      "with_dispersion": 144,
+      "low_flag": 26,
+      "unresolved": 176
+    },
+    "expansion": {
+      "total": 44,
+      "numeric": 38,
+      "with_dispersion": 36,
+      "low_flag": 0,
+      "unresolved": 6
+    },
+    "ancestors": {
+      "total": 2,
+      "numeric": 2,
+      "with_dispersion": 2,
+      "low_flag": 0,
+      "unresolved": 0
+    }
+  },
+  "pools": {
+    "representative": {
+      "counts": {
+        "total": 423,
+        "numeric": 221,
+        "with_dispersion": 144,
+        "low_flag": 26,
+        "unresolved": 176
+      },
+      "point_leader": "RBC8_39",
+      "SD": {
+        "first_tie_width": 0.03125,
+        "first_tie_rival": "RBCSeed_3",
+        "possible_leaders": [
+          "RBC4_10",
+          "RBC4_11",
+          "RBC4_12",
+          "RBC4_15",
+          "RBC8_12",
+          "RBC8_39",
+          "RBC9_23",
+          "RBC9_37",
+          "RBCSeed_3",
+          "RBCSeed_6"
+        ],
+        "minimax_choice": "RBC8_39",
+        "minimax_regret": 6.813474928,
+        "point_choice_regret": 6.813474928
+      },
+      "SD_over_sqrt_N": {
+        "first_tie_width": 0.05730742,
+        "first_tie_rival": "RBCSeed_3",
+        "possible_leaders": [
+          "RBC4_10",
+          "RBC4_11",
+          "RBC4_12",
+          "RBC8_39",
+          "RBC9_23",
+          "RBCSeed_3"
+        ],
+        "minimax_choice": "RBC8_39",
+        "minimax_regret": 3.502498186,
+        "point_choice_regret": 3.502498186
+      }
+    },
+    "extant": {
+      "counts": {
+        "total": 467,
+        "numeric": 259,
+        "with_dispersion": 180,
+        "low_flag": 26,
+        "unresolved": 182
+      },
+      "point_leader": "RBC2_36",
+      "SD": {
+        "first_tie_width": 0.052631579,
+        "first_tie_rival": "RBC8_39",
+        "possible_leaders": [
+          "RBC2_36",
+          "RBC4_10",
+          "RBC4_11",
+          "RBC4_12",
+          "RBC4_15",
+          "RBC5_1",
+          "RBC5_23",
+          "RBC5_26",
+          "RBC5_28",
+          "RBC5_33",
+          "RBC8_12",
+          "RBC8_39",
+          "RBC9_23",
+          "RBC9_37",
+          "RBCSeed_3",
+          "RBCSeed_6"
+        ],
+        "minimax_choice": "RBC8_39",
+        "minimax_regret": 8.942685843,
+        "point_choice_regret": 9.794370209
+      },
+      "SD_over_sqrt_N": {
+        "first_tie_width": 0.105426056,
+        "first_tie_rival": "RBC8_39",
+        "possible_leaders": [
+          "RBC2_36",
+          "RBC4_10",
+          "RBC4_11",
+          "RBC5_23",
+          "RBC5_28",
+          "RBC5_33",
+          "RBC8_39",
+          "RBC9_23",
+          "RBCSeed_3"
+        ],
+        "minimax_choice": "RBC2_36",
+        "minimax_regret": 3.201390759,
+        "point_choice_regret": 3.201390759
+      }
+    },
+    "extant_form_II": {
+      "counts": {
+        "total": 176,
+        "numeric": 140,
+        "with_dispersion": 110,
+        "low_flag": 0,
+        "unresolved": 36
+      },
+      "point_leader": "RBC2_36",
+      "SD": {
+        "first_tie_width": 0.054054054,
+        "first_tie_rival": "RBCSeed_3",
+        "possible_leaders": [
+          "AfM",
+          "RBC2_36",
+          "RBC2_44",
+          "RBC4_10",
+          "RBC4_11",
+          "RBC4_12",
+          "RBC4_15",
+          "RBC4_33",
+          "RBC5_1",
+          "RBC5_23",
+          "RBC5_26",
+          "RBC5_28",
+          "RBC5_33",
+          "RBCSeed_3",
+          "RBCSeed_6",
+          "RBC_89"
+        ],
+        "minimax_choice": "RBC2_36",
+        "minimax_regret": 9.794370209,
+        "point_choice_regret": 9.794370209
+      },
+      "SD_over_sqrt_N": {
+        "first_tie_width": 0.117401388,
+        "first_tie_rival": "RBCSeed_3",
+        "possible_leaders": [
+          "RBC2_36",
+          "RBC4_10",
+          "RBC4_11",
+          "RBC5_23",
+          "RBC5_28",
+          "RBC5_33",
+          "RBCSeed_3"
+        ],
+        "minimax_choice": "RBC2_36",
+        "minimax_regret": 3.201390759,
+        "point_choice_regret": 3.201390759
+      }
+    },
+    "all": {
+      "counts": {
+        "total": 469,
+        "numeric": 261,
+        "with_dispersion": 182,
+        "low_flag": 26,
+        "unresolved": 182
+      },
+      "point_leader": "ANC_3",
+      "SD": {
+        "first_tie_width": 0.462686567,
+        "first_tie_rival": "RBC5_23",
+        "possible_leaders": [
+          "ANC_3",
+          "RBC2_36",
+          "RBC4_10",
+          "RBC4_11",
+          "RBC4_12",
+          "RBC5_1",
+          "RBC5_23",
+          "RBC5_28",
+          "RBC5_33",
+          "RBC8_39",
+          "RBC9_23",
+          "RBCSeed_3"
+        ],
+        "minimax_choice": "ANC_3",
+        "minimax_regret": 7.665159294,
+        "point_choice_regret": 7.665159294
+      },
+      "SD_over_sqrt_N": {
+        "first_tie_width": 1.050721973,
+        "first_tie_rival": "RBCSeed_3",
+        "possible_leaders": [
+          "ANC_3"
+        ],
+        "minimax_choice": "ANC_3",
+        "minimax_regret": 0,
+        "point_choice_regret": 0
+      }
+    }
+  },
+  "assay_replay": {
+    "representative": {
+      "assay_labels": 131,
+      "raw_leader": "RBCSeed_6",
+      "normalized_leader": "RBC8_39",
+      "changed_after_omission": {
+        "CA128": "RBCSeed_3",
+        "CA188": "RBCSeed_3",
+        "CA199": "RBC9_23",
+        "CA209": "RBC4_11",
+        "CA58": "RBCSeed_3",
+        "CA73": "RBC4_11"
+      }
+    },
+    "extant": {
+      "assay_labels": 131,
+      "raw_leader": "RBCSeed_6",
+      "normalized_leader": "RBC2_36",
+      "changed_after_omission": {
+        "CA105": "RBC8_39",
+        "CA128": "RBCSeed_3",
+        "CA187": "RBC8_39",
+        "CA199": "RBC9_23",
+        "CA209": "RBC4_11",
+        "CA58": "RBCSeed_3",
+        "CA73": "RBC4_11",
+        "CA99": "RBC8_39"
+      }
+    },
+    "extant_form_II": {
+      "assay_labels": 131,
+      "raw_leader": "RBCSeed_6",
+      "normalized_leader": "RBC2_36",
+      "changed_after_omission": {
+        "CA128": "RBCSeed_3",
+        "CA209": "RBC4_11",
+        "CA58": "RBCSeed_3",
+        "CA73": "RBC4_11",
+        "CA99": "RBC4_11"
+      }
+    },
+    "all": {
+      "assay_labels": 131,
+      "raw_leader": "ANC_3",
+      "normalized_leader": "ANC_3",
+      "changed_after_omission": {}
+    },
+    "extant_pair": {
+      "shared_assays": [],
+      "normalized_gap": 0.071428571
+    }
+  }
+}

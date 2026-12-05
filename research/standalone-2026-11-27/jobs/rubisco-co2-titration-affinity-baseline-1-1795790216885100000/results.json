@@ -1,0 +1,3273 @@
+{
+  "figure": {
+    "variants": [
+      "WT",
+      "I164T",
+      "V266T",
+      "A102Y",
+      "V266G",
+      "A269K",
+      "A405H"
+    ],
+    "rho": 0.9642857142857143,
+    "two_sided_exact_p": 0.002777777777777778,
+    "extreme": 14,
+    "permutations": 5040
+  },
+  "figure_matched": {
+    "measured": 7,
+    "fit": 7,
+    "contrast": 5,
+    "paired": 5,
+    "rho": {
+      "fit": 0.9,
+      "contrast": 0.9
+    },
+    "counts": {
+      "all": {
+        "fit": {
+          "correct": 9,
+          "incorrect": 1,
+          "tie": 0
+        },
+        "contrast": {
+          "correct": 9,
+          "incorrect": 1,
+          "tie": 0
+        }
+      },
+      "resolved": {
+        "fit": {
+          "correct": 6,
+          "incorrect": 0,
+          "tie": 0
+        },
+        "contrast": {
+          "correct": 6,
+          "incorrect": 0,
+          "tie": 0
+        }
+      },
+      "overlap": {
+        "fit": {
+          "correct": 3,
+          "incorrect": 1,
+          "tie": 0
+        },
+        "contrast": {
+          "correct": 3,
+          "incorrect": 1,
+          "tie": 0
+        }
+      },
+      "unknown": {
+        "fit": {
+          "correct": 0,
+          "incorrect": 0,
+          "tie": 0
+        },
+        "contrast": {
+          "correct": 0,
+          "incorrect": 0,
+          "tie": 0
+        }
+      }
+    },
+    "pairs": [
+      {
+        "variants": [
+          "A102Y",
+          "V266T"
+        ],
+        "status": "overlap",
+        "fit": "correct",
+        "contrast": "correct"
+      },
+      {
+        "variants": [
+          "A102Y",
+          "WT"
+        ],
+        "status": "resolved",
+        "fit": "correct",
+        "contrast": "correct"
+      },
+      {
+        "variants": [
+          "A102Y",
+          "A405H"
+        ],
+        "status": "resolved",
+        "fit": "correct",
+        "contrast": "correct"
+      },
+      {
+        "variants": [
+          "A102Y",
+          "A269K"
+        ],
+        "status": "resolved",
+        "fit": "correct",
+        "contrast": "correct"
+      },
+      {
+        "variants": [
+          "V266T",
+          "WT"
+        ],
+        "status": "resolved",
+        "fit": "correct",
+        "contrast": "correct"
+      },
+      {
+        "variants": [
+          "V266T",
+          "A405H"
+        ],
+        "status": "resolved",
+        "fit": "correct",
+        "contrast": "correct"
+      },
+      {
+        "variants": [
+          "V266T",
+          "A269K"
+        ],
+        "status": "resolved",
+        "fit": "correct",
+        "contrast": "correct"
+      },
+      {
+        "variants": [
+          "WT",
+          "A405H"
+        ],
+        "status": "overlap",
+        "fit": "incorrect",
+        "contrast": "incorrect"
+      },
+      {
+        "variants": [
+          "WT",
+          "A269K"
+        ],
+        "status": "overlap",
+        "fit": "correct",
+        "contrast": "correct"
+      },
+      {
+        "variants": [
+          "A405H",
+          "A269K"
+        ],
+        "status": "overlap",
+        "fit": "correct",
+        "contrast": "correct"
+      }
+    ]
+  },
+  "series": {
+    "Savage": {
+      "rows": [
+        {
+          "variant": "WT",
+          "kc": 123.177793,
+          "minus": 46.09391714,
+          "plus": 46.09391714,
+          "fit": 0.149,
+          "qbcov": 0.0,
+          "contrast": 3.5652797704447625,
+          "low": 1.0,
+          "high": 1.0,
+          "n_low": 0,
+          "n_high": 0
+        },
+        {
+          "variant": "I164T",
+          "kc": 598.0204185,
+          "minus": 50.98943555,
+          "plus": 157.0110098,
+          "fit": 1.56527908,
+          "qbcov": 1.7971498680692308,
+          "contrast": null,
+          "low": -0.0006696750893168216,
+          "high": 0.21737790231862655,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "V266T",
+          "kc": 40.18361301,
+          "minus": 20.80689121,
+          "plus": 20.80689121,
+          "fit": 0.1329802104,
+          "qbcov": 0.12480267517360641,
+          "contrast": 3.0326423877931754,
+          "low": 1.0483710865261144,
+          "high": 0.8917489789978711,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "A102Y",
+          "kc": 20.19264436,
+          "minus": 2.128537966,
+          "plus": 1.834666936,
+          "fit": 0.1213624273,
+          "qbcov": 0.20248671503074947,
+          "contrast": 2.9331577248225686,
+          "low": 0.7649887550798018,
+          "high": 0.6293566903123583,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "V266G",
+          "kc": 245.8101293,
+          "minus": 19.50990677,
+          "plus": 18.63193366,
+          "fit": 1.010217689,
+          "qbcov": 1.0729990406988437,
+          "contrast": null,
+          "low": -0.020304083612442153,
+          "high": 0.5803526570438992,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "A269K",
+          "kc": 160.5577497,
+          "minus": 2.38585795,
+          "plus": 4.481152737,
+          "fit": 0.4192045429,
+          "qbcov": 0.4896089432396064,
+          "contrast": 8.584163919190326,
+          "low": 0.33271610614847896,
+          "high": 0.8010842844394729,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "A405H",
+          "kc": 157.5624789,
+          "minus": 42.79513903,
+          "plus": 35.1359227,
+          "fit": 0.1465121181,
+          "qbcov": 0.14494602432345166,
+          "contrast": 3.3319375072312276,
+          "low": 0.9814147663335232,
+          "high": 0.9171826281922634,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "Km2",
+          "kc": 50.72557238,
+          "minus": 31.6587409,
+          "plus": 31.6587409,
+          "fit": null,
+          "qbcov": null,
+          "contrast": null,
+          "low": null,
+          "high": null,
+          "n_low": 0,
+          "n_high": 0
+        },
+        {
+          "variant": "Km12",
+          "kc": 32.80998515,
+          "minus": 17.37388678,
+          "plus": 17.37388678,
+          "fit": null,
+          "qbcov": null,
+          "contrast": null,
+          "low": null,
+          "high": null,
+          "n_low": 0,
+          "n_high": 0
+        }
+      ],
+      "all": {
+        "measured": 9,
+        "fit": 7,
+        "contrast": 5,
+        "paired": 5,
+        "rho": {
+          "fit": 0.9,
+          "contrast": 0.9
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 9,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 9,
+              "incorrect": 1,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 6,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 6,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 3,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 3,
+              "incorrect": 1,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "A102Y",
+              "V266T"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A102Y",
+              "WT"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A102Y",
+              "A405H"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A102Y",
+              "A269K"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "V266T",
+              "WT"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "V266T",
+              "A405H"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "V266T",
+              "A269K"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "WT",
+              "A405H"
+            ],
+            "status": "overlap",
+            "fit": "incorrect",
+            "contrast": "incorrect"
+          },
+          {
+            "variants": [
+              "WT",
+              "A269K"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A405H",
+              "A269K"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "without_documented_screen_examples": {
+        "measured": 6,
+        "fit": 4,
+        "contrast": 3,
+        "paired": 3,
+        "rho": {
+          "fit": 0.5,
+          "contrast": 0.5
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 2,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 2,
+              "incorrect": 1,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 2,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 2,
+              "incorrect": 1,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "WT",
+              "A405H"
+            ],
+            "status": "overlap",
+            "fit": "incorrect",
+            "contrast": "incorrect"
+          },
+          {
+            "variants": [
+              "WT",
+              "A269K"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A405H",
+              "A269K"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "without_wt": {
+        "measured": 8,
+        "fit": 6,
+        "contrast": 4,
+        "paired": 4,
+        "rho": {
+          "fit": 1.0,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 6,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 6,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 4,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 4,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 2,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 2,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "A102Y",
+              "V266T"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A102Y",
+              "A405H"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A102Y",
+              "A269K"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "V266T",
+              "A405H"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "V266T",
+              "A269K"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A405H",
+              "A269K"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "qbcov_below_1": {
+        "measured": 5,
+        "fit": 5,
+        "contrast": 5,
+        "paired": 5,
+        "rho": {
+          "fit": 0.9,
+          "contrast": 0.9
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 9,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 9,
+              "incorrect": 1,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 6,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 6,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 3,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 3,
+              "incorrect": 1,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "A102Y",
+              "V266T"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A102Y",
+              "WT"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A102Y",
+              "A405H"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A102Y",
+              "A269K"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "V266T",
+              "WT"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "V266T",
+              "A405H"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "V266T",
+              "A269K"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "WT",
+              "A405H"
+            ],
+            "status": "overlap",
+            "fit": "incorrect",
+            "contrast": "incorrect"
+          },
+          {
+            "variants": [
+              "WT",
+              "A269K"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A405H",
+              "A269K"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      }
+    },
+    "Oliver": {
+      "rows": [
+        {
+          "variant": "WT",
+          "kc": 148.79819,
+          "minus": 10.27268,
+          "plus": 10.27268,
+          "fit": 0.149,
+          "qbcov": 0.0,
+          "contrast": 3.5652797704447625,
+          "low": 1.0,
+          "high": 1.0,
+          "n_low": 0,
+          "n_high": 0
+        },
+        {
+          "variant": "V266T",
+          "kc": 87.43051,
+          "minus": 4.82737,
+          "plus": 4.82737,
+          "fit": 0.1329802104,
+          "qbcov": 0.12480267517360641,
+          "contrast": 3.0326423877931754,
+          "low": 1.0483710865261144,
+          "high": 0.8917489789978711,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "A102Y",
+          "kc": 53.31469,
+          "minus": 3.1271,
+          "plus": 3.1271,
+          "fit": 0.1213624273,
+          "qbcov": 0.20248671503074947,
+          "contrast": 2.9331577248225686,
+          "low": 0.7649887550798018,
+          "high": 0.6293566903123583,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "Km12",
+          "kc": 73.75102,
+          "minus": 4.57536,
+          "plus": 4.57536,
+          "fit": null,
+          "qbcov": null,
+          "contrast": null,
+          "low": null,
+          "high": null,
+          "n_low": 0,
+          "n_high": 0
+        }
+      ],
+      "all": {
+        "measured": 4,
+        "fit": 3,
+        "contrast": 3,
+        "paired": 3,
+        "rho": {
+          "fit": 1.0,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "A102Y",
+              "V266T"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A102Y",
+              "WT"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "V266T",
+              "WT"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "without_documented_screen_examples": {
+        "measured": 2,
+        "fit": 1,
+        "contrast": 1,
+        "paired": 1,
+        "rho": {
+          "fit": null,
+          "contrast": null
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": []
+      },
+      "without_wt": {
+        "measured": 3,
+        "fit": 2,
+        "contrast": 2,
+        "paired": 2,
+        "rho": {
+          "fit": 1.0,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "A102Y",
+              "V266T"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "qbcov_below_1": {
+        "measured": 3,
+        "fit": 3,
+        "contrast": 3,
+        "paired": 3,
+        "rho": {
+          "fit": 1.0,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "A102Y",
+              "V266T"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "A102Y",
+              "WT"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "V266T",
+              "WT"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      }
+    },
+    "Mueller-Cajar et al. Biochemistry 2007": {
+      "rows": [
+        {
+          "variant": "WT",
+          "kc": 149.0,
+          "minus": 8.0,
+          "plus": 8.0,
+          "fit": 0.149,
+          "qbcov": 0.0,
+          "contrast": 3.5652797704447625,
+          "low": 1.0,
+          "high": 1.0,
+          "n_low": 0,
+          "n_high": 0
+        },
+        {
+          "variant": "H44N",
+          "kc": 204.0,
+          "minus": 18.0,
+          "plus": 18.0,
+          "fit": 0.2039807188,
+          "qbcov": 0.22427889610054955,
+          "contrast": 5.08880617296411,
+          "low": 0.5375415984763755,
+          "high": 0.7672455405120513,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "H44Q",
+          "kc": 301.0,
+          "minus": 38.0,
+          "plus": 38.0,
+          "fit": 0.2176895413,
+          "qbcov": 0.2727050092759464,
+          "contrast": 5.3530621210774525,
+          "low": 0.48668496226621744,
+          "high": 0.7307294249394336,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "D117H",
+          "kc": 192.0,
+          "minus": 10.0,
+          "plus": 10.0,
+          "fit": 0.2018474607,
+          "qbcov": 0.1781907351004718,
+          "contrast": 4.665426565267608,
+          "low": 0.6247523913595878,
+          "high": 0.8175337115269014,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "D117V",
+          "kc": 196.0,
+          "minus": 18.0,
+          "plus": 18.0,
+          "fit": 0.1979176047,
+          "qbcov": 0.15873865664116485,
+          "contrast": 4.8551770549828905,
+          "low": 0.5971469741845266,
+          "high": 0.8131912428155664,
+          "n_low": 3,
+          "n_high": 9
+        }
+      ],
+      "all": {
+        "measured": 5,
+        "fit": 5,
+        "contrast": 5,
+        "paired": 5,
+        "rho": {
+          "fit": 0.9,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 9,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 10,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 7,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 7,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 2,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "WT",
+              "D117H"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "WT",
+              "D117V"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "WT",
+              "H44N"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "WT",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117H",
+              "D117V"
+            ],
+            "status": "overlap",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117H",
+              "H44N"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117H",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117V",
+              "H44N"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117V",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "H44N",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "without_documented_screen_examples": {
+        "measured": 5,
+        "fit": 5,
+        "contrast": 5,
+        "paired": 5,
+        "rho": {
+          "fit": 0.9,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 9,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 10,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 7,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 7,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 2,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "WT",
+              "D117H"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "WT",
+              "D117V"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "WT",
+              "H44N"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "WT",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117H",
+              "D117V"
+            ],
+            "status": "overlap",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117H",
+              "H44N"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117H",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117V",
+              "H44N"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117V",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "H44N",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "without_wt": {
+        "measured": 4,
+        "fit": 4,
+        "contrast": 4,
+        "paired": 4,
+        "rho": {
+          "fit": 0.8,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 5,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 6,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 2,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "D117H",
+              "D117V"
+            ],
+            "status": "overlap",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117H",
+              "H44N"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117H",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117V",
+              "H44N"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117V",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "H44N",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "qbcov_below_1": {
+        "measured": 5,
+        "fit": 5,
+        "contrast": 5,
+        "paired": 5,
+        "rho": {
+          "fit": 0.9,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 9,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 10,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 7,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 7,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 2,
+              "incorrect": 1,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 3,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "WT",
+              "D117H"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "WT",
+              "D117V"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "WT",
+              "H44N"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "WT",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117H",
+              "D117V"
+            ],
+            "status": "overlap",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117H",
+              "H44N"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117H",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117V",
+              "H44N"
+            ],
+            "status": "overlap",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D117V",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "H44N",
+              "H44Q"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      }
+    },
+    "Gutteridge et al. The EMBO Journal 1984": {
+      "rows": [
+        {
+          "variant": "WT",
+          "kc": 84.0,
+          "minus": 10.0,
+          "plus": 10.0,
+          "fit": 0.149,
+          "qbcov": 0.0,
+          "contrast": 3.5652797704447625,
+          "low": 1.0,
+          "high": 1.0,
+          "n_low": 0,
+          "n_high": 0
+        },
+        {
+          "variant": "D188E",
+          "kc": 142.0,
+          "minus": 16.0,
+          "plus": 16.0,
+          "fit": 0.1668588296,
+          "qbcov": 0.10012714491010796,
+          "contrast": 4.0406538910949905,
+          "low": 0.7628222852492582,
+          "high": 0.8645326688407052,
+          "n_low": 3,
+          "n_high": 9
+        }
+      ],
+      "all": {
+        "measured": 2,
+        "fit": 2,
+        "contrast": 2,
+        "paired": 2,
+        "rho": {
+          "fit": 1.0,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "WT",
+              "D188E"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "without_documented_screen_examples": {
+        "measured": 2,
+        "fit": 2,
+        "contrast": 2,
+        "paired": 2,
+        "rho": {
+          "fit": 1.0,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "WT",
+              "D188E"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "without_wt": {
+        "measured": 1,
+        "fit": 1,
+        "contrast": 1,
+        "paired": 1,
+        "rho": {
+          "fit": null,
+          "contrast": null
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": []
+      },
+      "qbcov_below_1": {
+        "measured": 2,
+        "fit": 2,
+        "contrast": 2,
+        "paired": 2,
+        "rho": {
+          "fit": 1.0,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "WT",
+              "D188E"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      }
+    },
+    "Nakano et al. Biochem. Biophys. Res. Commun. 2010": {
+      "rows": [
+        {
+          "variant": "WT",
+          "kc": 128.0,
+          "minus": 23.0,
+          "plus": 23.0,
+          "fit": 0.149,
+          "qbcov": 0.0,
+          "contrast": 3.5652797704447625,
+          "low": 1.0,
+          "high": 1.0,
+          "n_low": 0,
+          "n_high": 0
+        },
+        {
+          "variant": "K122R",
+          "kc": 256.0,
+          "minus": null,
+          "plus": null,
+          "fit": 0.153181598,
+          "qbcov": 0.11868606705432938,
+          "contrast": 3.580960726549783,
+          "low": 0.9664047549726424,
+          "high": 0.9706552350241753,
+          "n_low": 3,
+          "n_high": 9
+        }
+      ],
+      "all": {
+        "measured": 2,
+        "fit": 2,
+        "contrast": 2,
+        "paired": 2,
+        "rho": {
+          "fit": 1.0,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "WT",
+              "K122R"
+            ],
+            "status": "unknown",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "without_documented_screen_examples": {
+        "measured": 2,
+        "fit": 2,
+        "contrast": 2,
+        "paired": 2,
+        "rho": {
+          "fit": 1.0,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "WT",
+              "K122R"
+            ],
+            "status": "unknown",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "without_wt": {
+        "measured": 1,
+        "fit": 1,
+        "contrast": 1,
+        "paired": 1,
+        "rho": {
+          "fit": null,
+          "contrast": null
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": []
+      },
+      "qbcov_below_1": {
+        "measured": 2,
+        "fit": 2,
+        "contrast": 2,
+        "paired": 2,
+        "rho": {
+          "fit": 1.0,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "WT",
+              "K122R"
+            ],
+            "status": "unknown",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      }
+    },
+    "Terzaghi et al. Biochemistry 1986": {
+      "rows": [
+        {
+          "variant": "WT",
+          "kc": 159.0,
+          "minus": 20.0,
+          "plus": 20.0,
+          "fit": 0.149,
+          "qbcov": 0.0,
+          "contrast": 3.5652797704447625,
+          "low": 1.0,
+          "high": 1.0,
+          "n_low": 0,
+          "n_high": 0
+        },
+        {
+          "variant": "M330L",
+          "kc": 2354.0,
+          "minus": 471.0,
+          "plus": 471.0,
+          "fit": 1.749559363,
+          "qbcov": 1.2258498985472284,
+          "contrast": 30.128871334948833,
+          "low": 0.02433877359435158,
+          "high": 0.2056780464056516,
+          "n_low": 3,
+          "n_high": 9
+        }
+      ],
+      "all": {
+        "measured": 2,
+        "fit": 2,
+        "contrast": 2,
+        "paired": 2,
+        "rho": {
+          "fit": 1.0,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "WT",
+              "M330L"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "without_documented_screen_examples": {
+        "measured": 2,
+        "fit": 2,
+        "contrast": 2,
+        "paired": 2,
+        "rho": {
+          "fit": 1.0,
+          "contrast": 1.0
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 1,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "WT",
+              "M330L"
+            ],
+            "status": "resolved",
+            "fit": "correct",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "without_wt": {
+        "measured": 1,
+        "fit": 1,
+        "contrast": 1,
+        "paired": 1,
+        "rho": {
+          "fit": null,
+          "contrast": null
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": []
+      },
+      "qbcov_below_1": {
+        "measured": 1,
+        "fit": 1,
+        "contrast": 1,
+        "paired": 1,
+        "rho": {
+          "fit": null,
+          "contrast": null
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": []
+      }
+    },
+    "Liggins et al. Biochemistry 2009": {
+      "rows": [
+        {
+          "variant": "WT",
+          "kc": 446.0,
+          "minus": null,
+          "plus": null,
+          "fit": 0.149,
+          "qbcov": 0.0,
+          "contrast": 3.5652797704447625,
+          "low": 1.0,
+          "high": 1.0,
+          "n_low": 0,
+          "n_high": 0
+        },
+        {
+          "variant": "D263E",
+          "kc": 76.0,
+          "minus": null,
+          "plus": null,
+          "fit": 0.1856896582,
+          "qbcov": 1.5621612834839536,
+          "contrast": 2.5741276978510044,
+          "low": 0.20314708581194113,
+          "high": 0.14667195114985274,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "D263N",
+          "kc": 26.0,
+          "minus": null,
+          "plus": null,
+          "fit": 0.1510490604,
+          "qbcov": 1.356637096596311,
+          "contrast": 3.96920610334122,
+          "low": 0.13263984780390237,
+          "high": 0.1476672035148094,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "D263A",
+          "kc": 18.0,
+          "minus": null,
+          "plus": null,
+          "fit": 0.3098256366,
+          "qbcov": 1.7260150111699566,
+          "contrast": 1.7723138731510866,
+          "low": 0.06715549051929082,
+          "high": 0.03338324484161245,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "D263S",
+          "kc": 9.0,
+          "minus": null,
+          "plus": null,
+          "fit": 0.2271652633,
+          "qbcov": 1.0626987698588224,
+          "contrast": null,
+          "low": -0.015096987280408687,
+          "high": -0.01894170372961403,
+          "n_low": 3,
+          "n_high": 9
+        },
+        {
+          "variant": "D263Q",
+          "kc": 14.0,
+          "minus": null,
+          "plus": null,
+          "fit": 0.498261737,
+          "qbcov": 3.4201646362138884,
+          "contrast": 0.4667937159848039,
+          "low": 0.16341453663353606,
+          "high": 0.021395481901154496,
+          "n_low": 3,
+          "n_high": 9
+        }
+      ],
+      "all": {
+        "measured": 6,
+        "fit": 6,
+        "contrast": 5,
+        "paired": 5,
+        "rho": {
+          "fit": -0.9,
+          "contrast": 0.7
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 9,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 8,
+              "incorrect": 2,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 9,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 8,
+              "incorrect": 2,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "D263Q",
+              "D263A"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263Q",
+              "D263N"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263Q",
+              "D263E"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263Q",
+              "WT"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263A",
+              "D263N"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263A",
+              "D263E"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263A",
+              "WT"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263N",
+              "D263E"
+            ],
+            "status": "unknown",
+            "fit": "correct",
+            "contrast": "incorrect"
+          },
+          {
+            "variants": [
+              "D263N",
+              "WT"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "incorrect"
+          },
+          {
+            "variants": [
+              "D263E",
+              "WT"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "without_documented_screen_examples": {
+        "measured": 6,
+        "fit": 6,
+        "contrast": 5,
+        "paired": 5,
+        "rho": {
+          "fit": -0.9,
+          "contrast": 0.7
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 9,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 8,
+              "incorrect": 2,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 9,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 8,
+              "incorrect": 2,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "D263Q",
+              "D263A"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263Q",
+              "D263N"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263Q",
+              "D263E"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263Q",
+              "WT"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263A",
+              "D263N"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263A",
+              "D263E"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263A",
+              "WT"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263N",
+              "D263E"
+            ],
+            "status": "unknown",
+            "fit": "correct",
+            "contrast": "incorrect"
+          },
+          {
+            "variants": [
+              "D263N",
+              "WT"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "incorrect"
+          },
+          {
+            "variants": [
+              "D263E",
+              "WT"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          }
+        ]
+      },
+      "without_wt": {
+        "measured": 5,
+        "fit": 5,
+        "contrast": 4,
+        "paired": 4,
+        "rho": {
+          "fit": -0.8,
+          "contrast": 0.8
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 5,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 5,
+              "incorrect": 1,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 1,
+              "incorrect": 5,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 5,
+              "incorrect": 1,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": [
+          {
+            "variants": [
+              "D263Q",
+              "D263A"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263Q",
+              "D263N"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263Q",
+              "D263E"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263A",
+              "D263N"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263A",
+              "D263E"
+            ],
+            "status": "unknown",
+            "fit": "incorrect",
+            "contrast": "correct"
+          },
+          {
+            "variants": [
+              "D263N",
+              "D263E"
+            ],
+            "status": "unknown",
+            "fit": "correct",
+            "contrast": "incorrect"
+          }
+        ]
+      },
+      "qbcov_below_1": {
+        "measured": 1,
+        "fit": 1,
+        "contrast": 1,
+        "paired": 1,
+        "rho": {
+          "fit": null,
+          "contrast": null
+        },
+        "counts": {
+          "all": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "resolved": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "overlap": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          },
+          "unknown": {
+            "fit": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            },
+            "contrast": {
+              "correct": 0,
+              "incorrect": 0,
+              "tie": 0
+            }
+          }
+        },
+        "pairs": []
+      }
+    }
+  }
+}

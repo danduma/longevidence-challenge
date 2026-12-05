@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The read-only rerun reproduced the saved results from Teo et al.’s workbook. On the eight measured GFP–HiBiT fusions at 1 µM for 4 h, HEK293 charge-class pooling achieved a HeLa MAE of 0.13955 log10 units versus 0.20894 for the matched fusion-specific correction, with HeLa fusion cytosolic outcomes held out of fitting. The source audit identified disagreements between the released radiances and fold blocks. The control and construct sensitivity analyses add useful evidence beyond the scout’s headline. An exploratory audit comparison using a source-only class median gave 0.13266, supporting the narrower choice of class pooling without establishing the class mean as optimal. This is a computational assessment of the measured panel. [Primary SLEEQ study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8211857/)",
+  "strongest_objection": "The forward MAE advantage disappears when 5.3 is removed from both scoring and source pooling and all five HeLa GFP controls are used. The pooled source mean wins in reverse, and fusion-specific transfer wins forward when both dose panels are adjusted. With three complete experiment rows per line and target association and GFP calibration required, the result supports a reference predictor for this panel. Biological validation, human review, and performance on new scaffolds remain unestablished.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "delivery-cd9-recipient-association-coverage"
+  ],
+  "investigation": {
+    "id": "delivery-sleeq-cell-transfer-baselines",
+    "question": "On the fixed-dose SLEEQ panel, given measured HeLa association and GFP controls, does pooling HEK293 corrections by charge class predict HeLa cytosolic fold change more accurately than transferring fusion-specific corrections?",
+    "relation": "independent",
+    "rationale": "The ledger lists the queued task and has no existing investigation for this question. The scout previewed the same contrast. This receipt is the first source-audited answer to that question in the ledger, using matched comparators and explicit control and construct sensitivity. The source audit, reciprocal direction, omissions, and dose comparisons belong to this single investigation."
+  }
+}

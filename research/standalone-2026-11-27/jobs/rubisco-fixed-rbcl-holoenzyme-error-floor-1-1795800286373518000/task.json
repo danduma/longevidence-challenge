@@ -1,0 +1,18 @@
+{
+  "context": [
+    "https://doi.org/10.1111/nph.14414",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC1287997/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099605/",
+    "https://doi.org/10.1093/jxb/erac379",
+    "https://doi.org/10.5281/zenodo.19546367"
+  ],
+  "depends_on": [
+    "rubisco-repair-feature-path"
+  ],
+  "id": "rubisco-fixed-rbcl-holoenzyme-error-floor",
+  "increment": "Use the matched-assay contrasts in Atkinson Table 1 and the fixed-RbcL pairs in the Chlamydomonas Table 2 as prespecified panels. Verify construct identity and assay conditions, and keep oxygen-free K_C separate from apparent K_C in air. For each pair, calculate half the absolute difference between the log endpoint values. This is the smallest possible maximum log error for a predictor that must give both preparations the same value. Propagate the reported preparation-level uncertainty and compare the resulting bounds with archived Table 3 errors on the same endpoint and scale. Report each panel separately and keep growth-temperature contrasts as a secondary check because growth conditions can change more than small-subunit composition.",
+  "question": "For published Form I Rubisco preparations with identical RbcL sequences and different small-subunit compositions, how large is the minimum error that any RbcL-only predictor must incur for CO₂ affinity and CO₂/O₂ specificity?",
+  "title": "Bound the prediction error from omitting Rubisco small-subunit composition",
+  "watches": [],
+  "why_useful": "The accepted phylogeny and embedding comparisons vary or model RbcL. This test holds RbcL fixed and quantifies how much endpoint error richer RbcL features are guaranteed to leave on the measured pairs. It would show whether holoenzyme composition is materially important at the benchmark's current error scale, with conclusions limited to the assayed preparations."
+}

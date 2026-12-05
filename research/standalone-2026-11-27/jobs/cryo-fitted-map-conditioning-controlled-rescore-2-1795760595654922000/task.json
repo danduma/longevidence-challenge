@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://mathproofs.blogspot.com/2005/07/mapping-cube-to-sphere.html",
+    "https://github.com/Marc-Dvci/Vitrify/blob/1d498ee5c583e0112a762e60892d576ec2e27f57/tesseracts/mechanics/solver.py"
+  ],
+  "depends_on": [
+    "cryo-fitted-common-physical-stress-sampling"
+  ],
+  "id": "cryo-fitted-map-conditioning-controlled-rescore",
+  "increment": "Begin with a retained-weight and common interior-support rescore of the existing three-node cloud to test the influence of the corner region. Then solve with a shape-regular fitted map and compare on the same physical support with the same thermal histories and time samples.",
+  "question": "Does the paired ranking stabilize when the degenerate cube-map corners are removed from the mechanics discretization?",
+  "title": "Isolate map conditioning in the fitted stress ranking",
+  "watches": [],
+  "why_useful": "The interior rescore is feasible with the cached inputs and can quantify the effect of the corner region on the existing fields. Matched-support solves with controlled Jacobians can test whether the large stresses persist under a different representation of the same specimen."
+}

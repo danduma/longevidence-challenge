@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "Accept as a bounded computational finding. The ledger and pinned Vitrify study contain native-origin spacing comparisons. This contribution fixes the geometry and loading field within each spacing and tests the same released graded schedule and previously tuned uniform schedules under lattice translation. A fresh read-only thermal rerun confirmed that the strict uniform witness clears 51.5 °C/min in three of five phases at 1.1 mm and that all three schedules clear it in all five sampled phases at 0.75 mm. The cached mechanics outputs and full verification logs support the sampled smooth-score ordering and peak-tension reversals. The startup limiter and the analytically verified CPA gap make the coarse-grid failure actionable as a discretization finding.",
+  "strongest_objection": "The strict verdict uses an all-time numerical screen whose limiting voxel is below glass transition. The skipped CPA gap is a plausible contributor and its causal effect remains unmeasured. The small stress differences apply to fixed schedules at the stated mechanics cadence and temperature cutoff. Five phases establish neither a worst-case alignment bound nor a ranking of optimized design classes. The checks are computational agent review with no human review or biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "cryo-heart-wall-contact-continuous-gap"
+  ]
+}

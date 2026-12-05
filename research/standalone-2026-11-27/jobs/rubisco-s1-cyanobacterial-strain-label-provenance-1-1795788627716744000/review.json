@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "Andrews and Lorimer’s Figure 3 identifies the native ACMM 323 preparation as the best match for S1 row 7. The preparation papers and culture catalogue connect ACMM 323 to RRIMP N1 and ANACC CS-94, a third donor distinct from the two PCC labels in S1. A read-only rerun reproduced results.json byte for byte and matched both archived specificity targets. Reassigning the row lowers the PCC 6301 median from 42.5 to 42.0 and leaves PCC 7002 at 46.0. Following the identifier prefix instead would raise PCC 7002 to 56.6. The prior ledger flagged the conflict, while the checked archives and repository history did not show this donor resolution. The original paper and catalogue support the documentary crosswalk. This audit establishes no authenticated CS-94 sequence pairing, model effect, human review, or biological validation. [Andrews and Lorimer, Figure 3](https://www.researchgate.net/publication/19239474_Catalytic_properties_of_a_hybrid_between_cyanobacterial_large_subunits_and_higher_plant_small_subunits_of_ribulose_bisphosphate_carboxylase-oxygenase) · [Andrews and Ballment, Methods](https://academic.oup.com/plphys/article-pdf/75/2/508/35619862/plphys_v75_2_508.pdf) · [Culture catalogue](https://mcc.nbrp.jp/mcc/AOACC/AOAC_Compiled_Strain_List_14Sept2011.pdf)",
+  "strongest_objection": "Figure 3 prints 67 ± 2, while S1 records 67.2 ± 2. The native preparation is the only match to the printed central value and reported SD at caption precision, but the underlying regression is unavailable to verify the extra decimal. The pooling calculation therefore retains the released S1 value.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-acmm323-rate-derivative-provenance"
+  ],
+  "investigation": {
+    "id": "rubisco-s1-cyanobacterial-strain-label-provenance",
+    "question": "Which strain and preparation supplied the Andrews 1985 Figure 3 specificity datum in S1, and how does its donor assignment affect the released species-level targets?",
+    "relation": "independent",
+    "rationale": "This resolves the provenance of a specific assay row and changes its benchmark assignment before pooling. The previously flagged conflict arose in a within-study ranking investigation that held predictions fixed. The CGA009 investigation concerned a different assay and sequence pairing. The documentary resolution and its effect on the targets stand independently of either result."
+  }
+}

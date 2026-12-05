@@ -1,0 +1,64 @@
+{
+  "SRR31209161": {
+    "bases": 717829826,
+    "bytes": 285423617,
+    "ccs_names": 0,
+    "ena_prefix_matches": 121531,
+    "etag": "\"2f504dcca454b052dad82df47efb64d6-35\"",
+    "name_sha256": "23eb7943ef873b3b4a7c2ce9b29bde382bd0af023dbabee75d66383b299c6c44",
+    "parts": 35,
+    "prior_prefix_matches": 1000,
+    "range_responses": 9,
+    "reads": 10713878,
+    "sha256": "331bb6ea297993130d122b968259282fa86eac5de6991801132efb3cc3c5108d",
+    "version_id": "Jmd2J.CEBA5t56_C_2ONGwSgO.IC0d4M"
+  },
+  "SRR31209163": {
+    "bases": 796459351,
+    "bytes": 321308259,
+    "ccs_names": 0,
+    "ena_prefix_matches": 127633,
+    "etag": "\"c07b400e59fd5de70764a90fdb29d245-39\"",
+    "name_sha256": "90acf16eadbd292d0f58e3fc047fcd1082e9f0b48da2b598158b45d21661d529",
+    "parts": 39,
+    "prior_prefix_matches": 1000,
+    "range_responses": 65,
+    "reads": 11887453,
+    "sha256": "c872f1e0a227380ae80623c4e377b2e945566de8b330977753d2220067c7050a",
+    "version_id": "971uhN1j_xZxhwetqEWZN1PLY7oanb3I"
+  },
+  "SRR31209172": {
+    "bases": 540029313,
+    "bytes": 219682321,
+    "ccs_names": 0,
+    "ena_prefix_matches": 131042,
+    "etag": "\"8ec53b362d1b073590beb9c65a75a9bf-27\"",
+    "name_sha256": "5e546a36f405b534992c84879cf86760b973e455ffa1138d8ee20a8b9f935bcf",
+    "parts": 27,
+    "prior_prefix_matches": 1000,
+    "range_responses": 27,
+    "reads": 8060139,
+    "sha256": "154e8eb1938dd709c2f7a538ddc4dc1f6c4be9bbaae9eeb7c9e1d1132583b7d8",
+    "version_id": "2NjX_W0OY5h0dJ1GDq7NXVjMHGaSrgfU"
+  },
+  "SRR31209173": {
+    "bases": 11909299803,
+    "bytes": 5693303389,
+    "ccs_names": 1884206,
+    "ena_prefix_matches": 3527,
+    "etag": "\"7c6138fba2708ecae0ae76ee73f458f5-679\"",
+    "name_sha256": "4ac2e949e06e375e224983dc4ee352fd4c8a8df2a8eefa06f94916783cea4da1",
+    "other_name_examples": [],
+    "pacbio_name_classes": {
+      "ccs": 1884206,
+      "ccs/fwd": 23071,
+      "ccs/rev": 23088
+    },
+    "parts": 679,
+    "prior_prefix_matches": 250,
+    "range_responses": 875,
+    "reads": 1930365,
+    "sha256": "5b80a36a216da3e36e9eb7efbaf859d08c0f66c3ba3a00c98645e7641c466121",
+    "version_id": "EoIwyVxRpAytJ_.3MN95yWYU5x44uqZ8"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367"
+  ],
+  "depends_on": [
+    "rubisco-kc-equal-group-inner-selection"
+  ],
+  "id": "rubisco-kc-inner-group-rmse-selection",
+  "increment": "Use the same eligible pools, cached data and grids. Select by inner group-mean squared error and compare paired outer RMSE and rank with inner group rank selection.",
+  "question": "Does selecting hyperparameters by inner equal-group RMSE recover the fixed k=3 component KNN error advantage without selecting k on the outer outcomes?",
+  "title": "Test an error-targeted KC selection rule against the fixed-k diagnostic",
+  "watches": [],
+  "why_useful": "The retrospective fixed k=3 component reference beats all rank-tuned fits on RMSE. The current cached folds permit a training-only test of whether explicit error selection recovers that gain. If it does not, retain the fixed setting as a diagnostic."
+}

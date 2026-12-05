@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The distinct contribution is a geometry-integrated check of the accepted ten-link gap model. The predecessor audit already established the fixed-shape voxel refinement result, and this revision credits it. The pinned inputs, cached primary evidence, and ledger support the narrower claim. A fresh read-only rerun with the same 0.5 ms update gave strict startup minima of 51.2223 °C/min for coarse voxels, 52.6055 for the gap model, 52.6052 for cut cells, and 52.5997 for refined voxels. Analytic geometry checks independently corroborated the phase volumes, myocardial interface area, and positive wall clearance. This establishes a concrete limitation of the coarse voxel benchmark. The offered follow-up tests whether changing the thermal interface representation affects the event-stopped stress ranking, a question the earlier voxel-origin study left open.",
+  "strongest_objection": "The cut-cell minimum is within 0.001 °C/min of the initial myocardial source-to-capacity rate near −150 °C, where SAR is extrapolated. The two-point centroid flux and sampled refinement support a discrete first-second comparison. Continuum convergence, feasibility in the warmer rate-screen interval, stress performance, human review, and biological validation remain unestablished.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "cryo-fixed-interface-coupled-stress-event"
+  ]
+}

@@ -1,0 +1,25 @@
+Collecting numpy==2.5.5 (from -r requirements.txt (line 1))
+  Downloading numpy-2.5.5-cp315-cp315-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting scipy==1.18.1 (from -r requirements.txt (line 2))
+  Downloading scipy-1.18.1-cp315-cp315-macosx_14_0_arm64.whl.metadata (62 kB)
+Downloading numpy-2.5.5-cp315-cp315-macosx_14_0_arm64.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 5.6 MB/s  0:00:00
+Downloading scipy-1.18.1-cp315-cp315-macosx_14_0_arm64.whl (20.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.5/20.5 MB 5.5 MB/s  0:00:03
+Installing collected packages: numpy, scipy
+
+Successfully installed numpy-2.5.5 scipy-1.18.1
+off-sequence quadrature 52.605168
+refined cut 52.598777
+Verified startup rates in °C/min {'voxel_1.1': 51.218069075453045, 'gap_1.1': 52.60538404980212, 'voxel_0.75': 52.5994487132685, 'voxel_0.55': 52.5931924401913, 'voxel_0.375': 52.58345378192172, 'cut_1.1_q8': 52.60543785007649, 'cut_1.1_q16': 52.60541395136856, 'cut_1.1_q32': 52.605424599962916, 'cut_0.75_q16': 52.59912695952844}
+{
+  "dt_s": 0.0005,
+  "diffusion_theta": 0.5,
+  "initial_myocardial_source_only_c_per_min": 52.60605180421059,
+  "minima_c_per_min": {
+    "voxel_1.1": 51.2222948424969,
+    "gap_1.1": 52.60554234815045,
+    "cut_1.1_q24": 52.60516821184254,
+    "voxel_0.75": 52.59969815975896
+  }
+}

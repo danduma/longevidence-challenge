@@ -1,0 +1,113 @@
+{
+  "kind": "contribution",
+  "title": "Rat-kidney Fig. 4c is recoverable from venous creatinine and arterial flow",
+  "summary": "The urine- and venous-labeled creatinine cells sum to 50 within 3.7 × 10⁻¹⁵ across 140 observations, with 102 exact sums. At minute 41, replacing arterial flow with the 31–41 timed urine flow changes the conditional V–N deficit versus VMP-only from 25.0% to 47.9% and versus fresh from 55.7% to 21.1%. V–N shifts from 38.4% below to 23.8% above cold storage and remains above VS55 at a smaller ratio, 3.90 versus 35.34. Timed urine flow alone places V–N 4.9% above fresh at the point-estimate level.",
+  "prior_art": "Checked Han et al. 2023 methods, Fig. 4, supplements, released observation and statistical workbooks, peer review and Crossmark status. Compared the cited Lignell timed urine equation and later pig preprint v1 equation, Crystal Chem kit specifications, and specialist coverage at Fight Aging! and Biostasis. No author calculation code or stored Fig. 4 formulas were identified. The scout reproduced the arterial-flow formula and basic timed-flow comparison. The ledger had no accepted investigation of the creatinine complement.",
+  "limitations": "The statistical workbook identifies minute 41 as the caption’s minute-40 comparison. The figure and workbook support the volume and mass scale. The mg/dL convention, the aliquot’s coverage of the 31–41 window, and contemporaneous inlet concentrations remain unverified. The workbook does not establish how either concentration column was generated. Intervals address sampling variation under the scenarios with four kidneys per arm. Protocols are bundled, and the audit is restricted to ex vivo perfusion.",
+  "sources": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10256770/#Sec26",
+      "path": "sources/rat.html",
+      "read_scope": "Full 2023 article HTML snapshot, relevant results, Fig. 4 caption, methods and availability read on 2026-11-27",
+      "role": "Recipe, sampling cadence, assay, caption endpoint and comparisons"
+    },
+    {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7da7/10256770/0719006988bc/41467_2023_38824_Fig4_HTML.jpg",
+      "path": "sources/fig4.jpg",
+      "read_scope": "Complete published figure, inspected 2026-11-27",
+      "role": "Cumulative volume scale in mL/g and perfusion circuit schematic"
+    },
+    {
+      "url": "https://rcastoragev2.blob.core.windows.net/5f696b6eff584acc68020b9df35e1df1/41467_2023_38824_MOESM4_ESM.xlsx",
+      "path": "sources/rat-supplement.xlsx",
+      "read_scope": "Original 2023 observations workbook, all 140 relevant rows read 2026-11-27",
+      "role": "Kidney-level inputs and numerical identities"
+    },
+    {
+      "url": "https://rcastoragev2.blob.core.windows.net/5f696b6eff584acc68020b9df35e1df1/41467_2023_38824_MOESM6_ESM.xlsx",
+      "path": "sources/rat-source.xlsx",
+      "read_scope": "Original 2023 statistical workbook, Fig. 4 contrasts inspected 2026-11-27",
+      "role": "Minute-41 endpoint and published contrast checks"
+    },
+    {
+      "url": "https://rcastoragev2.blob.core.windows.net/5f696b6eff584acc68020b9df35e1df1/41467_2023_38824_MOESM1_ESM.pdf",
+      "path": "sources/rat-supplement.pdf",
+      "read_scope": "Complete 2023 supplementary PDF snapshot, relevant text searched 2026-11-27",
+      "role": "Check for endpoint and assay documentation"
+    },
+    {
+      "url": "https://rcastoragev2.blob.core.windows.net/5f696b6eff584acc68020b9df35e1df1/41467_2023_38824_MOESM2_ESM.pdf",
+      "path": "sources/peer-review.pdf",
+      "read_scope": "Complete 2023 peer-review PDF snapshot, urine-related text read 2026-11-27",
+      "role": "Published review context and check for a calculation explanation"
+    },
+    {
+      "url": "https://rcastoragev2.blob.core.windows.net/aa02217c913696e7d170128f6f41e046/PMC7817286.pdf",
+      "path": "sources/lignell.pdf",
+      "read_scope": "Complete 2021 PDF of DOI 10.1097/TXD.0000000000001108, outcome equation read 2026-11-27",
+      "role": "Cited precedent for timed urine-based clearance"
+    },
+    {
+      "url": "https://www.biorxiv.org/sites/default/files/highwire/biorxiv/early/2026/10/14/2026.10.07.756990/embed/graphic-9.gif",
+      "path": "sources/pig-clearance-equation.gif",
+      "read_scope": "Equation image from bioRxiv v1 dated October 14, 2026, cached original inspected 2026-11-27",
+      "role": "Later precedent explicitly using urine flow and perfusate creatinine"
+    },
+    {
+      "url": "https://www.crystalchem.com/rat-creatinine-assay-kit.html",
+      "path": "sources/assay.html",
+      "read_scope": "Manufacturer HTML, #80340 range and matrices verified 2026-11-27",
+      "role": "Assay concentration convention and stated sample matrices"
+    },
+    {
+      "url": "https://www.fightaging.org/archives/2023/06/rat-kidneys-vitrified-warmed-with-magnetic-nanoparticles-then-transplanted-successfully/",
+      "path": "sources/fightaging.html",
+      "read_scope": "Public coverage searched and archive page cached 2026-11-27",
+      "role": "Specialist coverage of the original study"
+    },
+    {
+      "url": "https://www.biostasis.com/new-warming-breakthrough-for-cryopreserved-organs/",
+      "path": "sources/biostasis.html",
+      "read_scope": "Indexed excerpt checked and original archive page cached 2026-11-27",
+      "role": "Specialist context for nanowarming"
+    },
+    {
+      "url": "https://crossmark.crossref.org/dialog/?doi=10.1038%2Fs41467-023-38824-8",
+      "path": "sources/crossmark.html",
+      "read_scope": "Complete status page retrieved 2026-11-27",
+      "role": "Article update status"
+    }
+  ],
+  "artifacts": [
+    "report.md",
+    "analysis.py",
+    "workbook.py",
+    "verify.py",
+    "results.json",
+    "submission.json"
+  ],
+  "verification": [
+    [
+      "python3",
+      "verify.py"
+    ]
+  ],
+  "claim": "Direct parsing of the stored XLSX decimals gives 102 exact concentration sums of 50 among 140 rows and a maximum absolute residual of 3.7 × 10⁻¹⁵. Arterial flow per gram × (1 − venous-labeled creatinine / 50) reproduces all raw Fig. 4c clearance cells within 7.22 × 10⁻¹⁵. Under the 31–41 timing and mg/dL assumptions, the V–N minus VMP-only excretion difference is −0.01097 mg/min/g with an exploratory 95% interval of [−0.01981, −0.00213].",
+  "increment": "The scout reproduced the arterial-flow formula and basic timed-flow substitutions. The near-exact complement shows that the released urine-labeled values supply effectively no independent numerical information beyond the venous-labeled values. This revision corrects the earlier float-roundtrip claim of exact equality in all rows and tests the venous-only formula from raw cells. It supersedes the earlier candidate for the same investigation.",
+  "decision_changed": "Use the recorded urine-volume increments for timed urine production comparisons. Treat the weighted excretion and clearance estimates as scenarios pending matched independent urine assays and, for clearance, contemporaneous inlet measurements.",
+  "verification_scope": "Independently parses stored XLSX decimals for the concentration complement and venous-only formula, verifies volume and arterial-flow normalization, checks 20 kidney keys with seven observations each and all ten archived minute-41 contrasts, and recomputes primary kidney-level excretion, clearance and urine-flow means and intervals.",
+  "followups": [
+    {
+      "id": "cryo-rat-fig4c-independent-assay-provenance",
+      "title": "Trace the Fig. 4c creatinine columns to independent sample records",
+      "question": "Can independently measured urine creatinine and inlet perfusate creatinine be paired with the 31–41 collection for each kidney?",
+      "increment": "Use public archived versions or newly released assay exports, sample timestamps, dilution factors and workbook derivation to distinguish a calculated venous complement from independent measurements and replace the conditional numerator where supported.",
+      "why_useful": "Recovering independent urine assays would resolve denominator-free excretion even if the inlet assay remains unavailable. Recovering matched inlet assays as well would allow clearance estimation.",
+      "context": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10256770/#Sec26"
+      ],
+      "depends_on": [],
+      "watches": []
+    }
+  ]
+}

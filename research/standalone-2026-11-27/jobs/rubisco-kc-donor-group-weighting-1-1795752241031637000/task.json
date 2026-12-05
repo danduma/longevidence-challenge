@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367"
+  ],
+  "depends_on": [
+    "rubisco-table3-kc-neighbor-transfer-attribution"
+  ],
+  "id": "rubisco-kc-donor-group-weighting",
+  "increment": "Collapse donor redundancy only within each eligible training pool, select k with training-only folds, and keep the same held-out rows and trimer predictions.",
+  "question": "Does allowing at most one donor per exact/species group change the direct-pool KNN comparison with trimer ridge?",
+  "title": "Test whether multiple rows from one donor group distort KC transfer",
+  "watches": [],
+  "why_useful": "Distinguishes duplicate donor weighting from the label shift caused by admitting genuinely different donor groups. The cached group IDs and identities support the comparison now."
+}

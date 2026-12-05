@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367"
+  ],
+  "depends_on": [
+    "rubisco-figure6-additive-acquisition-control"
+  ],
+  "id": "rubisco-hoff-acquisition-feature-attribution",
+  "increment": "Add a control to this investigation using an identical learner, weighting, row order, RNG and acquisition logic on substitution indicators and on regenerated ESM2 features. Validate the reconstructed embedding arm against the archived traces before interpreting the feature swap.",
+  "question": "Does the hit-coverage advantage persist when features are the only difference between the two greedy policies?",
+  "title": "Isolate the value of embeddings in the greedy policy",
+  "watches": [],
+  "why_useful": "Distinguishes representation value from learner and weighting effects when deciding whether embedding compute is justified."
+}

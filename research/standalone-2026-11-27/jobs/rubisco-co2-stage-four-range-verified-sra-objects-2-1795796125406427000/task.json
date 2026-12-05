@@ -1,0 +1,13 @@
+{
+  "context": [
+    "https://trace.ncbi.nlm.nih.gov/sra/docs/sra-aws-download/",
+    "https://www.ebi.ac.uk/ena/browser/view/PRJNA1181558"
+  ],
+  "depends_on": [],
+  "id": "rubisco-co2-stage-four-range-verified-sra-objects",
+  "increment": "Download bounded ranges tied to the same ETag, validate the assembled SRA objects and compare decoded totals and original read identifiers with ENA and the existing prefixes.",
+  "question": "Can the four deposits be fully assembled and decoded with archive-consistent read totals?",
+  "title": "Stage four SRA objects with checked ranges",
+  "watches": [],
+  "why_useful": "The mirror serves ranges at both ends of each object, providing a restartable route for the existing replay investigation."
+}

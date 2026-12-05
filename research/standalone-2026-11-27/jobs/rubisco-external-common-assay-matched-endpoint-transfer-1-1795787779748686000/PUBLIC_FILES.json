@@ -1,0 +1,12 @@
+{
+ "report.md": "9b0a7302a061f43dd65ccd2b3507b7ea630a40d0887532633ab3c1b65101a6f3",
+ "scoring-design.md": "d8d1222dc17f7787e63d3d8bb03814b2a04430d6feaf3e1d2de1d79a1feafbc9",
+ "analysis.py": "9c7ad109a3e4825fac218b912bd45fbaceb2ff86a15a463fb06b36aede315a31",
+ "verify.py": "38e4123ea4b7ba95289674b65845596fa921bd57c5759742d2aa385bbd0adcf8",
+ "results.json": "f37a59a6b8e6dc9eba87f9eb4c4bff827f0962b3fb04ebbf392ce1540840bc74",
+ "requirements.txt": "8532953aa6cef3597602c2a8763b6eeb59c3cc9034eaf19185bc58a6d72090ae",
+ "verify-environment.sh": "ead38b095d989c0133236b8d2293dc34fceffe9ca9325bf15d845f241631c246",
+ "review.json": "b7b266d81c82aba4cebe186ade83a3ab62936a9e0fc63d6e254ffec9ab946934",
+ "task.json": "09db97604d75fd3255b5f2bc7f8930b5a2098e38b4b050905fc7bbb42c900de4",
+ "verification-0.log": "aec989f5a08659dd9d094e71910ae3e5a77022aca7a93f60cefdd728f531aaa3"
+}

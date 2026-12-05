@@ -1,0 +1,15 @@
+{
+  "verdict": "accept",
+  "reason": "The exhaustive singleton masks add a distinct result beyond the ledger’s full-peer replay. On the same 375 cells, equal-candidate log-RMSE rose from 0.25756 with all peers to 0.26510 with one connected peer, close to 0.26529 for direct Rr ratios. Of 4,239 masks, 215 disconnected under the inherited rule. Across all 385 eligible cells, direct fallback preserved coverage and yielded 0.26220 versus 0.26342 for direct ratios. The cached workbook and candidate table support the replay, and the read-only verifier reproduced the predictions and scores. The ledger and bounded primary-source check found no duplicate of the singleton masking analysis. The contribution identifies a practical sparse-coverage benchmark for this workbook. It has agent computational verification only. Human review, biological validation and transfer to new batches remain unestablished.",
+  "strongest_objection": "Zero-peer disconnection follows from the candidate-only support rule, and uniform singleton masking may differ from real missingness. An exploratory fit allowing paths through Rr gave a one-peer midpoint RMSE of 0.26166 across all 385 cells, still close to the direct ratio’s 0.26342. At zero peers, the Rr-bridged fit and its midpoint scored 0.27224 and 0.26448, respectively, both worse than the direct ratio. That audit already addresses the offered follow-up’s central comparison.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": []
+}

@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://doi.org/10.1093/molbev/msab079",
+    "https://doi.org/10.5281/zenodo.19546367"
+  ],
+  "depends_on": [
+    "rubisco-embedding-increment-over-phylogeny"
+  ],
+  "id": "rubisco-phylogeny-fixed-row-tree-sensitivity",
+  "increment": "Build a maximum-likelihood backbone from longer public angiosperm RbcL sequences and place short released sequences using only their aligned sites. Compare both tree kernels on a locked common subset and report placement ambiguity before scoring.",
+  "question": "Does the ESM2 increment persist when the topology changes but the training labels, embedding vectors and scored enzyme pairs stay fixed?",
+  "title": "Isolate tree sensitivity on fixed Rubisco holdouts",
+  "watches": [],
+  "why_useful": "The current length restriction changes both the tree and the benchmark cohorts. A fixed-row comparison can identify whether tree choice alone materially changes the conclusion."
+}

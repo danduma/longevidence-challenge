@@ -1,0 +1,17 @@
+{
+  "context": [
+    "https://doi.org/10.1038/s41586-024-08455-0",
+    "https://raw.githubusercontent.com/SavageLab/rubiscodms/b033bdc8ec6c170fa301a20be11152e416c6391f/notebooks/figure_notebooks/2023_09_08_Ru_enrich_fits.csv",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13544237/",
+    "https://raw.githubusercontent.com/ute-hoffmann/CbbMLargeLibrary/8b40abcc5ec4d9b31130bcd956f8711f765e323d/ProteinNPT/input/saturational/saturational_proteinNPT_with_foldChange_CL_N2.csv",
+    "https://raw.githubusercontent.com/ute-hoffmann/CbbMLargeLibrary/8b40abcc5ec4d9b31130bcd956f8711f765e323d/EDA_output/SuppTable_all_fitness_values_wide.csv",
+    "https://doi.org/10.1021/acssynbio.5c00065"
+  ],
+  "depends_on": [],
+  "id": "rubisco-cross-ortholog-residue-ranking",
+  "increment": "Match the two screened constructs by sequence and reconcile the tagged Gallionella construct numbering with the published native-coordinate anchors. Compare the ordering of the same two experimentally scored non-reference amino acids at each site, using the Prywes growth-derived apparent maximum-velocity score to predict Hoffmann's continuous-light N2 fitness ordering. Score pairwise concordance with equal weight per site. Compare against released EVmutation scores and a donor-derived substitution baseline that excludes the aligned donor site. Bootstrap whole sites and report the identical-reference-residue subset separately. The in-memory access and alignment check found 1,109 finite paired residue scores across 68 sites under two alignment scoring schemes, with only seven sites sharing the same reference residue. The decisive analysis is the broader within-site ordering test. Independent selection-review requirements: Use the pinned releases and verify both screened construct sequences, including the Gallionella base-variant substitutions. Reconcile the published homologous anchors in the correct coordinates, check gap-sensitive mappings independently, and recompute overlap before scoring. Stop if the broader panel cannot be mapped reliably. Use the same finite non-reference residue pairs for all comparators. Exclude the aligned donor site from the donor substitution baseline, account for starting-residue identity, and report EVmutation coverage, ties, missingness, and sensitivity to Prywes fit quality. Weight sites equally and quantify uncertainty by resampling whole sites. Report shared- and differing-reference strata separately, with the seven-site subset treated as descriptive. Limit conclusions to CL_N2 fitness ranking in the selected panel using the donor's growth-derived apparent maximum-velocity score.",
+  "question": "At aligned sites, does the Rhodospirillum rubrum screen rank alternative residues in Gallionella CbbM better than a position-independent amino acid substitution baseline?",
+  "title": "Test whether residue preferences transfer between two Form II Rubisco screens",
+  "watches": [],
+  "why_useful": "This tests whether an experimental scan of one Rubisco adds information when prioritizing substitutions in another. A null result would argue against using these donor ranks on this benchmark. Any transfer is specific to the two constructs and assay settings, which differ in both sequence background and host."
+}

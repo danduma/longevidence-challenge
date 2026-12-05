@@ -1,0 +1,342 @@
+{
+  "counts": {
+    "nonpositive": 1680,
+    "interior": 6614,
+    "above_linear_limit": 293,
+    "incomplete": 16,
+    "below_saturation_limit": 123,
+    "outside_source_interior": 34
+  },
+  "strata": {
+    "source_interior": {
+      "0.3": {
+        "n": 6614,
+        "outside_endpoint_range": 3445,
+        "curve_within_replicate_range": 2868,
+        "split_rmse": 0.06335222043665645,
+        "triplicate_mean_noise_rmse": 0.029864523115989836,
+        "curve_delta_total_noise_rmse": 0.06029793070248854,
+        "curve_delta_clustered_rmse": 0.06034495709692649,
+        "curve_bias_by_held_replicate": [
+          -0.03496021264869673,
+          -0.029212380537834468,
+          -0.04770117596060677
+        ],
+        "models": {
+          "log_linear": {
+            "rmse": 0.06344650184369574,
+            "bias": -0.03232750404288132
+          },
+          "concentration_linear": {
+            "rmse": 0.07304811808040197,
+            "bias": -0.04227670668358116
+          },
+          "constant_weighted": {
+            "rmse": 0.0849148393736956,
+            "bias": 0.026728567371822276
+          },
+          "calibrated_positions": {
+            "rmse": 0.04752586622561805,
+            "bias": -3.6036952438186416e-05
+          },
+          "michaelis_menten": {
+            "rmse": 0.06795113170305979,
+            "bias": -0.037291256382379324
+          },
+          "curve_envelope_oracle": {
+            "rmse": 0.028382159781832728,
+            "bias": -0.005873503008554927
+          }
+        }
+      },
+      "0.4": {
+        "n": 6614,
+        "outside_endpoint_range": 3005,
+        "curve_within_replicate_range": 2785,
+        "split_rmse": 0.06417462889550586,
+        "triplicate_mean_noise_rmse": 0.030252210181428235,
+        "curve_delta_total_noise_rmse": 0.05854300170964221,
+        "curve_delta_clustered_rmse": 0.05866291476103996,
+        "curve_bias_by_held_replicate": [
+          -0.04586135935375563,
+          -0.04101901769204584,
+          -0.05905986971459234
+        ],
+        "models": {
+          "log_linear": {
+            "rmse": 0.06714336906998408,
+            "bias": -0.04137861915488683
+          },
+          "concentration_linear": {
+            "rmse": 0.08921020110515701,
+            "bias": -0.05781417189624139
+          },
+          "constant_weighted": {
+            "rmse": 0.05488201775958022,
+            "bias": 0.009219522900436232
+          },
+          "calibrated_positions": {
+            "rmse": 0.03924729903627978,
+            "bias": -4.266755061262966e-05
+          },
+          "michaelis_menten": {
+            "rmse": 0.07768558230769626,
+            "bias": -0.04864674892013127
+          },
+          "curve_envelope_oracle": {
+            "rmse": 0.020816542535354046,
+            "bias": -0.006036898496338708
+          }
+        }
+      },
+      "1.0": {
+        "n": 6614,
+        "outside_endpoint_range": 2932,
+        "curve_within_replicate_range": 4930,
+        "split_rmse": 0.09919275269206604,
+        "triplicate_mean_noise_rmse": 0.04675991204874671,
+        "curve_delta_total_noise_rmse": 0.06249974628344334,
+        "curve_delta_clustered_rmse": 0.06301384640413579,
+        "curve_bias_by_held_replicate": [
+          -0.03688240968473479,
+          0.005581284251632838,
+          0.04459868693370573
+        ],
+        "models": {
+          "log_linear": {
+            "rmse": 0.05169219491384633,
+            "bias": 0.01261003563418484
+          },
+          "concentration_linear": {
+            "rmse": 0.07366274695147977,
+            "bias": -0.01893523250542816
+          },
+          "constant_weighted": {
+            "rmse": 0.06419106992242456,
+            "bias": 0.03626898673889459
+          },
+          "calibrated_positions": {
+            "rmse": 0.048757682289216564,
+            "bias": -6.479872714144203e-06
+          },
+          "michaelis_menten": {
+            "rmse": 0.056359074786611986,
+            "bias": 0.004432520500201261
+          },
+          "curve_envelope_oracle": {
+            "rmse": 0.024003105084632367,
+            "bias": 0.00792917634930208
+          }
+        }
+      }
+    },
+    "physical": {
+      "0.3": {
+        "n": 6648,
+        "outside_endpoint_range": 3452,
+        "curve_within_replicate_range": 2887,
+        "split_rmse": 0.06343789400229133,
+        "triplicate_mean_noise_rmse": 0.02990491002214241,
+        "curve_delta_total_noise_rmse": 0.060286596049414394,
+        "curve_delta_clustered_rmse": 0.06033967384584999,
+        "curve_bias_by_held_replicate": [
+          -0.03489249389582806,
+          -0.029287536031414502,
+          -0.04773056240138579
+        ],
+        "models": {
+          "log_linear": {
+            "rmse": 0.06345130455256064,
+            "bias": -0.03222030653896216
+          },
+          "concentration_linear": {
+            "rmse": 0.0730983108453481,
+            "bias": -0.042253088133939604
+          },
+          "constant_weighted": {
+            "rmse": 0.08566167059145713,
+            "bias": 0.027331869425104346
+          },
+          "calibrated_positions": {
+            "rmse": 0.04762859279313916,
+            "bias": -3.7567166622097346e-05
+          },
+          "michaelis_menten": {
+            "rmse": 0.0680155704266349,
+            "bias": -0.03730353077620945
+          },
+          "curve_envelope_oracle": {
+            "rmse": 0.028318128320048153,
+            "bias": -0.005823944084390507
+          }
+        }
+      },
+      "0.4": {
+        "n": 6648,
+        "outside_endpoint_range": 3009,
+        "curve_within_replicate_range": 2793,
+        "split_rmse": 0.0643746839978067,
+        "triplicate_mean_noise_rmse": 0.030346517061060164,
+        "curve_delta_total_noise_rmse": 0.05858318310461223,
+        "curve_delta_clustered_rmse": 0.05871256975172025,
+        "curve_bias_by_held_replicate": [
+          -0.046141532508554614,
+          -0.04123222452039099,
+          -0.05934351314864274
+        ],
+        "models": {
+          "log_linear": {
+            "rmse": 0.06728433016477516,
+            "bias": -0.04143778437146626
+          },
+          "concentration_linear": {
+            "rmse": 0.08951625907973965,
+            "bias": -0.05801140509280924
+          },
+          "constant_weighted": {
+            "rmse": 0.055314293635149385,
+            "bias": 0.009585410821690593
+          },
+          "calibrated_positions": {
+            "rmse": 0.039383689977945426,
+            "bias": -4.2541251603725205e-05
+          },
+          "michaelis_menten": {
+            "rmse": 0.0780810635303081,
+            "bias": -0.04890575672586278
+          },
+          "curve_envelope_oracle": {
+            "rmse": 0.020789818102776494,
+            "bias": -0.006004786217440751
+          }
+        }
+      },
+      "1.0": {
+        "n": 6648,
+        "outside_endpoint_range": 2941,
+        "curve_within_replicate_range": 4953,
+        "split_rmse": 0.09936753630859145,
+        "triplicate_mean_noise_rmse": 0.046842305835736994,
+        "curve_delta_total_noise_rmse": 0.06266376046778233,
+        "curve_delta_clustered_rmse": 0.06318399662868303,
+        "curve_bias_by_held_replicate": [
+          -0.037280395225520555,
+          0.005314023163019653,
+          0.044298308295340594
+        ],
+        "models": {
+          "log_linear": {
+            "rmse": 0.05188398280187927,
+            "bias": 0.012690079231769616
+          },
+          "concentration_linear": {
+            "rmse": 0.0739721096761952,
+            "bias": -0.019120187080936192
+          },
+          "constant_weighted": {
+            "rmse": 0.06460983395781694,
+            "bias": 0.03654777896629897
+          },
+          "calibrated_positions": {
+            "rmse": 0.048952037991034494,
+            "bias": -5.4085036282369795e-06
+          },
+          "michaelis_menten": {
+            "rmse": 0.05682965518441704,
+            "bias": 0.0041106454109465645
+          },
+          "curve_envelope_oracle": {
+            "rmse": 0.023962625873588394,
+            "bias": 0.007902113587080867
+          }
+        }
+      }
+    },
+    "endpoint_incompatible": {
+      "0.3": {
+        "n": 2096,
+        "outside_endpoint_range": 1105,
+        "curve_within_replicate_range": null,
+        "split_rmse": 0.08702191949663066,
+        "triplicate_mean_noise_rmse": 0.04102252625862491,
+        "curve_delta_total_noise_rmse": null,
+        "curve_delta_clustered_rmse": null,
+        "curve_bias_by_held_replicate": null,
+        "models": {
+          "log_linear": {
+            "rmse": 0.05578977018754873,
+            "bias": -0.012078159447927348
+          },
+          "concentration_linear": {
+            "rmse": 0.06436303796805547,
+            "bias": -0.01973507648671144
+          },
+          "constant_weighted": {
+            "rmse": 0.09010449808312535,
+            "bias": 0.03337145654532843
+          },
+          "calibrated_positions": {
+            "rmse": 0.04458409214904012,
+            "bias": -5.814134051466745e-06
+          }
+        }
+      },
+      "0.4": {
+        "n": 2096,
+        "outside_endpoint_range": 1054,
+        "curve_within_replicate_range": null,
+        "split_rmse": 0.08750302877905154,
+        "triplicate_mean_noise_rmse": 0.04124932334935265,
+        "curve_delta_total_noise_rmse": null,
+        "curve_delta_clustered_rmse": null,
+        "curve_bias_by_held_replicate": null,
+        "models": {
+          "log_linear": {
+            "rmse": 0.060202427702439464,
+            "bias": -0.02195536139352473
+          },
+          "concentration_linear": {
+            "rmse": 0.08058022185051905,
+            "bias": -0.03460418043680237
+          },
+          "constant_weighted": {
+            "rmse": 0.06362557279504844,
+            "bias": 0.016985023080036358
+          },
+          "calibrated_positions": {
+            "rmse": 0.04229990871483633,
+            "bias": -2.5036010302798984e-05
+          }
+        }
+      },
+      "1.0": {
+        "n": 2096,
+        "outside_endpoint_range": 1068,
+        "curve_within_replicate_range": null,
+        "split_rmse": 0.10541391712333224,
+        "triplicate_mean_noise_rmse": 0.049692597086229966,
+        "curve_delta_total_noise_rmse": null,
+        "curve_delta_clustered_rmse": null,
+        "curve_bias_by_held_replicate": null,
+        "models": {
+          "log_linear": {
+            "rmse": 0.05354373605016438,
+            "bias": 0.008113097409806546
+          },
+          "concentration_linear": {
+            "rmse": 0.0641256058882662,
+            "bias": -0.01616417483341168
+          },
+          "constant_weighted": {
+            "rmse": 0.07414314445601869,
+            "bias": 0.026321051592220215
+          },
+          "calibrated_positions": {
+            "rmse": 0.04906134712597253,
+            "bias": 3.329242020031963e-05
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The paired refit tests a distinct question. The ledger predecessor capped KNN donor votes while keeping trimer ridge predictions frozen. The cached release labels, sequences, and predecessor fold inputs support the comparison, and an in-memory rerun exactly reproduced the saved outputs. On the same 197 rows and direct eligibility pools, balanced ridge scored 0.3650 pooled Spearman and 0.2576 log10 KC RMSE, ahead of the best nested capped KNN at 0.2420 and 0.2797. It also stayed ahead of the previously tested fixed-k KNN variants. The result supports retaining unweighted ridge as the pooled-rank comparator for this panel. The upstream balancing code uses target-quantile subsampling, a different intervention. [Young et al., Table 3](https://www.mdpi.com/3042-6723/1/2/7)",
+  "strongest_objection": "The lead depends on the evaluation unit. Balanced ridge beats median-group KNN by within-fold rank in only two of five folds, and pooled scoring gives larger held-out groups more influence. Holding numerical alpha fixed also changes the penalty relative to total loss weight, so the small RMSE change cannot be attributed to group weighting alone. The evidence covers one retrospective benchmark partition. This agent audit establishes neither human review nor biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-kc-equal-heldout-group-scoring"
+  ]
+}

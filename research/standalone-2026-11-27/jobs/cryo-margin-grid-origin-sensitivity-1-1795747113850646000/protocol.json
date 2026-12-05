@@ -1,0 +1,9 @@
+{
+  "spacings_mm": [1.1, 0.75],
+  "phase_fractions": [[0, 0, 0], [0.5, 0, 0], [0, 0.5, 0], [0, 0, 0.5], [0.5, 0.5, 0.5]],
+  "schedules": ["graded", "uniform_released_policy", "uniform_strict"],
+  "floors_c_min": [50, 51.5],
+  "early_cadence_s": 0.24,
+  "late_cadence_s": 1.8,
+  "cadence_change_s": 16
+}

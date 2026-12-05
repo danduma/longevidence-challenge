@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "On the fixed 14,331-variant Version 3 pool, disjoint odd and even cultivation channels produced 77 and 74 reconstructed feasible top-5% calls, with 42 in common versus 4.60 expected after conditioning on joint feasibility and starting-depth decile. Most lost calls fell below the rank cutoff while remaining feasible. Only 29 of the 80 archived calls appeared in both halves. I reran the submitted verifier successfully, including its independent recount of one complete aerobic FASTQ. Two exploratory alternate channel partitions shared 37 and 45 calls, respectively. The ledger's earlier attempts were retries of this task without an accepted receipt. The offered policy-rescoring follow-up remains unapproved because the checked release code saves aggregate round metrics and the submission supplies no per-variant acquisition traces. The closest prior work examines selected variants or evaluates acquisition against fixed pooled labels. [Hoffmann screen](https://pmc.ncbi.nlm.nih.gov/articles/PMC13544237/) · [Young benchmark](https://www.mdpi.com/3042-6723/1/2/7)",
+  "strongest_objection": "The approximate pooled reconstruction recovered 52 of 80 archived hits, compared with 73 for the authors' later pooled export. A split rerun with the authors' DESeq2 contrasts and barcode weighting would better separate estimator sensitivity from cultivation variability. The shared preculture and gas-by-round confounding further limit the result to within-screen repeatability under this reconstruction. Independent biological replication, policy ordering under held-out labels, and human review remain unestablished. [Hoffmann screen methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13544237/)",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "rubisco-hoff-hit-replicability",
+    "question": "How often do reconstructed feasible top-5% Hoffmann Rubisco hits retain that status across disjoint sets of whole cultivation channels within the same screen?",
+    "relation": "independent",
+    "rationale": "The result answers a benchmark-label repeatability question that stands independently of the ledger's fixed-budget acquisition comparisons. Its contribution is the measured carryover and breakdown of rank, feasibility, and coverage losses across held-out channels."
+  }
+}

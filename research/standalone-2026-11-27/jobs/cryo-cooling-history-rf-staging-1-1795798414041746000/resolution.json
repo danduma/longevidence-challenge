@@ -1,0 +1,8 @@
+{
+  "observed_min_mpa": -0.0007443033566476576,
+  "observed_max_mpa": -0.0004091000181480897,
+  "mechanics_discrepancy_mpa": 0.00016043410989241558,
+  "space_discrepancy_mpa": 0.0003140404888373194,
+  "thermal_hold_discrepancy_mpa": 9.932633337150776e-06,
+  "additive_discrepancy_mpa": 0.00048440723206688574
+}

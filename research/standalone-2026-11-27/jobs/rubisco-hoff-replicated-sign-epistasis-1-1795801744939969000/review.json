@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "I reran the verifier from the cached counts and reproduced the full results JSON. Of 244 eligible directed contrasts, 97 reversed in discovery and 15 kept both directions in all three held channels. Only three of those 15 had at least two contributing barcodes per genotype in every complete channel. The authors’ pooled scores gave 59 reversals, of which 13 agreed in direction across all three held channels. The pooled comparison reuses held samples, so its agreement is descriptive. The useful result is a shortlist with explicit barcode support and a basis for withholding confirmed benchmark labels. Hoffmann’s Figure 2D and notebook already address epistasis. The supplement remained unavailable, so the prior-art assessment is bounded to the materials inspected. The offered barcode holdout is feasible for at least two shortlisted contrasts as a control within this investigation.",
+  "strongest_objection": "With three held channels, the exact one-sided sign test bottoms out at 0.125, so zero Holm confirmations is guaranteed for that test. The paired t sensitivity also yielded zero confirmations, conditional on stronger assumptions. Across all 35 partitions, unanimous held agreement ranged from 9 to 28 contrasts. The approximate fitness estimator, shared preculture and persistent barcode effects limit the result to within-screen computational repeatability. This audit establishes neither biological validation nor human review.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-hoff-sign-epistasis-barcode-holdout-control"
+  ],
+  "investigation": {
+    "id": "rubisco-hoff-replicated-sign-epistasis",
+    "question": "Does adding the same substitution reverse the direction of measured growth fitness across two genetic backgrounds, and do both directions recur in held cultivation channels of the Gallionella nitrogen screen?",
+    "relation": "independent",
+    "rationale": "The ledger’s hit-replicability investigation measures carryover of top-ranked feasible variants across cultivation halves. This investigation reuses the reconstruction but tests an ordinal contrast across four genotypes and determines whether the screen supports sign-epistasis benchmark labels. That answer stands independently of top-hit carryover."
+  }
+}

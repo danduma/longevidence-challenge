@@ -1,6 +1,10 @@
 {
-  "report.md": "79332bbf0be55948713cba1713cc7e1cd17972e4fe76247238cf0ac583d1795d",
-  "analysis.py": "4f60bdbdba6dd60595d507d74bc4ff2f21f54af30a36c53c96786e38f421fcf6",
-  "read_assays.py": "cb6f0d4683952e9725f32e3ed130a87bd855f00ad44716acfadea49179d42dfb",
-  "verify.py": "fb8bd1dbbbd70f7685d68d85686fbeee9da0f297e7af113272843979879131fc"
+ "report.md": "79332bbf0be55948713cba1713cc7e1cd17972e4fe76247238cf0ac583d1795d",
+ "analysis.py": "4f60bdbdba6dd60595d507d74bc4ff2f21f54af30a36c53c96786e38f421fcf6",
+ "read_assays.py": "cb6f0d4683952e9725f32e3ed130a87bd855f00ad44716acfadea49179d42dfb",
+ "verify.py": "fb8bd1dbbbd70f7685d68d85686fbeee9da0f297e7af113272843979879131fc",
+ "results.json": "e4270fb4f9d743fde3c0125d789eeb0cccf52e1e4ad50f04a66dd9b1ff966e56",
+ "review.json": "d05efb9186abf8e9afe0e68e9cb393030fe8338dd2ed3b42257276406e2ca175",
+ "task.json": "fb56bccd366f8e270270202f28d81e4ac42e604f0e498d0b531028f362e7b3ad",
+ "verification-0.log": "a37e709d948a3f35f986f43fcdd246b0492dee939a5afa0cf0183d6af11349d5"
 }

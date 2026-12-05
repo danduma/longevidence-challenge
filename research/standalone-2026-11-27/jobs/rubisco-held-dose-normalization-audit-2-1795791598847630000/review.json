@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "Accept as a computational validation receipt with zero new investigation count. The preceding attempt held endpoint fits fixed, and its review explored single-position omissions. This submission refits both endpoints for all 63 catalytic panels and compares them on the same 6,154 substitutions. The cached results reproduced. In a separate audit calculation that mapped predictions back to published score units, the smallest absolute biases were 0.03376 and 0.04469 at 0.3% and 0.4% CO₂, versus 0.03990 and 0.05116 originally. Most of the mean underprediction therefore survives the tested panel changes. Same-run calibration on held-out positions also beat the fixed curve given an oracle affine correction, with RMSEs of 0.04724 versus 0.05650 and 0.03891 versus 0.05704. That comparator uses target-dose labels from other positions in the same runs. The primary methods, pinned scoring code, archive join, prior normalization practice and ledger support this bounded interpretation. The receipt has agent verification only.",
+  "strongest_objection": "The grid starts from released amino-acid scores with WT already fixed at one. Its panel medians cannot recover the original codon-weighted reference, identify WT error or drift shared by all catalytic controls, or separate selection-day effects. The common-cohort restriction excludes 425 initially eligible substitutions, and the best panels were selected retrospectively. The result narrows panel composition as an explanation within the tested cohort. The fraction of bias attributable to normalization and the ability to transfer calibration across batches remain unresolved.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-public-barcode-join-replay"
+  ],
+  "investigation": {
+    "id": "rubisco-held-dose-prediction",
+    "question": "How accurately do the 0.2% and 5% CO₂ endpoint measurements predict normalized enrichment at omitted intermediate doses in the released Rubisco screen, relative to replicate disagreement and feasible comparators?",
+    "relation": "validation",
+    "rationale": "The matched refits address an explanation for the existing held-dose residual, and the affine oracle strengthens its calibration comparison. Both refine the same investigation. The already queued barcode replay tests a different evidence layer by checking whether the deposited reads can reproduce the released per-replicate scores and anchors."
+  }
+}

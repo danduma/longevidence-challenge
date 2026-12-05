@@ -1,0 +1,14 @@
+{
+  "context": [
+    "research/reassessment-2026-11-26/NEXT.md",
+    "research/contributions-2026-11-26/c07_mapping",
+    "https://github.com/jamesyoung93/Rubisco_Protein_Language_Model_Active_Learning"
+  ],
+  "depends_on": [],
+  "id": "rubisco-repair-feature-path",
+  "increment": "The published reassessment establishes sequence identity only; it has not regenerated the replacement embedding or compared downstream predictions. Locate and reproduce the exact model/pooling/folds, or document the precise unavailable dependency. Do not recount the original correction.",
+  "question": "Can the exact released feature-generation path be reproduced for Q6N0W9, and does a controlled replacement change benchmark predictions or conclusions?",
+  "title": "Determine the downstream effect of the CGA009 pairing repair",
+  "watches": [],
+  "why_useful": "Distinguishes a metadata repair from a repair that changes a benchmark result and yields a reviewable corrected input path."
+}

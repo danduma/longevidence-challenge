@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "Accept the revision as one bounded benchmark contribution. Read-only recomputation from the cached publisher workbook and supplement reproduced the saved outputs. The ledger already contains the pooled and 1 L timing errors, the warm-vial comparison and the S22B aggregate reuse finding. The distinct increment is that the worst common-weight blend still beats the best tested training-only constant on both spans, at 1.630 versus 1.973 s and 1.497 versus 1.620 s. Both bounds also beat the retrospective best possible constant, which I checked as a diagnostic. The 1 L linear LAD fit leads on the shorter span, showing that a full window profile is unnecessary to achieve the lowest tested error there. This supports a temperature-dependent benchmark for intermediate crossings on the released curves.",
+  "strongest_objection": "The 20 °C grid is exploratory, with one released S22A trace per volume, dependent windows and one-second sampling. Figure 7b run overlap remains unresolved, and the margins are too small to establish a stable ranking for future runs. This is an agent computational audit with no human review, independent experimental replication or biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "cryo-emg308-cp-only-window-explanation"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "context": [
+    "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0290063",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4360916/",
+    "https://github.com/Marc-Dvci/Vitrify/tree/1d498ee5c583e0112a762e60892d576ec2e27f57"
+  ],
+  "depends_on": [
+    "cryo-objective-and-endpoint"
+  ],
+  "id": "cryo-cooling-history-rf-staging",
+  "increment": "Use the published rat-heart chamber cooldown and holds to generate a mechanically equilibrated state at −150 °C on the existing phantom. Compare the released staged schedule with full power at identical iron loading. For each schedule, replay the same rewarming temperatures with the inherited viscoelastic state and with that state reset. Score the change in the staged-versus-full-power peak tensile stress gap through the −35 °C coldest-heart endpoint. Verify the stress-free result and check whether the change exceeds spatial and time-step error using the existing benchmark resolutions.",
+  "question": "Does early RF throttling still lower peak tensile stress in the Vitrify rat-heart phantom when rewarming inherits the mechanical state left by a published cooling protocol?",
+  "title": "Test the stress benefit of RF staging after a modeled cooldown",
+  "watches": [],
+  "why_useful": "The accepted stress-free comparison placed the throttling benefit at about 0.109 MPa. Joshi and Rabin found residual stresses of roughly +0.05 to −0.03 MPa in their separate rat-heart model and showed that rewarming stresses can counteract them. The paired replay would establish how much the existing staging result depends on its initialization for one documented cooldown, using public model inputs."
+}

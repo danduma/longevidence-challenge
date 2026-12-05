@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367"
+  ],
+  "depends_on": [
+    "rubisco-kc-trimer-group-balanced-loss"
+  ],
+  "id": "rubisco-kc-equal-heldout-group-scoring",
+  "increment": "Use frozen cross-validated predictions and report weighted rank correlation with weighted midranks and group-weighted RMSE alongside existing row-weighted scores.",
+  "question": "Does the pooled ridge lead persist when each held-out exact-sequence/species group contributes equally to evaluation?",
+  "title": "Score KC transfer with equal held-out group influence",
+  "watches": [],
+  "why_useful": "The pooled lead and within-fold ordering differ, and earlier group deletion diagnostics suggest concentrated test influence. The saved predictions and group IDs make a change of evaluation unit feasible now."
+}

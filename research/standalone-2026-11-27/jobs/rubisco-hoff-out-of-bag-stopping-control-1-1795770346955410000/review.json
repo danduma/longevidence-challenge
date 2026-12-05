@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The checksum-matched Version 3 release confirms that the simulator bootstraps revealed assay rows before splitting them for training and early stopping. A fresh read-only replay with separate native XGBoost fits matched the common tree prefixes and reproduced all 50 checkpoints. With training rows, training weights, and revealed sets fixed, equally sized out-of-bag validation selected fewer trees in 94 of 100 fits, with a median decrease of 742 trees. Every proposed batch changed, sharing a median of 20 of 48 candidates with the released-split comparator. The earlier split-first control also changed the training rows, so it could not isolate the effect of changing the stopping sample. Out-of-bag evaluation is established prior art. The useful increment is the measured effect on greedy batch selection in this retrospective replay. The result has computational agent review only. [Version 3 release](https://doi.org/10.5281/zenodo.19546367) [Bootstrap prior art](https://doi.org/10.1080/01621459.1997.10474007)",
+  "strongest_objection": "The validation swap changes assay overlap, row multiplicities, and realized validation weights together. One out-of-bag draw per fit on two retrospective indicator trajectories establishes sensitivity to the stopping sample. Since only the released-split arm advances, the replay cannot determine the effect on recovery at 1,400 assays or on the archived ESM2 campaigns.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-hoff-out-of-bag-closed-loop-budget"
+  ],
+  "investigation": {
+    "id": "rubisco-hoff-sequential-acquisition",
+    "question": "At 1,400 assays on the archived Hoffmann screen, does the released greedy policy improve feasible hit coverage or the best feasible score over a label-reveal additive policy?",
+    "relation": "validation",
+    "rationale": "Holding the trees fixed makes the stopping-data comparison a distinct control within the existing acquisition investigation. It preserves the earlier split-first receipt and adds zero independent investigations. The offered closed-loop comparison can use the same cached inputs to test whether the observed batch divergence affects either fixed-budget endpoint."
+  }
+}

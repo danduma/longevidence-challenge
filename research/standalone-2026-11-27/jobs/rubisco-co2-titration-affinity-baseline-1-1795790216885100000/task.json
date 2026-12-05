@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://doi.org/10.1038/s41586-024-08455-0",
+    "https://github.com/SavageLab/rubiscodms/blob/b033bdc8ec6c170fa301a20be11152e416c6391f/notebooks/figure_notebooks/figure_3.ipynb",
+    "https://github.com/SavageLab/rubiscodms/blob/b033bdc8ec6c170fa301a20be11152e416c6391f/notebooks/figure_notebooks/2023_09_08_Ru_enrich_fits.csv",
+    "https://github.com/SavageLab/rubiscodms/blob/b033bdc8ec6c170fa301a20be11152e416c6391f/notebooks/figure_notebooks/in_vitro_data_summary.csv"
+  ],
+  "depends_on": [],
+  "id": "rubisco-co2-titration-affinity-baseline",
+  "increment": "First reproduce the Figure 3f comparison. Then predefine a single comparator using the 0.2% and 5% CO₂ conditions, the endpoints of the fitted series, and compute the low-to-high growth contrast using the released replicate enrichments and the authors’ transformation. Compare both scores against measured K_C on the same variants and disclose coverage separately for each score. Report rank concordance within each biochemical study or assay series, flag pairs unresolved by reported measurement uncertainty, and check whether the result depends on variants nominated by the original screen. Use the published panel as a retrospective benchmark.",
+  "question": "Does the published multi-dose growth fit rank purified R. rubrum Rubisco variants by biochemical K_C better than a two-dose growth contrast?",
+  "title": "Test the value of a full CO₂ titration for ranking Rubisco affinity",
+  "watches": [],
+  "why_useful": "The benchmark would show whether intermediate CO₂ doses improve affinity ranking enough to justify their assay cost. It directly tests the link between growth-derived affinity and purified-enzyme measurements, a different question from transferring apparent maximum-velocity scores between orthologs or predicting K_C from sequence."
+}

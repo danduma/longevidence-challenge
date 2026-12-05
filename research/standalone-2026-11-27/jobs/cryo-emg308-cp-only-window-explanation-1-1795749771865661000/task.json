@@ -1,0 +1,13 @@
+{
+  "context": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12474906/",
+    "https://zenodo.org/records/16716098"
+  ],
+  "depends_on": [],
+  "id": "cryo-emg308-cp-only-window-explanation",
+  "increment": "Audit published thermal-property curves for formulation, temperature support and units, then integrate heat capacity over the supported windows and compare duration ratios against the released bag traces with an overall scale fitted only to the smaller volumes.",
+  "question": "Can a sourced temperature-dependent M22 volumetric heat-capacity curve explain the relative window durations under fixed power, and how much mismatch remains?",
+  "title": "Test whether M22 heat capacity accounts for the transferred timing profile",
+  "watches": [],
+  "why_useful": "Tests a mechanistic explanation attainable with released thermal properties if their formulation and temperature coverage match. It bounds how much of the timing profile requires additional temperature dependence."
+}

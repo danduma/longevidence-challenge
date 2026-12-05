@@ -1,0 +1,51 @@
+Collecting numpy==2.5.5 (from -r requirements.txt (line 1))
+  Downloading numpy-2.5.5-cp315-cp315-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting scipy==1.18.1 (from -r requirements.txt (line 2))
+  Downloading scipy-1.18.1-cp315-cp315-macosx_14_0_arm64.whl.metadata (62 kB)
+Downloading numpy-2.5.5-cp315-cp315-macosx_14_0_arm64.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 5.1 MB/s  0:00:01
+Downloading scipy-1.18.1-cp315-cp315-macosx_14_0_arm64.whl (20.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.5/20.5 MB 5.6 MB/s  0:00:03
+Installing collected packages: numpy, scipy
+
+Successfully installed numpy-2.5.5 scipy-1.18.1
+graded {'time_s': 65.8588615334147, 'cold_heart_c': -35.0, 'min_c_min': 58.848135724250874, 'min_location': {'time_s': 65.85000000000001, 'temp_c': -13.341435436406739, 'phase': 1, 'xyz_mm': [19.875, 9.0, 6.375]}, 'hot_c': -13.3327440243882, 'hot_phase': 1, 'hot_xyz_mm': [19.875, 9.0, 6.375], 'hot_any_c': -13.3327440243882, 'passed': True, 'residual': np.float64(1.5694417301332882e-12), 'heat_balance': np.float64(7.738451919498781e-15)}
+uniform_released_policy {'time_s': 65.83379432145469, 'cold_heart_c': -35.0, 'min_c_min': 58.62519871226325, 'min_location': {'time_s': 65.8, 'temp_c': -13.654746022365869, 'phase': 1, 'xyz_mm': [19.875, 9.0, 6.375]}, 'hot_c': -13.616776759067772, 'hot_phase': 1, 'hot_xyz_mm': [3.375, 9.0, 6.375], 'hot_any_c': -13.616776759067772, 'passed': True, 'residual': np.float64(1.5723670079561602e-12), 'heat_balance': np.float64(7.660678217792934e-15)}
+uniform_strict {'time_s': 65.82221306318101, 'cold_heart_c': -35.0, 'min_c_min': 58.56528306342458, 'min_location': {'time_s': 65.8, 'temp_c': -13.68678873891976, 'phase': 1, 'xyz_mm': [19.875, 9.0, 6.375]}, 'hot_c': -13.66090088932195, 'hot_phase': 1, 'hot_xyz_mm': [3.375, 9.0, 6.375], 'hot_any_c': -13.66090088932195, 'passed': True, 'residual': np.float64(1.576088064746692e-12), 'heat_balance': np.float64(7.899608282674552e-15)}
+(8, 6, 4) 12 graded
+(8, 6, 4) 20 graded
+(8, 6, 4) 12 uniform_released_policy
+(8, 6, 4) 20 uniform_released_policy
+(16, 12, 8) 12 graded
+(8, 6, 4) 12 uniform_strict
+(8, 6, 4) 20 uniform_strict
+(16, 12, 8) 20 graded
+(16, 12, 8) 12 uniform_released_policy
+(16, 12, 8) 20 uniform_released_policy
+(16, 12, 8) 12 uniform_strict
+(16, 12, 8) 20 uniform_strict
+[8, 6, 4] 12 native False gap [1.3235355  1.27806719] reference lead [1.67615048 1.55319701]
+[8, 6, 4] 12 native True gap [1.3235355  1.27806719] reference lead [1.67615048 1.55319701]
+[8, 6, 4] 12 2 False gap [-1.02498883  0.11755477] reference lead [1.64474784 2.5835345 ]
+[8, 6, 4] 12 2 True gap [-1.0249872   0.11755477] reference lead [1.64474974 2.5835345 ]
+[8, 6, 4] 12 3 False gap [156.89132154 161.58477216] reference lead [-8.49844883 -8.25712019]
+[8, 6, 4] 12 3 True gap [156.89132154 161.58477216] reference lead [-8.49844883 -8.25712019]
+[8, 6, 4] 20 native False gap [1.33888967 1.29394008] reference lead [1.67366784 1.55276598]
+[8, 6, 4] 20 native True gap [1.33888967 1.29394008] reference lead [1.67366784 1.55276598]
+[8, 6, 4] 20 2 False gap [-1.04591707  0.13637324] reference lead [1.61945977 2.57541973]
+[8, 6, 4] 20 2 True gap [-1.04591527  0.13637324] reference lead [1.61946185 2.57541973]
+[8, 6, 4] 20 3 False gap [152.8404229  150.43027068] reference lead [-8.53649495 -8.31372108]
+[8, 6, 4] 20 3 True gap [152.8404229  150.43027068] reference lead [-8.53649495 -8.31372108]
+[16, 12, 8] 12 native False gap [-1.12499549 -1.28454898] reference lead [0.79549901 0.59001425]
+[16, 12, 8] 12 native True gap [-1.12499549 -1.28454898] reference lead [0.79549903 0.59001425]
+[16, 12, 8] 12 2 False gap [-2.6898128 -2.2843362] reference lead [-0.11207012  0.36242493]
+[16, 12, 8] 12 2 True gap [-2.68981306 -2.2843362 ] reference lead [-0.11206977  0.36242493]
+[16, 12, 8] 12 3 False gap [79.50860545 84.63983199] reference lead [-3.70822006 -5.37805453]
+[16, 12, 8] 12 3 True gap [79.50860545 84.63983199] reference lead [-3.70822006 -5.37805453]
+[16, 12, 8] 20 native False gap [-1.11851144 -0.95070672] reference lead [0.8040618  0.90315655]
+[16, 12, 8] 20 native True gap [-1.11851145 -0.95070672] reference lead [0.80406182 0.90315655]
+[16, 12, 8] 20 2 False gap [-2.67873964 -1.98951725] reference lead [-0.09874921  0.65231737]
+[16, 12, 8] 20 2 True gap [-2.67873989 -1.98951725] reference lead [-0.09874886  0.65231737]
+[16, 12, 8] 20 3 False gap [79.50072531 84.78647208] reference lead [-3.70384949 -5.38341885]
+[16, 12, 8] 20 3 True gap [79.50072531 84.78647208] reference lead [-3.70384949 -5.38341885]
+Both horizons: ranking assertions and corner Jacobian diagnostics passed.

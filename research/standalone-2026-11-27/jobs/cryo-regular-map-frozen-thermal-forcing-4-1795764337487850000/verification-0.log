@@ -1,0 +1,39 @@
+Collecting numpy==2.5.5 (from -r requirements.txt (line 1))
+  Downloading numpy-2.5.5-cp315-cp315-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting scipy==1.18.1 (from -r requirements.txt (line 2))
+  Downloading scipy-1.18.1-cp315-cp315-macosx_14_0_arm64.whl.metadata (62 kB)
+Downloading numpy-2.5.5-cp315-cp315-macosx_14_0_arm64.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 5.0 MB/s  0:00:01
+Downloading scipy-1.18.1-cp315-cp315-macosx_14_0_arm64.whl (20.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.5/20.5 MB 5.6 MB/s  0:00:03
+Installing collected packages: numpy, scipy
+
+Successfully installed numpy-2.5.5 scipy-1.18.1
+verified fixed trajectory 0 3 graded
+verified fixed trajectory 0 3 uniform_released_policy
+verified fixed trajectory 0 3 uniform_strict
+fixed-0-3.json all 12 [array([5.1095583 , 6.00715931]), array([5.10735466, 6.01048607])]
+fixed-0-3.json all 100 [array([ 9.79333096, 10.02584461]), array([ 9.77997191, 10.01084671])]
+fixed-0-3.json interior 12 [array([5.1095583 , 6.00715931]), array([5.10735466, 6.01048607])]
+fixed-0-3.json interior 100 [array([ 9.79333096, 10.02584461]), array([ 9.77997191, 10.01084671])]
+verified fixed trajectory 0 4 graded
+verified fixed trajectory 0 4 uniform_released_policy
+verified fixed trajectory 0 4 uniform_strict
+fixed-0-4.json all 12 [array([5.1665419 , 5.16389707]), array([5.16454299, 5.16179998])]
+fixed-0-4.json all 100 [array([9.82612502, 9.86841162]), array([9.81256824, 9.85314289])]
+fixed-0-4.json interior 12 [array([5.1665419 , 5.16389707]), array([5.16454299, 5.16179998])]
+fixed-0-4.json interior 100 [array([9.82612502, 9.86841162]), array([9.81256824, 9.85314289])]
+verified fixed trajectory 1 3 graded
+verified fixed trajectory 1 3 uniform_released_policy
+verified fixed trajectory 1 3 uniform_strict
+fixed-1-3.json all 12 [array([-2.26113385,  2.02383613]), array([-2.26096815,  2.02341556])]
+fixed-1-3.json all 100 [array([-2.26113385,  2.02383795]), array([-2.26096815,  2.02341739])]
+fixed-1-3.json interior 12 [array([-2.26113385,  2.02383613]), array([-2.26096815,  2.02341556])]
+fixed-1-3.json interior 100 [array([-2.26113385,  2.02383795]), array([-2.26096815,  2.02341739])]
+verified fixed trajectory 1 4 graded
+verified fixed trajectory 1 4 uniform_released_policy
+verified fixed trajectory 1 4 uniform_strict
+fixed-1-4.json all 12 [array([10.3353807 ,  7.30723688]), array([10.33549288,  7.30664901])]
+fixed-1-4.json all 100 [array([10.3353807 ,  7.30723663]), array([10.33549288,  7.30664877])]
+fixed-1-4.json interior 12 [array([10.3353807 ,  7.30723688]), array([10.33549288,  7.30664901])]
+fixed-1-4.json interior 100 [array([10.3353807 ,  7.30723663]), array([10.33549288,  7.30664877])]

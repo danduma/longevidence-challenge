@@ -1,0 +1,13 @@
+{
+  "context": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10256770/",
+    "https://rcastoragev2.blob.core.windows.net/5f696b6eff584acc68020b9df35e1df1/41467_2023_38824_MOESM4_ESM.xlsx"
+  ],
+  "depends_on": [],
+  "id": "cryo-rat-transplant-creatinine-recovery-burden",
+  "increment": "Use the released Fig. 7 workbook, which contains group, experiment ID, postoperative day, and serum creatinine. Over postoperative days 1–14, calculate each recipient's time-integrated creatinine above its own preoperative baseline using observed sampling times. Report the between-group difference, individual values, and leave-one-recipient-out sensitivity. Make the effect of interior observation gaps explicit and use the recipient as the unit of analysis.",
+  "question": "How much additional postoperative creatinine burden did recipients of vitrified and nanowarmed kidneys experience compared with fresh-graft recipients, and how much does that estimate depend on any one animal?",
+  "title": "Quantify early graft dysfunction after rat kidney nanowarming",
+  "watches": [],
+  "why_useful": "Provides an animal-level benchmark for the magnitude and duration of transient graft dysfunction. The 30-day endpoint describes eventual recovery, and the completed Fig. 4 audit describes ex vivo perfusion. Neither quantifies the early in vivo burden."
+}

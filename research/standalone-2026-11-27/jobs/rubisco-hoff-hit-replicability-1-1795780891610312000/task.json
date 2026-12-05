@@ -1,0 +1,16 @@
+{
+  "context": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13544237/",
+    "https://github.com/ute-hoffmann/CbbMLargeLibrary/blob/main/code/EDA.Rmd",
+    "https://github.com/ute-hoffmann/CbbMLargeLibrary/blob/main/input/samplesheet_1stCultiv_2ndCultiv.csv",
+    "https://www.ebi.ac.uk/ena/browser/view/PRJEB79633",
+    "https://www.mdpi.com/3042-6723/1/2/7"
+  ],
+  "depends_on": [],
+  "id": "rubisco-hoff-hit-replicability",
+  "increment": "Keep the archived Figure 6 candidate pool, fitness contrast and feasibility rule fixed. Reconstruct variant fitness from public barcode reads in two disjoint, condition-stratified sets of whole cultivations. Fit normalization independently in each set, keep all time points from a cultivation together, and compare hit overlap and feasibility transitions against the overlap expected from random hit lists. Report effects of missing coverage and shared starting pools. No acquisition simulator or embedding regeneration is needed. Operator diagnostic after attempt 2: verification-0.log reports ModuleNotFoundError: numpy because submission used system python3, while .venv/bin/python -B verify.py succeeds in the job environment. Preserve the scientific question and source evidence; prepare a portable job-local environment in this attempt, and list the actual working interpreter (e.g. .venv/bin/python) in submission verification argv, requirements and reproduction instructions. Run exactly the submitted argv before finishing. This is an environment failure, not a scientific data gate. Operator correction after attempt 3: Runner.check permits only python3/python/sh/bash as command[0], so direct .venv/bin/python argv is rejected even when checks succeed. Use submission verification [[\"sh\", \"verify-environment.sh\"]], with a portable job-local wrapper invoking the prepared .venv/bin/python for both verify.py and verify_reads.py. List the wrapper among artifacts and document exact setup and command. A tested wrapper is retained in attempt 3. The scientific result still needs separate review. Do not relax the verifier or scientific question.",
+  "question": "Do variants called feasible top-5% hits from one subset of cultivations retain that status in held-out cultivations?",
+  "title": "Measure how reliably the Hoffmann screen identifies its top hits",
+  "watches": [],
+  "why_useful": "Existing replays score acquisition policies against a single pooled hit list. Measuring how well that list replicates would show whether small policy differences are interpretable and whether these hit labels are suitable for future benchmarks."
+}

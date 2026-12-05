@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.20282746"
+  ],
+  "depends_on": [
+    "rubisco-hoff-replicated-sign-epistasis"
+  ],
+  "id": "rubisco-hoff-sign-epistasis-barcode-holdout-control",
+  "increment": "Use existing counts to enumerate disjoint splits of contributing barcodes within genotype for the covered contrasts, keeping the cultivation split intact. Treat the result as a robustness check within this investigation.",
+  "question": "Among the multi-barcode candidates, do both directions agree when cultivation and barcode identity are held out together?",
+  "title": "Test whether cultivation agreement extends across barcode lineages",
+  "watches": [],
+  "why_useful": "Shared barcode biases can persist across disjoint cultivations. Testing the available lineages can distinguish robust directions from calls tied to one barcode before benchmark labels are assigned."
+}

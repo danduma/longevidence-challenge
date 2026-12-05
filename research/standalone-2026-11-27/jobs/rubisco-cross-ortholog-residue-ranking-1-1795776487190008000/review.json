@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "The benchmark answers a distinct, practical question about whether measurements at aligned donor sites improve residue ranking. The cached construct sequences, published coordinate anchors, author alignment, and conservative mapping support the comparison. A fresh read-only replay matched results.json, and the verifier independently reproduced the scoring and site-bootstrap intervals using the shared mapping code. On 7,566 matched pairs at 60 sites, aligned donor concordance was 62.32% versus 61.71% for the strongest tested position-independent donor baseline, which conditioned on the starting residue and excluded the aligned site. The lead was 0.61 percentage points (95% site-bootstrap interval −1.81 to +2.97) and fell to 0.11 points across all 69 sites without the EVmutation coverage requirement. This provides insufficient evidence to prefer aligned donor measurements for this selected CL_N2 panel. Small gains remain compatible with the data. The audit establishes computational reproducibility within the two assay settings. Human review and biological validation remain unestablished.",
+  "strongest_objection": "EVmutation was a weaker sequence comparator than another released predictor. My read-only check found 62.63% concordance for the released MSA Transformer on the same 7,566 pairs, versus 62.32% for the aligned donor. The reported EVmutation advantage therefore supports only that named comparison. The main finding concerns the starting-residue-conditioned donor baseline. Its site-bootstrap interval does not propagate cultivation or donor-fit uncertainty.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "rubisco-cross-ortholog-residue-ranking",
+    "question": "Does apparent Vmax from the Rhodospirillum rubrum screen improve within-site ranking of the same alternative residues in the selected Gallionella CbbM CL_N2 panel beyond position-independent donor substitution preferences?",
+    "relation": "independent",
+    "rationale": "The ledger's related investigations address kinetic prediction, assay and construct identifiability, repeat-cell calibration, or sequential acquisition. This benchmark separately tests whether experimental information at a homologous site adds predictive value beyond general substitution preferences. The closest primary precedents examined selected homologous loci or benchmarked sequence predictors. The broader matched-pair test with an aligned-site-excluded donor control answers a separate question. [Hoffmann platform study](https://doi.org/10.1021/acssynbio.5c00065), [McDonald et al.](https://doi.org/10.1073/pnas.2505083122), [Hoffmann landscape study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13544237/)."
+  }
+}

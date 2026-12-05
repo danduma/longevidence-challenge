@@ -1,0 +1,10 @@
+{
+ "report.md": "d0acd54f01c99dedfbd5ec4455b27deb568d8199570e8103e3f09e9de2c50066",
+ "digitize.py": "c2e6cfdbc047da199fc3e8fc41e349c811b51e5c69f5d4f2903fdf71b83ac504",
+ "analysis.py": "ec856bd9de3585d03eee8de8f5801ccdcdbce71ece02ca9c22f7e65bc92bd9b6",
+ "verify.py": "9b49e0a2447a8d66917815131ffae1d12adfd76f8fe4d9f16bf0b49219ff19da",
+ "results.json": "a3786981e95c79bc9c8c34a3b57ce1f9ae47c583a2747f4c169b19a6c20f2fd3",
+ "review.json": "0e7f0b801ad000a3c1cf126ff1027674fd293b8a760b3625893ac19fee8fd8dd",
+ "task.json": "ed56ad67ec1936f896b63af9b13646fe703a6789faeda6a4d01bd0763db0354f",
+ "verification-0.log": "f3bcc06b54f7fd1069dde5ff777841156b7bead597446d339ba3821ccba1a840"
+}

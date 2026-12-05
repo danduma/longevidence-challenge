@@ -1,0 +1,259 @@
+{
+  "pool": 14331,
+  "feasible": 1597,
+  "threshold": 1.292875685104589,
+  "top_5pct": 80,
+  "uniform_expected_hits": 7.815225734421882,
+  "pairs": [
+    {
+      "rep": 0,
+      "archived_greedy": 14,
+      "archived_random": 8,
+      "archived_greedy_best": 2.772265672683716,
+      "fresh_random": 6,
+      "1.0": {
+        "hits": 14,
+        "fallback_rounds": 8,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 0
+      },
+      "0.1": {
+        "hits": 14,
+        "fallback_rounds": 5,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 0
+      },
+      "10.0": {
+        "hits": 13,
+        "fallback_rounds": 16,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 1
+      }
+    },
+    {
+      "rep": 1,
+      "archived_greedy": 26,
+      "archived_random": 7,
+      "archived_greedy_best": 2.772265672683716,
+      "fresh_random": 8,
+      "1.0": {
+        "hits": 14,
+        "fallback_rounds": 8,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 12
+      },
+      "0.1": {
+        "hits": 15,
+        "fallback_rounds": 7,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 11
+      },
+      "10.0": {
+        "hits": 14,
+        "fallback_rounds": 13,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 12
+      }
+    },
+    {
+      "rep": 2,
+      "archived_greedy": 15,
+      "archived_random": 10,
+      "archived_greedy_best": 2.772265672683716,
+      "fresh_random": 7,
+      "1.0": {
+        "hits": 15,
+        "fallback_rounds": 9,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 0
+      },
+      "0.1": {
+        "hits": 15,
+        "fallback_rounds": 7,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 0
+      },
+      "10.0": {
+        "hits": 14,
+        "fallback_rounds": 16,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 1
+      }
+    },
+    {
+      "rep": 3,
+      "archived_greedy": 21,
+      "archived_random": 10,
+      "archived_greedy_best": 2.772265672683716,
+      "fresh_random": 5,
+      "1.0": {
+        "hits": 15,
+        "fallback_rounds": 7,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 6
+      },
+      "0.1": {
+        "hits": 15,
+        "fallback_rounds": 5,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 6
+      },
+      "10.0": {
+        "hits": 15,
+        "fallback_rounds": 13,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 6
+      }
+    },
+    {
+      "rep": 4,
+      "archived_greedy": 16,
+      "archived_random": 5,
+      "archived_greedy_best": 2.772265672683716,
+      "fresh_random": 5,
+      "1.0": {
+        "hits": 15,
+        "fallback_rounds": 7,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 1
+      },
+      "0.1": {
+        "hits": 15,
+        "fallback_rounds": 4,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 1
+      },
+      "10.0": {
+        "hits": 15,
+        "fallback_rounds": 12,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 1
+      }
+    },
+    {
+      "rep": 5,
+      "archived_greedy": 18,
+      "archived_random": 6,
+      "archived_greedy_best": 2.772265672683716,
+      "fresh_random": 8,
+      "1.0": {
+        "hits": 14,
+        "fallback_rounds": 9,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 4
+      },
+      "0.1": {
+        "hits": 15,
+        "fallback_rounds": 7,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 3
+      },
+      "10.0": {
+        "hits": 15,
+        "fallback_rounds": 13,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 3
+      }
+    },
+    {
+      "rep": 6,
+      "archived_greedy": 23,
+      "archived_random": 13,
+      "archived_greedy_best": 4.0372633934021,
+      "fresh_random": 8,
+      "1.0": {
+        "hits": 15,
+        "fallback_rounds": 8,
+        "best_feasible": 4.0372633934021,
+        "embedding_minus_additive": 8
+      },
+      "0.1": {
+        "hits": 14,
+        "fallback_rounds": 7,
+        "best_feasible": 4.0372633934021,
+        "embedding_minus_additive": 9
+      },
+      "10.0": {
+        "hits": 14,
+        "fallback_rounds": 12,
+        "best_feasible": 4.0372633934021,
+        "embedding_minus_additive": 9
+      }
+    },
+    {
+      "rep": 7,
+      "archived_greedy": 32,
+      "archived_random": 11,
+      "archived_greedy_best": 2.772265672683716,
+      "fresh_random": 7,
+      "1.0": {
+        "hits": 15,
+        "fallback_rounds": 5,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 17
+      },
+      "0.1": {
+        "hits": 15,
+        "fallback_rounds": 4,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 17
+      },
+      "10.0": {
+        "hits": 15,
+        "fallback_rounds": 10,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 17
+      }
+    },
+    {
+      "rep": 8,
+      "archived_greedy": 31,
+      "archived_random": 4,
+      "archived_greedy_best": 2.772265672683716,
+      "fresh_random": 7,
+      "1.0": {
+        "hits": 15,
+        "fallback_rounds": 7,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 16
+      },
+      "0.1": {
+        "hits": 15,
+        "fallback_rounds": 5,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 16
+      },
+      "10.0": {
+        "hits": 15,
+        "fallback_rounds": 12,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 16
+      }
+    },
+    {
+      "rep": 9,
+      "archived_greedy": 43,
+      "archived_random": 8,
+      "archived_greedy_best": 2.772265672683716,
+      "fresh_random": 10,
+      "1.0": {
+        "hits": 16,
+        "fallback_rounds": 5,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 27
+      },
+      "0.1": {
+        "hits": 16,
+        "fallback_rounds": 3,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 27
+      },
+      "10.0": {
+        "hits": 16,
+        "fallback_rounds": 10,
+        "best_feasible": 2.772265672683716,
+        "embedding_minus_additive": 27
+      }
+    }
+  ]
+}

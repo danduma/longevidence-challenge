@@ -1,0 +1,54 @@
+{
+  "denominators": {
+    "pool": 14331,
+    "feasible": 1597,
+    "top_5pct": 80,
+    "top_1pct": 16
+  },
+  "archives": {
+    "manifest": {
+      "outcome_rows_checked": 260,
+      "never_assayed": {
+        "pool": 5119,
+        "feasible": 588,
+        "top_5pct": 26,
+        "top_1pct": 4
+      },
+      "never_novelty_query": {
+        "pool": 5971,
+        "feasible": 678,
+        "top_5pct": 32,
+        "top_1pct": 4
+      }
+    },
+    "readme": {
+      "outcome_rows_checked": 520,
+      "never_assayed": {
+        "pool": 1909,
+        "feasible": 193,
+        "top_5pct": 13,
+        "top_1pct": 2
+      },
+      "never_novelty_query": {
+        "pool": 2541,
+        "feasible": 270,
+        "top_5pct": 20,
+        "top_1pct": 5
+      }
+    }
+  },
+  "union": {
+    "never_assayed": {
+      "pool": 763,
+      "feasible": 76,
+      "top_5pct": 7,
+      "top_1pct": 1
+    },
+    "never_novelty_query": {
+      "pool": 1028,
+      "feasible": 108,
+      "top_5pct": 8,
+      "top_1pct": 1
+    }
+  }
+}

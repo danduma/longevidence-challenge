@@ -1,0 +1,15 @@
+{
+  "context": [
+    "research/reassessment-2026-11-26/NEXT.md",
+    "research/contributions-2026-11-26/c08_selection",
+    "https://gitlab.com/milo-lab-public/rubisco_is_slow",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12663927/"
+  ],
+  "depends_on": [],
+  "id": "rubisco-selection-decision",
+  "increment": "Go beyond repeating C08's form-level hit fractions or adding thresholds. Separate representative versus expanded collection, available individual uncertainty and endpoint comparability. Establish a concrete robust selection decision or a useful identification limit.",
+  "question": "Can one defensible choice among released Rubisco candidates be identified that remains justified under available uncertainty and calibration assumptions?",
+  "title": "Determine whether the surviving bounds change a real selection decision",
+  "watches": [],
+  "why_useful": "Tests whether the finite-library inference can guide actual follow-up allocation rather than only describe an aggregate contrast."
+}

@@ -1,0 +1,13 @@
+{
+  "context": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3005794/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11129917/"
+  ],
+  "depends_on": [],
+  "id": "protease-external-position-context-sensitivity",
+  "increment": "Repeat the same grouped benchmark with context derived outside the source panel and choose any shrinkage using only outer-training positions.",
+  "question": "Does the training-population result persist with independently published position preferences and graded context rules?",
+  "title": "Test context rules derived independently of ProtRec",
+  "watches": [],
+  "why_useful": "Tests sensitivity to the use of the same study’s held-position reporter summaries and to hard zero and unit anchors."
+}

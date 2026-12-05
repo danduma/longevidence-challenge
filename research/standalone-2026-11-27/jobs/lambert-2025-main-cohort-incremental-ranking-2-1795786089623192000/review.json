@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "A fresh read-only run rebuilt the nine genotype-disjoint folds from the archived assay and reproduced the rankings and metrics for 23,334 eligible genotypes. The useful increment is the stronger fixed-budget comparison. The pilot's five-percentage-point gain in 7 of 9 folds against matched distance and depth fell to 1 of 9 against all six prespecified references, with a median gain of 0.48 points over the best observed reference. The simultaneous majority decision remained indeterminate. The prior-art check covered Lambert's marginal score–activity analysis, Calvanese's feedback refitting and new assays, and Opuu's analysis of diversity and coverage using the same archive. The fixed-budget comparison addresses a separate question from those studies. [Lambert et al.](https://doi.org/10.1038/s41467-025-63151-5) [Calvanese et al.](https://academic.oup.com/nar/article/53/16/gkaf832/8246933) [Opuu](https://doi.org/10.1371/journal.pcbi.1014778)",
+  "strongest_objection": "The exploratory matched DCA-only fit is the most direct control for the value of adding SB. Adding SB cleared five points in zero folds and tied or lost in six. Including that fit alongside the six prespecified references leaves zero observed five-point wins. Four folds had less than five points of headroom against the matched DCA-only fit. The comparison is retrospective for score-selected T37C libraries, and the approximate paired bounds condition on fitted rankings and capture only one scale of sequence dependence. Verification was computational and agent-led. Human review and biological validation remain unestablished.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "lambert-2025-main-cohort-incremental-ranking",
+    "question": "On the selected measured Azoarcus T37C libraries, how much top-decile precision do frozen DCA and SB scores add over feasible rankings under genotype-disjoint generator holdouts?",
+    "relation": "independent",
+    "rationale": "The investigations list contains no registered investigation for this question, and the ledger records the pilot as uncounted and the first attempt as unregistered. This is the first full receipt for the fixed-budget ranking question. Preserve the pilot's matched-baseline result and qualify its practical interpretation using the stronger references. The exploratory DCA-only control and the sensitivity analyses add zero separate investigation counts."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://github.com/Marc-Dvci/Vitrify/tree/1d498ee5c583e0112a762e60892d576ec2e27f57",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9164386/",
+    "https://justc.ustc.edu.cn/article/pdf/preview/1641365818827-135185843.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC1464407/"
+  ],
+  "depends_on": [],
+  "id": "cryo-preexisting-ice-growth-ordering",
+  "increment": "Replay the two fixed schedules in the existing independent solver at the published high-loading, clamped-SAR setting. Record paired myocardial time spent per temperature interval, then test whether either schedule has lower exposure across the full supported range. Such dominance would order integrated growth for any shared nonnegative temperature-dependent growth law on that range. Where exposure curves cross, report the temperatures and myocardial volume involved. Compare with unweighted window residence time and the existing minimum-rate ranking. Use the two finest published meshes and a timestep check to distinguish resolved differences from numerical uncertainty.",
+  "question": "In the released VS55 heart phantom case where the all-time and post-glass minimum-rate rankings disagree, does either schedule consistently leave less time for an existing ice crystal to grow at the same myocardial location across the experimentally supported temperature range?",
+  "title": "Test whether the fixed ramp and constant-duty schedules have a robust ice-growth ranking",
+  "watches": [],
+  "why_useful": "The benchmark already shows that the preferred schedule changes with the rate screen. This test asks whether a cumulative endpoint for growth of existing ice resolves that choice or leaves it dependent on the growth law. It uses the released model and published cryomicroscopy to define a conditional comparison. Organ ice fraction, nucleation, and recovery remain outside the inference."
+}

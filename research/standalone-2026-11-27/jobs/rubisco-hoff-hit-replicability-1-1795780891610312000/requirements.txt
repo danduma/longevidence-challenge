@@ -1,0 +1,4 @@
+# Create .venv with python3.14 -m venv .venv.
+# Install with .venv/bin/python -m pip -r requirements.txt.
+# sh verify-environment.sh runs both checks with .venv/bin/python.
+numpy==2.4.2

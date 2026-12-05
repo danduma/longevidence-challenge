@@ -1,0 +1,15 @@
+{
+  "verdict": "accept",
+  "reason": "The ledger already contains the digitized McNevin temperature contrast and identifies Morell’s pRR1 construction paper. The distinct contribution is the clone-specific sequence comparison. Both scripts reproduced the saved results, and the cached Rr row matched the pinned release. The archived pRR2119 coding sequence and the reported core of the Frey descendant each match Rr at all 466 residues. The replacement accession and reviewed UniProt entry instead carry His91 where Rr has Asp91. The discrepancy was already documented in [PDB 1RBA](https://pdbj.org/emnavi/quick.php?id=pdb-1rba). The contribution establishes what that discrepancy means for the historical comparator by tracing the [documented pRR1 lineage](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1016/0014-5793%2890%2980879-N) and checking the [reported descendant](https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/282703/1/180805_E-version_PhDthesis_RaphaelFrey.pdf). This supports using McNevin as a lineage-supported external temperature comparator within its radiometric format.",
+  "strongest_objection": "The encoded-core match is inferred from clone lineage. The 2007 working stock and mature assay proteins lack direct sequence verification in the inspected evidence. Preparation, active-site quantitation and assay format differ, so the historical series cannot identify the 2025 preparation’s temperature response or isolate an assay-format effect. This agent audit supplies documentary and computational verification only.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": []
+}

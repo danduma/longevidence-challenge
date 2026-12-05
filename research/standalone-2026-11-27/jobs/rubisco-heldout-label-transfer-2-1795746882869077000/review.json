@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The cached assay workbook, candidate metadata, and published methods support the comparison, and a fresh read-only run independently reproduced all 535 held-cell predictions and error summaries. The revised analysis tests the strongest comparator identified in the first review, the joint fit using both Rr and peer observations, on the same cells as both reference baselines. Relative to direct Rr ratios, the joint fit lowered purified-cell log RMSE from 0.24878 to 0.23810 and raised lysate RMSE from 0.24064 to 0.25730. The pooled gain reversed with equal candidate weights or when either of two labels was omitted from scoring. This supports a bounded choice of benchmarks for repeat-cell prediction. The ledger and bounded prior-art search distinguish this revised contribution from the earlier in-sample leader-ranking audit and the first review's comparator spot check. This is computational evidence with no human review or biological validation. [Primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12663927/)",
+  "strongest_objection": "The purified gain shrinks to 0.0028 log units under equal candidate weighting. The folds share training data, and the label-omission check leaves fitted predictions fixed. On the narrower common-support lysate subset, even the candidate-only predictor slightly beats the published-reference reconstruction. The benchmark ordering is specific to the released repeat-cell panel with contemporaneous controls and peers. It leaves transfer to new batches, intrinsic rates, and candidate rankings unresolved.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-reference-peer-shrinkage-label-holdback"
+  ]
+}

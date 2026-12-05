@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://github.com/Marc-Dvci/Vitrify/blob/1d498ee5c583e0112a762e60892d576ec2e27f57/src/vitrify/geometry.py",
+    "https://github.com/Marc-Dvci/Vitrify/blob/1d498ee5c583e0112a762e60892d576ec2e27f57/results/grid_convergence_margin.json"
+  ],
+  "depends_on": [
+    "cryo-uniform-robust-margin"
+  ],
+  "id": "cryo-margin-grid-origin-sensitivity",
+  "increment": "Translate the continuous phantom relative to the sampling lattice while retaining physical dimensions, bounds, SAR and the fixed evaluated schedules. Compare rate feasibility and paired stress with predeclared offsets at fine resolution.",
+  "question": "Do the limiting myocardium voxel and the model’s stress ranking persist when the same continuous phantom is voxelized at different grid origins?",
+  "title": "Test whether grid alignment drives the tight rate margins",
+  "watches": [],
+  "why_useful": "Distinguishes a robust whole-specimen margin from sensitivity to one voxelized myocardium boundary. The released geometry and solver suffice to run the comparison."
+}

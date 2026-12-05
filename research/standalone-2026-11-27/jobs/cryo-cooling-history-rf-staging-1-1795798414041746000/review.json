@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The paired replay adds a useful control to the accepted stress-free result. It compares the released staged schedule with full power at identical spatial iron loading, reuses each schedule’s temperature history across the reset and inherited-state branches, and scores peak tension through the interpolated coldest-heart −35 °C endpoint. The archived full rerun reproduced the reference peaks and submitted results, and a fresh read-only run passed the uniform-cooldown and restart controls. Staging retained a 0.107–0.120 MPa advantage while inherited stress raised both absolute peaks by about 0.012–0.015 MPa. The pinned Vitrify comparison and the Joshi–Rabin and Eisenberg studies establish the baseline and the precedent for mechanical memory. The ledger contains no duplicate of this paired intervention. The report’s opening “Yes” reverses its own heading and should read “No.” Acceptance is limited to the computational finding for this phantom and cooldown. The checks provide neither human review nor biological validation.",
+  "strongest_objection": "The fine-grid change in the staging gap is 0.420 kPa in magnitude, smaller than the 0.484 kPa sum of observed refinement discrepancies. Those discrepancies also mix spatial and temporal effects and do not bound continuum error. The tested ranking is clear, while the size and sign of the sub-kPa correction remain unresolved. For the probe follow-up, Gao’s published 80 W m⁻² K⁻¹ coefficient was fit to all three probes, so it is an in-sample reference. Only the single-probe fit has held-out probe scores, and available bag dimensions support an approximate geometry. [Gao et al., modeling methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC9164386/#S17)",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "cryo-cooldown-held-out-probe-transfer"
+  ],
+  "investigation": {
+    "id": "CRYO-A-uniform-versus-graded-thermomechanical-benchmark",
+    "question": "Does the existing matched-iron RF staging advantage survive replacing the stress-free initialization with the mechanical state left by a source-based cooldown?",
+    "relation": "validation",
+    "rationale": "The cooling calculation adds a physical initialization control to the existing schedule comparison. The schedules, phantom, peak-stress score, and stopping rule come from the parent benchmark. The result establishes that the ranking survives this initialization change and adds no independent investigation count."
+  }
+}

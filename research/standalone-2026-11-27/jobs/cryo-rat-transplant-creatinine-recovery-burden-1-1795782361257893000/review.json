@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "The read-only replay of analysis.py matched the saved results, and the separate exact-rational verifier recomputed them from the pinned Figure 7 workbook. All ten Lewis rat recipients had a day −1 baseline and complete daily observations on days 1–14. The observed nanowarmed-minus-fresh difference in mean positive creatinine area was 114.00 mg·day/dL, with a leave-one-recipient-out range of 108.12–122.48. Raw AUC over the same window gave 115.11 mg·day/dL, so baseline adjustment is unnecessary to recover the magnitude of the contrast. Three nanowarmed recipients with the same measured peak had burdens of 110.75–140.55 mg·day/dL, showing what peak alone misses. The paper already describes higher peaks and slower recovery, and later work compares recovery trajectories. No equivalent recipient-level integral and influence analysis surfaced in the sources or ledgers checked. The accepted result is a descriptive benchmark for the ten observed animals. This agent audit establishes computational reproducibility only.",
+  "strongest_objection": "The direction of the result was already clear from the published curves, and the selected window ends before recovery was complete. An exploratory replay found another 14.79 mg·day/dL of between-arm contrast over days 14–30 under the same baseline and interpolation rules. The reported 114.00 therefore measures early burden within the stated window. With five rats per arm and one baseline measurement per rat, the omission range measures case influence and cannot establish population uncertainty or validate a surrogate for graft outcomes.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "cryo-rat-transplant-creatinine-recovery-burden",
+    "question": "How large was the cumulative excess serum creatinine during early recovery after nanowarmed versus fresh rat kidney transplantation, and how sensitive was that contrast to any one recipient?",
+    "relation": "independent",
+    "rationale": "The Figure 7 recipient trajectories answer an in vivo recovery question that stands apart from the ledger’s Figure 4 ex vivo clearance reconstruction and thermomechanical model investigations. The raw-AUC comparison, recipient omissions, and missing-day checks support this single investigation."
+  }
+}

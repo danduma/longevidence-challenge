@@ -1,0 +1,8 @@
+Requirement already satisfied: numpy==2.5.5 in ./.venv/lib/python3.15/site-packages (from -r requirements.txt (line 1)) (2.5.5)
+Requirement already satisfied: scipy==1.18.1 in ./.venv/lib/python3.15/site-packages (from -r requirements.txt (line 2)) (1.18.1)
+native {'voxel': 51.786634, 'series': 51.774677, 'gap': 52.604775} unheated gap on original nodes 50.463037
+x {'voxel': 51.648103, 'series': 51.634479, 'gap': 52.60478} unheated gap on original nodes 50.14814
+y {'voxel': 51.213901, 'series': 51.195691, 'gap': 52.605275} unheated gap on original nodes 49.372092
+z {'voxel': 52.604776, 'series': 52.604776, 'gap': 52.604776} unheated gap on original nodes 52.604776
+fine_y {'voxel': 52.599247, 'series': 52.599247, 'gap': 52.599247} unheated gap on original nodes 52.599247
+Verified full-run records, matched controls, explicit startup thresholds and the heat-source ablation.

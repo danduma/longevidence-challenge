@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367"
+  ],
+  "depends_on": [
+    "rubisco-table3-direct-purge-size-control"
+  ],
+  "id": "rubisco-table3-kc-neighbor-transfer-attribution",
+  "increment": "Use the cached eligible pools and fixed folds to freeze neighbor count across arms, trace newly admitted neighbors and their transferred labels, and check whether a few exact/species groups account for the rank contrast.",
+  "question": "Does the component advantage for KC identity KNN persist with the same neighbor count in both arms, and which test rows account for it?",
+  "title": "Trace the KC neighbor-rank reversal to transferred labels or retuning",
+  "watches": [],
+  "why_useful": "Distinguishes a change in transferred labels from hyperparameter selection and can be run with the existing cached data."
+}

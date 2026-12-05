@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://github.com/Marc-Dvci/Vitrify/blob/1d498ee5c583e0112a762e60892d576ec2e27f57/src/vitrify/geometry.py",
+    "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0290063"
+  ],
+  "depends_on": [
+    "cryo-phase-overlap-transfer-stress-convergence"
+  ],
+  "id": "cryo-interface-fitted-mechanics-paired-stress",
+  "increment": "Reuse the same cut-cell histories and schedules on two mechanically nested meshes conforming to the analytic specimen boundary. Apply the same phase-overlap reconstruction and compare the release objective and hard peak on matched time samples.",
+  "question": "Does fitting the specimen boundary remove the signed stress oscillation with spacing?",
+  "title": "Check paired tensile stress on a phase-fitted mechanical mesh",
+  "watches": [],
+  "why_useful": "The existing refinement changes the stair-stepped specimen domain. A fitted domain can test whether that change controls the unresolved paired order."
+}

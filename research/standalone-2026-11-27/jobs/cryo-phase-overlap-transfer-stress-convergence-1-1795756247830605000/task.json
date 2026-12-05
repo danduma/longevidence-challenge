@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://github.com/Marc-Dvci/Vitrify/tree/1d498ee5c583e0112a762e60892d576ec2e27f57",
+    "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0290063"
+  ],
+  "depends_on": [
+    "cryo-fixed-interface-coupled-stress-event"
+  ],
+  "id": "cryo-phase-overlap-transfer-stress-convergence",
+  "increment": "Use the public analytic phantom to integrate thermal phase overlap with mechanical elements, test preservation of uniform and affine fields, and separate transfer error from mechanical-grid sensitivity on the existing schedules. Begin with the extrapolated SAR pair and use the uniform release-policy case as the reference.",
+  "question": "Does the graded-versus-strict stress contrast converge under a same-phase overlap transfer and matched mechanical refinement?",
+  "title": "Test phase-overlap temperature transfer before using the runner-up order",
+  "watches": [],
+  "why_useful": "The measured schedule gaps are small relative to the temperature-transfer effect. A converged signed contrast could justify reporting a secondary order, while a sensitivity envelope equal to or larger than the contrast would justify retiring that distinction."
+}

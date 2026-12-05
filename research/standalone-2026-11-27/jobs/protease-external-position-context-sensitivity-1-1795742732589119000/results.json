@@ -1,0 +1,283 @@
+{
+  "n": 780,
+  "negative": 170,
+  "folds": {
+    "P6": {
+      "baseline_equal": {
+        "choice": "enzyme:0:0.75:4",
+        "rmse": 0.17470967238333832
+      },
+      "baseline_selected": {
+        "choice": "chemical_group:20:0.75:1",
+        "rmse": 0.1537747253578054
+      },
+      "baseline_fixed": {
+        "choice": "chemical_group:20:0.75:1",
+        "rmse": 0.1537747253578054
+      },
+      "linear_equal": {
+        "choice": "linear:0:0.75:4",
+        "rmse": 0.1697357308326768
+      },
+      "linear_selected": {
+        "choice": "linear:0:0.75:1",
+        "rmse": 0.1499450819767823
+      },
+      "linear_fixed": {
+        "choice": "linear:0:0.75:1",
+        "rmse": 0.1499450819767823
+      },
+      "isotonic_equal": {
+        "choice": "isotonic:0:0.75:4",
+        "rmse": 0.15343552946229985
+      },
+      "isotonic_selected": {
+        "choice": "isotonic:0:0.75:1",
+        "rmse": 0.139709785468611
+      },
+      "isotonic_fixed": {
+        "choice": "isotonic:0:0.75:1",
+        "rmse": 0.139709785468611
+      }
+    },
+    "P5": {
+      "baseline_equal": {
+        "choice": "chemical:20:0:4",
+        "rmse": 1.144238417307849
+      },
+      "baseline_selected": {
+        "choice": "chemical:20:0:4",
+        "rmse": 1.144238417307849
+      },
+      "baseline_fixed": {
+        "choice": "chemical_group:20:0.75:4",
+        "rmse": 0.6806143469222184
+      },
+      "linear_equal": {
+        "choice": "linear:0:0:4",
+        "rmse": 0.949981917949871
+      },
+      "linear_selected": {
+        "choice": "linear:0:0:4",
+        "rmse": 0.949981917949871
+      },
+      "linear_fixed": {
+        "choice": "linear:0:0.75:4",
+        "rmse": 0.6398018460240371
+      },
+      "isotonic_equal": {
+        "choice": "isotonic:0:0:4",
+        "rmse": 0.9149529654437544
+      },
+      "isotonic_selected": {
+        "choice": "isotonic:0:0:4",
+        "rmse": 0.9149529654437544
+      },
+      "isotonic_fixed": {
+        "choice": "isotonic:0:0.75:4",
+        "rmse": 0.6321365205838007
+      }
+    },
+    "P4": {
+      "baseline_equal": {
+        "choice": "enzyme:20:0.75:4",
+        "rmse": 0.23373741638996093
+      },
+      "baseline_selected": {
+        "choice": "chemical_group:20:0.75:1",
+        "rmse": 0.21700249057651239
+      },
+      "baseline_fixed": {
+        "choice": "chemical_group:20:0.75:1",
+        "rmse": 0.21700249057651239
+      },
+      "linear_equal": {
+        "choice": "linear:0:0.75:4",
+        "rmse": 0.1817513269139482
+      },
+      "linear_selected": {
+        "choice": "linear:0:0.75:1",
+        "rmse": 0.18404697885457977
+      },
+      "linear_fixed": {
+        "choice": "linear:0:0.75:1",
+        "rmse": 0.18404697885457977
+      },
+      "isotonic_equal": {
+        "choice": "isotonic:0:0.75:4",
+        "rmse": 0.1901121627259303
+      },
+      "isotonic_selected": {
+        "choice": "isotonic:0:0.75:1",
+        "rmse": 0.1915947890168869
+      },
+      "isotonic_fixed": {
+        "choice": "isotonic:0:0.75:1",
+        "rmse": 0.1915947890168869
+      }
+    },
+    "P3": {
+      "baseline_equal": {
+        "choice": "mean:0:0.75:4",
+        "rmse": 0.20770516797224114
+      },
+      "baseline_selected": {
+        "choice": "chemical_group:20:0.75:1",
+        "rmse": 0.16199979162694417
+      },
+      "baseline_fixed": {
+        "choice": "chemical_group:20:0.75:1",
+        "rmse": 0.16199979162694417
+      },
+      "linear_equal": {
+        "choice": "linear:0:0.75:4",
+        "rmse": 0.2752874839552974
+      },
+      "linear_selected": {
+        "choice": "linear:0:0.75:1",
+        "rmse": 0.20960969917190508
+      },
+      "linear_fixed": {
+        "choice": "linear:0:0.75:1",
+        "rmse": 0.20960969917190508
+      },
+      "isotonic_equal": {
+        "choice": "isotonic:0:0.75:4",
+        "rmse": 0.2654224777182837
+      },
+      "isotonic_selected": {
+        "choice": "isotonic:0:0.75:1",
+        "rmse": 0.19934128944264237
+      },
+      "isotonic_fixed": {
+        "choice": "isotonic:0:0.75:1",
+        "rmse": 0.19934128944264237
+      }
+    },
+    "P2": {
+      "baseline_equal": {
+        "choice": "enzyme:0:0.75:4",
+        "rmse": 0.2314082536661001
+      },
+      "baseline_selected": {
+        "choice": "enzyme:0:0.75:1",
+        "rmse": 0.18269307029307913
+      },
+      "baseline_fixed": {
+        "choice": "enzyme:0:0.75:1",
+        "rmse": 0.18269307029307913
+      },
+      "linear_equal": {
+        "choice": "linear:0:0.75:4",
+        "rmse": 0.1960959885873598
+      },
+      "linear_selected": {
+        "choice": "linear:0:0.75:1",
+        "rmse": 0.14765875192429878
+      },
+      "linear_fixed": {
+        "choice": "linear:0:0.75:1",
+        "rmse": 0.14765875192429878
+      },
+      "isotonic_equal": {
+        "choice": "isotonic:0:0.75:4",
+        "rmse": 0.1739783750571224
+      },
+      "isotonic_selected": {
+        "choice": "isotonic:0:0.75:1",
+        "rmse": 0.1433536077935405
+      },
+      "isotonic_fixed": {
+        "choice": "isotonic:0:0.75:1",
+        "rmse": 0.1433536077935405
+      }
+    },
+    "P1": {
+      "baseline_equal": {
+        "choice": "chemical:20:0.75:4",
+        "rmse": 0.13680465446956924
+      },
+      "baseline_selected": {
+        "choice": "chemical_group:20:0.75:1",
+        "rmse": 0.11368727024701931
+      },
+      "baseline_fixed": {
+        "choice": "chemical_group:20:0.75:1",
+        "rmse": 0.11368727024701931
+      },
+      "linear_equal": {
+        "choice": "linear:0:0.75:4",
+        "rmse": 0.07054929450654356
+      },
+      "linear_selected": {
+        "choice": "linear:0:0.75:1",
+        "rmse": 0.07118902938630055
+      },
+      "linear_fixed": {
+        "choice": "linear:0:0.75:1",
+        "rmse": 0.07118902938630055
+      },
+      "isotonic_equal": {
+        "choice": "isotonic:0:0.75:4",
+        "rmse": 0.08129320595369897
+      },
+      "isotonic_selected": {
+        "choice": "isotonic:0:0.75:1",
+        "rmse": 0.0809549265461449
+      },
+      "isotonic_fixed": {
+        "choice": "isotonic:0:0.75:1",
+        "rmse": 0.0809549265461449
+      }
+    },
+    "P1'": {
+      "baseline_equal": {
+        "choice": "chemical:20:0.75:4",
+        "rmse": 0.2333376902895157
+      },
+      "baseline_selected": {
+        "choice": "chemical:20:0.75:1",
+        "rmse": 0.21745930242748326
+      },
+      "baseline_fixed": {
+        "choice": "chemical:20:0.75:1",
+        "rmse": 0.21745930242748326
+      },
+      "linear_equal": {
+        "choice": "linear:0:0.75:4",
+        "rmse": 0.21138784686280312
+      },
+      "linear_selected": {
+        "choice": "linear:0:0.75:1",
+        "rmse": 0.14564663034334951
+      },
+      "linear_fixed": {
+        "choice": "linear:0:0.75:1",
+        "rmse": 0.14564663034334951
+      },
+      "isotonic_equal": {
+        "choice": "isotonic:0:0.75:4",
+        "rmse": 0.24358912225387974
+      },
+      "isotonic_selected": {
+        "choice": "isotonic:0:0.75:1",
+        "rmse": 0.17484052453289234
+      },
+      "isotonic_fixed": {
+        "choice": "isotonic:0:0.75:1",
+        "rmse": 0.17484052453289234
+      }
+    }
+  },
+  "mean_fold_rmse": {
+    "baseline_equal": 0.3374201817826535,
+    "baseline_selected": 0.31297929540524183,
+    "baseline_fixed": 0.24674728535015172,
+    "linear_equal": 0.29354136994407143,
+    "linear_selected": 0.2654397270867267,
+    "linear_fixed": 0.22112828824017902,
+    "isotonic_equal": 0.28896911980213846,
+    "isotonic_selected": 0.2635354126063532,
+    "isotonic_fixed": 0.22313306334064553
+  }
+}

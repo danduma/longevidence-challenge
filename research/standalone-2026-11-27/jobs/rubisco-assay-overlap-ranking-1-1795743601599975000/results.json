@@ -1,0 +1,2131 @@
+{
+  "workbook_sha256": "c41fbc1716b82372b77924a606d87aa38e677aa58240c1877899e6b8aca731b7",
+  "peers": {
+    "rows": 660,
+    "candidates": 258,
+    "labels": 127,
+    "component_candidates": 237,
+    "component_labels": 105,
+    "direct_shared_labels": [],
+    "shortest_path": [
+      "RBC2_36",
+      "CA106",
+      "RBC2_45",
+      "CA96",
+      "Hn",
+      "CA188",
+      "RBC8_39"
+    ],
+    "full": {
+      "normalized_mean": 0.07142857142857117,
+      "paired_reference_log_ratio": null,
+      "log_raw": -0.09328257503581568,
+      "log_normalized": -0.12096394960772477,
+      "raw": -0.8819089623521568,
+      "normalized": -0.8478470693366573
+    },
+    "omit_one": {
+      "CA101": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.08970656270729334,
+        "log_normalized": -0.11724668721523937,
+        "raw": -0.874414838030074,
+        "normalized": -0.8366663489341709
+      },
+      "CA102": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09214501895227321,
+        "log_normalized": -0.11971035162810063,
+        "raw": -0.8710751182953714,
+        "normalized": -0.843927800012353
+      },
+      "CA103": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.07290317050591874,
+        "log_normalized": -0.1009929527365908,
+        "raw": -0.7873682678425693,
+        "normalized": -0.7801314855821166
+      },
+      "CA104": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0932825750364448,
+        "log_normalized": -0.12096394960798021,
+        "raw": -0.8819089623516623,
+        "normalized": -0.8478470693365643
+      },
+      "CA105": {
+        "normalized_mean": -0.05000000000000071,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA106": {
+        "normalized_mean": 0.38333333333333286,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0658185352225645,
+        "log_normalized": -0.09278278270623859,
+        "raw": -0.474490432979566,
+        "normalized": -0.46958811462047334
+      },
+      "CA108": {
+        "normalized_mean": 0.1999999999999993,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.06930094184732996,
+        "log_normalized": -0.09613809866993052,
+        "raw": -0.2090056596471898,
+        "normalized": -0.5074350083069572
+      },
+      "CA110": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09368420187753947,
+        "log_normalized": -0.12098938822243725,
+        "raw": -0.8573640781618769,
+        "normalized": -0.8290681602778629
+      },
+      "CA112": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.08998286642008836,
+        "log_normalized": -0.1175751415469736,
+        "raw": -0.8438962414677424,
+        "normalized": -0.826758621654845
+      },
+      "CA113": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA114": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.12189612638298024,
+        "log_normalized": -0.14872105620658738,
+        "raw": -0.8069610779048909,
+        "normalized": -0.8916900168340518
+      },
+      "CA117": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA118": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09683189526959042,
+        "log_normalized": -0.12466110743334957,
+        "raw": -0.910235793245358,
+        "normalized": -0.8703373313801394
+      },
+      "CA120": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09147583236047568,
+        "log_normalized": -0.1189651906231534,
+        "raw": -0.8720654952402963,
+        "normalized": -0.8514139525862114
+      },
+      "CA122": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09212792643469227,
+        "log_normalized": -0.11998019132412618,
+        "raw": -0.8953508429856725,
+        "normalized": -0.8509948422973946
+      },
+      "CA123": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.10180865781503634,
+        "log_normalized": -0.12946379364095997,
+        "raw": -0.9769267355386668,
+        "normalized": -0.9455229938927173
+      },
+      "CA128": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09277098136676347,
+        "log_normalized": -0.1206649571891738,
+        "raw": -0.899769100207113,
+        "normalized": -0.8615134499457602
+      },
+      "CA129": {
+        "normalized_mean": 0.08333333333333215,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.13070729874864878,
+        "log_normalized": -0.15927581914991285,
+        "raw": -1.3150481202457667,
+        "normalized": -1.1890217848180873
+      },
+      "CA130": {
+        "normalized_mean": 0.0,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.1142791271674662,
+        "log_normalized": -0.14189516090035875,
+        "raw": -0.9722387060317084,
+        "normalized": -1.051693749693505
+      },
+      "CA142": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA143": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA145": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA146": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA151": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA152": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA153": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA154": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA156": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA157": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA173": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA174": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA178": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA179": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA180": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA183": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0978710623266136,
+        "log_normalized": -0.12523873325642396,
+        "raw": -0.9047415513377224,
+        "normalized": -0.8712250760022096
+      },
+      "CA184": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503651813,
+        "log_normalized": -0.12096394960828588,
+        "raw": -0.8819089623524877,
+        "normalized": -0.8478470693362302
+      },
+      "CA185": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503699183,
+        "log_normalized": -0.12096394960807028,
+        "raw": -0.8819089623534941,
+        "normalized": -0.8478470693376989
+      },
+      "CA186": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09428107254123985,
+        "log_normalized": -0.1221172581796088,
+        "raw": -0.8835144579430388,
+        "normalized": -0.8500552463956335
+      },
+      "CA187": {
+        "normalized_mean": -0.4285714285714288,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.14330847709962324,
+        "log_normalized": -0.13833910209271535,
+        "raw": -1.4322969460216501,
+        "normalized": -1.1209470992589565
+      },
+      "CA188": {
+        "normalized_mean": 0.5714285714285712,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.01194401630534192,
+        "log_normalized": -0.06428183431492643,
+        "raw": 0.03517138868136228,
+        "normalized": -0.1896430115472809
+      },
+      "CA189": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.07853976144935938,
+        "log_normalized": -0.11706967510608063,
+        "raw": -1.0931140749530825,
+        "normalized": -1.1124136511744749
+      },
+      "CA190": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.08728680172237764,
+        "log_normalized": -0.1145492240554628,
+        "raw": -0.735958539924079,
+        "normalized": -0.7258810532805892
+      },
+      "CA191": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0932825750375105,
+        "log_normalized": -0.12096394960865967,
+        "raw": -0.8819089623520763,
+        "normalized": -0.847847069336644
+      },
+      "CA193": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09330093720247314,
+        "log_normalized": -0.12098364035130682,
+        "raw": -0.882057783339783,
+        "normalized": -0.8480226424180236
+      },
+      "CA194": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA195": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503535475,
+        "log_normalized": -0.12096394960619043,
+        "raw": -0.881908962352704,
+        "normalized": -0.8478470693367813
+      },
+      "CA196": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.10083281561940513,
+        "log_normalized": -0.12825729090880628,
+        "raw": -0.9275283562380056,
+        "normalized": -0.8972328615864511
+      },
+      "CA198": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09331091202255035,
+        "log_normalized": -0.12098707068174509,
+        "raw": -0.8821793577295339,
+        "normalized": -0.8481492578131373
+      },
+      "CA199": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09346783280516302,
+        "log_normalized": -0.12114158993967224,
+        "raw": -0.8823791995223002,
+        "normalized": -0.8480618299524844
+      },
+      "CA200": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09377501542807708,
+        "log_normalized": -0.12153051223125202,
+        "raw": -0.8799799382777524,
+        "normalized": -0.8491323771779244
+      },
+      "CA201": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09331135338743882,
+        "log_normalized": -0.12099231571307928,
+        "raw": -0.8821340906325346,
+        "normalized": -0.8480554057047531
+      },
+      "CA203": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09324953251034601,
+        "log_normalized": -0.12080569887768888,
+        "raw": -0.8821239904562781,
+        "normalized": -0.8471570971416589
+      },
+      "CA204": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09335633036192247,
+        "log_normalized": -0.12092624697539069,
+        "raw": -0.8834457383247216,
+        "normalized": -0.8489736705204486
+      },
+      "CA209": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA211": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA212": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA213": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503611624,
+        "log_normalized": -0.12096394960833584,
+        "raw": -0.8819089623521751,
+        "normalized": -0.8478470693366442
+      },
+      "CA214": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0932825750369555,
+        "log_normalized": -0.12096394960823993,
+        "raw": -0.881908962351912,
+        "normalized": -0.8478470693368091
+      },
+      "CA216": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503692408,
+        "log_normalized": -0.12096394960780608,
+        "raw": -0.8819089623538986,
+        "normalized": -0.8478470693368779
+      },
+      "CA218": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503585968,
+        "log_normalized": -0.12096394960731335,
+        "raw": -0.8819089623518022,
+        "normalized": -0.8478470693371994
+      },
+      "CA223": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA224": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA226": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA227": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA229": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA231": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.10088009774828674,
+        "log_normalized": -0.12831842153680798,
+        "raw": -0.9283869491895418,
+        "normalized": -0.8974622453658548
+      },
+      "CA232": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA236": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.08728680172237507,
+        "log_normalized": -0.11454922405534285,
+        "raw": -0.7359585399236419,
+        "normalized": -0.7258810532797676
+      },
+      "CA237": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.08728680172285755,
+        "log_normalized": -0.11454922405571907,
+        "raw": -0.7359585399231753,
+        "normalized": -0.7258810532792583
+      },
+      "CA238": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.08579570675313651,
+        "log_normalized": -0.11339043751015797,
+        "raw": -0.7357991068376744,
+        "normalized": -0.7207138217847068
+      },
+      "CA239": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09415784251696666,
+        "log_normalized": -0.12176999885950753,
+        "raw": -0.8856053767108553,
+        "normalized": -0.8533596718176845
+      },
+      "CA240": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503513512,
+        "log_normalized": -0.12096394960623079,
+        "raw": -0.881908962353718,
+        "normalized": -0.847847069337685
+      },
+      "CA243": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA249": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503678497,
+        "log_normalized": -0.12096394960786162,
+        "raw": -0.881908962352275,
+        "normalized": -0.8478470693368892
+      },
+      "CA250": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.1898103620669723,
+        "log_normalized": -0.1860382395394415,
+        "raw": -1.536015403340798,
+        "normalized": -1.1787129213395382
+      },
+      "CA265": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0968880862394447,
+        "log_normalized": -0.12401582654486587,
+        "raw": -0.8804200677112021,
+        "normalized": -0.8473944574615597
+      },
+      "CA266": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09152793066141027,
+        "log_normalized": -0.12054181172762671,
+        "raw": -0.9038266982524057,
+        "normalized": -0.8444088653504274
+      },
+      "CA267": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0720310558450323,
+        "log_normalized": -0.1001137204661239,
+        "raw": -0.7788285539545363,
+        "normalized": -0.7568210901567939
+      },
+      "CA268": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.06347699925402582,
+        "log_normalized": -0.09120953535272278,
+        "raw": -0.8067138540086441,
+        "normalized": -0.7764153061915054
+      },
+      "CA269": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.07406876236591783,
+        "log_normalized": -0.0998437213087174,
+        "raw": -0.6378073686600998,
+        "normalized": -0.7696941238734024
+      },
+      "CA270": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0932367513166437,
+        "log_normalized": -0.12094495224170931,
+        "raw": -0.8667765382552,
+        "normalized": -0.8400976440746706
+      },
+      "CA271": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09373393791361967,
+        "log_normalized": -0.12139198274954324,
+        "raw": -0.8928254430734232,
+        "normalized": -0.854360835954593
+      },
+      "CA272": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.13338244398330126,
+        "log_normalized": -0.1548830329263923,
+        "raw": -1.227578195363749,
+        "normalized": -0.9813208492244523
+      },
+      "CA273": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09420607145184279,
+        "log_normalized": -0.12170606645747904,
+        "raw": -0.8876340888657815,
+        "normalized": -0.844183941037834
+      },
+      "CA274": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.08988859083966116,
+        "log_normalized": -0.11747253130518939,
+        "raw": -0.8366443393312233,
+        "normalized": -0.7211480803201353
+      },
+      "CA276": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.19004563762223692,
+        "log_normalized": -0.18626606460281905,
+        "raw": -1.5362571072786568,
+        "normalized": -1.1788452090380208
+      },
+      "CA277": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.07209609156034599,
+        "log_normalized": -0.09784300874433019,
+        "raw": -0.9217491199064395,
+        "normalized": -0.9105238825334458
+      },
+      "CA278": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09388375538155977,
+        "log_normalized": -0.1215681847257622,
+        "raw": -0.8867574675161131,
+        "normalized": -0.8538444716956426
+      },
+      "CA279": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09248774017878142,
+        "log_normalized": -0.12020613583349735,
+        "raw": -0.8943942827620852,
+        "normalized": -0.8543383461110309
+      },
+      "CA280": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0990856464151291,
+        "log_normalized": -0.12232605036210306,
+        "raw": -0.8699791652936939,
+        "normalized": -0.8722175690705044
+      },
+      "CA281": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09028064097133288,
+        "log_normalized": -0.11899375835618511,
+        "raw": -0.8784087148376135,
+        "normalized": -0.8468162316003857
+      },
+      "CA283": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09348868554976712,
+        "log_normalized": -0.12116342578550547,
+        "raw": -0.885856765671324,
+        "normalized": -0.8495178573157636
+      },
+      "CA284": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09385381588619725,
+        "log_normalized": -0.12153350513124359,
+        "raw": -0.8870524366740415,
+        "normalized": -0.8526322290295841
+      },
+      "CA285": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0930112557638072,
+        "log_normalized": -0.12069482583925371,
+        "raw": -0.880701913454466,
+        "normalized": -0.8461381491659533
+      },
+      "CA292": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09327987846763447,
+        "log_normalized": -0.1209594717691285,
+        "raw": -0.881521742260399,
+        "normalized": -0.8474336070701941
+      },
+      "CA293": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA296": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09395414729467322,
+        "log_normalized": -0.12190249656518365,
+        "raw": -0.8798445565616031,
+        "normalized": -0.8476857928457827
+      },
+      "CA299": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA51": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA52": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA53": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA55": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0934729607486621,
+        "log_normalized": -0.12114343531043348,
+        "raw": -0.8843300925737905,
+        "normalized": -0.8499494028995936
+      },
+      "CA56": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09210877757825797,
+        "log_normalized": -0.11967406333057544,
+        "raw": -0.8705939656744938,
+        "normalized": -0.8439970610707285
+      },
+      "CA58": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09414319449109278,
+        "log_normalized": -0.12181758410643542,
+        "raw": -0.8909093553437313,
+        "normalized": -0.8578910141042839
+      },
+      "CA60": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09391628528681654,
+        "log_normalized": -0.12157641282100706,
+        "raw": -0.8922451768986903,
+        "normalized": -0.851394143407815
+      },
+      "CA61": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA65": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09529358820173917,
+        "log_normalized": -0.12301044916752472,
+        "raw": -0.9046655812847875,
+        "normalized": -0.8716333137568231
+      },
+      "CA66": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.08364779461785977,
+        "log_normalized": -0.11118639542619878,
+        "raw": -0.7496466055089333,
+        "normalized": -0.8084077060717964
+      },
+      "CA67": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.08829202889958805,
+        "log_normalized": -0.11577184101567764,
+        "raw": -0.8719662946399083,
+        "normalized": -0.8256453962741582
+      },
+      "CA68": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09255583665854157,
+        "log_normalized": -0.12031463199572573,
+        "raw": -0.8775285148542572,
+        "normalized": -0.8450586112661029
+      },
+      "CA69": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.10005728491407521,
+        "log_normalized": -0.12958962782654343,
+        "raw": -0.8222008833488127,
+        "normalized": -0.8835711326594189
+      },
+      "CA72": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0931784119353073,
+        "log_normalized": -0.1208545390147602,
+        "raw": -0.8824780305854028,
+        "normalized": -0.8469102299062407
+      },
+      "CA73": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09280162513233656,
+        "log_normalized": -0.12049076693177921,
+        "raw": -0.8850705080483514,
+        "normalized": -0.8506851577650416
+      },
+      "CA75": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.07435692267282545,
+        "log_normalized": -0.10382691996242444,
+        "raw": -0.6482090158739151,
+        "normalized": -0.6273653683865256
+      },
+      "CA76": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.03250607506978825,
+        "log_normalized": -0.061134133910666924,
+        "raw": -0.5965609310743778,
+        "normalized": -0.529467602074132
+      },
+      "CA79": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09328257503581568,
+        "log_normalized": -0.12096394960772477,
+        "raw": -0.8819089623521568,
+        "normalized": -0.8478470693366573
+      },
+      "CA81": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.11846055609704458,
+        "log_normalized": -0.14751952495929285,
+        "raw": -1.2034490046434925,
+        "normalized": -1.1245897595672474
+      },
+      "CA83": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0921531655444853,
+        "log_normalized": -0.12004020570873772,
+        "raw": -0.8703515293383919,
+        "normalized": -0.8372590128936344
+      },
+      "CA85": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0957025864037643,
+        "log_normalized": -0.12339497483497508,
+        "raw": -0.906962783330571,
+        "normalized": -0.8756728297686925
+      },
+      "CA87": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09124557335306734,
+        "log_normalized": -0.1188873138358501,
+        "raw": -0.8696874735424873,
+        "normalized": -0.8164230871170528
+      },
+      "CA88": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09592325443961329,
+        "log_normalized": -0.12370528879754626,
+        "raw": -0.9242230324203016,
+        "normalized": -0.8622996675488457
+      },
+      "CA89": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.0937031572659959,
+        "log_normalized": -0.12146201709784614,
+        "raw": -0.8676128820662733,
+        "normalized": -0.8330304740596178
+      },
+      "CA90": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.08917012335291956,
+        "log_normalized": -0.11684683909201732,
+        "raw": -0.8203156178010698,
+        "normalized": -0.7616953017757626
+      },
+      "CA93": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.09398863995978526,
+        "log_normalized": -0.12171433074756909,
+        "raw": -0.8906255624688372,
+        "normalized": -0.846074783710418
+      },
+      "CA96": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.10958784611875602,
+        "log_normalized": -0.1395459351186837,
+        "raw": -0.9583926743278125,
+        "normalized": -0.9758456394403237
+      },
+      "CA97": {
+        "normalized_mean": 0.14999999999999858,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.06447753566899055,
+        "log_normalized": -0.09270333419194651,
+        "raw": -0.7547499522958736,
+        "normalized": -0.6122324282441057
+      },
+      "CA99": {
+        "normalized_mean": -0.2666666666666675,
+        "paired_reference_log_ratio": null,
+        "log_raw": -0.12986865772109496,
+        "log_normalized": -0.15932868815039794,
+        "raw": -1.7503540204150945,
+        "normalized": -1.36682099294407
+      }
+    },
+    "disconnecting_pairs": [
+      [
+        "CA187",
+        "CA188"
+      ]
+    ]
+  },
+  "with_reference": {
+    "rows": 790,
+    "candidates": 259,
+    "labels": 131,
+    "component_candidates": 259,
+    "component_labels": 131,
+    "direct_shared_labels": [],
+    "shortest_path": [
+      "RBC2_36",
+      "CA105",
+      "Rr",
+      "CA187",
+      "RBC8_39"
+    ],
+    "full": {
+      "normalized_mean": 0.07142857142857117,
+      "paired_reference_log_ratio": 0.006211193743244636,
+      "log_raw": 0.05271521030091131,
+      "log_normalized": 0.0450035693930496,
+      "raw": -0.0020955468446400556,
+      "normalized": 0.5705772226103403
+    },
+    "omit_one": {
+      "CA101": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.052468972960789215,
+        "log_normalized": 0.044922123205751396,
+        "raw": -0.008610117180955714,
+        "normalized": 0.5709667657802692
+      },
+      "CA102": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271473582813295,
+        "log_normalized": 0.0449411510285879,
+        "raw": -0.003873782337061943,
+        "normalized": 0.5705028799575783
+      },
+      "CA103": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05887517336424985,
+        "log_normalized": 0.05106866023784639,
+        "raw": 0.0381617409319115,
+        "normalized": 0.5903173845844445
+      },
+      "CA104": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05254886422022796,
+        "log_normalized": 0.04488218336517635,
+        "raw": -0.0036395817292761822,
+        "normalized": 0.5702391890942577
+      },
+      "CA105": {
+        "normalized_mean": -0.05000000000000071,
+        "paired_reference_log_ratio": -0.001651911138920381,
+        "log_raw": 0.04880935293682854,
+        "log_normalized": 0.03995673013678617,
+        "raw": 0.011281023490522988,
+        "normalized": 0.517120400970362
+      },
+      "CA106": {
+        "normalized_mean": 0.38333333333333286,
+        "paired_reference_log_ratio": 0.030165638941970663,
+        "log_raw": 0.07787810569608493,
+        "log_normalized": 0.07081417666495621,
+        "raw": 0.35682992463746493,
+        "normalized": 0.9204983731695575
+      },
+      "CA108": {
+        "normalized_mean": 0.1999999999999993,
+        "paired_reference_log_ratio": 0.015883185424490187,
+        "log_raw": 0.07072197745908958,
+        "log_normalized": 0.06345727474713346,
+        "raw": 0.5679692190476484,
+        "normalized": 0.8260239933528909
+      },
+      "CA110": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.052537017786610775,
+        "log_normalized": 0.04466120003934278,
+        "raw": 0.012634285285896517,
+        "normalized": 0.5822080940888682
+      },
+      "CA112": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05276155573770165,
+        "log_normalized": 0.04503397952175604,
+        "raw": 0.0007782844566744476,
+        "normalized": 0.5705838471278719
+      },
+      "CA113": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05276842891487601,
+        "log_normalized": 0.045034170235826114,
+        "raw": -0.0017214926759856932,
+        "normalized": 0.5694984927016277
+      },
+      "CA114": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.036144437135952064,
+        "log_normalized": 0.027494377197429986,
+        "raw": 0.020087224538909768,
+        "normalized": 0.5456400340919895
+      },
+      "CA117": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05334490036656576,
+        "log_normalized": 0.045576424154628245,
+        "raw": -0.0004885316328146237,
+        "normalized": 0.5748913922676627
+      },
+      "CA118": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05302142937718459,
+        "log_normalized": 0.04527559043880341,
+        "raw": 0.002031707777878138,
+        "normalized": 0.5733690883759615
+      },
+      "CA120": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05495365547711567,
+        "log_normalized": 0.04711662590851811,
+        "raw": 0.016128725382491202,
+        "normalized": 0.5741783211166781
+      },
+      "CA122": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05347106756936498,
+        "log_normalized": 0.04551190465670728,
+        "raw": -0.0029019190128270257,
+        "normalized": 0.56900845149281
+      },
+      "CA123": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.04847038878445923,
+        "log_normalized": 0.04067572674925331,
+        "raw": -0.04599892129714622,
+        "normalized": 0.5197720752474415
+      },
+      "CA128": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05377752755520114,
+        "log_normalized": 0.04604756089059459,
+        "raw": 0.0035283621791626046,
+        "normalized": 0.578453192639826
+      },
+      "CA129": {
+        "normalized_mean": 0.08333333333333215,
+        "paired_reference_log_ratio": 0.006315498335191738,
+        "log_raw": 0.029697882587138562,
+        "log_normalized": 0.021702702264485528,
+        "raw": -0.2751726197069851,
+        "normalized": 0.3651958237906031
+      },
+      "CA130": {
+        "normalized_mean": 0.0,
+        "paired_reference_log_ratio": -0.0002212871903551905,
+        "log_raw": 0.0423821783805763,
+        "log_normalized": 0.034963848311410216,
+        "raw": 0.012901386861811403,
+        "normalized": 0.46060648738687165
+      },
+      "CA142": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030033707,
+        "log_normalized": 0.04500356939379025,
+        "raw": -0.0020955468490947374,
+        "normalized": 0.5705772226120253
+      },
+      "CA143": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030098651,
+        "log_normalized": 0.04500356939244408,
+        "raw": -0.0020955468436964025,
+        "normalized": 0.5705772226092202
+      },
+      "CA145": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521029940766,
+        "log_normalized": 0.04500356939305559,
+        "raw": -0.0020955468441852315,
+        "normalized": 0.5705772226131549
+      },
+      "CA146": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030182895,
+        "log_normalized": 0.04500356939306096,
+        "raw": -0.0020955468399896757,
+        "normalized": 0.5705772226188488
+      },
+      "CA151": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030095945,
+        "log_normalized": 0.045003569393126136,
+        "raw": -0.002095546844988709,
+        "normalized": 0.5705772226098222
+      },
+      "CA152": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.052715210300982474,
+        "log_normalized": 0.04500356939323335,
+        "raw": -0.0020955468441192326,
+        "normalized": 0.5705772226098572
+      },
+      "CA153": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030065899,
+        "log_normalized": 0.045003569393361545,
+        "raw": -0.002095546844258102,
+        "normalized": 0.5705772226108139
+      },
+      "CA154": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030059076,
+        "log_normalized": 0.045003569393306866,
+        "raw": -0.0020955468445687042,
+        "normalized": 0.5705772226101169
+      },
+      "CA156": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030163995,
+        "log_normalized": 0.04500356939321041,
+        "raw": -0.0020955468405563244,
+        "normalized": 0.5705772226046453
+      },
+      "CA157": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030123099,
+        "log_normalized": 0.04500356939314495,
+        "raw": -0.0020955468437656847,
+        "normalized": 0.5705772226082785
+      },
+      "CA173": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030081492,
+        "log_normalized": 0.04500356939309183,
+        "raw": -0.0020955468449139897,
+        "normalized": 0.570577222610106
+      },
+      "CA174": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030096569,
+        "log_normalized": 0.04500356939303568,
+        "raw": -0.00209554684489903,
+        "normalized": 0.5705772226100485
+      },
+      "CA178": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030086733,
+        "log_normalized": 0.045003569393081894,
+        "raw": -0.0020955468445925554,
+        "normalized": 0.5705772226103384
+      },
+      "CA179": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030087399,
+        "log_normalized": 0.04500356939315183,
+        "raw": -0.002095546844974535,
+        "normalized": 0.5705772226099084
+      },
+      "CA180": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030097745,
+        "log_normalized": 0.04500356939320242,
+        "raw": -0.002095546844810339,
+        "normalized": 0.570577222610396
+      },
+      "CA183": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.06527630212644751,
+        "log_normalized": 0.06021475782132653,
+        "raw": 0.1743833854199375,
+        "normalized": 0.6368121714750433
+      },
+      "CA184": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.054496659238475895,
+        "log_normalized": 0.046494724710118604,
+        "raw": 0.013164490318259068,
+        "normalized": 0.5705655467784091
+      },
+      "CA185": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.052129900104009856,
+        "log_normalized": 0.044470156630854636,
+        "raw": -0.006801829935933802,
+        "normalized": 0.5657728322458997
+      },
+      "CA186": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05413853878208155,
+        "log_normalized": 0.045703528369768376,
+        "raw": 0.022858229656161796,
+        "normalized": 0.588031448235093
+      },
+      "CA187": {
+        "normalized_mean": -0.4285714285714288,
+        "paired_reference_log_ratio": -0.03859488560159885,
+        "log_raw": 0.014271027109790025,
+        "log_normalized": 0.015700929434111718,
+        "raw": -0.3669779458976874,
+        "normalized": 0.21061490098519223
+      },
+      "CA188": {
+        "normalized_mean": 0.5714285714285712,
+        "paired_reference_log_ratio": 0.05101727308808812,
+        "log_raw": 0.11136428289196752,
+        "log_normalized": 0.09713688633600077,
+        "raw": 0.5384358513988918,
+        "normalized": 1.1428373124076663
+      },
+      "CA189": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05994493004631405,
+        "log_normalized": 0.0510752076712868,
+        "raw": -0.0021983234157988024,
+        "normalized": 0.5839861734303781
+      },
+      "CA190": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.0534755455914546,
+        "log_normalized": 0.045689402463767764,
+        "raw": 0.009722122777369661,
+        "normalized": 0.5784996806662468
+      },
+      "CA191": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05420758291065474,
+        "log_normalized": 0.04687035555866612,
+        "raw": 0.007346847178945157,
+        "normalized": 0.5787277125792833
+      },
+      "CA193": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05277145317361655,
+        "log_normalized": 0.04507612128986463,
+        "raw": -0.0010517018607622002,
+        "normalized": 0.5712565838210254
+      },
+      "CA194": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.052715210300905986,
+        "log_normalized": 0.04500356939309223,
+        "raw": -0.0020955468444897687,
+        "normalized": 0.5705772226102286
+      },
+      "CA195": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.053462722616118064,
+        "log_normalized": 0.04561475109226221,
+        "raw": -0.0019945186903934354,
+        "normalized": 0.5656518345162235
+      },
+      "CA196": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.049322047390663655,
+        "log_normalized": 0.04186977735266095,
+        "raw": -0.01265045798455876,
+        "normalized": 0.5579853091062917
+      },
+      "CA198": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.052306590304603065,
+        "log_normalized": 0.04459376593029409,
+        "raw": -0.004432933484688697,
+        "normalized": 0.5679548742532203
+      },
+      "CA199": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.04887562864386286,
+        "log_normalized": 0.04115365025633898,
+        "raw": -0.030930783701645287,
+        "normalized": 0.5372590660510941
+      },
+      "CA200": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05685141308163706,
+        "log_normalized": 0.049348083897823164,
+        "raw": 0.03722160069588684,
+        "normalized": 0.6076742134148463
+      },
+      "CA201": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.052756608340572775,
+        "log_normalized": 0.0450688442157535,
+        "raw": -0.00230175238074697,
+        "normalized": 0.5706236394091124
+      },
+      "CA203": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05161648602185922,
+        "log_normalized": 0.04382342369556338,
+        "raw": -0.005746950334762756,
+        "normalized": 0.5654882024193447
+      },
+      "CA204": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05282564075143966,
+        "log_normalized": 0.04515398156573068,
+        "raw": -0.0006451204118546188,
+        "normalized": 0.5730743535032723
+      },
+      "CA206": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030091131,
+        "log_normalized": 0.0450035693930496,
+        "raw": -0.0020955468446400556,
+        "normalized": 0.5705772226103403
+      },
+      "CA207": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030091131,
+        "log_normalized": 0.0450035693930496,
+        "raw": -0.0020955468446400556,
+        "normalized": 0.5705772226103403
+      },
+      "CA209": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.055122803533994714,
+        "log_normalized": 0.0474297759203384,
+        "raw": 0.02259744370617583,
+        "normalized": 0.5963208447660804
+      },
+      "CA210": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030091131,
+        "log_normalized": 0.0450035693930496,
+        "raw": -0.0020955468446400556,
+        "normalized": 0.5705772226103403
+      },
+      "CA211": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05164850763533397,
+        "log_normalized": 0.043928818970574365,
+        "raw": -0.026132782260109524,
+        "normalized": 0.5559743135895548
+      },
+      "CA212": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05130188810152402,
+        "log_normalized": 0.0435761605162546,
+        "raw": -0.02089297301653211,
+        "normalized": 0.5502105234214426
+      },
+      "CA213": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05279352230814066,
+        "log_normalized": 0.0450868807273816,
+        "raw": -0.0016005973045807847,
+        "normalized": 0.5713649476135887
+      },
+      "CA214": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05509081416196583,
+        "log_normalized": 0.04746594997609322,
+        "raw": 0.013817085755344693,
+        "normalized": 0.587029176214596
+      },
+      "CA216": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05279094202047717,
+        "log_normalized": 0.0450793333754789,
+        "raw": -0.0008576641862226032,
+        "normalized": 0.5712668947855446
+      },
+      "CA218": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05282539262270051,
+        "log_normalized": 0.04511370408018943,
+        "raw": -0.001317467125854903,
+        "normalized": 0.571650063902094
+      },
+      "CA223": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030086343,
+        "log_normalized": 0.045003569393183944,
+        "raw": -0.0020955468447550253,
+        "normalized": 0.5705772226103557
+      },
+      "CA224": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030065258,
+        "log_normalized": 0.04500356939310704,
+        "raw": -0.0020955468446902945,
+        "normalized": 0.5705772226101775
+      },
+      "CA226": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030116477,
+        "log_normalized": 0.045003569393263186,
+        "raw": -0.0020955468435848294,
+        "normalized": 0.5705772226103236
+      },
+      "CA227": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030095289,
+        "log_normalized": 0.0450035693932582,
+        "raw": -0.002095546844503465,
+        "normalized": 0.5705772226102248
+      },
+      "CA229": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05040795377370941,
+        "log_normalized": 0.04266816352212675,
+        "raw": -0.018467096942565993,
+        "normalized": 0.5549965226781354
+      },
+      "CA231": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.027244683840804647,
+        "log_normalized": 0.019310516009152505,
+        "raw": -0.21187844869984174,
+        "normalized": 0.3438195366945125
+      },
+      "CA232": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.04289389116601848,
+        "log_normalized": 0.03507355569555342,
+        "raw": -0.11039658820132466,
+        "normalized": 0.46089912409550315
+      },
+      "CA236": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.0520492126561671,
+        "log_normalized": 0.04437309913941394,
+        "raw": -0.008883320712519719,
+        "normalized": 0.5650531814918656
+      },
+      "CA237": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.052589278308286184,
+        "log_normalized": 0.04490592526842537,
+        "raw": 0.005184697540855268,
+        "normalized": 0.5778546737527638
+      },
+      "CA238": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05751564731915117,
+        "log_normalized": 0.04937327057513671,
+        "raw": 0.04992758268539686,
+        "normalized": 0.6200906719008629
+      },
+      "CA239": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.053047451877080876,
+        "log_normalized": 0.045329960063037585,
+        "raw": 0.0002558796270250681,
+        "normalized": 0.5719916730625413
+      },
+      "CA240": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.053252906238463536,
+        "log_normalized": 0.0455456598064068,
+        "raw": 0.006129328932297065,
+        "normalized": 0.5752942918119615
+      },
+      "CA243": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.052715210300031984,
+        "log_normalized": 0.045003569392886716,
+        "raw": -0.002095546844522776,
+        "normalized": 0.5705772226103426
+      },
+      "CA249": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.055006004049979865,
+        "log_normalized": 0.04562554766183875,
+        "raw": -0.014877571384697648,
+        "normalized": 0.5702981979241435
+      },
+      "CA250": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.030566618863560657,
+        "log_normalized": 0.025428915698920248,
+        "raw": -0.13671581659470958,
+        "normalized": 0.5536366729717039
+      },
+      "CA265": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05253554770856517,
+        "log_normalized": 0.04485805531058016,
+        "raw": -0.0021229216828213475,
+        "normalized": 0.5709239489939063
+      },
+      "CA266": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.054549631388036715,
+        "log_normalized": 0.04656679778123783,
+        "raw": 0.0037703767531529864,
+        "normalized": 0.5768689089909418
+      },
+      "CA267": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.058409224032353296,
+        "log_normalized": 0.05061103814106777,
+        "raw": 0.02792799892324523,
+        "normalized": 0.5936457020162375
+      },
+      "CA268": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.056359318206940456,
+        "log_normalized": 0.04865379879731875,
+        "raw": 0.014640166383473228,
+        "normalized": 0.5958562054455666
+      },
+      "CA269": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.0635577889999121,
+        "log_normalized": 0.0577031176150618,
+        "raw": 0.11461038286108699,
+        "normalized": 0.5951491466908843
+      },
+      "CA270": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05001936978072989,
+        "log_normalized": 0.04228085358107463,
+        "raw": -0.022614567506105555,
+        "normalized": 0.5517652643554305
+      },
+      "CA271": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05003326976774876,
+        "log_normalized": 0.042355585967836624,
+        "raw": -0.022649641927329354,
+        "normalized": 0.5501786891889928
+      },
+      "CA272": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.050577773007608975,
+        "log_normalized": 0.04357594002635914,
+        "raw": -0.02260794779328394,
+        "normalized": 0.5640553256975671
+      },
+      "CA273": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05313845027218443,
+        "log_normalized": 0.045415952071271054,
+        "raw": 0.0001571095347981525,
+        "normalized": 0.578117237410816
+      },
+      "CA274": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05652281955331461,
+        "log_normalized": 0.0488557902447597,
+        "raw": 0.024491423279491494,
+        "normalized": 0.6134473141632656
+      },
+      "CA276": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.04637331468448552,
+        "log_normalized": 0.040918321777548755,
+        "raw": -0.020528498360719096,
+        "normalized": 0.5689886387292608
+      },
+      "CA277": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.055662156012296925,
+        "log_normalized": 0.04820991154311129,
+        "raw": 0.000257791498273895,
+        "normalized": 0.5724022929713924
+      },
+      "CA278": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05164317745737669,
+        "log_normalized": 0.04399633802985772,
+        "raw": -0.013620541738396812,
+        "normalized": 0.5658518844790204
+      },
+      "CA279": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.0526411796611655,
+        "log_normalized": 0.04486982777245496,
+        "raw": -0.008562013288996933,
+        "normalized": 0.5677788090246287
+      },
+      "CA280": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05196922295837638,
+        "log_normalized": 0.044540427217997704,
+        "raw": -0.002419496819216141,
+        "normalized": 0.5712919528925399
+      },
+      "CA281": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05248330458035926,
+        "log_normalized": 0.04519427730179254,
+        "raw": 0.0103251987548499,
+        "normalized": 0.5728264175170842
+      },
+      "CA283": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.0512871574109747,
+        "log_normalized": 0.04372771062275336,
+        "raw": -0.028548112863077887,
+        "normalized": 0.5555186440608129
+      },
+      "CA284": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05410694917250525,
+        "log_normalized": 0.04641335022428641,
+        "raw": 0.007970570895891033,
+        "normalized": 0.581294878181767
+      },
+      "CA285": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05146934015173037,
+        "log_normalized": 0.04377574106376294,
+        "raw": -0.015507280371637037,
+        "normalized": 0.558055246150196
+      },
+      "CA292": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.051957445816765306,
+        "log_normalized": 0.04422116629359288,
+        "raw": -0.010682486519246729,
+        "normalized": 0.5633899678428329
+      },
+      "CA293": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.052379435251365285,
+        "log_normalized": 0.04467971195428048,
+        "raw": -0.003343897426384818,
+        "normalized": 0.5672784985258226
+      },
+      "CA296": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05171930691747425,
+        "log_normalized": 0.043947178697048804,
+        "raw": -0.01382457646589986,
+        "normalized": 0.56050914193344
+      },
+      "CA299": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05213549565356975,
+        "log_normalized": 0.044384040067049685,
+        "raw": -0.0055957424824710994,
+        "normalized": 0.5656281273753209
+      },
+      "CA51": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030091131,
+        "log_normalized": 0.0450035693930496,
+        "raw": -0.0020955468446400556,
+        "normalized": 0.5705772226103403
+      },
+      "CA52": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030091131,
+        "log_normalized": 0.0450035693930496,
+        "raw": -0.0020955468446400556,
+        "normalized": 0.5705772226103403
+      },
+      "CA53": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030091131,
+        "log_normalized": 0.0450035693930496,
+        "raw": -0.0020955468446400556,
+        "normalized": 0.5705772226103403
+      },
+      "CA55": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05277736799655085,
+        "log_normalized": 0.04506217206127091,
+        "raw": -0.0012990510078351592,
+        "normalized": 0.5712541993655442
+      },
+      "CA56": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.0522559566164808,
+        "log_normalized": 0.044507252110959,
+        "raw": -0.0054041344916656,
+        "normalized": 0.5675109198030533
+      },
+      "CA58": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05376669386560108,
+        "log_normalized": 0.04610017271912353,
+        "raw": 0.011741149388662234,
+        "normalized": 0.5821004953737701
+      },
+      "CA60": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05236831464219701,
+        "log_normalized": 0.044672083414355385,
+        "raw": -0.005070670213444477,
+        "normalized": 0.5710879105134304
+      },
+      "CA61": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.052715210301040684,
+        "log_normalized": 0.04500356939316686,
+        "raw": -0.00209554684458474,
+        "normalized": 0.5705772226103986
+      },
+      "CA65": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.052125694687468305,
+        "log_normalized": 0.04443412982624865,
+        "raw": -0.01111775264241967,
+        "normalized": 0.5645619390873176
+      },
+      "CA66": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05334216530353167,
+        "log_normalized": 0.04565818192776196,
+        "raw": -0.009273472934363917,
+        "normalized": 0.5617806259873163
+      },
+      "CA67": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05669454476270797,
+        "log_normalized": 0.04926248370206877,
+        "raw": -0.0016327198983529904,
+        "normalized": 0.5909079989540156
+      },
+      "CA68": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05401784401000069,
+        "log_normalized": 0.04632962487187209,
+        "raw": 0.00850137278883288,
+        "normalized": 0.5791273124627163
+      },
+      "CA69": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.0520977110916364,
+        "log_normalized": 0.044133963905968805,
+        "raw": 0.0176355517946595,
+        "normalized": 0.5673932746406012
+      },
+      "CA72": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.053792403565891315,
+        "log_normalized": 0.046124974155147616,
+        "raw": 0.018321628045491874,
+        "normalized": 0.5822892570159394
+      },
+      "CA73": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05552239967476532,
+        "log_normalized": 0.04784886919691181,
+        "raw": 0.02223320840042623,
+        "normalized": 0.5954862654633651
+      },
+      "CA75": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.0559566573427532,
+        "log_normalized": 0.04803759963322619,
+        "raw": 0.03600726736594804,
+        "normalized": 0.6078199567155671
+      },
+      "CA76": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.06203812466915439,
+        "log_normalized": 0.05445160784061462,
+        "raw": 0.04200625128519245,
+        "normalized": 0.6310511729071372
+      },
+      "CA78": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05271521030091131,
+        "log_normalized": 0.0450035693930496,
+        "raw": -0.0020955468446400556,
+        "normalized": 0.5705772226103403
+      },
+      "CA79": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.054823483632377996,
+        "log_normalized": 0.04727970363089061,
+        "raw": 0.002567926781259125,
+        "normalized": 0.5953438060577138
+      },
+      "CA81": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.04983402999324879,
+        "log_normalized": 0.04204882174557279,
+        "raw": -0.05253400572312689,
+        "normalized": 0.535609640459201
+      },
+      "CA83": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05240614288824882,
+        "log_normalized": 0.04450636693885295,
+        "raw": -0.006185273508067905,
+        "normalized": 0.5675706995010482
+      },
+      "CA85": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05198409787447835,
+        "log_normalized": 0.04419899890318005,
+        "raw": -0.0007421093689294806,
+        "normalized": 0.5620439568131753
+      },
+      "CA87": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05290473742553441,
+        "log_normalized": 0.04532508844340707,
+        "raw": -0.015466892932113384,
+        "normalized": 0.5625175742591362
+      },
+      "CA88": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.047063310783519566,
+        "log_normalized": 0.039288212726963326,
+        "raw": -0.0565834677894401,
+        "normalized": 0.5209359130985624
+      },
+      "CA89": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05128118709663051,
+        "log_normalized": 0.04354002364958847,
+        "raw": -0.007182897701451238,
+        "normalized": 0.5637305276496708
+      },
+      "CA90": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05117687347482389,
+        "log_normalized": 0.04358632751738778,
+        "raw": -0.01803850893353265,
+        "normalized": 0.5623306570643304
+      },
+      "CA93": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.05734423580411382,
+        "log_normalized": 0.04951312220233584,
+        "raw": 0.036856148234513234,
+        "normalized": 0.6034327090312817
+      },
+      "CA96": {
+        "normalized_mean": 0.07142857142857117,
+        "paired_reference_log_ratio": 0.006211193743244636,
+        "log_raw": 0.052938776971387394,
+        "log_normalized": 0.045050042490817975,
+        "raw": 0.00866793912798345,
+        "normalized": 0.5802788420268057
+      },
+      "CA97": {
+        "normalized_mean": 0.14999999999999858,
+        "paired_reference_log_ratio": 0.011190012689221596,
+        "log_raw": 0.07314818364370655,
+        "log_normalized": 0.06576199276161056,
+        "raw": 0.036637017195248804,
+        "normalized": 0.7393279460628495
+      },
+      "CA99": {
+        "normalized_mean": -0.2666666666666675,
+        "paired_reference_log_ratio": -0.018202780858885936,
+        "log_raw": 0.020204825566378648,
+        "log_normalized": 0.011645881187235425,
+        "raw": -0.7563328323967421,
+        "normalized": 0.14180911587519288
+      }
+    },
+    "disconnecting_pairs": [
+      [
+        "CA187",
+        "CA188"
+      ]
+    ]
+  }
+}

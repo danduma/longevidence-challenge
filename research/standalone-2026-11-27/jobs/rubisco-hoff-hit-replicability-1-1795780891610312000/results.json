@@ -1,0 +1,490 @@
+{
+  "archived_hits_in_a_and_b": 29,
+  "candidate_pool": 14331,
+  "cultivation_specific_baselines_complete_only": {
+    "a_hits_in_b": [
+      0,
+      6,
+      21,
+      44
+    ],
+    "b_hits_in_a": [
+      0,
+      2,
+      18,
+      44
+    ],
+    "coverage": [
+      14291,
+      14278,
+      14265
+    ],
+    "expected_common_coverage": 0.31854188573431474,
+    "expected_feasible_in_both_given_coverage": 127.1378899404136,
+    "expected_given_feasibility": 3.8712776176753123,
+    "expected_uniform_pool": 0.31707487265368783,
+    "feasibility_transitions_on_common": [
+      1041,
+      377,
+      238,
+      12609
+    ],
+    "feasible": [
+      1418,
+      1280,
+      1041
+    ],
+    "hits": [
+      71,
+      64,
+      44
+    ]
+  },
+  "included_replicates": {
+    "CL_N2": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "CL_O2": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "pooled_baselines_complete_only": {
+    "a_hits_in_b": [
+      0,
+      4,
+      32,
+      41
+    ],
+    "b_hits_in_a": [
+      0,
+      3,
+      26,
+      41
+    ],
+    "coverage": [
+      14291,
+      14278,
+      14265
+    ],
+    "expected_common_coverage": 0.3778478794251665,
+    "expected_feasible_in_both_given_coverage": 149.3774973711882,
+    "expected_given_feasibility": 4.366964285714285,
+    "expected_uniform_pool": 0.3761077384690531,
+    "feasibility_transitions_on_common": [
+      1120,
+      413,
+      270,
+      12462
+    ],
+    "feasible": [
+      1539,
+      1393,
+      1120
+    ],
+    "hits": [
+      77,
+      70,
+      41
+    ]
+  },
+  "pooled_fit_vs_archived": {
+    "a_hits_in_b": [
+      0,
+      4,
+      20,
+      52
+    ],
+    "b_hits_in_a": [
+      0,
+      6,
+      22,
+      52
+    ],
+    "coverage": [
+      14305,
+      14331,
+      14305
+    ],
+    "expected_common_coverage": 0.4250262146102761,
+    "expected_feasible_in_both_given_coverage": 168.14120936735407,
+    "expected_given_feasibility": 3.741573033707865,
+    "expected_uniform_pool": 0.4242551112971879,
+    "feasibility_transitions_on_common": [
+      1424,
+      84,
+      171,
+      12626
+    ],
+    "feasible": [
+      1508,
+      1597,
+      1424
+    ],
+    "hits": [
+      76,
+      80,
+      52
+    ]
+  },
+  "pooled_wt_fitness": [
+    1.5518022111863532,
+    2.076402752640861,
+    0.5246005414545079
+  ],
+  "read_qc": {
+    "ERR14334197": [
+      3876481,
+      1896261
+    ],
+    "ERR14334198": [
+      3986349,
+      2115862
+    ],
+    "ERR14334199": [
+      3152605,
+      1822131
+    ],
+    "ERR14334200": [
+      2756733,
+      1560930
+    ],
+    "ERR14334201": [
+      3247053,
+      1486717
+    ],
+    "ERR14334202": [
+      3192037,
+      1653284
+    ],
+    "ERR14334203": [
+      3754816,
+      2105782
+    ],
+    "ERR14334204": [
+      2808959,
+      1564037
+    ],
+    "ERR14334205": [
+      3556073,
+      2213280
+    ],
+    "ERR14334206": [
+      3814931,
+      2273277
+    ],
+    "ERR14334207": [
+      3486034,
+      1783168
+    ],
+    "ERR14334208": [
+      3461079,
+      1592555
+    ],
+    "ERR14334209": [
+      3065807,
+      1691823
+    ],
+    "ERR14334210": [
+      3566364,
+      2095303
+    ],
+    "ERR14334211": [
+      3455139,
+      1735482
+    ],
+    "ERR14334212": [
+      3020502,
+      1377292
+    ],
+    "ERR14334213": [
+      2907233,
+      1521074
+    ],
+    "ERR14334214": [
+      3308114,
+      1940675
+    ],
+    "ERR14334215": [
+      3090701,
+      1442289
+    ],
+    "ERR14334216": [
+      3266246,
+      1824486
+    ],
+    "ERR14334217": [
+      3293855,
+      1580628
+    ],
+    "ERR14334218": [
+      2834681,
+      1658535
+    ],
+    "ERR14334219": [
+      3084149,
+      1391300
+    ],
+    "ERR14334220": [
+      2973046,
+      1588010
+    ],
+    "ERR14334221": [
+      3318986,
+      1885438
+    ],
+    "ERR14334222": [
+      3347031,
+      1607667
+    ],
+    "ERR14334223": [
+      3453103,
+      1935542
+    ],
+    "ERR14334224": [
+      3192605,
+      1515438
+    ],
+    "ERR14334225": [
+      3343963,
+      1824728
+    ],
+    "ERR14334226": [
+      3512297,
+      1668885
+    ],
+    "ERR14334227": [
+      3688939,
+      1985390
+    ],
+    "ERR14334228": [
+      3342965,
+      1622320
+    ]
+  },
+  "released_pooled_vs_archived": {
+    "a_hits_in_b": [
+      0,
+      1,
+      8,
+      73
+    ],
+    "b_hits_in_a": [
+      0,
+      0,
+      7,
+      73
+    ],
+    "coverage": [
+      14331,
+      14331,
+      14331
+    ],
+    "expected_common_coverage": 0.4577489358732817,
+    "expected_feasible_in_both_given_coverage": 181.08471146465703,
+    "expected_given_feasibility": 4.232527759634226,
+    "expected_uniform_pool": 0.4577489358732817,
+    "feasibility_transitions_on_common": [
+      1531,
+      94,
+      66,
+      12640
+    ],
+    "feasible": [
+      1625,
+      1597,
+      1531
+    ],
+    "hits": [
+      82,
+      80,
+      73
+    ]
+  },
+  "shared_start_pool_diagnostic": {
+    "CL_N2": 0.9799457739600611,
+    "CL_O2": 0.9897091576417654
+  },
+  "split": {
+    "a_hits_in_b": [
+      0,
+      4,
+      31,
+      42
+    ],
+    "b_hits_in_a": [
+      0,
+      4,
+      28,
+      42
+    ],
+    "coverage": [
+      14291,
+      14289,
+      14276
+    ],
+    "expected_common_coverage": 0.39913140935836366,
+    "expected_feasible_in_both_given_coverage": 157.73641075931633,
+    "expected_given_feasibility": 4.356351236146633,
+    "expected_given_feasibility_and_depth_decile": 4.602201941184992,
+    "expected_uniform_pool": 0.3975996092387133,
+    "feasibility_transitions_on_common": [
+      1173,
+      362,
+      294,
+      12447
+    ],
+    "feasible": [
+      1539,
+      1470,
+      1173
+    ],
+    "hits": [
+      77,
+      74,
+      42
+    ]
+  },
+  "split_a_vs_archived": {
+    "a_hits_in_b": [
+      0,
+      1,
+      31,
+      45
+    ],
+    "b_hits_in_a": [
+      2,
+      5,
+      28,
+      45
+    ],
+    "coverage": [
+      14291,
+      14331,
+      14291
+    ],
+    "expected_common_coverage": 0.42026450213421035,
+    "expected_feasible_in_both_given_coverage": 170.68889510880973,
+    "expected_given_feasibility": 4.149588631264024,
+    "expected_uniform_pool": 0.4298374153932035,
+    "feasibility_transitions_on_common": [
+      1337,
+      202,
+      248,
+      12504
+    ],
+    "feasible": [
+      1539,
+      1597,
+      1337
+    ],
+    "hits": [
+      77,
+      80,
+      45
+    ]
+  },
+  "split_b_vs_archived": {
+    "a_hits_in_b": [
+      0,
+      3,
+      32,
+      39
+    ],
+    "b_hits_in_a": [
+      2,
+      10,
+      29,
+      39
+    ],
+    "coverage": [
+      14289,
+      14331,
+      14289
+    ],
+    "expected_common_coverage": 0.4039470921688012,
+    "expected_feasible_in_both_given_coverage": 162.8532437539366,
+    "expected_given_feasibility": 3.765990639625585,
+    "expected_uniform_pool": 0.41309050310515666,
+    "feasibility_transitions_on_common": [
+      1282,
+      188,
+      301,
+      12518
+    ],
+    "feasible": [
+      1470,
+      1597,
+      1282
+    ],
+    "hits": [
+      74,
+      80,
+      39
+    ]
+  },
+  "split_wt_fitness": [
+    [
+      1.7897936762321995,
+      2.2063131419341357,
+      0.4165194657019362
+    ],
+    [
+      1.957998891829833,
+      2.2230963400054313,
+      0.2650974481755983
+    ]
+  ],
+  "start_minimum_10": {
+    "a_hits_in_b": [
+      5,
+      3,
+      31,
+      33
+    ],
+    "b_hits_in_a": [
+      1,
+      6,
+      29,
+      33
+    ],
+    "coverage": [
+      13689,
+      13616,
+      13439
+    ],
+    "expected_common_coverage": 0.33901331944341095,
+    "expected_feasible_in_both_given_coverage": 143.60428603318698,
+    "expected_given_feasibility": 3.5555555555555554,
+    "expected_uniform_pool": 0.34666108436257065,
+    "feasibility_transitions_on_common": [
+      1116,
+      302,
+      245,
+      11776
+    ],
+    "feasible": [
+      1436,
+      1370,
+      1116
+    ],
+    "hits": [
+      72,
+      69,
+      33
+    ]
+  }
+}

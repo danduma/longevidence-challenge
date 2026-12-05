@@ -1,0 +1,2 @@
+Verified all endpoint and blend predictions, five tuning weights and candidate RMSEs.
+{"inclusive": 0.2625344663561199, "midpoint": 0.2575563752618567, "oracle": 0.2574791386742006, "published": 0.2671946687546135, "ratio": 0.2652866022395968, "tuned": 0.25946660098612734}

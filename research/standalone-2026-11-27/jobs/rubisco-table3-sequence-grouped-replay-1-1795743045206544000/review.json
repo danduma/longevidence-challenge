@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The Version 3 archive, historical metadata and cached repaired embeddings support a distinct result. The prior feature repair established the row-wise replay, and the release audit measured overlap and tested composition ridge on differently aggregated rows. This contribution refits the repaired Table 3 model with the same targets and row weights while holding exact-sequence and likely conspecific groups together at both CV levels. A fresh read-only rerun reproduced the archived fits and all 20 repaired runs from cached vectors. The primary grouped ESM2 Spearman was 0.720 for specificity and 0.503 for KC. The nested trimer comparator beat ESM2 on pooled Spearman and log10 RMSE for both endpoints on all five grouped partitions, so this benchmark does not establish added ranking value from embeddings. The approved follow-up asks whether the matched comparison survives genus and near-homolog exclusion, extending the earlier identity stress test to the repaired Table 3 fits. This is a computational audit with no human review or biological validation.",
+  "strongest_objection": "Close homologs and shared assay studies can still cross folds, and the random-to-grouped differences change sign across partitions of the same panel. The results cannot quantify a causal penalty from overlap or establish distant transfer. An exploratory nested edit-distance KNN check, motivated by [Iqbal et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC9833099/), also beat the trimer on both metrics for the primary specificity split (Spearman 0.751 versus 0.734 and log10 RMSE 0.108 versus 0.122). The trimer comparison remains valid, but the strongest simple comparator depends on the endpoint and partition.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-table3-genus-and-sequence-distance-holdout"
+  ]
+}

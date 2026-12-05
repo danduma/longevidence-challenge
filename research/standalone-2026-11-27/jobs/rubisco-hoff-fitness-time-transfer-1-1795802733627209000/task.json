@@ -1,0 +1,17 @@
+{
+  "context": [
+    "https://doi.org/10.1126/sciadv.aee9222",
+    "https://github.com/ute-hoffmann/CbbMLargeLibrary/blob/8b40abcc5ec4d9b31130bcd956f8711f765e323d/input/samplesheet_1stCultiv_2ndCultiv.csv",
+    "https://github.com/ute-hoffmann/CbbMLargeLibrary/blob/8b40abcc5ec4d9b31130bcd956f8711f765e323d/PacBio_code/input/all_counts.tsv",
+    "https://github.com/ute-hoffmann/CbbMLargeLibrary/blob/8b40abcc5ec4d9b31130bcd956f8711f765e323d/code/EDA.Rmd",
+    "https://doi.org/10.1186/s13059-017-1272-5",
+    "https://doi.org/10.1186/s13059-020-02091-3"
+  ],
+  "depends_on": [],
+  "id": "rubisco-hoff-fitness-time-transfer",
+  "increment": "Use the released barcode counts and seven complete cultivation channels. Estimate wild-type-relative log enrichment per generation from 0 to 3.7 generations and forecast the change from 8.6 to 10.1 in a held-out channel. The two intervals share no sequencing samples. Compare the constant-rate forecast with a no-change baseline and a common rate adjustment learned on training channels. Test whether any remaining variant-specific forecast errors recur across channels and across disjoint barcode sets where coverage permits. Set eligibility using starting depth and report low-count coverage and forecast uncertainty.",
+  "question": "In the Gallionella CbbM continuous-light nitrogen screen, does a variant's early enrichment rate predict its late enrichment, or do reproducible changes in rate make the pooled fitness label specific to the assay duration?",
+  "title": "Test whether early Rubisco enrichment predicts late growth competition",
+  "watches": [],
+  "why_useful": "The benchmark compresses a growth-competition time series into one fitness label. This test establishes whether that label can support comparisons across selection durations within this assay. The accepted Hoffmann analyses address full-window hit repeatability and genotype-by-background sign reversals. Neither tests whether early enrichment transfers to a later interval."
+}

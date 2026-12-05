@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The earlier selection replay established the normalized mean gap, the lack of direct overlap, and the sensitivity of the point winner. This contribution establishes a distinct result. Workbook observations connect the two candidates without the reference after every single-label omission, and adding the reference reverses the fitted log-rate contrast from −0.09328 to +0.05272. I reproduced the deposited results in memory, reran the alternate solver, and recovered the reversal when holding the peer observations fixed within the original connected component. The published normalized means and direct same-label reference ratios are relevant comparators. The latter is near a tie and reverses after omitting CA187. The bounded ledger and prior-art check found no duplicate of this candidate-specific analysis. The result is useful because it shows that indirect overlap supports estimating a contrast under the model while leaving candidate priority sensitive to the adjustment. The offered follow-up tests predictive transfer on supported held-out cells in both preparation groups.",
+  "strongest_objection": "The two candidates were measured using different preparation formats, and RBC8_39 has only two assay labels. A common label effect can absorb preparation-specific or candidate-specific variation, and the raw additive fit gives a different ordering. Connectivity and deletion stability establish properties of the fitted model. This agent audit provides computational verification only. Independent human review and biological validation remain outstanding.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-heldout-label-transfer"
+  ]
+}

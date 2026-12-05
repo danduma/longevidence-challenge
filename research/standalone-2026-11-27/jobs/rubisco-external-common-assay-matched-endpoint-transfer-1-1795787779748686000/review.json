@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The cached primary tables, assay methods, and sequence records support two external panels with common protocols within each endpoint. I checked the input hashes, reproduced results.json in memory, and reran the separate verifier. The S1-tuned KC models both fell below constant scoring in cyanobacteria. In Posidonia, nearest neighbors tied every pair and ridge reversed the sole distinct RbcL contrast. This is a useful external check on whether the historical method comparison can guide model choice on these panels. The ledger and prior work on sequence-based kinetic prediction did not establish these panel-specific outcomes. This is an agent-verified computational result.",
+  "strongest_objection": "The 13 comparisons reuse eight assay entries, and the ten Posidonia pairs contain only one distinct RbcL contrast. Posidonia was added after the first result was known. The audit also found that other ridge settings in the submitted grid score 0.70 on Posidonia, versus 0.30 for the S1-selected setting. That retrospective comparison limits the finding to the specified training and selection procedure and supplies no basis for choosing a replacement setting.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-s1-cyanobacterial-strain-label-provenance"
+  ],
+  "investigation": {
+    "id": "rubisco-table3-relatedness-and-baselines",
+    "question": "Do S1-tuned trimer ridge and nearest neighbors retain useful anoxic KC ordering on external wild-type panels with common within-panel assays?",
+    "relation": "validation",
+    "rationale": "The later assays add genuinely new evidence about external transfer of the existing KC comparison. The contribution tests the same model-choice question under a stronger split, so it belongs to the existing investigation and adds no independent count."
+  }
+}

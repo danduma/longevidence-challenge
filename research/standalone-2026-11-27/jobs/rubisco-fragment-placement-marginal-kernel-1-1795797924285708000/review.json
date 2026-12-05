@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "On the predecessor’s byte-identical cohort, backbone, alignments, and cached ESM2-t12 features, averaging the kernel over fragment placements reduced the equal-publication KC gain over tree alone from +0.05026 to +0.03597 after excluding Kubien from scoring. Exact averaging reproduced the sampled result. Tree plus trimer led equal-publication scoring (0.65225 versus 0.63681), and trimer cosine neighbors led equal-pair scoring (0.66449 versus 0.63251). I checked the alignment against the released sequences, independently aggregated the per-publication counts, and reran the offline verification. The supplied verifier passed an unrecognized solver name to trimer ridge, leaving that comparator on the eigensolver path. A read-only rerun selecting its direct solver reproduced all recorded results. The cached release code, Flamholz source table, and placement literature support the bounded comparison. Likelihood-weighted placement is established prior art. [EPA-ng](https://doi.org/10.1093/sysbio/syy054) [pplacer](https://doi.org/10.1186/1471-2105-11-538)",
+  "strongest_objection": "The +0.03597 is conditional on one fixed alignment and backbone, independent normalized edge profile likelihoods, and one grid-optimal graft per edge. Kubien is omitted from scoring only. The six-pair publication contributes +0.02381 to the mean gain, while the 2,012-pair Orr publication contributes zero gain. These overlapping retrospective holdouts support a sensitivity result for the mean kernel. External transfer, biological validation, and human review remain unestablished.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "rubisco-table3-relatedness-and-baselines",
+    "question": "What generalization remains in Table 3 after relatedness-aware splits and feasible sequence/context baselines?",
+    "relation": "validation",
+    "rationale": "The ledger’s fixed-row tree sensitivity receipt used a single winning graft. This receipt tests whether that choice explains the positive Kubien-omission result and shows that averaging attenuates the gain while preserving its sign and the advantage of the strongest trimer comparators. It adds zero independent investigation count."
+  }
+}

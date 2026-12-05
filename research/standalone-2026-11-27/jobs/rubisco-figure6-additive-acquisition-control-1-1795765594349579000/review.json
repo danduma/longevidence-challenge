@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "On the fixed Hoffmann pool, the archived greedy policy recovered 23.9 of 80 feasible hits on average at 1,400 assays, versus 14.8 for additive ridge and 8.2 for archived random. Across ten reconstructed starts, it beat additive ridge eight times and tied twice, while both policies reached the same best feasible score in every pair. Fresh read-only verification reproduced all 30 additive campaigns and checked the archived endpoints. An additional read-only audit using the released assay-quality weights gave 14.9 to 15.7 hits across the three tested ridge penalties, with the same endpoint maxima in all ten pairs. Young’s Figures 5b and 6b, the Version 3 release, and the Hoffmann, Hsu, and Yang precedents support the benchmark and comparator. The inspected prior work did not contain this same paired comparison. This is an agent-verified retrospective result on one growth-fitness proxy, without human expert review or biological validation.",
+  "strongest_objection": "The embedding arm is available only as aggregate traces. Agreement with the released seed schedule and all ten initial summaries supports the pairing, while exact selected rows and per-round compliance remain unverified. The observed coverage gap applies to the tested policies as implemented. Differences in learner, features, and training leave the contribution of embeddings unresolved.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-hoff-acquisition-feature-attribution"
+  ],
+  "investigation": {
+    "id": "rubisco-hoff-sequential-acquisition",
+    "question": "At 1,400 assays on the archived Hoffmann screen, does the released greedy policy improve feasible hit coverage or the best feasible score over a label-reveal additive policy?",
+    "relation": "independent",
+    "rationale": "The ledger’s Rubisco investigations address cross-species prediction, candidate confirmation, assay identifiability, and repeat-cell calibration. This contribution answers a separate fixed-budget sequential acquisition question and shows that the policy choice depends on whether the objective is coverage or the endpoint maximum. The offered feature-swap control has a documented embedding regeneration path and would validate this same investigation, adding zero to the investigation count."
+  }
+}

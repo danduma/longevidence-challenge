@@ -1,0 +1,757 @@
+{
+  "events": {
+    "graded": {
+      "time_s": 65.8588615334147,
+      "cold_heart_c": -35.0,
+      "min_c_min": 58.848135724250874,
+      "min_location": {
+        "time_s": 65.85000000000001,
+        "temp_c": -13.341435436406739,
+        "phase": 1,
+        "xyz_mm": [
+          19.875,
+          9.0,
+          6.375
+        ]
+      },
+      "hot_c": -13.3327440243882,
+      "hot_phase": 1,
+      "hot_xyz_mm": [
+        19.875,
+        9.0,
+        6.375
+      ],
+      "hot_any_c": -13.3327440243882,
+      "passed": true,
+      "residual": 1.5694417301332882e-12,
+      "heat_balance": 7.738451919498781e-15
+    },
+    "uniform_released_policy": {
+      "time_s": 65.83379432145469,
+      "cold_heart_c": -35.0,
+      "min_c_min": 58.62519871226325,
+      "min_location": {
+        "time_s": 65.8,
+        "temp_c": -13.654746022365869,
+        "phase": 1,
+        "xyz_mm": [
+          19.875,
+          9.0,
+          6.375
+        ]
+      },
+      "hot_c": -13.616776759067772,
+      "hot_phase": 1,
+      "hot_xyz_mm": [
+        3.375,
+        9.0,
+        6.375
+      ],
+      "hot_any_c": -13.616776759067772,
+      "passed": true,
+      "residual": 1.5723670079561602e-12,
+      "heat_balance": 7.660678217792934e-15
+    },
+    "uniform_strict": {
+      "time_s": 65.82221306318101,
+      "cold_heart_c": -35.0,
+      "min_c_min": 58.56528306342458,
+      "min_location": {
+        "time_s": 65.8,
+        "temp_c": -13.68678873891976,
+        "phase": 1,
+        "xyz_mm": [
+          19.875,
+          9.0,
+          6.375
+        ]
+      },
+      "hot_c": -13.66090088932195,
+      "hot_phase": 1,
+      "hot_xyz_mm": [
+        3.375,
+        9.0,
+        6.375
+      ],
+      "hot_any_c": -13.66090088932195,
+      "passed": true,
+      "residual": 1.576088064746692e-12,
+      "heat_balance": 7.899608282674552e-15
+    }
+  },
+  "runs": {
+    "native": {
+      "spacing_mm": 1.4,
+      "shape": [
+        17,
+        12,
+        9
+      ],
+      "label_counts": [
+        371,
+        555,
+        165,
+        82
+      ],
+      "patches": {
+        "idw8": {
+          "constant": 2.842170943040401e-14,
+          "affine": 0.09134079623450475
+        },
+        "overlap_constant": {
+          "constant": 1.2221335055073723e-12,
+          "affine": 0.027217871574606534
+        },
+        "overlap_affine": {
+          "constant": 1.2505552149377763e-12,
+          "affine": 1.2363443602225743e-12
+        }
+      },
+      "overlap": {
+        "max_missing_fraction": 1.5502911349985825e-07,
+        "total_missing_fraction": 2.3300263995386705e-10,
+        "minimum_element_fraction": 0.24410958843572886
+      },
+      "schedules": {
+        "graded": {
+          "idw8": {
+            "peak_mpa": 1.151620975915858,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.1979047466497585,
+            "steps": 220
+          },
+          "overlap_constant": {
+            "peak_mpa": 1.1883260297725633,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.2397593813677805,
+            "steps": 220
+          },
+          "overlap_affine": {
+            "peak_mpa": 1.2044934399479765,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.245535799922146,
+            "steps": 220
+          }
+        },
+        "uniform_released_policy": {
+          "idw8": {
+            "peak_mpa": 1.1508743548125255,
+            "peak_time_s": 8.700000000000001,
+            "objective_mpa": 1.1969869821806771,
+            "steps": 220
+          },
+          "overlap_constant": {
+            "peak_mpa": 1.186315237771573,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.2376351203743179,
+            "steps": 220
+          },
+          "overlap_affine": {
+            "peak_mpa": 1.202979649391388,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.2437522708145847,
+            "steps": 220
+          }
+        },
+        "uniform_strict": {
+          "idw8": {
+            "peak_mpa": 1.152457478400652,
+            "peak_time_s": 8.700000000000001,
+            "objective_mpa": 1.1988214945953843,
+            "steps": 220
+          },
+          "overlap_constant": {
+            "peak_mpa": 1.1885219956992423,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.2394133147643291,
+            "steps": 220
+          },
+          "overlap_affine": {
+            "peak_mpa": 1.2048953593868001,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.2457587332865825,
+            "steps": 220
+          }
+        }
+      }
+    },
+    "coarse": {
+      "spacing_mm": 1.4,
+      "shape": [
+        17,
+        13,
+        9
+      ],
+      "label_counts": [
+        381,
+        558,
+        165,
+        82
+      ],
+      "patches": {
+        "idw8": {
+          "constant": 2.842170943040401e-14,
+          "affine": 0.09134079623450475
+        },
+        "overlap_constant": {
+          "constant": 1.2221335055073723e-12,
+          "affine": 0.027217871574606534
+        },
+        "overlap_affine": {
+          "constant": 1.2505552149377763e-12,
+          "affine": 1.2363443602225743e-12
+        }
+      },
+      "overlap": {
+        "max_missing_fraction": 1.5502911349985825e-07,
+        "total_missing_fraction": 2.3143481579674325e-10,
+        "minimum_element_fraction": 0.24410958843572886
+      },
+      "schedules": {
+        "graded": {
+          "idw8": {
+            "peak_mpa": 1.151803281197887,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.198140207133573,
+            "steps": 220
+          },
+          "overlap_constant": {
+            "peak_mpa": 1.1883694508337042,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.2399698089440871,
+            "steps": 220
+          },
+          "overlap_affine": {
+            "peak_mpa": 1.20457730070148,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.2456237282300615,
+            "steps": 220
+          }
+        },
+        "uniform_released_policy": {
+          "idw8": {
+            "peak_mpa": 1.1510587003928932,
+            "peak_time_s": 8.700000000000001,
+            "objective_mpa": 1.1972336193679267,
+            "steps": 220
+          },
+          "overlap_constant": {
+            "peak_mpa": 1.186376454986845,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.2378433726634206,
+            "steps": 220
+          },
+          "overlap_affine": {
+            "peak_mpa": 1.2030673849500815,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.2438544583611986,
+            "steps": 220
+          }
+        },
+        "uniform_strict": {
+          "idw8": {
+            "peak_mpa": 1.1526428175551149,
+            "peak_time_s": 8.700000000000001,
+            "objective_mpa": 1.1990701329347804,
+            "steps": 220
+          },
+          "overlap_constant": {
+            "peak_mpa": 1.188584255184523,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.2396189100486128,
+            "steps": 220
+          },
+          "overlap_affine": {
+            "peak_mpa": 1.2049840785690753,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.2458621655191668,
+            "steps": 220
+          }
+        }
+      }
+    },
+    "medium": {
+      "spacing_mm": 1.1,
+      "shape": [
+        22,
+        16,
+        12
+      ],
+      "label_counts": [
+        787,
+        1128,
+        357,
+        168
+      ],
+      "patches": {
+        "idw8": {
+          "constant": 2.842170943040401e-14,
+          "affine": 0.08981805313055702
+        },
+        "overlap_constant": {
+          "constant": 1.7195134205394424e-12,
+          "affine": 0.037160843700959845
+        },
+        "overlap_affine": {
+          "constant": 1.6768808563938364e-12,
+          "affine": 1.7479351299698465e-12
+        }
+      },
+      "overlap": {
+        "max_missing_fraction": 1.0942692134983195e-06,
+        "total_missing_fraction": 8.463556109517152e-10,
+        "minimum_element_fraction": 0.3136805329046431
+      },
+      "schedules": {
+        "graded": {
+          "idw8": {
+            "peak_mpa": 1.098543923963346,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.1403163643386767,
+            "steps": 220
+          },
+          "overlap_constant": {
+            "peak_mpa": 1.1733954847707166,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.2155163695122282,
+            "steps": 220
+          },
+          "overlap_affine": {
+            "peak_mpa": 1.112937513813518,
+            "peak_time_s": 7.2,
+            "objective_mpa": 1.1801566496461207,
+            "steps": 220
+          }
+        },
+        "uniform_released_policy": {
+          "idw8": {
+            "peak_mpa": 1.0971482820815024,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.1389483335703006,
+            "steps": 220
+          },
+          "overlap_constant": {
+            "peak_mpa": 1.1728098468147512,
+            "peak_time_s": 8.700000000000001,
+            "objective_mpa": 1.2140167524676222,
+            "steps": 220
+          },
+          "overlap_affine": {
+            "peak_mpa": 1.1057729685167208,
+            "peak_time_s": 7.5,
+            "objective_mpa": 1.177560272163697,
+            "steps": 220
+          }
+        },
+        "uniform_strict": {
+          "idw8": {
+            "peak_mpa": 1.098687533473973,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.1405182511425525,
+            "steps": 220
+          },
+          "overlap_constant": {
+            "peak_mpa": 1.1747859098290199,
+            "peak_time_s": 8.700000000000001,
+            "objective_mpa": 1.2157638695890756,
+            "steps": 220
+          },
+          "overlap_affine": {
+            "peak_mpa": 1.107146108978184,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.1790863548473007,
+            "steps": 220
+          }
+        }
+      }
+    },
+    "fine": {
+      "spacing_mm": 0.9,
+      "shape": [
+        26,
+        20,
+        14
+      ],
+      "label_counts": [
+        1418,
+        2092,
+        646,
+        304
+      ],
+      "patches": {
+        "idw8": {
+          "constant": 2.842170943040401e-14,
+          "affine": 0.06029813638515691
+        },
+        "overlap_constant": {
+          "constant": 9.805489753489383e-13,
+          "affine": 0.038151792546543106
+        },
+        "overlap_affine": {
+          "constant": 1.0089706847793423e-12,
+          "affine": 9.947598300641403e-13
+        }
+      },
+      "overlap": {
+        "max_missing_fraction": 3.186786402252121e-07,
+        "total_missing_fraction": 6.741666092895504e-11,
+        "minimum_element_fraction": 0.36859097422590276
+      },
+      "schedules": {
+        "graded": {
+          "idw8": {
+            "peak_mpa": 1.1142990132920678,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.1697342189176911,
+            "steps": 220
+          },
+          "overlap_constant": {
+            "peak_mpa": 1.1491529120382307,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.2125474586341032,
+            "steps": 220
+          },
+          "overlap_affine": {
+            "peak_mpa": 1.1712887054874026,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.2397565566531605,
+            "steps": 220
+          }
+        },
+        "uniform_released_policy": {
+          "idw8": {
+            "peak_mpa": 1.1135544245390179,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.1691204016572427,
+            "steps": 220
+          },
+          "overlap_constant": {
+            "peak_mpa": 1.1465524732444454,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.2109122180334542,
+            "steps": 220
+          },
+          "overlap_affine": {
+            "peak_mpa": 1.1688192150675492,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.2384871851897743,
+            "steps": 220
+          }
+        },
+        "uniform_strict": {
+          "idw8": {
+            "peak_mpa": 1.1155653122069282,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.170921532638222,
+            "steps": 220
+          },
+          "overlap_constant": {
+            "peak_mpa": 1.1480782782164232,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.2125385628318777,
+            "steps": 220
+          },
+          "overlap_affine": {
+            "peak_mpa": 1.170566243146817,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.2402393809985148,
+            "steps": 220
+          }
+        }
+      }
+    },
+    "fine_quadrature": {
+      "spacing_mm": 0.9,
+      "shape": [
+        26,
+        20,
+        14
+      ],
+      "label_counts": [
+        1418,
+        2092,
+        646,
+        304
+      ],
+      "patches": {
+        "idw8": {
+          "constant": 2.842170943040401e-14,
+          "affine": 0.060556667317712254
+        },
+        "overlap_constant": {
+          "constant": 2.4442670110147446e-12,
+          "affine": 0.03774139426637646
+        },
+        "overlap_affine": {
+          "constant": 2.4016344468691386e-12,
+          "affine": 2.4868995751603507e-12
+        }
+      },
+      "overlap": {
+        "max_missing_fraction": 8.027029917266069e-07,
+        "total_missing_fraction": 3.210598273247347e-10,
+        "minimum_element_fraction": 0.3613028585241043
+      },
+      "schedules": {
+        "graded": {
+          "overlap_affine": {
+            "peak_mpa": 1.1714678575042214,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.2399008194426313,
+            "steps": 220
+          }
+        },
+        "uniform_released_policy": {
+          "overlap_affine": {
+            "peak_mpa": 1.1689944402083634,
+            "peak_time_s": 8.4,
+            "objective_mpa": 1.2386290401742504,
+            "steps": 220
+          }
+        },
+        "uniform_strict": {
+          "overlap_affine": {
+            "peak_mpa": 1.1707457528267726,
+            "peak_time_s": 8.1,
+            "objective_mpa": 1.2403810684334717,
+            "steps": 220
+          }
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "native": {
+      "idw8": {
+        "objective_mpa": {
+          "graded_minus_strict": -0.0009167479456257954,
+          "graded_minus_reference": 0.000917764469081428,
+          "strict_minus_reference": 0.0018345124147072234
+        },
+        "peak_mpa": {
+          "graded_minus_strict": -0.000836502484794055,
+          "graded_minus_reference": 0.0007466211033324566,
+          "strict_minus_reference": 0.0015831235881265115
+        }
+      },
+      "overlap_constant": {
+        "objective_mpa": {
+          "graded_minus_strict": 0.0003460666034513782,
+          "graded_minus_reference": 0.0021242609934626344,
+          "strict_minus_reference": 0.0017781943900112562
+        },
+        "peak_mpa": {
+          "graded_minus_strict": -0.00019596592667903145,
+          "graded_minus_reference": 0.0020107920009901914,
+          "strict_minus_reference": 0.002206757927669223
+        }
+      },
+      "overlap_affine": {
+        "objective_mpa": {
+          "graded_minus_strict": -0.00022293336443657275,
+          "graded_minus_reference": 0.001783529107561188,
+          "strict_minus_reference": 0.002006462471997761
+        },
+        "peak_mpa": {
+          "graded_minus_strict": -0.0004019194388236169,
+          "graded_minus_reference": 0.0015137905565885124,
+          "strict_minus_reference": 0.0019157099954121293
+        }
+      }
+    },
+    "coarse": {
+      "idw8": {
+        "objective_mpa": {
+          "graded_minus_strict": -0.0009299258012074318,
+          "graded_minus_reference": 0.0009065877656462273,
+          "strict_minus_reference": 0.0018365135668536592
+        },
+        "peak_mpa": {
+          "graded_minus_strict": -0.000839536357227777,
+          "graded_minus_reference": 0.0007445808049939551,
+          "strict_minus_reference": 0.001584117162221732
+        }
+      },
+      "overlap_constant": {
+        "objective_mpa": {
+          "graded_minus_strict": 0.0003508988954743497,
+          "graded_minus_reference": 0.002126436280666555,
+          "strict_minus_reference": 0.0017755373851922052
+        },
+        "peak_mpa": {
+          "graded_minus_strict": -0.0002148043508187758,
+          "graded_minus_reference": 0.0019929958468591913,
+          "strict_minus_reference": 0.002207800197677967
+        }
+      },
+      "overlap_affine": {
+        "objective_mpa": {
+          "graded_minus_strict": -0.00023843728910533102,
+          "graded_minus_reference": 0.0017692698688629438,
+          "strict_minus_reference": 0.002007707157968275
+        },
+        "peak_mpa": {
+          "graded_minus_strict": -0.0004067778675953537,
+          "graded_minus_reference": 0.0015099157513984718,
+          "strict_minus_reference": 0.0019166936189938255
+        }
+      }
+    },
+    "medium": {
+      "idw8": {
+        "objective_mpa": {
+          "graded_minus_strict": -0.00020188680387578373,
+          "graded_minus_reference": 0.001368030768376105,
+          "strict_minus_reference": 0.0015699175722518888
+        },
+        "peak_mpa": {
+          "graded_minus_strict": -0.0001436095106268631,
+          "graded_minus_reference": 0.0013956418818437122,
+          "strict_minus_reference": 0.0015392513924705753
+        }
+      },
+      "overlap_constant": {
+        "objective_mpa": {
+          "graded_minus_strict": -0.0002475000768473734,
+          "graded_minus_reference": 0.0014996170446059942,
+          "strict_minus_reference": 0.0017471171214533676
+        },
+        "peak_mpa": {
+          "graded_minus_strict": -0.001390425058303224,
+          "graded_minus_reference": 0.0005856379559654457,
+          "strict_minus_reference": 0.0019760630142686697
+        }
+      },
+      "overlap_affine": {
+        "objective_mpa": {
+          "graded_minus_strict": 0.0010702947988199263,
+          "graded_minus_reference": 0.002596377482423584,
+          "strict_minus_reference": 0.0015260826836036578
+        },
+        "peak_mpa": {
+          "graded_minus_strict": 0.005791404835334024,
+          "graded_minus_reference": 0.00716454529679722,
+          "strict_minus_reference": 0.001373140461463196
+        }
+      }
+    },
+    "fine": {
+      "idw8": {
+        "objective_mpa": {
+          "graded_minus_strict": -0.0011873137205309359,
+          "graded_minus_reference": 0.0006138172604484016,
+          "strict_minus_reference": 0.0018011309809793374
+        },
+        "peak_mpa": {
+          "graded_minus_strict": -0.0012662989148604087,
+          "graded_minus_reference": 0.0007445887530499462,
+          "strict_minus_reference": 0.002010887667910355
+        }
+      },
+      "overlap_constant": {
+        "objective_mpa": {
+          "graded_minus_strict": 8.895802225517002e-06,
+          "graded_minus_reference": 0.0016352406006490128,
+          "strict_minus_reference": 0.0016263447984234958
+        },
+        "peak_mpa": {
+          "graded_minus_strict": 0.0010746338218075024,
+          "graded_minus_reference": 0.0026004387937852425,
+          "strict_minus_reference": 0.00152580497197774
+        }
+      },
+      "overlap_affine": {
+        "objective_mpa": {
+          "graded_minus_strict": -0.0004828243453542935,
+          "graded_minus_reference": 0.0012693714633862374,
+          "strict_minus_reference": 0.001752195808740531
+        },
+        "peak_mpa": {
+          "graded_minus_strict": 0.0007224623405857056,
+          "graded_minus_reference": 0.0024694904198534484,
+          "strict_minus_reference": 0.0017470280792677428
+        }
+      }
+    },
+    "fine_quadrature": {
+      "overlap_affine": {
+        "objective_mpa": {
+          "graded_minus_strict": -0.00048024899084042616,
+          "graded_minus_reference": 0.001271779268380957,
+          "strict_minus_reference": 0.0017520282592213832
+        },
+        "peak_mpa": {
+          "graded_minus_strict": 0.0007221046774488205,
+          "graded_minus_reference": 0.002473417295858038,
+          "strict_minus_reference": 0.0017513126184092176
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "objective_mpa": {
+      "affine_by_grid": {
+        "coarse": -0.00023843728910533102,
+        "medium": 0.0010702947988199263,
+        "fine": -0.0004828243453542935
+      },
+      "fine_abs_contrast": 0.0004828243453542935,
+      "sensitivity": {
+        "affine_coarse_to_medium": 0.0013087320879252573,
+        "affine_medium_to_fine": 0.0015531191441742198,
+        "affine_three_grid_range": 0.0015531191441742198,
+        "affine_quadrature_change": 2.5753545138673672e-06,
+        "fine_transfer_range": 0.0011962095227564529
+      },
+      "affine_minus_idw8_scores": {
+        "coarse": {
+          "graded": 0.04748352109648857,
+          "uniform_released_policy": 0.04662083899327185,
+          "uniform_strict": 0.04679203258438647
+        },
+        "medium": {
+          "graded": 0.03984028530744399,
+          "uniform_released_policy": 0.03861193859339651,
+          "uniform_strict": 0.03856810370474828
+        },
+        "fine": {
+          "graded": 0.0700223377354694,
+          "uniform_released_policy": 0.06936678353253156,
+          "uniform_strict": 0.06931784836029276
+        }
+      }
+    },
+    "peak_mpa": {
+      "affine_by_grid": {
+        "coarse": -0.0004067778675953537,
+        "medium": 0.005791404835334024,
+        "fine": 0.0007224623405857056
+      },
+      "fine_abs_contrast": 0.0007224623405857056,
+      "sensitivity": {
+        "affine_coarse_to_medium": 0.006198182702929378,
+        "affine_medium_to_fine": 0.005068942494748319,
+        "affine_three_grid_range": 0.006198182702929378,
+        "affine_quadrature_change": 3.576631368851224e-07,
+        "fine_transfer_range": 0.002340932736667911
+      },
+      "affine_minus_idw8_scores": {
+        "coarse": {
+          "graded": 0.05277401950359284,
+          "uniform_released_policy": 0.05200868455718832,
+          "uniform_strict": 0.052341261013960416
+        },
+        "medium": {
+          "graded": 0.014393589850171917,
+          "uniform_released_policy": 0.00862468643521841,
+          "uniform_strict": 0.00845857550421103
+        },
+        "fine": {
+          "graded": 0.056989692195334785,
+          "uniform_released_policy": 0.05526479052853128,
+          "uniform_strict": 0.05500093093988867
+        }
+      }
+    }
+  }
+}

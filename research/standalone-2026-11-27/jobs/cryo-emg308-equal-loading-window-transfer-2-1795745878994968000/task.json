@@ -1,0 +1,12 @@
+{
+  "context": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12474906/"
+  ],
+  "depends_on": [],
+  "id": "cryo-emg308-equal-loading-window-transfer",
+  "increment": "Use S22A equal-concentration comparisons and keep the 2 L volume out of predictor construction. Compare window transit times and report any trace reuse across figures.",
+  "question": "Does a temperature-window net heating predictor from the released 0.5 L and 1 L traces at nominal 4.6 mg Fe/mL transfer to 2 L better than the fixed warm baseline?",
+  "title": "Test transfer of EMG308 net warming across equal-loading bag volumes",
+  "watches": [],
+  "why_useful": "Tests empirical portability of net heating across solution volumes while controlling nominal particle concentration."
+}

@@ -1,0 +1,12 @@
+{
+  "context": [
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC12663927.1/pnas.2501433122.sd02.xlsx"
+  ],
+  "depends_on": [],
+  "id": "rubisco-assay-overlap-ranking",
+  "increment": "Use the public candidate-by-assay incidence graph to establish estimability before comparing an assay-adjusted contrast to reference-normalized means.",
+  "question": "Do shared assay labels support an indirect RBC2_36 versus RBC8_39 contrast, and does it survive removal of influential connecting labels?",
+  "title": "Test whether shared assay labels indirectly connect the extant leaders",
+  "watches": [],
+  "why_useful": "The top two extant candidates have no direct shared assay label. The released workbook can already establish whether intermediate candidates connect them and whether the inference rests on a fragile bridge."
+}

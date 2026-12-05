@@ -1,0 +1,1558 @@
+{
+  "rows": 140,
+  "kidneys": 20,
+  "complement_exact_rows": 102,
+  "max_raw_complement_residual": "3.7E-15",
+  "max_raw_venous_formula_residual": "7.22E-15",
+  "max_formula_residual": 7.327471962526033e-15,
+  "published_tukey": [
+    {
+      "first": "Control",
+      "second": "24 Hour",
+      "difference_second_minus_first": -1.448197023809524,
+      "low": -2.609722552719934,
+      "high": -0.2866714948991134,
+      "adjusted_p": "0.012"
+    },
+    {
+      "first": "Control",
+      "second": "VMP",
+      "difference_second_minus_first": -2.1051875,
+      "low": -3.26671302891041,
+      "high": -0.9436619710895893,
+      "adjusted_p": "<0.001"
+    },
+    {
+      "first": "Control",
+      "second": "V-N",
+      "difference_second_minus_first": -2.864258630952381,
+      "low": -4.025784159862791,
+      "high": -1.702733102041971,
+      "adjusted_p": "<0.001"
+    },
+    {
+      "first": "Control",
+      "second": "VS55",
+      "difference_second_minus_first": -5.076448021708684,
+      "low": -6.237973550619094,
+      "high": -3.914922492798274,
+      "adjusted_p": "<0.001"
+    },
+    {
+      "first": "24 Hour",
+      "second": "VMP",
+      "difference_second_minus_first": -0.6569904761904759,
+      "low": -1.818516005100886,
+      "high": 0.5045350527199344,
+      "adjusted_p": "0.437"
+    },
+    {
+      "first": "24 Hour",
+      "second": "V-N",
+      "difference_second_minus_first": -1.416061607142857,
+      "low": -2.577587136053268,
+      "high": -0.2545360782324471,
+      "adjusted_p": "0.014"
+    },
+    {
+      "first": "24 Hour",
+      "second": "VS55",
+      "difference_second_minus_first": -3.62825099789916,
+      "low": -4.78977652680957,
+      "high": -2.466725468988749,
+      "adjusted_p": "<0.001"
+    },
+    {
+      "first": "VMP",
+      "second": "V-N",
+      "difference_second_minus_first": -0.7590711309523814,
+      "low": -1.920596659862792,
+      "high": 0.4024543979580288,
+      "adjusted_p": "0.304"
+    },
+    {
+      "first": "VMP",
+      "second": "VS55",
+      "difference_second_minus_first": -2.971260521708684,
+      "low": -4.132786050619094,
+      "high": -1.809734992798274,
+      "adjusted_p": "<0.001"
+    },
+    {
+      "first": "V-N",
+      "second": "VS55",
+      "difference_second_minus_first": -2.212189390756302,
+      "low": -3.373714919666713,
+      "high": -1.050663861845892,
+      "adjusted_p": "<0.001"
+    }
+  ],
+  "kidney_endpoints": [
+    {
+      "arm": "24 Hour",
+      "experiment": "1",
+      "mass_g": 1.4,
+      "volume_increment_assumed_ml": 0.4,
+      "urine_labeled_41": 45.4,
+      "venous_labeled_41": 4.6,
+      "published": 4.21571428571429,
+      "flow_assumed_ml_min_g": 0.028571428571428574,
+      "excretion_assuming_units_mg_min_g": 0.012971428571428571,
+      "clearance_nominal_50": 0.025942857142857143,
+      "clearance_common_40": 0.03242857142857143,
+      "clearance_common_60": 0.021619047619047618,
+      "clearance_31_concentration": 0.02754285714285715,
+      "clearance_midpoint_concentration": 0.026742857142857145,
+      "clearance_pooled_21_to_41": 0.023300000000000005,
+      "clearance_run_to_date_40": 0.021078571428571433
+    },
+    {
+      "arm": "24 Hour",
+      "experiment": "2",
+      "mass_g": 1.3,
+      "volume_increment_assumed_ml": 0.3999999999999999,
+      "urine_labeled_41": 45.5,
+      "venous_labeled_41": 4.5,
+      "published": 3.78,
+      "flow_assumed_ml_min_g": 0.030769230769230764,
+      "excretion_assuming_units_mg_min_g": 0.013999999999999997,
+      "clearance_nominal_50": 0.027999999999999994,
+      "clearance_common_40": 0.03499999999999999,
+      "clearance_common_60": 0.023333333333333327,
+      "clearance_31_concentration": 0.030092307692307686,
+      "clearance_midpoint_concentration": 0.029046153846153843,
+      "clearance_pooled_21_to_41": 0.02528461538461538,
+      "clearance_run_to_date_40": 0.021
+    },
+    {
+      "arm": "24 Hour",
+      "experiment": "3",
+      "mass_g": 1.6,
+      "volume_increment_assumed_ml": 0.2999999999999998,
+      "urine_labeled_41": 45.8,
+      "venous_labeled_41": 4.2,
+      "published": 3.37775,
+      "flow_assumed_ml_min_g": 0.01874999999999999,
+      "excretion_assuming_units_mg_min_g": 0.008587499999999994,
+      "clearance_nominal_50": 0.01717499999999999,
+      "clearance_common_40": 0.021468749999999988,
+      "clearance_common_60": 0.01431249999999999,
+      "clearance_31_concentration": 0.018299999999999986,
+      "clearance_midpoint_concentration": 0.01773749999999999,
+      "clearance_pooled_21_to_41": 0.017737499999999996,
+      "clearance_run_to_date_40": 0.018606249999999994
+    },
+    {
+      "arm": "24 Hour",
+      "experiment": "4",
+      "mass_g": 1.5,
+      "volume_increment_assumed_ml": 0.10000000000000009,
+      "urine_labeled_41": 44.7,
+      "venous_labeled_41": 5.3,
+      "published": 3.3972,
+      "flow_assumed_ml_min_g": 0.006666666666666672,
+      "excretion_assuming_units_mg_min_g": 0.0029800000000000026,
+      "clearance_nominal_50": 0.005960000000000005,
+      "clearance_common_40": 0.007450000000000007,
+      "clearance_common_60": 0.004966666666666671,
+      "clearance_31_concentration": 0.006306666666666671,
+      "clearance_midpoint_concentration": 0.006133333333333339,
+      "clearance_pooled_21_to_41": 0.015593333333333332,
+      "clearance_run_to_date_40": 0.014900000000000002
+    },
+    {
+      "arm": "Control",
+      "experiment": "1",
+      "mass_g": 1.6,
+      "volume_increment_assumed_ml": 0.30000000000000004,
+      "urine_labeled_41": 45.2,
+      "venous_labeled_41": 4.8,
+      "published": 3.6725,
+      "flow_assumed_ml_min_g": 0.018750000000000003,
+      "excretion_assuming_units_mg_min_g": 0.008475000000000002,
+      "clearance_nominal_50": 0.016950000000000003,
+      "clearance_common_40": 0.021187500000000005,
+      "clearance_common_60": 0.014125000000000002,
+      "clearance_31_concentration": 0.018187500000000002,
+      "clearance_midpoint_concentration": 0.017568750000000005,
+      "clearance_pooled_21_to_41": 0.017568750000000005,
+      "clearance_run_to_date_40": 0.01695
+    },
+    {
+      "arm": "Control",
+      "experiment": "2",
+      "mass_g": 1.5,
+      "volume_increment_assumed_ml": 0.5999999999999999,
+      "urine_labeled_41": 48.4,
+      "venous_labeled_41": 1.6,
+      "published": 5.16266666666667,
+      "flow_assumed_ml_min_g": 0.03999999999999999,
+      "excretion_assuming_units_mg_min_g": 0.019359999999999992,
+      "clearance_nominal_50": 0.038719999999999984,
+      "clearance_common_40": 0.048399999999999985,
+      "clearance_common_60": 0.03226666666666665,
+      "clearance_31_concentration": 0.038319999999999986,
+      "clearance_midpoint_concentration": 0.038519999999999985,
+      "clearance_pooled_21_to_41": 0.028939999999999997,
+      "clearance_run_to_date_40": 0.025813333333333334
+    },
+    {
+      "arm": "Control",
+      "experiment": "3",
+      "mass_g": 1.4,
+      "volume_increment_assumed_ml": 0.5,
+      "urine_labeled_41": 46.7,
+      "venous_labeled_41": 3.3,
+      "published": 6.00428571428571,
+      "flow_assumed_ml_min_g": 0.03571428571428572,
+      "excretion_assuming_units_mg_min_g": 0.01667857142857143,
+      "clearance_nominal_50": 0.03335714285714286,
+      "clearance_common_40": 0.04169642857142858,
+      "clearance_common_60": 0.027797619047619054,
+      "clearance_31_concentration": 0.0345,
+      "clearance_midpoint_concentration": 0.03392857142857143,
+      "clearance_pooled_21_to_41": 0.02702857142857143,
+      "clearance_run_to_date_40": 0.026685714285714285
+    },
+    {
+      "arm": "Control",
+      "experiment": "4",
+      "mass_g": 1.5,
+      "volume_increment_assumed_ml": 0.5,
+      "urine_labeled_41": 47.7,
+      "venous_labeled_41": 2.3,
+      "published": 5.724,
+      "flow_assumed_ml_min_g": 0.03333333333333333,
+      "excretion_assuming_units_mg_min_g": 0.0159,
+      "clearance_nominal_50": 0.0318,
+      "clearance_common_40": 0.03975,
+      "clearance_common_60": 0.026500000000000003,
+      "clearance_31_concentration": 0.03206666666666667,
+      "clearance_midpoint_concentration": 0.03193333333333334,
+      "clearance_pooled_21_to_41": 0.02231333333333333,
+      "clearance_run_to_date_40": 0.02226
+    },
+    {
+      "arm": "V-N",
+      "experiment": "1",
+      "mass_g": 1.4,
+      "volume_increment_assumed_ml": 0.6000000000000001,
+      "urine_labeled_41": 36.2,
+      "venous_labeled_41": 13.8,
+      "published": 2.68914285714286,
+      "flow_assumed_ml_min_g": 0.04285714285714287,
+      "excretion_assuming_units_mg_min_g": 0.01551428571428572,
+      "clearance_nominal_50": 0.03102857142857144,
+      "clearance_common_40": 0.0387857142857143,
+      "clearance_common_60": 0.025857142857142867,
+      "clearance_31_concentration": 0.03582857142857144,
+      "clearance_midpoint_concentration": 0.03342857142857144,
+      "clearance_pooled_21_to_41": 0.02745714285714286,
+      "clearance_run_to_date_40": 0.01680714285714286
+    },
+    {
+      "arm": "V-N",
+      "experiment": "2",
+      "mass_g": 1.6,
+      "volume_increment_assumed_ml": 0.4999999999999999,
+      "urine_labeled_41": 37.5,
+      "venous_labeled_41": 12.5,
+      "published": 2.296875,
+      "flow_assumed_ml_min_g": 0.031249999999999993,
+      "excretion_assuming_units_mg_min_g": 0.011718749999999998,
+      "clearance_nominal_50": 0.023437499999999997,
+      "clearance_common_40": 0.029296874999999993,
+      "clearance_common_60": 0.019531249999999997,
+      "clearance_31_concentration": 0.0254375,
+      "clearance_midpoint_concentration": 0.024437499999999997,
+      "clearance_pooled_21_to_41": 0.02443749999999999,
+      "clearance_run_to_date_40": 0.01640625
+    },
+    {
+      "arm": "V-N",
+      "experiment": "3",
+      "mass_g": 1.5,
+      "volume_increment_assumed_ml": 0.3999999999999999,
+      "urine_labeled_41": 32.1,
+      "venous_labeled_41": 17.9,
+      "published": 1.8832,
+      "flow_assumed_ml_min_g": 0.02666666666666666,
+      "excretion_assuming_units_mg_min_g": 0.008559999999999998,
+      "clearance_nominal_50": 0.017119999999999996,
+      "clearance_common_40": 0.021399999999999995,
+      "clearance_common_60": 0.014266666666666665,
+      "clearance_31_concentration": 0.01962666666666666,
+      "clearance_midpoint_concentration": 0.018373333333333332,
+      "clearance_pooled_21_to_41": 0.01837333333333333,
+      "clearance_run_to_date_40": 0.01284
+    },
+    {
+      "arm": "V-N",
+      "experiment": "4",
+      "mass_g": 1.5,
+      "volume_increment_assumed_ml": 0.5,
+      "urine_labeled_41": 35.7,
+      "venous_labeled_41": 14.3,
+      "published": 2.2372,
+      "flow_assumed_ml_min_g": 0.03333333333333333,
+      "excretion_assuming_units_mg_min_g": 0.0119,
+      "clearance_nominal_50": 0.0238,
+      "clearance_common_40": 0.029750000000000006,
+      "clearance_common_60": 0.019833333333333335,
+      "clearance_31_concentration": 0.0264,
+      "clearance_midpoint_concentration": 0.0251,
+      "clearance_pooled_21_to_41": 0.0251,
+      "clearance_run_to_date_40": 0.01547
+    },
+    {
+      "arm": "VMP",
+      "experiment": "1",
+      "mass_g": 1.5,
+      "volume_increment_assumed_ml": 0.6,
+      "urine_labeled_41": 40.1,
+      "venous_labeled_41": 9.9,
+      "published": 2.94066666666667,
+      "flow_assumed_ml_min_g": 0.04,
+      "excretion_assuming_units_mg_min_g": 0.016040000000000002,
+      "clearance_nominal_50": 0.032080000000000004,
+      "clearance_common_40": 0.04010000000000001,
+      "clearance_common_60": 0.026733333333333338,
+      "clearance_31_concentration": 0.03616,
+      "clearance_midpoint_concentration": 0.034120000000000004,
+      "clearance_pooled_21_to_41": 0.031106666666666664,
+      "clearance_run_to_date_40": 0.020050000000000002
+    },
+    {
+      "arm": "VMP",
+      "experiment": "2",
+      "mass_g": 1.4,
+      "volume_increment_assumed_ml": 0.8999999999999999,
+      "urine_labeled_41": 42.1,
+      "venous_labeled_41": 7.9,
+      "published": 3.368,
+      "flow_assumed_ml_min_g": 0.0642857142857143,
+      "excretion_assuming_units_mg_min_g": 0.027064285714285718,
+      "clearance_nominal_50": 0.054128571428571436,
+      "clearance_common_40": 0.0676607142857143,
+      "clearance_common_60": 0.045107142857142866,
+      "clearance_31_concentration": 0.06235714285714287,
+      "clearance_midpoint_concentration": 0.058242857142857145,
+      "clearance_pooled_21_to_41": 0.04092142857142858,
+      "clearance_run_to_date_40": 0.02556071428571429
+    },
+    {
+      "arm": "VMP",
+      "experiment": "3",
+      "mass_g": 1.6,
+      "volume_increment_assumed_ml": 0.8999999999999999,
+      "urine_labeled_41": 43.9,
+      "venous_labeled_41": 6.1,
+      "published": 2.74375,
+      "flow_assumed_ml_min_g": 0.056249999999999994,
+      "excretion_assuming_units_mg_min_g": 0.02469375,
+      "clearance_nominal_50": 0.0493875,
+      "clearance_common_40": 0.061734374999999994,
+      "clearance_common_60": 0.04115625,
+      "clearance_31_concentration": 0.05231249999999999,
+      "clearance_midpoint_concentration": 0.05085,
+      "clearance_pooled_21_to_41": 0.039224999999999996,
+      "clearance_run_to_date_40": 0.026065624999999995
+    },
+    {
+      "arm": "VMP",
+      "experiment": "4",
+      "mass_g": 1.4,
+      "volume_increment_assumed_ml": 0.8,
+      "urine_labeled_41": 41.6,
+      "venous_labeled_41": 8.4,
+      "published": 3.09028571428571,
+      "flow_assumed_ml_min_g": 0.05714285714285715,
+      "excretion_assuming_units_mg_min_g": 0.023771428571428572,
+      "clearance_nominal_50": 0.047542857142857144,
+      "clearance_common_40": 0.05942857142857143,
+      "clearance_common_60": 0.03961904761904762,
+      "clearance_31_concentration": 0.053828571428571434,
+      "clearance_midpoint_concentration": 0.05068571428571429,
+      "clearance_pooled_21_to_41": 0.03722857142857144,
+      "clearance_run_to_date_40": 0.022285714285714287
+    },
+    {
+      "arm": "VS55",
+      "experiment": "1",
+      "mass_g": 1.6,
+      "volume_increment_assumed_ml": 0.39999999999999997,
+      "urine_labeled_41": 10.5,
+      "venous_labeled_41": 39.5,
+      "published": 0.065625,
+      "flow_assumed_ml_min_g": 0.024999999999999994,
+      "excretion_assuming_units_mg_min_g": 0.0026249999999999997,
+      "clearance_nominal_50": 0.0052499999999999995,
+      "clearance_common_40": 0.006562499999999999,
+      "clearance_common_60": 0.0043749999999999995,
+      "clearance_31_concentration": 0.006249999999999999,
+      "clearance_midpoint_concentration": 0.005749999999999998,
+      "clearance_pooled_21_to_41": 0.0034062499999999996,
+      "clearance_run_to_date_40": 0.00196875
+    },
+    {
+      "arm": "VS55",
+      "experiment": "2",
+      "mass_g": 1.7,
+      "volume_increment_assumed_ml": 0.49999999999999994,
+      "urine_labeled_41": 14.8,
+      "venous_labeled_41": 35.2,
+      "published": 0.0522352941176471,
+      "flow_assumed_ml_min_g": 0.029411764705882353,
+      "excretion_assuming_units_mg_min_g": 0.004352941176470588,
+      "clearance_nominal_50": 0.008705882352941176,
+      "clearance_common_40": 0.010882352941176471,
+      "clearance_common_60": 0.0072549019607843135,
+      "clearance_31_concentration": 0.009058823529411765,
+      "clearance_midpoint_concentration": 0.008882352941176471,
+      "clearance_pooled_21_to_41": 0.005258823529411765,
+      "clearance_run_to_date_40": 0.0030470588235294123
+    },
+    {
+      "arm": "VS55",
+      "experiment": "3",
+      "mass_g": 1.5,
+      "volume_increment_assumed_ml": 0.30000000000000004,
+      "urine_labeled_41": 14.4,
+      "venous_labeled_41": 35.6,
+      "published": 0.0768,
+      "flow_assumed_ml_min_g": 0.020000000000000004,
+      "excretion_assuming_units_mg_min_g": 0.002880000000000001,
+      "clearance_nominal_50": 0.005760000000000002,
+      "clearance_common_40": 0.007200000000000002,
+      "clearance_common_60": 0.004800000000000001,
+      "clearance_31_concentration": 0.006200000000000001,
+      "clearance_midpoint_concentration": 0.005980000000000001,
+      "clearance_pooled_21_to_41": 0.003913333333333334,
+      "clearance_run_to_date_40": 0.0019200000000000003
+    },
+    {
+      "arm": "VS55",
+      "experiment": "4",
+      "mass_g": 1.6,
+      "volume_increment_assumed_ml": 0.3,
+      "urine_labeled_41": 12.6,
+      "venous_labeled_41": 37.4,
+      "published": 0.063,
+      "flow_assumed_ml_min_g": 0.01875,
+      "excretion_assuming_units_mg_min_g": 0.0023625,
+      "clearance_nominal_50": 0.004725,
+      "clearance_common_40": 0.00590625,
+      "clearance_common_60": 0.0039375,
+      "clearance_31_concentration": 0.00555,
+      "clearance_midpoint_concentration": 0.0051375,
+      "clearance_pooled_21_to_41": 0.0032875,
+      "clearance_run_to_date_40": 0.00196875
+    }
+  ],
+  "means": {
+    "published": {
+      "Control": 5.140863095238095,
+      "24 Hour": 3.6926660714285724,
+      "VMP": 3.0356755952380947,
+      "VS55": 0.06441507352941178,
+      "V-N": 2.276604464285715
+    },
+    "flow_assumed_ml_min_g": {
+      "Control": 0.03194940476190476,
+      "24 Hour": 0.0211893315018315,
+      "VMP": 0.05441964285714286,
+      "VS55": 0.023290441176470587,
+      "V-N": 0.03352678571428572
+    },
+    "excretion_assuming_units_mg_min_g": {
+      "Control": 0.015103392857142857,
+      "24 Hour": 0.009634732142857141,
+      "VMP": 0.022892366071428572,
+      "VS55": 0.003055110294117647,
+      "V-N": 0.011923258928571429
+    },
+    "clearance_nominal_50": {
+      "Control": 0.030206785714285714,
+      "24 Hour": 0.019269464285714282,
+      "VMP": 0.045784732142857144,
+      "VS55": 0.006110220588235294,
+      "V-N": 0.023846517857142858
+    },
+    "clearance_common_40": {
+      "Control": 0.03775848214285714,
+      "24 Hour": 0.024086830357142854,
+      "VMP": 0.05723091517857143,
+      "VS55": 0.007637775735294118,
+      "V-N": 0.02980814732142857
+    },
+    "clearance_common_60": {
+      "Control": 0.025172321428571426,
+      "24 Hour": 0.0160578869047619,
+      "VMP": 0.038153943452380955,
+      "VS55": 0.005091850490196078,
+      "V-N": 0.019872098214285715
+    },
+    "clearance_31_concentration": {
+      "Control": 0.030768541666666663,
+      "24 Hour": 0.020560457875457874,
+      "VMP": 0.05116455357142857,
+      "VS55": 0.006764705882352941,
+      "V-N": 0.026823184523809523
+    },
+    "clearance_midpoint_concentration": {
+      "Control": 0.030487663690476192,
+      "24 Hour": 0.019914961080586078,
+      "VMP": 0.04847464285714286,
+      "VS55": 0.0064374632352941176,
+      "V-N": 0.025334851190476192
+    },
+    "clearance_pooled_21_to_41": {
+      "Control": 0.023962663690476192,
+      "24 Hour": 0.02047886217948718,
+      "VMP": 0.03712041666666667,
+      "VS55": 0.003966476715686274,
+      "V-N": 0.023841994047619046
+    },
+    "clearance_run_to_date_40": {
+      "Control": 0.022927261904761905,
+      "24 Hour": 0.018896205357142856,
+      "VMP": 0.023490513392857144,
+      "VS55": 0.0022261397058823532,
+      "V-N": 0.015380848214285715
+    }
+  },
+  "contrasts": {
+    "published": {
+      "V-N minus VS55": {
+        "difference": 2.2121893907563033,
+        "relative_difference": 34.342728643261154,
+        "standard_error": 0.16513222083889673,
+        "conservative_t95": [
+          1.6866649646641716,
+          2.737713816848435
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus VMP": {
+        "difference": -0.7590711309523797,
+        "relative_difference": -0.25005014769796047,
+        "standard_error": 0.21106626710013576,
+        "conservative_t95": [
+          -1.4307781928553482,
+          -0.08736406904941119
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus 24 Hour": {
+        "difference": -1.4160616071428573,
+        "relative_difference": -0.38347946436300134,
+        "standard_error": 0.25732560202356985,
+        "conservative_t95": [
+          -2.234986518557816,
+          -0.5971366957278988
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus Control": {
+        "difference": -2.86425863095238,
+        "relative_difference": -0.5571552048537336,
+        "standard_error": 0.5453616115697496,
+        "conservative_t95": [
+          -4.599842676736401,
+          -1.128674585168359
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus VMP": {
+        "difference": -2.971260521708683,
+        "relative_difference": -0.9787806465122768,
+        "standard_error": 0.1316479600270846,
+        "conservative_t95": [
+          -3.3902230856950886,
+          -2.5522979577222773
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus 24 Hour": {
+        "difference": -3.6282509978991606,
+        "relative_difference": -0.9825559440568392,
+        "standard_error": 0.19748083888949744,
+        "conservative_t95": [
+          -4.256723163987479,
+          -2.9997788318108425
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus Control": {
+        "difference": -5.076448021708684,
+        "relative_difference": -0.9874699885338168,
+        "standard_error": 0.5198091030807959,
+        "conservative_t95": [
+          -6.730712581261289,
+          -3.4221834621560783
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus 24 Hour": {
+        "difference": -0.6569904761904777,
+        "relative_difference": -0.1779176517676047,
+        "standard_error": 0.23723195500796124,
+        "conservative_t95": [
+          -1.4119684349009263,
+          0.09798748251997103
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus Control": {
+        "difference": -2.1051875000000004,
+        "relative_difference": -0.4095007902369554,
+        "standard_error": 0.5361733137652984,
+        "conservative_t95": [
+          -3.8115302813843943,
+          -0.3988447186156068
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "24 Hour minus Control": {
+        "difference": -1.4481970238095228,
+        "relative_difference": -0.28170309089751217,
+        "standard_error": 0.5560119771581076,
+        "conservative_t95": [
+          -3.21767528621014,
+          0.3212812385910946
+        ],
+        "permutation_p_if_exchangeable": 0.08571428571428572
+      }
+    },
+    "flow_assumed_ml_min_g": {
+      "V-N minus VS55": {
+        "difference": 0.01023634453781513,
+        "relative_difference": 0.43950840004510117,
+        "standard_error": 0.004194974941411878,
+        "conservative_t95": [
+          -0.003113937965241167,
+          0.02358662704087143
+        ],
+        "permutation_p_if_exchangeable": 0.05714285714285714
+      },
+      "V-N minus VMP": {
+        "difference": -0.020892857142857144,
+        "relative_difference": -0.38392124692370794,
+        "standard_error": 0.006160151132147612,
+        "conservative_t95": [
+          -0.04049720735335298,
+          -0.0012885069323613045
+        ],
+        "permutation_p_if_exchangeable": 0.05714285714285714
+      },
+      "V-N minus 24 Hour": {
+        "difference": 0.012337454212454219,
+        "relative_difference": 0.5822483928474964,
+        "standard_error": 0.006470870201539578,
+        "conservative_t95": [
+          -0.008255742752409444,
+          0.03293065117731788
+        ],
+        "permutation_p_if_exchangeable": 0.11428571428571428
+      },
+      "V-N minus Control": {
+        "difference": 0.001577380952380955,
+        "relative_difference": 0.049371215649743914,
+        "standard_error": 0.005733410353692177,
+        "conservative_t95": [
+          -0.01666888964440525,
+          0.01982365154916716
+        ],
+        "permutation_p_if_exchangeable": 0.8285714285714286
+      },
+      "VS55 minus VMP": {
+        "difference": -0.031129201680672274,
+        "relative_difference": -0.5720214254692854,
+        "standard_error": 0.0056852687653648004,
+        "conservative_t95": [
+          -0.049222264257555506,
+          -0.013036139103789042
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus 24 Hour": {
+        "difference": 0.002101109674639088,
+        "relative_difference": 0.09915884672706539,
+        "standard_error": 0.006020546497512161,
+        "conservative_t95": [
+          -0.017058956282160597,
+          0.021261175631438773
+        ],
+        "permutation_p_if_exchangeable": 0.8
+      },
+      "VS55 minus Control": {
+        "difference": -0.008658963585434176,
+        "relative_difference": -0.27102112386640737,
+        "standard_error": 0.005219848009986282,
+        "conservative_t95": [
+          -0.02527084959896043,
+          0.00795292242809208
+        ],
+        "permutation_p_if_exchangeable": 0.17142857142857143
+      },
+      "VMP minus 24 Hour": {
+        "difference": 0.03323031135531136,
+        "relative_difference": 1.568256712225164,
+        "standard_error": 0.0075230729984848525,
+        "conservative_t95": [
+          0.009288535486899441,
+          0.057172087223723286
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus Control": {
+        "difference": 0.0224702380952381,
+        "relative_difference": 0.7033069399161622,
+        "standard_error": 0.006899018804089728,
+        "conservative_t95": [
+          0.0005144811920760918,
+          0.04442599499840011
+        ],
+        "permutation_p_if_exchangeable": 0.05714285714285714
+      },
+      "24 Hour minus Control": {
+        "difference": -0.010760073260073263,
+        "relative_difference": -0.3367847801941888,
+        "standard_error": 0.007177824158716694,
+        "conservative_t95": [
+          -0.033603113233961326,
+          0.0120829667138148
+        ],
+        "permutation_p_if_exchangeable": 0.2
+      }
+    },
+    "excretion_assuming_units_mg_min_g": {
+      "V-N minus VS55": {
+        "difference": 0.008868148634453782,
+        "relative_difference": 2.9027261803047315,
+        "standard_error": 0.0014896610737254793,
+        "conservative_t95": [
+          0.004127382254250343,
+          0.013608915014657223
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus VMP": {
+        "difference": -0.010969107142857143,
+        "relative_difference": -0.4791600443847274,
+        "standard_error": 0.0027782926126235195,
+        "conservative_t95": [
+          -0.019810874202899426,
+          -0.002127340082814861
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus 24 Hour": {
+        "difference": 0.002288526785714288,
+        "relative_difference": 0.2375288437479731,
+        "standard_error": 0.002884160918580592,
+        "conservative_t95": [
+          -0.006890160473467783,
+          0.011467214044896359
+        ],
+        "permutation_p_if_exchangeable": 0.4857142857142857
+      },
+      "V-N minus Control": {
+        "difference": -0.003180133928571428,
+        "relative_difference": -0.2105575852161884,
+        "standard_error": 0.0027297651850348515,
+        "conservative_t95": [
+          -0.011867465055979203,
+          0.005507197198836347
+        ],
+        "permutation_p_if_exchangeable": 0.2571428571428571
+      },
+      "VS55 minus VMP": {
+        "difference": -0.019837255777310926,
+        "relative_difference": -0.8665445815174755,
+        "standard_error": 0.0024282590080011214,
+        "conservative_t95": [
+          -0.027565059685597325,
+          -0.012109451869024528
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus 24 Hour": {
+        "difference": -0.006579621848739494,
+        "relative_difference": -0.6829065666986289,
+        "standard_error": 0.002548708726560925,
+        "conservative_t95": [
+          -0.014690750518829069,
+          0.0015315068213500801
+        ],
+        "permutation_p_if_exchangeable": 0.05714285714285714
+      },
+      "VS55 minus Control": {
+        "difference": -0.01204828256302521,
+        "relative_difference": -0.7977202657035574,
+        "standard_error": 0.0023725829667281444,
+        "conservative_t95": [
+          -0.01959890045946957,
+          -0.004497664666580852
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus 24 Hour": {
+        "difference": 0.013257633928571431,
+        "relative_difference": 1.3760251693556613,
+        "standard_error": 0.0034634860905788673,
+        "conservative_t95": [
+          0.0022352754162052787,
+          0.024279992440937585
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus Control": {
+        "difference": 0.007788973214285715,
+        "relative_difference": 0.5157101644616277,
+        "standard_error": 0.0033360110402686017,
+        "conservative_t95": [
+          -0.0028277027952046067,
+          0.018405649223776036
+        ],
+        "permutation_p_if_exchangeable": 0.08571428571428572
+      },
+      "24 Hour minus Control": {
+        "difference": -0.005468660714285716,
+        "relative_difference": -0.3620816041807069,
+        "standard_error": 0.003424681594499439,
+        "conservative_t95": [
+          -0.016367526001475473,
+          0.005430204572904041
+        ],
+        "permutation_p_if_exchangeable": 0.17142857142857143
+      }
+    },
+    "clearance_nominal_50": {
+      "V-N minus VS55": {
+        "difference": 0.017736297268907564,
+        "relative_difference": 2.9027261803047315,
+        "standard_error": 0.0029793221474509585,
+        "conservative_t95": [
+          0.008254764508500686,
+          0.027217830029314445
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus VMP": {
+        "difference": -0.021938214285714287,
+        "relative_difference": -0.4791600443847274,
+        "standard_error": 0.005556585225247039,
+        "conservative_t95": [
+          -0.03962174840579885,
+          -0.004254680165629722
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus 24 Hour": {
+        "difference": 0.004577053571428576,
+        "relative_difference": 0.2375288437479731,
+        "standard_error": 0.005768321837161184,
+        "conservative_t95": [
+          -0.013780320946935567,
+          0.022934428089792718
+        ],
+        "permutation_p_if_exchangeable": 0.4857142857142857
+      },
+      "V-N minus Control": {
+        "difference": -0.006360267857142856,
+        "relative_difference": -0.2105575852161884,
+        "standard_error": 0.005459530370069703,
+        "conservative_t95": [
+          -0.023734930111958406,
+          0.011014394397672694
+        ],
+        "permutation_p_if_exchangeable": 0.2571428571428571
+      },
+      "VS55 minus VMP": {
+        "difference": -0.03967451155462185,
+        "relative_difference": -0.8665445815174755,
+        "standard_error": 0.004856518016002243,
+        "conservative_t95": [
+          -0.05513011937119465,
+          -0.024218903738049056
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus 24 Hour": {
+        "difference": -0.013159243697478989,
+        "relative_difference": -0.6829065666986289,
+        "standard_error": 0.00509741745312185,
+        "conservative_t95": [
+          -0.029381501037658138,
+          0.0030630136427001603
+        ],
+        "permutation_p_if_exchangeable": 0.05714285714285714
+      },
+      "VS55 minus Control": {
+        "difference": -0.02409656512605042,
+        "relative_difference": -0.7977202657035574,
+        "standard_error": 0.004745165933456289,
+        "conservative_t95": [
+          -0.03919780091893914,
+          -0.008995329333161705
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus 24 Hour": {
+        "difference": 0.026515267857142862,
+        "relative_difference": 1.3760251693556613,
+        "standard_error": 0.006926972181157735,
+        "conservative_t95": [
+          0.004470550832410557,
+          0.04855998488187517
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus Control": {
+        "difference": 0.01557794642857143,
+        "relative_difference": 0.5157101644616277,
+        "standard_error": 0.006672022080537203,
+        "conservative_t95": [
+          -0.005655405590409213,
+          0.03681129844755207
+        ],
+        "permutation_p_if_exchangeable": 0.08571428571428572
+      },
+      "24 Hour minus Control": {
+        "difference": -0.010937321428571432,
+        "relative_difference": -0.3620816041807069,
+        "standard_error": 0.006849363188998878,
+        "conservative_t95": [
+          -0.032735052002950946,
+          0.010860409145808082
+        ],
+        "permutation_p_if_exchangeable": 0.17142857142857143
+      }
+    },
+    "clearance_common_40": {
+      "V-N minus VS55": {
+        "difference": 0.022170371586134455,
+        "relative_difference": 2.902726180304731,
+        "standard_error": 0.003724152684313698,
+        "conservative_t95": [
+          0.010318455635625856,
+          0.034022287536643055
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus VMP": {
+        "difference": -0.027422767857142857,
+        "relative_difference": -0.4791600443847274,
+        "standard_error": 0.006945731531558798,
+        "conservative_t95": [
+          -0.04952718550724856,
+          -0.005318350207037158
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus 24 Hour": {
+        "difference": 0.005721316964285718,
+        "relative_difference": 0.237528843747973,
+        "standard_error": 0.00721040229645148,
+        "conservative_t95": [
+          -0.01722540118366946,
+          0.028668035112240895
+        ],
+        "permutation_p_if_exchangeable": 0.4857142857142857
+      },
+      "V-N minus Control": {
+        "difference": -0.007950334821428567,
+        "relative_difference": -0.21055758521618834,
+        "standard_error": 0.006824412962587129,
+        "conservative_t95": [
+          -0.029668662639948006,
+          0.013767992997090871
+        ],
+        "permutation_p_if_exchangeable": 0.2571428571428571
+      },
+      "VS55 minus VMP": {
+        "difference": -0.04959313944327731,
+        "relative_difference": -0.8665445815174755,
+        "standard_error": 0.006070647520002801,
+        "conservative_t95": [
+          -0.0689126492139933,
+          -0.030273629672561322
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus 24 Hour": {
+        "difference": -0.016449054621848737,
+        "relative_difference": -0.6829065666986289,
+        "standard_error": 0.006371771816402312,
+        "conservative_t95": [
+          -0.03672687629707267,
+          0.003828767053375197
+        ],
+        "permutation_p_if_exchangeable": 0.05714285714285714
+      },
+      "VS55 minus Control": {
+        "difference": -0.030120706407563022,
+        "relative_difference": -0.7977202657035574,
+        "standard_error": 0.0059314574168203614,
+        "conservative_t95": [
+          -0.04899725114867392,
+          -0.011244161666452125
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus 24 Hour": {
+        "difference": 0.033144084821428575,
+        "relative_difference": 1.376025169355661,
+        "standard_error": 0.008658715226447167,
+        "conservative_t95": [
+          0.005588188540513198,
+          0.06069998110234395
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus Control": {
+        "difference": 0.01947243303571429,
+        "relative_difference": 0.5157101644616278,
+        "standard_error": 0.008340027600671504,
+        "conservative_t95": [
+          -0.007069256988011512,
+          0.046014123059440096
+        ],
+        "permutation_p_if_exchangeable": 0.08571428571428572
+      },
+      "24 Hour minus Control": {
+        "difference": -0.013671651785714285,
+        "relative_difference": -0.36208160418070684,
+        "standard_error": 0.008561703986248597,
+        "conservative_t95": [
+          -0.04091881500368868,
+          0.013575511432260108
+        ],
+        "permutation_p_if_exchangeable": 0.17142857142857143
+      }
+    },
+    "clearance_common_60": {
+      "V-N minus VS55": {
+        "difference": 0.014780247724089637,
+        "relative_difference": 2.9027261803047315,
+        "standard_error": 0.002482768456209132,
+        "conservative_t95": [
+          0.006878970423750573,
+          0.022681525024428703
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus VMP": {
+        "difference": -0.01828184523809524,
+        "relative_difference": -0.4791600443847274,
+        "standard_error": 0.004630487687705866,
+        "conservative_t95": [
+          -0.03301812367149904,
+          -0.0035455668046914367
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus 24 Hour": {
+        "difference": 0.003814211309523814,
+        "relative_difference": 0.23752884374797317,
+        "standard_error": 0.004806934864300986,
+        "conservative_t95": [
+          -0.01148360078911297,
+          0.019112023408160598
+        ],
+        "permutation_p_if_exchangeable": 0.4857142857142857
+      },
+      "V-N minus Control": {
+        "difference": -0.0053002232142857104,
+        "relative_difference": -0.21055758521618828,
+        "standard_error": 0.0045496086417247525,
+        "conservative_t95": [
+          -0.019779108426632004,
+          0.009178661998060582
+        ],
+        "permutation_p_if_exchangeable": 0.2571428571428571
+      },
+      "VS55 minus VMP": {
+        "difference": -0.033062092962184875,
+        "relative_difference": -0.8665445815174754,
+        "standard_error": 0.004047098346668536,
+        "conservative_t95": [
+          -0.0459417661426622,
+          -0.020182419781707546
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus 24 Hour": {
+        "difference": -0.010966036414565823,
+        "relative_difference": -0.6829065666986289,
+        "standard_error": 0.004247847877601541,
+        "conservative_t95": [
+          -0.024484584198048442,
+          0.0025525113689167985
+        ],
+        "permutation_p_if_exchangeable": 0.05714285714285714
+      },
+      "VS55 minus Control": {
+        "difference": -0.020080470938375346,
+        "relative_difference": -0.7977202657035573,
+        "standard_error": 0.003954304944546907,
+        "conservative_t95": [
+          -0.03266483409911594,
+          -0.007496107777634748
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus 24 Hour": {
+        "difference": 0.022096056547619054,
+        "relative_difference": 1.3760251693556615,
+        "standard_error": 0.0057724768176314455,
+        "conservative_t95": [
+          0.0037254590270087984,
+          0.04046665406822931
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus Control": {
+        "difference": 0.012981622023809529,
+        "relative_difference": 0.5157101644616279,
+        "standard_error": 0.00556001840044767,
+        "conservative_t95": [
+          -0.004712837992007675,
+          0.030676082039626733
+        ],
+        "permutation_p_if_exchangeable": 0.08571428571428572
+      },
+      "24 Hour minus Control": {
+        "difference": -0.009114434523809525,
+        "relative_difference": -0.36208160418070684,
+        "standard_error": 0.005707802657499064,
+        "conservative_t95": [
+          -0.027279210002459118,
+          0.009050340954840069
+        ],
+        "permutation_p_if_exchangeable": 0.17142857142857143
+      }
+    },
+    "clearance_31_concentration": {
+      "V-N minus VS55": {
+        "difference": 0.020058478641456583,
+        "relative_difference": 2.965166407867495,
+        "standard_error": 0.0034436943625440605,
+        "conservative_t95": [
+          0.009099106240849994,
+          0.03101785104206317
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus VMP": {
+        "difference": -0.02434136904761905,
+        "relative_difference": -0.47574672988472655,
+        "standard_error": 0.0064149014298477535,
+        "conservative_t95": [
+          -0.044756448401800764,
+          -0.003926289693437331
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus 24 Hour": {
+        "difference": 0.00626272664835165,
+        "relative_difference": 0.3046005437372674,
+        "standard_error": 0.006343476724191037,
+        "conservative_t95": [
+          -0.013925047415206834,
+          0.026450500711910133
+        ],
+        "permutation_p_if_exchangeable": 0.42857142857142855
+      },
+      "V-N minus Control": {
+        "difference": -0.003945357142857139,
+        "relative_difference": -0.12822697889290516,
+        "standard_error": 0.005521941925180929,
+        "conservative_t95": [
+          -0.021518640820643458,
+          0.01362792653492918
+        ],
+        "permutation_p_if_exchangeable": 0.4857142857142857
+      },
+      "VS55 minus VMP": {
+        "difference": -0.04439984768907563,
+        "relative_difference": -0.8677853042749795,
+        "standard_error": 0.005523795162602313,
+        "conservative_t95": [
+          -0.06197902919544644,
+          -0.026820666182704813
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus 24 Hour": {
+        "difference": -0.013795751993104934,
+        "relative_difference": -0.6709846675920736,
+        "standard_error": 0.005440684662253402,
+        "conservative_t95": [
+          -0.03111043879471003,
+          0.003518934808500164
+        ],
+        "permutation_p_if_exchangeable": 0.05714285714285714
+      },
+      "VS55 minus Control": {
+        "difference": -0.024003835784313723,
+        "relative_difference": -0.7801421349234261,
+        "standard_error": 0.004455692456711621,
+        "conservative_t95": [
+          -0.03818383778065858,
+          -0.009823833787968866
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus 24 Hour": {
+        "difference": 0.0306040956959707,
+        "relative_difference": 1.4884929062062124,
+        "standard_error": 0.007674176117742179,
+        "conservative_t95": [
+          0.006181442263961372,
+          0.05502674912798003
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus Control": {
+        "difference": 0.02039601190476191,
+        "relative_difference": 0.6628852327719544,
+        "standard_error": 0.007010358390327975,
+        "conservative_t95": [
+          -0.0019140772532558886,
+          0.04270610106277971
+        ],
+        "permutation_p_if_exchangeable": 0.05714285714285714
+      },
+      "24 Hour minus Control": {
+        "difference": -0.01020808379120879,
+        "relative_difference": -0.3317701534833481,
+        "standard_error": 0.006945060212592296,
+        "conservative_t95": [
+          -0.032310365004749875,
+          0.0118941974223323
+        ],
+        "permutation_p_if_exchangeable": 0.2
+      }
+    },
+    "clearance_midpoint_concentration": {
+      "V-N minus VS55": {
+        "difference": 0.018897387955182074,
+        "relative_difference": 2.935533340458554,
+        "standard_error": 0.003203912982681767,
+        "conservative_t95": [
+          0.008701106920994203,
+          0.029093668989369943
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus VMP": {
+        "difference": -0.02313979166666667,
+        "relative_difference": -0.4773586828656121,
+        "standard_error": 0.0059640336791659644,
+        "conservative_t95": [
+          -0.042120008613519305,
+          -0.0041595747198140375
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus 24 Hour": {
+        "difference": 0.0054198901098901145,
+        "relative_difference": 0.27215167973256277,
+        "standard_error": 0.006051892806449319,
+        "conservative_t95": [
+          -0.013839933791970932,
+          0.02467971401175116
+        ],
+        "permutation_p_if_exchangeable": 0.45714285714285713
+      },
+      "V-N minus Control": {
+        "difference": -0.005152812499999999,
+        "relative_difference": -0.16901303269130613,
+        "standard_error": 0.005478579474631315,
+        "conservative_t95": [
+          -0.022588097507246625,
+          0.012282472507246626
+        ],
+        "permutation_p_if_exchangeable": 0.42857142857142855
+      },
+      "VS55 minus VMP": {
+        "difference": -0.04203717962184875,
+        "relative_difference": -0.8671993674246217,
+        "standard_error": 0.005166835013693062,
+        "conservative_t95": [
+          -0.0584803546211896,
+          -0.025594004622507896
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus 24 Hour": {
+        "difference": -0.01347749784529196,
+        "relative_difference": -0.6767524069344216,
+        "standard_error": 0.0052680065369408655,
+        "conservative_t95": [
+          -0.03024264578499276,
+          0.0032876500944088415
+        ],
+        "permutation_p_if_exchangeable": 0.05714285714285714
+      },
+      "VS55 minus Control": {
+        "difference": -0.024050200455182073,
+        "relative_difference": -0.7888502280578138,
+        "standard_error": 0.004597969050825615,
+        "conservative_t95": [
+          -0.03868299007279344,
+          -0.009417410837570707
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus 24 Hour": {
+        "difference": 0.028559681776556784,
+        "relative_difference": 1.4340817268479593,
+        "standard_error": 0.00728399150184024,
+        "conservative_t95": [
+          0.005378769933803346,
+          0.05174059361931022
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus Control": {
+        "difference": 0.01798697916666667,
+        "relative_difference": 0.5899756488158023,
+        "standard_error": 0.0068151271974908395,
+        "conservative_t95": [
+          -0.0037017972030303457,
+          0.03967575553636368
+        ],
+        "permutation_p_if_exchangeable": 0.05714285714285714
+      },
+      "24 Hour minus Control": {
+        "difference": -0.010572702609890114,
+        "relative_difference": -0.346786251555013,
+        "standard_error": 0.006892145350506361,
+        "conservative_t95": [
+          -0.0325065851160912,
+          0.011361179896310965
+        ],
+        "permutation_p_if_exchangeable": 0.17142857142857143
+      }
+    },
+    "clearance_pooled_21_to_41": {
+      "V-N minus VS55": {
+        "difference": 0.01987551733193277,
+        "relative_difference": 5.010874576253232,
+        "standard_error": 0.001986634614491879,
+        "conservative_t95": [
+          0.013553159343093266,
+          0.02619787532077228
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus VMP": {
+        "difference": -0.013278422619047624,
+        "relative_difference": -0.3577121113236684,
+        "standard_error": 0.0028862693085918226,
+        "conservative_t95": [
+          -0.022463819716231036,
+          -0.0040930255218642134
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus 24 Hour": {
+        "difference": 0.003363131868131867,
+        "relative_difference": 0.16422454717726337,
+        "standard_error": 0.0029909627549109274,
+        "conservative_t95": [
+          -0.006155446500477254,
+          0.012881710236740987
+        ],
+        "permutation_p_if_exchangeable": 0.2571428571428571
+      },
+      "V-N minus Control": {
+        "difference": -0.00012066964285714632,
+        "relative_difference": -0.005035735776949777,
+        "standard_error": 0.003197510061795331,
+        "conservative_t95": [
+          -0.010296573725126953,
+          0.01005523443941266
+        ],
+        "permutation_p_if_exchangeable": 1.0
+      },
+      "VS55 minus VMP": {
+        "difference": -0.0331539399509804,
+        "relative_difference": -0.8931456844543428,
+        "standard_error": 0.0021890198887773954,
+        "conservative_t95": [
+          -0.04012037820821379,
+          -0.02618750169374701
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus 24 Hour": {
+        "difference": -0.016512385463800905,
+        "relative_difference": -0.8063136183581855,
+        "standard_error": 0.0023253205699447655,
+        "conservative_t95": [
+          -0.02391259332022312,
+          -0.00911217760737869
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus Control": {
+        "difference": -0.019996186974789918,
+        "relative_difference": -0.8344726292986065,
+        "standard_error": 0.0025856001521941223,
+        "conservative_t95": [
+          -0.028224720626082528,
+          -0.011767653323497307
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus 24 Hour": {
+        "difference": 0.01664155448717949,
+        "relative_difference": 0.8126210500038737,
+        "standard_error": 0.0031290492458940413,
+        "conservative_t95": [
+          0.00668352327553149,
+          0.02659958569882749
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus Control": {
+        "difference": 0.013157752976190477,
+        "relative_difference": 0.5490939215334372,
+        "standard_error": 0.0033270349528143053,
+        "conservative_t95": [
+          0.002569642883054989,
+          0.023745863069325968
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "24 Hour minus Control": {
+        "difference": -0.003483801510989013,
+        "relative_difference": -0.1453845680926377,
+        "standard_error": 0.0034182552942683105,
+        "conservative_t95": [
+          -0.01436221544275157,
+          0.007394612420773543
+        ],
+        "permutation_p_if_exchangeable": 0.34285714285714286
+      }
+    },
+    "clearance_run_to_date_40": {
+      "V-N minus VS55": {
+        "difference": 0.013154708508403362,
+        "relative_difference": 5.909201688305253,
+        "standard_error": 0.0009331734189468999,
+        "conservative_t95": [
+          0.010184934209086317,
+          0.016124482807720407
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus VMP": {
+        "difference": -0.008109665178571429,
+        "relative_difference": -0.34523150017816845,
+        "standard_error": 0.0016771808623489285,
+        "conservative_t95": [
+          -0.01344720321724725,
+          -0.0027721271398956073
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "V-N minus 24 Hour": {
+        "difference": -0.0035153571428571413,
+        "relative_difference": -0.1860350835745082,
+        "standard_error": 0.001702743566863835,
+        "conservative_t95": [
+          -0.0089342471160695,
+          0.001903532830355218
+        ],
+        "permutation_p_if_exchangeable": 0.11428571428571428
+      },
+      "V-N minus Control": {
+        "difference": -0.00754641369047619,
+        "relative_difference": -0.3291458754134452,
+        "standard_error": 0.002383587874012818,
+        "conservative_t95": [
+          -0.015132054113448652,
+          3.922673249627268e-05
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus VMP": {
+        "difference": -0.02126437368697479,
+        "relative_difference": -0.9052323945138098,
+        "standard_error": 0.0014464247145880805,
+        "conservative_t95": [
+          -0.02586754267578747,
+          -0.016661204698162107
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus 24 Hour": {
+        "difference": -0.0166700656512605,
+        "relative_difference": -0.8821911773391654,
+        "standard_error": 0.0014759893171828482,
+        "conservative_t95": [
+          -0.0213673224003681,
+          -0.011972808902152904
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VS55 minus Control": {
+        "difference": -0.02070112219887955,
+        "relative_difference": -0.9029042493111664,
+        "standard_error": 0.0022272628859393,
+        "conservative_t95": [
+          -0.027789266741133842,
+          -0.01361297765662526
+        ],
+        "permutation_p_if_exchangeable": 0.02857142857142857
+      },
+      "VMP minus 24 Hour": {
+        "difference": 0.0045943080357142875,
+        "relative_difference": 0.24313389640304778,
+        "standard_error": 0.0020299427281670634,
+        "conservative_t95": [
+          -0.0018658756994796404,
+          0.011054491770908215
+        ],
+        "permutation_p_if_exchangeable": 0.08571428571428572
+      },
+      "VMP minus Control": {
+        "difference": 0.0005632514880952386,
+        "relative_difference": 0.02456688855542115,
+        "standard_error": 0.0026273223970961594,
+        "conservative_t95": [
+          -0.007798060967334026,
+          0.008924563943524503
+        ],
+        "permutation_p_if_exchangeable": 0.9142857142857143
+      },
+      "24 Hour minus Control": {
+        "difference": -0.004031056547619049,
+        "relative_difference": -0.1758193614380884,
+        "standard_error": 0.0026437138626844224,
+        "conservative_t95": [
+          -0.012444533962147876,
+          0.004382420866909778
+        ],
+        "permutation_p_if_exchangeable": 0.2
+      }
+    }
+  },
+  "effective_inlet_ratio_at_group_mean_tie": {
+    "V-N/VS55": 3.902726180304731,
+    "V-N/VMP": 0.5208399556152725,
+    "V-N/24 Hour": 1.237528843747973,
+    "V-N/Control": 0.7894424147838116,
+    "VS55/VMP": 0.13345541848252457,
+    "VS55/24 Hour": 0.3170934333013711,
+    "VS55/Control": 0.20227973429644266,
+    "VMP/24 Hour": 2.3760251693556613,
+    "VMP/Control": 1.5157101644616278,
+    "24 Hour/Control": 0.6379183958192931
+  }
+}

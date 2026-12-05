@@ -1,0 +1,142 @@
+{
+  "1.4": {
+    "graded": {
+      "time_s": 0.19036220983427873,
+      "cell": [
+        8,
+        6,
+        1
+      ],
+      "label": 2,
+      "temperature_c": -149.83489075703014,
+      "rate_c_min": 51.50260209117965
+    },
+    "uniform_released_policy": {
+      "time_s": 0.19036220983427873,
+      "cell": [
+        8,
+        6,
+        1
+      ],
+      "label": 2,
+      "temperature_c": -149.83476813738096,
+      "rate_c_min": 51.54150045230792
+    },
+    "uniform_strict": {
+      "time_s": 0.19036220983427873,
+      "cell": [
+        8,
+        6,
+        1
+      ],
+      "label": 2,
+      "temperature_c": -149.83401138779584,
+      "rate_c_min": 51.77559700501701
+    }
+  },
+  "1.1": {
+    "graded": {
+      "time_s": 0.17627929124959996,
+      "cell": [
+        10,
+        7,
+        9
+      ],
+      "label": 2,
+      "temperature_c": -149.84770697549894,
+      "rate_c_min": 51.273257499691276
+    },
+    "uniform_released_policy": {
+      "time_s": 0.17627929124959996,
+      "cell": [
+        10,
+        7,
+        9
+      ],
+      "label": 2,
+      "temperature_c": -149.84759440028841,
+      "rate_c_min": 51.310251053330376
+    },
+    "uniform_strict": {
+      "time_s": 0.17627929124959996,
+      "cell": [
+        10,
+        7,
+        9
+      ],
+      "label": 2,
+      "temperature_c": -149.84689709894465,
+      "rate_c_min": 51.54286206730342
+    }
+  },
+  "0.9": {
+    "graded": {
+      "time_s": 0.03933504846065455,
+      "cell": [
+        9,
+        6,
+        4
+      ],
+      "label": 2,
+      "temperature_c": -149.96569490197902,
+      "rate_c_min": 52.319459047352304
+    },
+    "uniform_released_policy": {
+      "time_s": 0.03933504846065455,
+      "cell": [
+        9,
+        6,
+        4
+      ],
+      "label": 2,
+      "temperature_c": -149.96566985796682,
+      "rate_c_min": 52.35819711017649
+    },
+    "uniform_strict": {
+      "time_s": 0.03933504846065455,
+      "cell": [
+        9,
+        6,
+        4
+      ],
+      "label": 2,
+      "temperature_c": -149.96551230671596,
+      "rate_c_min": 52.59808054979266
+    }
+  },
+  "0.75": {
+    "graded": {
+      "time_s": 0.08194801762636361,
+      "cell": [
+        15,
+        15,
+        5
+      ],
+      "label": 2,
+      "temperature_c": -149.92853870000113,
+      "rate_c_min": 52.3134294137692
+    },
+    "uniform_released_policy": {
+      "time_s": 0.08194801762636361,
+      "cell": [
+        15,
+        15,
+        5
+      ],
+      "label": 2,
+      "temperature_c": -149.9284860157673,
+      "rate_c_min": 52.35273392616948
+    },
+    "uniform_strict": {
+      "time_s": 0.08194801762636361,
+      "cell": [
+        15,
+        15,
+        5
+      ],
+      "label": 2,
+      "temperature_c": -149.928158199818,
+      "rate_c_min": 52.592149862550414
+    }
+  }
+}

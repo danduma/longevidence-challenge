@@ -1,0 +1,7 @@
+/Users/masterman/NLP/longevitokens/research/standalone-run-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/.verify-env/lib/python3.12/site-packages/xgboost/core.py:771: FutureWarning: Pass `evals` as keyword args.
+  warnings.warn(msg, FutureWarning)
+Recomputed 100000 released: 14 hits, best 2.772265672683716
+Recomputed 100000 oob: 14 hits, best 2.772265672683716
+Recomputed 100001 released: 14 hits, best 2.772265672683716
+Recomputed 100001 oob: 13 hits, best 2.772265672683716
+Verified all batches, stopping rounds and both endpoint traces.

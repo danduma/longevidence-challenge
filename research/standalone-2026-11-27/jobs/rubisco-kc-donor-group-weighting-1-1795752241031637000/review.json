@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The ledger predecessors tested purge rules, matched training sizes, donor switches and held-out group influence. This candidate changes how eligible training groups vote and separates the effect of the cap at the original k from the effect of retuning. I reproduced the KNN outputs in memory, checked all 197 targets against the archived release and matched the frozen comparator predictions to the predecessor. The cap lowers direct-pool log10 KC RMSE from 0.2980 to 0.2816 at the original k, while pooled Spearman falls. After retuning, RMSE is 0.2799 and Spearman is 0.2391. Trimer ridge remains the stronger pooled comparator at 0.2570 RMSE and 0.3788 Spearman. The cached primary methods and upstream balancing work establish related prior art, and the ledger contains no duplicate of this training-side test.",
+  "strongest_objection": "The cap can replace repeated rows with more distant groups, so the contrast measures the full neighbor-selection rule rather than pure reweighting of an unchanged donor set. The rank gain depends on retuning, and nearest-group KNN wins within-fold rank in three of five folds. The trimer lead is therefore specific to pooled scoring on this historical, row-weighted partition. Verification was computational and provides no human review or biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-kc-trimer-group-balanced-loss"
+  ]
+}

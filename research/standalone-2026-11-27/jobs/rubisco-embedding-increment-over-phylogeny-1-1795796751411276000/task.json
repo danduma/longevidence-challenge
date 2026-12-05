@@ -1,0 +1,17 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367",
+    "https://doi.org/10.1021/acs.biochem.9b00237",
+    "https://doi.org/10.1093/molbev/msab079"
+  ],
+  "depends_on": [
+    "rubisco-repair-feature-path",
+    "rubisco-matched-study-heldout-enzyme-ranking"
+  ],
+  "id": "rubisco-embedding-increment-over-phylogeny",
+  "increment": "Reuse the accepted publication-and-enzyme holdouts on the angiosperm subset. Infer an RbcL tree from the released sequences without kinetic labels. Compare a tree-covariance predictor with the same predictor plus an ESM2 kernel, and run the existing trimer baseline on the identical rows. Fit all model weights and preprocessing using training data only. Score jointly untied pairs within each held-out publication and report publication-level gains, with and without Orr 2016, which dominated pair counts in the earlier replay.",
+  "question": "Among angiosperms in the Table 3 benchmark, do the reproduced ESM2 features improve within-study ranking of CO₂/O₂ specificity or the CO₂ Michaelis constant beyond a predictor based on shared ancestry?",
+  "title": "Test whether Rubisco embeddings add predictive value beyond phylogeny",
+  "watches": [],
+  "why_useful": "The grouped replays tested transfer under relatedness exclusions and against sequence baselines. This comparison tests whether embeddings add ranking information after explicitly modeling shared ancestry. The released sequences, embeddings and matched-publication labels make it executable without new measurements."
+}

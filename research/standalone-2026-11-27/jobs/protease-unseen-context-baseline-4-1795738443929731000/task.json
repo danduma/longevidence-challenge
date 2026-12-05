@@ -1,0 +1,15 @@
+{
+  "context": [
+    "research/reassessment-2026-11-26/README.md",
+    "research/contributions-2026-11-26/c10_calibration",
+    "https://github.com/JeschekLab/ProtRec",
+    "https://www.nature.com/articles/s41467-025-60622-7"
+  ],
+  "depends_on": [],
+  "id": "protease-unseen-context-baseline",
+  "increment": "The existing motif-mean counterexample is for known motifs in held-enzyme folds. Position holdouts require a different feasible comparator. Preserve signed targets, control normalization, dependence and the information available at deployment. Report all positions as one investigation.",
+  "question": "Does the reported reporter-to-biochemical benefit survive stronger training-only baselines when an entire motif position is held out?",
+  "title": "Test feasible baselines for genuinely unseen motif positions",
+  "watches": [],
+  "why_useful": "Tests the narrower predictive claim that survived the held-enzyme reassessment without leaking measurements of the held-out motif."
+}

@@ -1,0 +1,12 @@
+Completed BPR
+Completed BPR-3D
+Completed DCA
+Completed DCA-SB
+Completed RDM
+Completed SB
+Completed SB-3D
+Completed VAE
+Completed profile
+Verified archived votes, frozen test memberships, fresh rankings, precision, AP, and majority rule.
+Five-point observed counts: {'base': 7, 'distance': 2, 'depth': 9, 'DCA': 2, 'SB': 9, 'neighbor': 8, 'all': 1}
+Verified exploratory matched DCA-only comparison on all nine folds.

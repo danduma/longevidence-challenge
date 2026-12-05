@@ -1,0 +1,5 @@
+/Users/masterman/NLP/longevitokens/research/standalone-run-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/.verify-env/lib/python3.12/site-packages/xgboost/core.py:771: FutureWarning: Pass `evals` as keyword args.
+  warnings.warn(msg, FutureWarning)
+Recomputed native stopping, scores and batches for start 0.
+Recomputed native stopping, scores and batches for start 1.
+Verified all checkpoints and summary statistics.

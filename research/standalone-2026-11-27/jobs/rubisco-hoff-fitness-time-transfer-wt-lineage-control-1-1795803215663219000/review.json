@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "The candidate adds a useful negative control to the parent forecast. I inspected the implementation and reran the separate verifier against the pinned counts and sample sheet. All 448 fold–partition records were reproduced. On shared starting-depth bands, mean reused-barcode residual correlation was 0.315 for pools assigned to the same CbbM base and 0.297 for mutant pools. The training-channel late mean for the same barcode pool was the strongest tested predictor in both groups, and quarter-residual correction using disjoint WT history gave essentially no gain. The control shows that recurrence of this magnitude can arise with a fixed protein assignment, weakening a protein-specific interpretation. REBAR already describes the control principle, and Hoffmann's notebook examines WT barcode trajectories. The useful increment is applying that control to this exact held-channel forecast and paired barcode-history comparison. The ledger's neighboring hit-repeatability and sign-epistasis receipts use full-window scores. This is computational evidence from one batch, with no human review or biological validation. [Hoffmann et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13544237/) [REBAR](https://doi.org/10.1093/molbev/msae152)",
+  "strongest_objection": "The WT comparison matches two starting depths coarsely and retains only 42.4% of eligible mutant pairs on average. Randomly matched disjoint WT pools lack the shared genotype and assay features of genuine mutant pairs, and the opposite-arm residual histories were fitted in sample. With 3–13 WT pools per fold and repeated partitions of one shared-preculture batch, the similar reused-barcode correlations establish compatibility, while the size and cause of any protein-specific component remain unresolved.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "rubisco-hoff-fitness-time-transfer",
+    "question": "How well does early WT-relative enrichment forecast a nonoverlapping late interval in held Gallionella CbbM cultivation channels, and how much residual correction transfers across disjoint barcode sets?",
+    "relation": "validation",
+    "rationale": "The fixed-assignment control retains the parent assay, endpoints, and holdout design and tests how to interpret its residual recurrence. It adds evidence to the existing investigation and contributes zero independent investigation count."
+  }
+}

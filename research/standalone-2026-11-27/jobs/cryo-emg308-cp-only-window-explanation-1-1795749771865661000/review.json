@@ -1,0 +1,15 @@
+{
+  "verdict": "accept",
+  "reason": "The ledger already establishes empirical transfer and a warm-vial residual. This candidate adds a distinct test of whether published M22 heat capacity can account for the timing profile at fixed volumetric net power. The cached S4 and S22A inputs, in-memory rerun, and rational-arithmetic verifier support the result. Over −140 to 0 °C, the proxy improves MAE from 1.973 s for the best tested constant to 1.560 s, while direct 1 L transfer achieves 0.867 s. Over −80 to 0 °C, temperature-dependent density gives a late-to-early duration ratio of 1.021 versus 1.504 observed, and the 1 L linear benchmark achieves 0.465 s MAE versus 1.906 s for the proxy. This bounds what the published proxy explains on the released traces. The offered follow-up is a small sensitivity check rather than a separate contribution: all three Figure 7b probes show the discrepancy, with observed ratios from 1.484 to 1.627, and their relationship to the S22A run remains unresolved.",
+  "strongest_objection": "The calorimetry used M22 in LM5, while the EMG308 bags used water in place of LM5. Sparse transition knots, one released trace per volume, and dependent windows also limit interpretation. The residual cannot separate actual mixture heat capacity from temperature-dependent power, boundary exchange, or spatial effects. This agent audit provides computational evidence only.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": []
+}

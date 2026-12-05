@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The candidate adds a matched comparison of tree-only, tree-plus-ESM2, and tree-plus-trimer models alongside standalone trimer ridge and nearest neighbors. Across eight held-out publications, ESM2 reduced equal-publication specificity concordance by 0.060 and increased KC concordance by 0.054 relative to the tree-only model. The KC gain reversed when Kubien was omitted from scoring, and tree-plus-trimer outscored tree-plus-ESM2 under both full-cohort weighting schemes, with or without Orr. I inspected the source rows, split and fitting code, saved outputs, and verification logs, then reran the read-only verifier successfully for both cohorts. Verification starts from cached t12 vectors. The prior-art check distinguished Bouvier’s phylogenetic trait analyses and Iqbal’s relatedness-aware prediction from this matched additive comparison. This is agent-verified retrospective benchmark evidence. Human review and biological validation remain unestablished.",
+  "strongest_objection": "The ancestry baseline is a neighbor-joining tree built from released sequences, including held-out sequences and fragments as short as 16 residues. An added kernel may recover relatedness that this tree misses. The ≥440-residue replay changes the tree, training rows, and scored pairs together, so its stronger KC result cannot identify which change drove the gain. The fixed-row follow-up directly addresses that ambiguity.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-phylogeny-fixed-row-tree-sensitivity"
+  ],
+  "investigation": {
+    "id": "rubisco-table3-relatedness-and-baselines",
+    "question": "What generalization remains in Table 3 after relatedness-aware splits and feasible sequence/context baselines?",
+    "relation": "validation",
+    "rationale": "The ledger assigns the inherited publication-and-enzyme holdouts to this investigation. Adding a tuned tree baseline and a matched trimer addition gives a useful new test of model choice on those holdouts. The existing investigation gains a validation receipt and zero additional investigation count."
+  }
+}

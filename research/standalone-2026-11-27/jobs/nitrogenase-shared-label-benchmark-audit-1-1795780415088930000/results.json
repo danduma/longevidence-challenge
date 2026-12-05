@@ -1,0 +1,736 @@
+{
+  "original_cells": {
+    "A1221": "Nostoc sp.",
+    "B1221": "36.3 ±   36.6/3.9 ±     3.8 /3.0 ±     1.5/197.0 ±   31.4/17.2 ±   16.3/62.0 ±   40.0/11.6 ±   10.1/94.4 ±   48.7 /110.0 ±   41.2/327.0 ±   93.7/30.7 ±   23.0 /735.0 ± 371/125.0 ± 142 /79.2 ±   11.5 /2.2 ±     0.7 /95.5 ±   47.7/0.1 ±     0.3 /170.0 ± 119/5.9 ±     3.4/0/0/0/0/0/0",
+    "C1221": "(nmol/h C2H4 per g fresh biomass",
+    "D1221": "110.842",
+    "E1221": "nmol/mg/h",
+    "F1221": "Hrčková, K., Šimek, M., Hrouzek, P., & Lukešová, A. (2010). Biological dinitrogen fixation by selected soil cyanobacteria as affected by strain origin, morphotype, and light conditions. Folia microbiologica, 55, 467-473."
+  },
+  "nfembed_literature_csv_record": 1221,
+  "aggregation": {
+    "centers": [
+      "363/10",
+      "39/10",
+      "3",
+      "197",
+      "86/5",
+      "62",
+      "58/5",
+      "472/5",
+      "110",
+      "327",
+      "307/10",
+      "735",
+      "125",
+      "396/5",
+      "11/5",
+      "191/2",
+      "1/10",
+      "170",
+      "59/10",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "zeros": 6,
+    "blanks": 0,
+    "sum": "2106",
+    "all_mean": "2106/25",
+    "nonzero_mean": "2106/19",
+    "all_median": "86/5",
+    "nonzero_median": "62"
+  },
+  "same_citation_controls": [
+    {
+      "row": 104,
+      "species": "Anabaena oscillarioides",
+      "released": "118.2",
+      "centers": [
+        "236",
+        "2/5"
+      ],
+      "zeros": 0,
+      "blanks": 0,
+      "sum": "1182/5",
+      "all_mean": "591/5",
+      "nonzero_mean": "591/5",
+      "all_median": "591/5",
+      "nonzero_median": "591/5"
+    },
+    {
+      "row": 153,
+      "species": "Aulosira bohemensis",
+      "released": "276.5",
+      "centers": [
+        "368",
+        "185"
+      ],
+      "zeros": 0,
+      "blanks": 0,
+      "sum": "553",
+      "all_mean": "553/2",
+      "nonzero_mean": "553/2",
+      "all_median": "553/2",
+      "nonzero_median": "553/2"
+    },
+    {
+      "row": 707,
+      "species": "Calothrix sp.",
+      "released": "87.76",
+      "centers": [
+        "202",
+        "201",
+        "1/5",
+        "0",
+        "229/10",
+        "127/10"
+      ],
+      "zeros": 1,
+      "blanks": 0,
+      "sum": "2194/5",
+      "all_mean": "1097/15",
+      "nonzero_mean": "2194/25",
+      "all_median": "89/5",
+      "nonzero_median": "229/10"
+    },
+    {
+      "row": 911,
+      "species": "Fischerella sp.",
+      "released": "177.65",
+      "centers": [
+        "282",
+        "733/10"
+      ],
+      "zeros": 0,
+      "blanks": 0,
+      "sum": "3553/10",
+      "all_mean": "3553/20",
+      "nonzero_mean": "3553/20",
+      "all_median": "3553/20",
+      "nonzero_median": "3553/20"
+    },
+    {
+      "row": 961,
+      "species": "Hassallia sp.",
+      "released": "487.025",
+      "centers": [
+        "1446",
+        "19/10",
+        "411",
+        "446/5"
+      ],
+      "zeros": 0,
+      "blanks": 0,
+      "sum": "19481/10",
+      "all_mean": "19481/40",
+      "nonzero_mean": "19481/40",
+      "all_median": "2501/10",
+      "nonzero_median": "2501/10"
+    },
+    {
+      "row": 1188,
+      "species": "Nodularia harveyana",
+      "released": "22.9",
+      "centers": [
+        "229/10",
+        "0"
+      ],
+      "zeros": 1,
+      "blanks": 0,
+      "sum": "229/10",
+      "all_mean": "229/20",
+      "nonzero_mean": "229/10",
+      "all_median": "229/20",
+      "nonzero_median": "229/10"
+    },
+    {
+      "row": 1221,
+      "species": "Nostoc sp.",
+      "released": "110.842",
+      "centers": [
+        "363/10",
+        "39/10",
+        "3",
+        "197",
+        "86/5",
+        "62",
+        "58/5",
+        "472/5",
+        "110",
+        "327",
+        "307/10",
+        "735",
+        "125",
+        "396/5",
+        "11/5",
+        "191/2",
+        "1/10",
+        "170",
+        "59/10",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "zeros": 6,
+      "blanks": 0,
+      "sum": "2106",
+      "all_mean": "2106/25",
+      "nonzero_mean": "2106/19",
+      "all_median": "86/5",
+      "nonzero_median": "62"
+    },
+    {
+      "row": 1957,
+      "species": "Scytonema sp.",
+      "released": "282.5",
+      "centers": [
+        "463",
+        "102"
+      ],
+      "zeros": 0,
+      "blanks": 0,
+      "sum": "565",
+      "all_mean": "565/2",
+      "nonzero_mean": "565/2",
+      "all_median": "565/2",
+      "nonzero_median": "565/2"
+    },
+    {
+      "row": 2124,
+      "species": "Tolypothrix sp.",
+      "released": "366.5",
+      "centers": [
+        "451",
+        "282"
+      ],
+      "zeros": 0,
+      "blanks": 0,
+      "sum": "733",
+      "all_mean": "733/2",
+      "nonzero_mean": "733/2",
+      "all_median": "733/2",
+      "nonzero_median": "733/2"
+    },
+    {
+      "row": 2131,
+      "species": "Trichormus variabilis ",
+      "released": "77.9",
+      "centers": [
+        "961/10",
+        "134",
+        "18/5",
+        null
+      ],
+      "zeros": 0,
+      "blanks": 1,
+      "sum": "2337/10",
+      "all_mean": "779/10",
+      "nonzero_mean": "779/10",
+      "all_median": "961/10",
+      "nonzero_median": "961/10"
+    }
+  ],
+  "focal": [
+    {
+      "id": 263,
+      "index": 262,
+      "sheet2_row": 265,
+      "genome": "GCA_009873495.1",
+      "triplet_sha256_D_H_K": "ff4656df121c9a6d058b86c937b7e165bba0caa4257f8b90df17c600e9945462",
+      "split": "test",
+      "test_array_offset": 58,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 264,
+      "index": 263,
+      "sheet2_row": 266,
+      "genome": "GCA_013343235.1",
+      "triplet_sha256_D_H_K": "d0d388a120f5803c993d521c12a942a3ee3de3a1f9319769b674232bad57fe55",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 265,
+      "index": 264,
+      "sheet2_row": 267,
+      "genome": "GCA_013393905.1",
+      "triplet_sha256_D_H_K": "c6881f4aba4a75bd0d3c59f6cb8f594eaf22254d71bbdb16209cff9bd2be61d1",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 266,
+      "index": 265,
+      "sheet2_row": 268,
+      "genome": "GCA_013393945.1",
+      "triplet_sha256_D_H_K": "7792e05ae412615ee2386ac015e3d26bd1fd8bb498903238f47002ffbd135c29",
+      "split": "test",
+      "test_array_offset": 59,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 267,
+      "index": 266,
+      "sheet2_row": 269,
+      "genome": "GCA_022063185.1",
+      "triplet_sha256_D_H_K": "f4b0c5bc8b7b48a6c2391f243afe8092137ff204eec1dcb5294d063ce2fe2683",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 268,
+      "index": 267,
+      "sheet2_row": 270,
+      "genome": "GCA_000316625.1",
+      "triplet_sha256_D_H_K": "a4033920b40d2602a3eebd122be88ecb20504f6adea4959c7acf62d2a449a156",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 269,
+      "index": 268,
+      "sheet2_row": 271,
+      "genome": "GCA_001548375.1",
+      "triplet_sha256_D_H_K": "d50c3c04721ed34307640b46e4e166ee13fbba502ec00f8b392710b5caa98297",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 270,
+      "index": 269,
+      "sheet2_row": 272,
+      "genome": "GCA_002154695.1",
+      "triplet_sha256_D_H_K": "739b9b37e129a5be55e5b8a006b37401a9a62b58d3de929f42de6bc295de78d6",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 271,
+      "index": 270,
+      "sheet2_row": 273,
+      "genome": "GCA_014222165.1",
+      "triplet_sha256_D_H_K": "9a9fdf612be952100221d7591c7aa28fa39ab8a3c3133509528f4171627f8df0",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 272,
+      "index": 271,
+      "sheet2_row": 274,
+      "genome": "GCA_014222165.1",
+      "triplet_sha256_D_H_K": "1fb35e154d369fac8f7030c70ae79b60554756cac0ad8f336aa83d9971ab4070",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 273,
+      "index": 272,
+      "sheet2_row": 275,
+      "genome": "GCA_014696905.1",
+      "triplet_sha256_D_H_K": "eeb91bf64fac07fc4b8c4d6fb96a0601e26a7df9eee38710349e877ce75a2a24",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 274,
+      "index": 273,
+      "sheet2_row": 276,
+      "genome": "GCA_014697615.1",
+      "triplet_sha256_D_H_K": "f6927b4ad8ce2bb80a58eacf9323ef0121424f2ae174819f79423bc51d065525",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 275,
+      "index": 274,
+      "sheet2_row": 277,
+      "genome": "GCA_014904695.1",
+      "triplet_sha256_D_H_K": "827dee86f295079c58d65b7ab5dada8104affa128c754329c0252d1daefef67a",
+      "split": "test",
+      "test_array_offset": 60,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 276,
+      "index": 275,
+      "sheet2_row": 278,
+      "genome": "GCA_015207705.1",
+      "triplet_sha256_D_H_K": "d4f2264ecc137fea54786a14d0cffa898c31143b214f86a1e9d903fef29c9c75",
+      "split": "test",
+      "test_array_offset": 61,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 277,
+      "index": 276,
+      "sheet2_row": 279,
+      "genome": "GCA_015714725.1",
+      "triplet_sha256_D_H_K": "f32fccba82f9a3ede0cb4432504fce8e7b705728d60ca33a6075260a6251d3cb",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 278,
+      "index": 277,
+      "sheet2_row": 280,
+      "genome": "GCA_019976755.1",
+      "triplet_sha256_D_H_K": "be9d234d5d36a56abd6b244b02516c50e5f5474cf4071722f6504ba80190db8f",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 279,
+      "index": 278,
+      "sheet2_row": 281,
+      "genome": "GCA_020829685.1",
+      "triplet_sha256_D_H_K": "08d9b05284e3f72e78e34ad96aa92d5924e77b5182347af7902616aab7bb7c27",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 280,
+      "index": 279,
+      "sheet2_row": 282,
+      "genome": "GCA_020829625.1",
+      "triplet_sha256_D_H_K": "0b6203d42f2a2f8fa78263957e5a99f84ca988b4f8ed567dfab9aef897c6a9f7",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 281,
+      "index": 280,
+      "sheet2_row": 283,
+      "genome": "GCA_021596505.1",
+      "triplet_sha256_D_H_K": "af4ffc93eaee5c4b44a1a25f213b8e8872df93b1c9b74943f149103480a8d00a",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 282,
+      "index": 281,
+      "sheet2_row": 284,
+      "genome": "GCA_026127265.1",
+      "triplet_sha256_D_H_K": "952bebd38fe17dfdac2d6df91e6fc19f9131e6e1cbb0bda4dbd437dc2260f0af",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 283,
+      "index": 282,
+      "sheet2_row": 285,
+      "genome": "GCA_034531015.1",
+      "triplet_sha256_D_H_K": "3f5bf83a8b2fb25d8cb194680d70977a77758d3d85cd41142a2af06d4fed49d5",
+      "split": "test",
+      "test_array_offset": 62,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 284,
+      "index": 283,
+      "sheet2_row": 286,
+      "genome": "GCA_034531215.1",
+      "triplet_sha256_D_H_K": "e05b515a3099246ef13287625501c1e2438a8cb365a249cb771210679a3c14d4",
+      "split": "test",
+      "test_array_offset": 63,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 285,
+      "index": 284,
+      "sheet2_row": 287,
+      "genome": "GCA_036916635.1",
+      "triplet_sha256_D_H_K": "1145ada8f8f1e0443949ea4bd77138a146d1f9e2537b66a377dce27c480f038f",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 286,
+      "index": 285,
+      "sheet2_row": 288,
+      "genome": "GCA_036916655.1",
+      "triplet_sha256_D_H_K": "b4e6878a165bac3149cb82fef13fd06f3ef4d70832a80dca25e57e4ddadcea3e",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 287,
+      "index": 286,
+      "sheet2_row": 289,
+      "genome": "GCA_036916575.1",
+      "triplet_sha256_D_H_K": "f3f0a7cf309fe1dfd6a3be2a965ad67c6ef0c3f2b13a02770e5c5c83b5926d73",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 288,
+      "index": 287,
+      "sheet2_row": 290,
+      "genome": "GCA_036916735.1",
+      "triplet_sha256_D_H_K": "b1689ca6e1e68d9b8e07ce40f2b1000e4319ab9e43536fbcccf06c83b3d81b5b",
+      "split": "test",
+      "test_array_offset": 64,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 289,
+      "index": 288,
+      "sheet2_row": 291,
+      "genome": "GCA_036916855.1",
+      "triplet_sha256_D_H_K": "caf058861007cebb9d3d7dc73000e99416e3f69b8014e2fbd992f492e46ff46e",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 290,
+      "index": 289,
+      "sheet2_row": 292,
+      "genome": "GCA_036917615.1",
+      "triplet_sha256_D_H_K": "8ac4436cde5fcea4ddbbedb5f1ab8b52a1aa5e4eba158fcc821b766792a9feb1",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 291,
+      "index": 290,
+      "sheet2_row": 293,
+      "genome": "GCA_036919895.1",
+      "triplet_sha256_D_H_K": "07e12a7dbc9a84052fde2af18199de2ead8bb5d296b25041c4d2698a82742122",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 292,
+      "index": 291,
+      "sheet2_row": 294,
+      "genome": "GCA_036916975.1",
+      "triplet_sha256_D_H_K": "e45bdddf2816ab09c0b7a8f4bd5a1ffa0c4d05ee3ec42f2acb628f8fcb6c4b16",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 293,
+      "index": 292,
+      "sheet2_row": 295,
+      "genome": "GCA_036917235.1",
+      "triplet_sha256_D_H_K": "41694fa189c23d58ebcc9cdca5f626a82ac5de34f3de11eb40d748b03e56f9ac",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 294,
+      "index": 293,
+      "sheet2_row": 296,
+      "genome": "GCA_036919575.1",
+      "triplet_sha256_D_H_K": "9aab4c10624c0afdff8139c228ef483bbeadc2ac00f6365890f6f7e20d3dbf95",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 295,
+      "index": 294,
+      "sheet2_row": 297,
+      "genome": "GCA_036917575.1",
+      "triplet_sha256_D_H_K": "8c19023141f310dba9ff687738f5eff799aca4910006cfff0f9182eeda5b194b",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    },
+    {
+      "id": 296,
+      "index": 295,
+      "sheet2_row": 298,
+      "genome": "GCA_038096175.1",
+      "triplet_sha256_D_H_K": "1de70ad409fd9b3b29d2ea3388947cb39c31d9d179da13ca9dac4ed32d5ff946",
+      "split": "train",
+      "test_array_offset": null,
+      "nfembed_regression": "110.842",
+      "carmna_regression": "2.052470775",
+      "class": 1
+    }
+  ],
+  "focal_test_ids": [
+    263,
+    266,
+    275,
+    276,
+    283,
+    284,
+    288
+  ],
+  "max_carmna_log_target_abs_error": 4.982538825970551e-10,
+  "sensitivity": {
+    "table6": {
+      "Carmna": {
+        "SN": "0.872",
+        "SP": "0.833",
+        "BACC": "0.853",
+        "ACC": "0.852",
+        "PREC": "0.83",
+        "F1": "0.85",
+        "MCC": "0.705",
+        "AUC": "0.937"
+      },
+      "NFEmbed-C": {
+        "SN": "0.949",
+        "SP": "0.833",
+        "BACC": "0.891",
+        "ACC": "0.889",
+        "PREC": "0.841",
+        "F1": "0.892",
+        "MCC": "0.784",
+        "AUC": "0.922"
+      }
+    },
+    "confusion_counts": {
+      "Carmna": {
+        "tp": 34,
+        "tn": 35,
+        "fp": 7,
+        "fn": 5,
+        "removed_tp_range": [
+          2,
+          7
+        ],
+        "feasible_strict_rank_auc_wins": [
+          1534,
+          1535
+        ]
+      },
+      "NFEmbed-C": {
+        "tp": 37,
+        "tn": 35,
+        "fp": 7,
+        "fn": 2,
+        "removed_tp_range": [
+          5,
+          7
+        ],
+        "feasible_strict_rank_auc_wins": [
+          1510,
+          1511
+        ]
+      }
+    },
+    "remaining_positive": 32,
+    "remaining_negative": 42,
+    "endpoint_removed_tp_pairs_nfembed_carmna": [
+      [
+        7,
+        2
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "attainable_difference_pp": [
+      -3.125,
+      -1.5625,
+      0.0,
+      1.5625,
+      3.125,
+      4.6875,
+      6.25,
+      7.8125
+    ]
+  }
+}

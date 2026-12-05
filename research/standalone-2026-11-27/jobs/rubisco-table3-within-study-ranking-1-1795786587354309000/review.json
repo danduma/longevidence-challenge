@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The read-only rerun reproduced the shipped results exactly, and the separate verifier recovered the archived Spearman scores, the Flamholz S1 target joins, and the study-level pair counts. On the same 2,364 jointly untied pairs, specificity led by 0.084 with equal publication weighting and trailed by 0.010 with equal pair weighting. Restricting those same pairs to publications with at least three enzymes reversed the equal-publication margin to −0.054. The pooled comparator held the predictions, eligible enzyme labels, and concordance rule fixed. This changes how the Table 3 endpoint ordering can be used to interpret multi-enzyme panels. The prior-art and ledger checks found assay-variability studies and pooled-target transfer benchmarks, with no duplicate of this fixed-score comparison.",
+  "strongest_objection": "The archived row-wise fits could train on study peers, and pair members could be scored by different fits. Publications can also mix assay conditions. Orr supplied 2,012 of the 2,364 jointly untied pairs, and the small equal-pair margin changes sign under the shared-accession sensitivity. The defensible result is weighting dependence on this historical panel. New-study transfer and biological performance remain untested, and the verification was agent-only.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-matched-study-heldout-enzyme-ranking"
+  ],
+  "investigation": {
+    "id": "rubisco-table3-within-study-ranking",
+    "question": "Does the archived Table 3 specificity advantage persist when the same predictions are scored against publication-local measurements on matched enzyme pairs?",
+    "relation": "independent",
+    "rationale": "The existing Table 3 investigations reconstruct the released pipeline or test transfer and sequence baselines under changed training splits. This investigation holds training and predictions fixed and shows that the endpoint ordering depends on whether publications or pairs receive equal weight. The offered held-out-publication refit belongs to the existing relatedness-and-baselines investigation as a transfer test."
+  }
+}

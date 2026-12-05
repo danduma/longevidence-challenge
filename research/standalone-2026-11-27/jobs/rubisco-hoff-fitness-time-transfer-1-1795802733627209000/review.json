@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The useful result is a within-batch forecast benchmark and a matched barcode-transfer comparison. The verifier passed for all seven channel holdouts and both barcode-split directions, and an in-memory rerun reproduced the saved results and sensitivities. The pinned Hoffmann data and methods support the sample mapping and count endpoint. Hoffmann's trajectory diagnostics, Enrich2, DiMSum and REBAR cover the underlying scoring and bias concerns. The ledger's hit-repeatability and sign-epistasis investigations use full-window scores and address different questions. Here, reusing barcodes produced substantially larger residual-correction gains than using disjoint barcodes on identical test rows. Same-variant late history also beat common calibration when available. The accepted scope is prediction of relative read enrichment for adequately covered variants in one shared-preculture batch. This is an agent computational audit, with no human review or biological validation established.",
+  "strongest_objection": "An exploratory comparator using only starting-depth features achieved mean held-channel RMSE of 0.3116, versus 0.3121 for the submitted flexible model with early enrichment. The calibration gain therefore does not establish incremental predictive value from the early rate once starting depth is known. Late starting depth also enters the outcome denominator. The barcode result is conditional on one split, and reduced count precision can contribute to the weaker disjoint transfer.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-hoff-fitness-time-transfer-wt-lineage-control"
+  ],
+  "investigation": {
+    "id": "rubisco-hoff-fitness-time-transfer",
+    "question": "How well does early WT-relative enrichment forecast a nonoverlapping late interval in held Gallionella CbbM cultivation channels, and how much residual correction transfers across disjoint barcode sets?",
+    "relation": "independent",
+    "rationale": "The time-window holdout and paired barcode-history comparison establish forecast performance and its dependence on barcode reuse, separate from the ledger's full-window hit rankings and background-dependent sign tests. The offered WT-lineage negative control belongs under this same investigation and adds zero independent investigations."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367"
+  ],
+  "depends_on": [],
+  "id": "rubisco-hoff-out-of-bag-stopping-control",
+  "increment": "Hold each released training bootstrap and revealed set fixed. Use the same fitted boosting sequence to compare stopping iterations and candidate scores under released validation versus equally sized out-of-bag validation.",
+  "question": "On the same revealed batches and identical bootstrap training rows, does replacing overlapping validation positions with equally sized out-of-bag validation change selected boosting rounds and greedy scores?",
+  "title": "Test early stopping on out-of-bag assays with training draws held fixed",
+  "watches": [],
+  "why_useful": "Separates the stopping signal from changed training-row composition and can run now on the cached indicator inputs."
+}

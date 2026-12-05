@@ -1,0 +1,13 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367",
+    "research/archive/agents/review-release-sol/report.md"
+  ],
+  "depends_on": [],
+  "id": "rubisco-table3-sequence-grouped-replay",
+  "increment": "Reuse the now-matched ESM2-t12 input path with predeclared sequence and species groups, comparing to the published random-fold design and a training-only mean.",
+  "question": "How much of the repaired S and KC rank agreement persists when identical RbcL sequences and likely conspecific records stay together in outer and inner folds?",
+  "title": "Test Table 3 under sequence-grouped folds",
+  "watches": [],
+  "why_useful": "Measures whether the released embedding model retains rank signal when a held-out enzyme cannot have an identical-sequence or likely conspecific counterpart in training."
+}

@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367"
+  ],
+  "depends_on": [
+    "rubisco-hoff-out-of-bag-stopping-control"
+  ],
+  "id": "rubisco-hoff-out-of-bag-closed-loop-budget",
+  "increment": "Advance each arm with its own choices from matched starts under the same indicator model and seeded positional bootstrap rule, then compare both endpoints at a fixed horizon. Keep this control within the same investigation.",
+  "question": "When each stopping rule advances its own revealed set, does disjoint out-of-bag stopping change feasible hit recovery or the best feasible objective at the same assay budget?",
+  "title": "Follow the out-of-bag greedy trajectory to the assay budget",
+  "watches": [],
+  "why_useful": "The fixed-state batches diverged at every checkpoint. Only an adaptive replay can measure the cumulative budget consequence, and the same cached inputs suffice."
+}

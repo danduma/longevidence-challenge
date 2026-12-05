@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8929697/"
+  ],
+  "depends_on": [
+    "rubisco-table3-genus-and-sequence-distance-holdout"
+  ],
+  "id": "rubisco-table3-direct-purge-size-control",
+  "increment": "On the same test folds, compare direct genus/identity exclusion to component purging and repeated size-matched thinning, with training-only tuning and the same baselines.",
+  "question": "Does the apparent loss of rank persist when the 95% identity boundary is enforced pairwise and training row counts are matched?",
+  "title": "Separate the cost of transitive purging from the cost of reduced training size",
+  "watches": [],
+  "why_useful": "Tests whether single-linkage bridges remove useful training data beyond what the direct exclusion boundary requires."
+}

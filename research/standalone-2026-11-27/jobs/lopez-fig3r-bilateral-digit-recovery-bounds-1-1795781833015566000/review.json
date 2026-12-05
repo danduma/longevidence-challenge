@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "The cached Figure 3R and publisher text support the HPS limb margins and bilateral treatment assignment. The verifier passed, the analysis regenerated the archived results, and an independent closed-form calculation matched all 60 scenario bounds. The selection review already had the complete-scoring interval of +26.7 to +77.8 percentage points and the four-singleton tipping threshold. The useful new increment is the exhaustive characterization of when that threshold can erase the positive sign. With exactly four singletons, even one observed zero-digit singleton rules out equality or reversal. The prior-art check was scoped, and the ledger contains no accepted investigation of this endpoint.",
+  "strongest_objection": "The paper does not establish complete bilateral scoring or document limb-to-animal linkage, exclusions, or wholly unobserved animals. The bounds therefore describe only the represented cohort under the stated scoring scenarios. The exploratory animal Fisher tests cannot recover a clutch-aware reference distribution or resolve the paper's reported p=0.0418. The sham hormone plot also remains one limb short of the caption. This computational audit provides neither human review nor biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "lopez-fig3r-bilateral-digit-recovery-bounds",
+    "question": "Among hypophysectomized axolotls represented by scored day-42 forelimbs, what do the published limb counts identify about the GH+PRL1 versus saline difference in the fraction with at least one digit outline on each forelimb?",
+    "relation": "independent",
+    "rationale": "The ledger has no investigation of this bilateral day-42 morphology endpoint. The selection review was an uncredited pilot. The receipt adds a decision-relevant missing-mate criterion to the pilot's bounds. The proposed linked randomization audit would validate this same investigation and requires animal linkage and assignment records absent from the inspected release."
+  }
+}

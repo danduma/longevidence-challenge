@@ -1,0 +1,16 @@
+{
+  "context": [
+    "https://www.mdpi.com/3042-6723/1/2/7",
+    "https://doi.org/10.5281/zenodo.19546367",
+    "https://raw.githubusercontent.com/jamesyoung93/Rubisco_Protein_Language_Model_Active_Learning/Version3/code/AI_CHEM_code/active_learning_pubready.py",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13544237/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739421/"
+  ],
+  "depends_on": [],
+  "id": "rubisco-figure6-additive-acquisition-control",
+  "increment": "Replay Figure 6 on the archived Hoffmann candidate pool with the same initial batches, batch size, assay budget, and feasibility rule. Fit two regularized additive models on the labels revealed so far, one for the O₂-minus-N₂ fitness contrast and one for N₂ fitness. Apply the released predicted-feasibility filter and fallback in both arms. Report paired differences in feasible top-5% hit recovery at 1,400 assays, with uniform random sampling as a reference. Use measured candidate outcomes for scoring and reveal them to the models only after selection.",
+  "question": "At the published assay budget, does the embedding-based greedy policy recover more feasible top-5% hits than a greedy policy fitted to additive substitution effects?",
+  "title": "Test an additive baseline for Rubisco hit discovery",
+  "watches": [],
+  "why_useful": "The published comparison with uniform random sampling leaves open whether a cheap, transparent model can find as many hits from the same measurements. The result would guide which surrogate to carry forward for this retrospective screen."
+}

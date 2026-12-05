@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The in-memory recomputation matched results.json, and the read-only verifier passed. The workbook, Table II extracts, published assay tables, Figure S9 and archived benchmark targets support a concrete correction. Across the eight audited records, exact-value deduplication leaves five numerical pairs, while assay provenance identifies three separately reported PCC 7002 series. The released primary/WT filter still retains the ACMM 323 row that supplies all three archived PCC 7002 rate and affinity targets, so the correction changes which labels are eligible for use. Tcherkez already published the 13.4/246 pair with an Andrews and Lorimer citation in 2006. The new increment is tracing the shared assay ancestry and demonstrating its consequences for benchmark eligibility. [Tcherkez et al., Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC1464328/#t01)",
+  "strongest_objection": "The Savir supplement was unavailable, so that link is triangulated through the S1 annotation and later sources. Tcherkez documents a general pKa adjustment convention, but the exact reconstruction of 246 µM and the basis for expressing the historical 13.4 value in s⁻¹ remain unresolved. The three surviving series differ in preparation and rate normalization, and batch independence is unverified. This audit establishes computational and documentary provenance. Human review, biological validation and changes in model performance remain unverified.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-saldivar-pcc7002-model-input-sensitivity"
+  ],
+  "investigation": {
+    "id": "rubisco-acmm323-rate-derivative-provenance",
+    "question": "Which published PCC 7002 rate and affinity labels derive from homologously reassembled ACMM 323, and which separately reported PCC 7002 assay series remain after accounting for shared provenance?",
+    "relation": "independent",
+    "rationale": "The ledger's Figure 3 investigation resolved the donor of a native-enzyme specificity datum and its effect on specificity pooling. This audit shares the donor crosswalk but tests a different preparation and a separate evidence question. It traces the reuse of Table II kinetics across publications, distinguishes those records from genuine PCC 7002 assay series, and independently establishes the need to quarantine three archived kinetic targets."
+  }
+}

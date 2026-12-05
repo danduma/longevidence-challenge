@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6686151/"
+  ],
+  "depends_on": [
+    "rubisco-table3-within-study-ranking"
+  ],
+  "id": "rubisco-matched-study-heldout-enzyme-ranking",
+  "increment": "Build matched publication outer tests. Reconstruct training labels from S1 after removing held-out publication rows and purge test-enzyme identities from training, then compare nested ridge against a trimer baseline on jointly untied within-study pairs.",
+  "question": "Does either endpoint rank enzymes reliably when every measurement from the evaluated publication and every label for its test enzymes are excluded from training?",
+  "title": "Evaluate the endpoint ordering on held-out publications",
+  "watches": [],
+  "why_useful": "Tests generalization to a genuinely new publication without training on its assay labels or enzymes, which the fixed-score analysis cannot establish."
+}

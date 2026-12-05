@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "Accept the conditional computational finding on the frozen ProtRec panel. A read-only rerun matched the saved results, and the separate verifier reconstructed all 840 signed ratios and reproduced the grouped model selection and scores. The interrupted attempt already had the fixed-fit reversal. The distinct increment is showing that inner position holdouts selected restricted fitting for both reporter models in every fold where AUC could affect predictions. Mean position RMSE was 0.16063 for linear and 0.16015 for isotonic, against 0.17943 for the strongest tested no-reporter comparator, the fixed restricted mean. The reassessment’s same-motif comparator requires training measurements for the test motifs, which these folds withhold.",
+  "strongest_objection": "The shared rules use published reporter summaries that cover the held positions, and the qualitative preferences do not establish the hard zero and unit anchors. The result measures the added value of pair-specific corrected AUC given those rules on one panel of six related enzymes. Transfer to positions unseen even in prior reporter profiles and practical error tolerance remain untested. This audit provides computational verification only. Human review and biological validation remain outstanding.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "protease-external-position-context-sensitivity"
+  ]
+}

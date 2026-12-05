@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC12663927.1/pnas.2501433122.sd02.xlsx",
+    "https://gitlab.com/milo-lab-public/rubisco_is_slow/-/raw/e1c9ed945864a0744e81b9cfdbfeb609ccf67907/outputs/Supplementary_Data_3.csv"
+  ],
+  "depends_on": [
+    "rubisco-assay-overlap-ranking"
+  ],
+  "id": "rubisco-heldout-label-transfer",
+  "increment": "Hold out candidate–assay cells with remaining connected support, estimate offsets without those cells, and compare held-out errors against published reference normalization and same-label Rr ratios on identical support.",
+  "question": "On repeat candidates, do same-label peers estimate a held-out rate more accurately than the Rr control adjustment, and does performance differ by preparation format?",
+  "title": "Test whether peer-derived label offsets transfer across preparations",
+  "watches": [],
+  "why_useful": "Tests a prediction implied by the label-effect model using public observations and can distinguish adjustment choices before using them for candidate prioritization."
+}

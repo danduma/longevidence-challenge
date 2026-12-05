@@ -1,0 +1,66 @@
+{
+  "row": {
+    "excel_row": 7,
+    "species": "Synechococcus 6301",
+    "identifier": "7002_S_andrews1985",
+    "pmid_or_doi": "3921534",
+    "note": "Figure 3",
+    "S": "67.2",
+    "S_SD": "2",
+    "pH": "8.52",
+    "temp_C": "25"
+  },
+  "patch": {
+    "identifier": "7002_S_andrews1985",
+    "species_before": "Synechococcus 6301",
+    "species_after": "Synechococcus sp. ACMM 323 / RRIMP N1 / ANACC CS-94"
+  },
+  "released_accessions": {
+    "Synechococcus 6301": "P00880",
+    "Synechococcus 7002": "Q44176"
+  },
+  "scenarios": {
+    "released_species_key": {
+      "Synechococcus 6301": {
+        "n": 9,
+        "median": 42.5
+      },
+      "Synechococcus 7002": {
+        "n": 1,
+        "median": 46.0
+      },
+      "Synechococcus sp. ACMM 323 / RRIMP N1 / ANACC CS-94": {
+        "n": 0,
+        "median": null
+      }
+    },
+    "identifier_prefix_counterfactual": {
+      "Synechococcus 6301": {
+        "n": 8,
+        "median": 42.0
+      },
+      "Synechococcus 7002": {
+        "n": 2,
+        "median": 56.6
+      },
+      "Synechococcus sp. ACMM 323 / RRIMP N1 / ANACC CS-94": {
+        "n": 0,
+        "median": null
+      }
+    },
+    "source_resolved": {
+      "Synechococcus 6301": {
+        "n": 8,
+        "median": 42.0
+      },
+      "Synechococcus 7002": {
+        "n": 1,
+        "median": 46.0
+      },
+      "Synechococcus sp. ACMM 323 / RRIMP N1 / ANACC CS-94": {
+        "n": 1,
+        "median": 67.2
+      }
+    }
+  }
+}

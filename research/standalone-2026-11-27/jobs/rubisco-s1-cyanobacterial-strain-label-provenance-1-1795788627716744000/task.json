@@ -1,0 +1,13 @@
+{
+  "context": [
+    "https://pubmed.ncbi.nlm.nih.gov/3921534/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6686151/"
+  ],
+  "depends_on": [],
+  "id": "rubisco-s1-cyanobacterial-strain-label-provenance",
+  "increment": "Trace the exact Figure 3 datum, ACMM 323 strain aliases, and native and hybrid sample labels through the primary paper and strain records. Quantify any supported donor-label change before pooling.",
+  "question": "Which native strain and subunit preparation supplied the Andrews 1985 specificity datum assigned to PCC 6301 in S1 under a 7002 identifier?",
+  "title": "Resolve conflicting PCC 6301 and PCC 7002 donor labels in S1",
+  "watches": [],
+  "why_useful": "A source-resolved donor mapping would clarify whether the nearest-neighbor training labels represent their released sequences. The conflicting S1 identifier provides a concrete public record to audit."
+}

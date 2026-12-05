@@ -1,0 +1,1627 @@
+{
+  "summary": {
+    "fits": 100,
+    "overlap_positions": 4660,
+    "validation_positions": 7800,
+    "more_trees": 6,
+    "fewer_trees": 94,
+    "median_tree_change": -742.0,
+    "median_score_rmse": [
+      0.25994636327530934,
+      0.29950339304007584
+    ],
+    "changed_batches": 50,
+    "median_shared_batch": 20.0,
+    "shared_batch_range": [
+      3,
+      41
+    ],
+    "mean_local_hit_delta": -0.14
+  },
+  "checkpoints": [
+    {
+      "rep": 0,
+      "round": 1,
+      "fits": [
+        {
+          "trees": [
+            961,
+            6
+          ],
+          "overlap": 7,
+          "validation_size": 20,
+          "oob_pool_size": 87,
+          "prediction_rmse": 0.5004891328916999
+        },
+        {
+          "trees": [
+            480,
+            248
+          ],
+          "overlap": 15,
+          "validation_size": 20,
+          "oob_pool_size": 79,
+          "prediction_rmse": 0.11784017505087678
+        }
+      ],
+      "shared_batch": 17,
+      "local_hits": [
+        1,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 2,
+      "fits": [
+        {
+          "trees": [
+            185,
+            68
+          ],
+          "overlap": 16,
+          "validation_size": 25,
+          "oob_pool_size": 101,
+          "prediction_rmse": 0.16288214195832265
+        },
+        {
+          "trees": [
+            552,
+            166
+          ],
+          "overlap": 20,
+          "validation_size": 25,
+          "oob_pool_size": 97,
+          "prediction_rmse": 0.2803206770132934
+        }
+      ],
+      "shared_batch": 31,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 3,
+      "fits": [
+        {
+          "trees": [
+            557,
+            62
+          ],
+          "overlap": 20,
+          "validation_size": 30,
+          "oob_pool_size": 116,
+          "prediction_rmse": 0.26932162240047336
+        },
+        {
+          "trees": [
+            1797,
+            1803
+          ],
+          "overlap": 20,
+          "validation_size": 30,
+          "oob_pool_size": 114,
+          "prediction_rmse": 0.000955436121755108
+        }
+      ],
+      "shared_batch": 18,
+      "local_hits": [
+        3,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 4,
+      "fits": [
+        {
+          "trees": [
+            518,
+            142
+          ],
+          "overlap": 20,
+          "validation_size": 35,
+          "oob_pool_size": 143,
+          "prediction_rmse": 0.181152162924377
+        },
+        {
+          "trees": [
+            754,
+            331
+          ],
+          "overlap": 17,
+          "validation_size": 35,
+          "oob_pool_size": 123,
+          "prediction_rmse": 0.17618662621200354
+        }
+      ],
+      "shared_batch": 23,
+      "local_hits": [
+        2,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 5,
+      "fits": [
+        {
+          "trees": [
+            442,
+            61
+          ],
+          "overlap": 24,
+          "validation_size": 40,
+          "oob_pool_size": 148,
+          "prediction_rmse": 0.2705541445430887
+        },
+        {
+          "trees": [
+            961,
+            664
+          ],
+          "overlap": 23,
+          "validation_size": 40,
+          "oob_pool_size": 164,
+          "prediction_rmse": 0.06400123877293123
+        }
+      ],
+      "shared_batch": 31,
+      "local_hits": [
+        1,
+        1
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 6,
+      "fits": [
+        {
+          "trees": [
+            1275,
+            190
+          ],
+          "overlap": 29,
+          "validation_size": 44,
+          "oob_pool_size": 177,
+          "prediction_rmse": 0.22342321392800502
+        },
+        {
+          "trees": [
+            2486,
+            1195
+          ],
+          "overlap": 28,
+          "validation_size": 44,
+          "oob_pool_size": 180,
+          "prediction_rmse": 0.11434135200651946
+        }
+      ],
+      "shared_batch": 20,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 7,
+      "fits": [
+        {
+          "trees": [
+            776,
+            183
+          ],
+          "overlap": 33,
+          "validation_size": 49,
+          "oob_pool_size": 211,
+          "prediction_rmse": 0.26685489511756133
+        },
+        {
+          "trees": [
+            1037,
+            274
+          ],
+          "overlap": 33,
+          "validation_size": 49,
+          "oob_pool_size": 199,
+          "prediction_rmse": 0.2891878961752765
+        }
+      ],
+      "shared_batch": 20,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 8,
+      "fits": [
+        {
+          "trees": [
+            843,
+            249
+          ],
+          "overlap": 28,
+          "validation_size": 54,
+          "oob_pool_size": 221,
+          "prediction_rmse": 0.14600594678350606
+        },
+        {
+          "trees": [
+            1166,
+            278
+          ],
+          "overlap": 31,
+          "validation_size": 54,
+          "oob_pool_size": 227,
+          "prediction_rmse": 0.2538554519049284
+        }
+      ],
+      "shared_batch": 25,
+      "local_hits": [
+        0,
+        1
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 9,
+      "fits": [
+        {
+          "trees": [
+            386,
+            172
+          ],
+          "overlap": 41,
+          "validation_size": 59,
+          "oob_pool_size": 223,
+          "prediction_rmse": 0.13049138040113692
+        },
+        {
+          "trees": [
+            861,
+            107
+          ],
+          "overlap": 41,
+          "validation_size": 59,
+          "oob_pool_size": 229,
+          "prediction_rmse": 0.7986126075460142
+        }
+      ],
+      "shared_batch": 30,
+      "local_hits": [
+        1,
+        2
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 10,
+      "fits": [
+        {
+          "trees": [
+            2500,
+            171
+          ],
+          "overlap": 40,
+          "validation_size": 64,
+          "oob_pool_size": 252,
+          "prediction_rmse": 0.31869951195831675
+        },
+        {
+          "trees": [
+            912,
+            158
+          ],
+          "overlap": 36,
+          "validation_size": 64,
+          "oob_pool_size": 254,
+          "prediction_rmse": 0.49052183028676927
+        }
+      ],
+      "shared_batch": 16,
+      "local_hits": [
+        1,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 11,
+      "fits": [
+        {
+          "trees": [
+            1398,
+            293
+          ],
+          "overlap": 45,
+          "validation_size": 68,
+          "oob_pool_size": 278,
+          "prediction_rmse": 0.21609185603724937
+        },
+        {
+          "trees": [
+            1211,
+            227
+          ],
+          "overlap": 40,
+          "validation_size": 68,
+          "oob_pool_size": 293,
+          "prediction_rmse": 0.4019344054706008
+        }
+      ],
+      "shared_batch": 23,
+      "local_hits": [
+        0,
+        2
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 12,
+      "fits": [
+        {
+          "trees": [
+            978,
+            525
+          ],
+          "overlap": 39,
+          "validation_size": 73,
+          "oob_pool_size": 310,
+          "prediction_rmse": 0.10314801940014702
+        },
+        {
+          "trees": [
+            2499,
+            674
+          ],
+          "overlap": 51,
+          "validation_size": 73,
+          "oob_pool_size": 268,
+          "prediction_rmse": 0.2154965974534651
+        }
+      ],
+      "shared_batch": 32,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 13,
+      "fits": [
+        {
+          "trees": [
+            318,
+            582
+          ],
+          "overlap": 40,
+          "validation_size": 78,
+          "oob_pool_size": 301,
+          "prediction_rmse": 0.09119854672668865
+        },
+        {
+          "trees": [
+            1340,
+            441
+          ],
+          "overlap": 43,
+          "validation_size": 78,
+          "oob_pool_size": 326,
+          "prediction_rmse": 0.19006287262832014
+        }
+      ],
+      "shared_batch": 32,
+      "local_hits": [
+        1,
+        1
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 14,
+      "fits": [
+        {
+          "trees": [
+            1331,
+            368
+          ],
+          "overlap": 48,
+          "validation_size": 83,
+          "oob_pool_size": 331,
+          "prediction_rmse": 0.17904219483057665
+        },
+        {
+          "trees": [
+            747,
+            226
+          ],
+          "overlap": 47,
+          "validation_size": 83,
+          "oob_pool_size": 323,
+          "prediction_rmse": 0.29815244118062917
+        }
+      ],
+      "shared_batch": 25,
+      "local_hits": [
+        2,
+        1
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 15,
+      "fits": [
+        {
+          "trees": [
+            1275,
+            741
+          ],
+          "overlap": 50,
+          "validation_size": 88,
+          "oob_pool_size": 357,
+          "prediction_rmse": 0.08060021840287464
+        },
+        {
+          "trees": [
+            1085,
+            475
+          ],
+          "overlap": 52,
+          "validation_size": 88,
+          "oob_pool_size": 360,
+          "prediction_rmse": 0.2195055399348421
+        }
+      ],
+      "shared_batch": 33,
+      "local_hits": [
+        1,
+        1
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 16,
+      "fits": [
+        {
+          "trees": [
+            1909,
+            38
+          ],
+          "overlap": 66,
+          "validation_size": 92,
+          "oob_pool_size": 363,
+          "prediction_rmse": 0.54514709830778
+        },
+        {
+          "trees": [
+            665,
+            246
+          ],
+          "overlap": 55,
+          "validation_size": 92,
+          "oob_pool_size": 379,
+          "prediction_rmse": 0.24745699657420614
+        }
+      ],
+      "shared_batch": 10,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 17,
+      "fits": [
+        {
+          "trees": [
+            810,
+            82
+          ],
+          "overlap": 52,
+          "validation_size": 97,
+          "oob_pool_size": 392,
+          "prediction_rmse": 0.35858751005662265
+        },
+        {
+          "trees": [
+            495,
+            355
+          ],
+          "overlap": 57,
+          "validation_size": 97,
+          "oob_pool_size": 381,
+          "prediction_rmse": 0.08664311316584834
+        }
+      ],
+      "shared_batch": 21,
+      "local_hits": [
+        0,
+        1
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 18,
+      "fits": [
+        {
+          "trees": [
+            1717,
+            294
+          ],
+          "overlap": 71,
+          "validation_size": 102,
+          "oob_pool_size": 398,
+          "prediction_rmse": 0.23789972790764108
+        },
+        {
+          "trees": [
+            623,
+            627
+          ],
+          "overlap": 60,
+          "validation_size": 102,
+          "oob_pool_size": 411,
+          "prediction_rmse": 0.0032390365289300836
+        }
+      ],
+      "shared_batch": 21,
+      "local_hits": [
+        1,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 19,
+      "fits": [
+        {
+          "trees": [
+            1114,
+            191
+          ],
+          "overlap": 61,
+          "validation_size": 107,
+          "oob_pool_size": 436,
+          "prediction_rmse": 0.24758666519702874
+        },
+        {
+          "trees": [
+            1770,
+            177
+          ],
+          "overlap": 68,
+          "validation_size": 107,
+          "oob_pool_size": 426,
+          "prediction_rmse": 0.510373019789171
+        }
+      ],
+      "shared_batch": 10,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 20,
+      "fits": [
+        {
+          "trees": [
+            1137,
+            269
+          ],
+          "overlap": 68,
+          "validation_size": 112,
+          "oob_pool_size": 441,
+          "prediction_rmse": 0.18179225650683098
+        },
+        {
+          "trees": [
+            475,
+            415
+          ],
+          "overlap": 60,
+          "validation_size": 112,
+          "oob_pool_size": 470,
+          "prediction_rmse": 0.03607969385322111
+        }
+      ],
+      "shared_batch": 29,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 21,
+      "fits": [
+        {
+          "trees": [
+            987,
+            246
+          ],
+          "overlap": 59,
+          "validation_size": 116,
+          "oob_pool_size": 471,
+          "prediction_rmse": 0.18616463184322785
+        },
+        {
+          "trees": [
+            1560,
+            180
+          ],
+          "overlap": 74,
+          "validation_size": 116,
+          "oob_pool_size": 459,
+          "prediction_rmse": 0.5279051875283142
+        }
+      ],
+      "shared_batch": 21,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 22,
+      "fits": [
+        {
+          "trees": [
+            2496,
+            24
+          ],
+          "overlap": 65,
+          "validation_size": 121,
+          "oob_pool_size": 493,
+          "prediction_rmse": 0.5178546369229773
+        },
+        {
+          "trees": [
+            1371,
+            292
+          ],
+          "overlap": 71,
+          "validation_size": 121,
+          "oob_pool_size": 469,
+          "prediction_rmse": 0.32641301637345715
+        }
+      ],
+      "shared_batch": 3,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 23,
+      "fits": [
+        {
+          "trees": [
+            1346,
+            50
+          ],
+          "overlap": 81,
+          "validation_size": 126,
+          "oob_pool_size": 502,
+          "prediction_rmse": 0.4046480420393499
+        },
+        {
+          "trees": [
+            896,
+            331
+          ],
+          "overlap": 71,
+          "validation_size": 126,
+          "oob_pool_size": 529,
+          "prediction_rmse": 0.2598468211334958
+        }
+      ],
+      "shared_batch": 15,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 24,
+      "fits": [
+        {
+          "trees": [
+            1802,
+            300
+          ],
+          "overlap": 92,
+          "validation_size": 131,
+          "oob_pool_size": 517,
+          "prediction_rmse": 0.24438513832349712
+        },
+        {
+          "trees": [
+            1210,
+            108
+          ],
+          "overlap": 79,
+          "validation_size": 131,
+          "oob_pool_size": 517,
+          "prediction_rmse": 0.7426024394165301
+        }
+      ],
+      "shared_batch": 9,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 0,
+      "round": 25,
+      "fits": [
+        {
+          "trees": [
+            1664,
+            539
+          ],
+          "overlap": 88,
+          "validation_size": 136,
+          "oob_pool_size": 541,
+          "prediction_rmse": 0.17437923117022341
+        },
+        {
+          "trees": [
+            2464,
+            119
+          ],
+          "overlap": 83,
+          "validation_size": 136,
+          "oob_pool_size": 551,
+          "prediction_rmse": 0.7569553334549747
+        }
+      ],
+      "shared_batch": 11,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 1,
+      "fits": [
+        {
+          "trees": [
+            1408,
+            122
+          ],
+          "overlap": 11,
+          "validation_size": 20,
+          "oob_pool_size": 85,
+          "prediction_rmse": 0.3434798413518861
+        },
+        {
+          "trees": [
+            1252,
+            108
+          ],
+          "overlap": 13,
+          "validation_size": 20,
+          "oob_pool_size": 83,
+          "prediction_rmse": 0.4553167446721587
+        }
+      ],
+      "shared_batch": 22,
+      "local_hits": [
+        2,
+        1
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 2,
+      "fits": [
+        {
+          "trees": [
+            187,
+            93
+          ],
+          "overlap": 12,
+          "validation_size": 25,
+          "oob_pool_size": 101,
+          "prediction_rmse": 0.11171671580921966
+        },
+        {
+          "trees": [
+            622,
+            369
+          ],
+          "overlap": 16,
+          "validation_size": 25,
+          "oob_pool_size": 109,
+          "prediction_rmse": 0.16193059856000405
+        }
+      ],
+      "shared_batch": 41,
+      "local_hits": [
+        2,
+        2
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 3,
+      "fits": [
+        {
+          "trees": [
+            214,
+            54
+          ],
+          "overlap": 20,
+          "validation_size": 30,
+          "oob_pool_size": 120,
+          "prediction_rmse": 0.1955975976003021
+        },
+        {
+          "trees": [
+            270,
+            325
+          ],
+          "overlap": 14,
+          "validation_size": 30,
+          "oob_pool_size": 119,
+          "prediction_rmse": 0.05407209910274945
+        }
+      ],
+      "shared_batch": 39,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 4,
+      "fits": [
+        {
+          "trees": [
+            36,
+            47
+          ],
+          "overlap": 19,
+          "validation_size": 35,
+          "oob_pool_size": 143,
+          "prediction_rmse": 0.03728970770871219
+        },
+        {
+          "trees": [
+            1452,
+            119
+          ],
+          "overlap": 20,
+          "validation_size": 35,
+          "oob_pool_size": 137,
+          "prediction_rmse": 0.5435832180634683
+        }
+      ],
+      "shared_batch": 27,
+      "local_hits": [
+        2,
+        1
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 5,
+      "fits": [
+        {
+          "trees": [
+            1025,
+            282
+          ],
+          "overlap": 21,
+          "validation_size": 40,
+          "oob_pool_size": 172,
+          "prediction_rmse": 0.1944652760653722
+        },
+        {
+          "trees": [
+            556,
+            375
+          ],
+          "overlap": 24,
+          "validation_size": 40,
+          "oob_pool_size": 150,
+          "prediction_rmse": 0.09687177861637494
+        }
+      ],
+      "shared_batch": 34,
+      "local_hits": [
+        1,
+        1
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 6,
+      "fits": [
+        {
+          "trees": [
+            1299,
+            99
+          ],
+          "overlap": 29,
+          "validation_size": 44,
+          "oob_pool_size": 177,
+          "prediction_rmse": 0.317789965764342
+        },
+        {
+          "trees": [
+            263,
+            143
+          ],
+          "overlap": 26,
+          "validation_size": 44,
+          "oob_pool_size": 175,
+          "prediction_rmse": 0.23889004021392918
+        }
+      ],
+      "shared_batch": 17,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 7,
+      "fits": [
+        {
+          "trees": [
+            148,
+            4
+          ],
+          "overlap": 26,
+          "validation_size": 49,
+          "oob_pool_size": 201,
+          "prediction_rmse": 0.2835982383796708
+        },
+        {
+          "trees": [
+            2449,
+            376
+          ],
+          "overlap": 25,
+          "validation_size": 49,
+          "oob_pool_size": 196,
+          "prediction_rmse": 0.38656365481247934
+        }
+      ],
+      "shared_batch": 24,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 8,
+      "fits": [
+        {
+          "trees": [
+            187,
+            14
+          ],
+          "overlap": 34,
+          "validation_size": 54,
+          "oob_pool_size": 213,
+          "prediction_rmse": 0.3328066345987208
+        },
+        {
+          "trees": [
+            406,
+            160
+          ],
+          "overlap": 33,
+          "validation_size": 54,
+          "oob_pool_size": 217,
+          "prediction_rmse": 0.5479565345230283
+        }
+      ],
+      "shared_batch": 17,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 9,
+      "fits": [
+        {
+          "trees": [
+            249,
+            14
+          ],
+          "overlap": 28,
+          "validation_size": 59,
+          "oob_pool_size": 229,
+          "prediction_rmse": 0.44620923226353276
+        },
+        {
+          "trees": [
+            577,
+            341
+          ],
+          "overlap": 32,
+          "validation_size": 59,
+          "oob_pool_size": 231,
+          "prediction_rmse": 0.14097535161719643
+        }
+      ],
+      "shared_batch": 17,
+      "local_hits": [
+        0,
+        1
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 10,
+      "fits": [
+        {
+          "trees": [
+            572,
+            83
+          ],
+          "overlap": 38,
+          "validation_size": 64,
+          "oob_pool_size": 249,
+          "prediction_rmse": 0.23808932044614378
+        },
+        {
+          "trees": [
+            1228,
+            165
+          ],
+          "overlap": 36,
+          "validation_size": 64,
+          "oob_pool_size": 257,
+          "prediction_rmse": 0.5607059883107293
+        }
+      ],
+      "shared_batch": 18,
+      "local_hits": [
+        1,
+        1
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 11,
+      "fits": [
+        {
+          "trees": [
+            141,
+            233
+          ],
+          "overlap": 44,
+          "validation_size": 68,
+          "oob_pool_size": 272,
+          "prediction_rmse": 0.07420611137473355
+        },
+        {
+          "trees": [
+            2478,
+            340
+          ],
+          "overlap": 37,
+          "validation_size": 68,
+          "oob_pool_size": 274,
+          "prediction_rmse": 0.32618649753359635
+        }
+      ],
+      "shared_batch": 30,
+      "local_hits": [
+        1,
+        1
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 12,
+      "fits": [
+        {
+          "trees": [
+            569,
+            3
+          ],
+          "overlap": 40,
+          "validation_size": 73,
+          "oob_pool_size": 309,
+          "prediction_rmse": 0.3751253626802306
+        },
+        {
+          "trees": [
+            654,
+            202
+          ],
+          "overlap": 42,
+          "validation_size": 73,
+          "oob_pool_size": 293,
+          "prediction_rmse": 0.31486960006886194
+        }
+      ],
+      "shared_batch": 8,
+      "local_hits": [
+        1,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 13,
+      "fits": [
+        {
+          "trees": [
+            662,
+            53
+          ],
+          "overlap": 46,
+          "validation_size": 78,
+          "oob_pool_size": 314,
+          "prediction_rmse": 0.2872640144411074
+        },
+        {
+          "trees": [
+            789,
+            190
+          ],
+          "overlap": 47,
+          "validation_size": 78,
+          "oob_pool_size": 311,
+          "prediction_rmse": 0.43646324045360874
+        }
+      ],
+      "shared_batch": 20,
+      "local_hits": [
+        1,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 14,
+      "fits": [
+        {
+          "trees": [
+            1044,
+            83
+          ],
+          "overlap": 56,
+          "validation_size": 83,
+          "oob_pool_size": 342,
+          "prediction_rmse": 0.2928045689813826
+        },
+        {
+          "trees": [
+            2497,
+            298
+          ],
+          "overlap": 55,
+          "validation_size": 83,
+          "oob_pool_size": 323,
+          "prediction_rmse": 0.41483805419503533
+        }
+      ],
+      "shared_batch": 15,
+      "local_hits": [
+        0,
+        1
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 15,
+      "fits": [
+        {
+          "trees": [
+            678,
+            254
+          ],
+          "overlap": 50,
+          "validation_size": 88,
+          "oob_pool_size": 342,
+          "prediction_rmse": 0.12983576580875433
+        },
+        {
+          "trees": [
+            2479,
+            262
+          ],
+          "overlap": 55,
+          "validation_size": 88,
+          "oob_pool_size": 360,
+          "prediction_rmse": 0.5667201650513769
+        }
+      ],
+      "shared_batch": 31,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 16,
+      "fits": [
+        {
+          "trees": [
+            1245,
+            76
+          ],
+          "overlap": 53,
+          "validation_size": 92,
+          "oob_pool_size": 370,
+          "prediction_rmse": 0.3502552442888661
+        },
+        {
+          "trees": [
+            589,
+            278
+          ],
+          "overlap": 56,
+          "validation_size": 92,
+          "oob_pool_size": 371,
+          "prediction_rmse": 0.18165241054038606
+        }
+      ],
+      "shared_batch": 17,
+      "local_hits": [
+        0,
+        1
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 17,
+      "fits": [
+        {
+          "trees": [
+            912,
+            55
+          ],
+          "overlap": 59,
+          "validation_size": 97,
+          "oob_pool_size": 404,
+          "prediction_rmse": 0.3080734255982942
+        },
+        {
+          "trees": [
+            1316,
+            332
+          ],
+          "overlap": 55,
+          "validation_size": 97,
+          "oob_pool_size": 401,
+          "prediction_rmse": 0.3264508935653639
+        }
+      ],
+      "shared_batch": 14,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 18,
+      "fits": [
+        {
+          "trees": [
+            1278,
+            25
+          ],
+          "overlap": 61,
+          "validation_size": 102,
+          "oob_pool_size": 429,
+          "prediction_rmse": 0.5777545645553844
+        },
+        {
+          "trees": [
+            2151,
+            262
+          ],
+          "overlap": 61,
+          "validation_size": 102,
+          "oob_pool_size": 408,
+          "prediction_rmse": 0.4282575092106722
+        }
+      ],
+      "shared_batch": 9,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 19,
+      "fits": [
+        {
+          "trees": [
+            2491,
+            51
+          ],
+          "overlap": 66,
+          "validation_size": 107,
+          "oob_pool_size": 441,
+          "prediction_rmse": 0.4459216602873114
+        },
+        {
+          "trees": [
+            1230,
+            185
+          ],
+          "overlap": 66,
+          "validation_size": 107,
+          "oob_pool_size": 427,
+          "prediction_rmse": 0.6226900186639576
+        }
+      ],
+      "shared_batch": 6,
+      "local_hits": [
+        1,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 20,
+      "fits": [
+        {
+          "trees": [
+            2490,
+            2
+          ],
+          "overlap": 75,
+          "validation_size": 112,
+          "oob_pool_size": 448,
+          "prediction_rmse": 0.6728794416085919
+        },
+        {
+          "trees": [
+            605,
+            236
+          ],
+          "overlap": 65,
+          "validation_size": 112,
+          "oob_pool_size": 442,
+          "prediction_rmse": 0.32464063365957757
+        }
+      ],
+      "shared_batch": 8,
+      "local_hits": [
+        1,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 21,
+      "fits": [
+        {
+          "trees": [
+            2006,
+            74
+          ],
+          "overlap": 75,
+          "validation_size": 116,
+          "oob_pool_size": 464,
+          "prediction_rmse": 0.41748993479075036
+        },
+        {
+          "trees": [
+            510,
+            229
+          ],
+          "overlap": 67,
+          "validation_size": 116,
+          "oob_pool_size": 461,
+          "prediction_rmse": 0.3008543448995225
+        }
+      ],
+      "shared_batch": 9,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 22,
+      "fits": [
+        {
+          "trees": [
+            362,
+            53
+          ],
+          "overlap": 74,
+          "validation_size": 121,
+          "oob_pool_size": 504,
+          "prediction_rmse": 0.25303783143305736
+        },
+        {
+          "trees": [
+            1410,
+            341
+          ],
+          "overlap": 72,
+          "validation_size": 121,
+          "oob_pool_size": 483,
+          "prediction_rmse": 0.2793059929734373
+        }
+      ],
+      "shared_batch": 18,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 23,
+      "fits": [
+        {
+          "trees": [
+            562,
+            59
+          ],
+          "overlap": 78,
+          "validation_size": 126,
+          "oob_pool_size": 514,
+          "prediction_rmse": 0.2897775279443167
+        },
+        {
+          "trees": [
+            1064,
+            246
+          ],
+          "overlap": 68,
+          "validation_size": 126,
+          "oob_pool_size": 495,
+          "prediction_rmse": 0.34035117514948027
+        }
+      ],
+      "shared_batch": 19,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 24,
+      "fits": [
+        {
+          "trees": [
+            666,
+            148
+          ],
+          "overlap": 65,
+          "validation_size": 131,
+          "oob_pool_size": 543,
+          "prediction_rmse": 0.23203504365944272
+        },
+        {
+          "trees": [
+            954,
+            314
+          ],
+          "overlap": 70,
+          "validation_size": 131,
+          "oob_pool_size": 551,
+          "prediction_rmse": 0.2829640471105199
+        }
+      ],
+      "shared_batch": 20,
+      "local_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "rep": 1,
+      "round": 25,
+      "fits": [
+        {
+          "trees": [
+            887,
+            69
+          ],
+          "overlap": 80,
+          "validation_size": 136,
+          "oob_pool_size": 561,
+          "prediction_rmse": 0.3835394261194869
+        },
+        {
+          "trees": [
+            2489,
+            329
+          ],
+          "overlap": 87,
+          "validation_size": 136,
+          "oob_pool_size": 525,
+          "prediction_rmse": 0.42194876825364064
+        }
+      ],
+      "shared_batch": 20,
+      "local_hits": [
+        0,
+        0
+      ]
+    }
+  ],
+  "baseline_hit_traces": [
+    0,
+    1,
+    1,
+    4,
+    6,
+    7,
+    7,
+    7,
+    7,
+    8,
+    9,
+    9,
+    9,
+    10,
+    12,
+    13,
+    13,
+    13,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    1,
+    3,
+    5,
+    5,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9,
+    10,
+    11,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    13,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14
+  ]
+}

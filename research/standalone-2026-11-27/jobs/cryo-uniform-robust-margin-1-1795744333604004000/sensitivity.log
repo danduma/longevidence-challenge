@@ -1,0 +1,6 @@
+1.4 graded {'peak_mpa': 1.1895854384991074, 'peak_time_s': 8.375937232708264, 'objective_mpa': 1.251367562448527, 'steps': 368}
+1.4 uniform_released_policy {'peak_mpa': 1.187790229892136, 'peak_time_s': 8.375937232708264, 'objective_mpa': 1.2509715996126574, 'steps': 368}
+1.4 uniform_strict {'peak_mpa': 1.1893243242311549, 'peak_time_s': 8.375937232708264, 'objective_mpa': 1.2526480741751638, 'steps': 368}
+1.1 graded {'peak_mpa': 1.1811312478247062, 'peak_time_s': 8.461405979980798, 'objective_mpa': 1.2526726919121471, 'steps': 388}
+1.1 uniform_released_policy {'peak_mpa': 1.1795778216414092, 'peak_time_s': 8.461405979980798, 'objective_mpa': 1.2512563205422, 'steps': 388}
+1.1 uniform_strict {'peak_mpa': 1.1813730016792912, 'peak_time_s': 8.461405979980798, 'objective_mpa': 1.252992921526789, 'steps': 388}

@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://doi.org/10.64898/2026.05.20.726413",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10992382/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12310878/"
+  ],
+  "depends_on": [],
+  "id": "rubisco-saldivar-pcc7002-model-input-sensitivity",
+  "increment": "Reproduce the published model at its gas conditions, then compare paired changes across the three verified rate and CO₂-affinity pairs under explicitly fixed oxygen-side inputs.",
+  "question": "Do the modeled carboxylation-rate ordering and regression in Saldivar's Figure 5 survive replacing the inherited carboxylation pair with each traceable PCC 7002 assay pair?",
+  "title": "Test the nitrogen-deprivation model's sensitivity to the PCC 7002 kinetic inputs",
+  "watches": [],
+  "why_useful": "This tests whether a documented provenance correction changes the model-based interpretation while holding the published biological observations fixed."
+}

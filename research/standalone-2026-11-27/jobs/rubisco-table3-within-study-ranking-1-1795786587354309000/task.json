@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://www.mdpi.com/3042-6723/1/2/7",
+    "https://doi.org/10.5281/zenodo.19546367",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6686151/",
+    "https://doi.org/10.1093/jxb/erab356"
+  ],
+  "depends_on": [],
+  "id": "rubisco-table3-within-study-ranking",
+  "increment": "Keep the archived out-of-fold predictions fixed. Join them to endpoint-specific measurements in Flamholz Data Set S1 and calculate pairwise rank concordance within each publication, giving publications equal weight and collapsing repeated measurements of the same enzyme. Compare with pooled concordance on the same eligible enzymes. Report study and pair counts, tie handling, and leave-one-publication-out sensitivity. Check the endpoint comparison on enzymes and publications shared by both endpoints wherever coverage permits.",
+  "question": "Does the Table 3 advantage for CO₂/O₂ specificity over the CO₂ Michaelis constant persist when predictions are scored only on enzyme pairs measured in the same primary study?",
+  "title": "Measure within-study ranking in the Rubisco benchmark",
+  "watches": [],
+  "why_useful": "Determines whether the benchmark's stronger specificity result reflects an ability to rank enzymes against peers measured in the same study. The result would qualify how the pooled benchmark should be interpreted, while retaining the archived model and predictions."
+}

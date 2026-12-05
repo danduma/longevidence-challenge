@@ -1,0 +1,51 @@
+Collecting numpy==2.5.5 (from -r requirements.txt (line 1))
+  Downloading numpy-2.5.5-cp315-cp315-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting scipy==1.18.1 (from -r requirements.txt (line 2))
+  Downloading scipy-1.18.1-cp315-cp315-macosx_14_0_arm64.whl.metadata (62 kB)
+Downloading numpy-2.5.5-cp315-cp315-macosx_14_0_arm64.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 4.1 MB/s  0:00:01
+Downloading scipy-1.18.1-cp315-cp315-macosx_14_0_arm64.whl (20.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.5/20.5 MB 5.3 MB/s  0:00:03
+Installing collected packages: numpy, scipy
+
+Successfully installed numpy-2.5.5 scipy-1.18.1
+cube 0 12 graded
+regular 0 12 graded
+cube 0 12 uniform_released_policy
+regular 0 12 uniform_released_policy
+cube 1 12 graded
+cube 0 12 uniform_strict
+regular 0 12 uniform_strict
+cube 0 20 graded
+regular 0 20 graded
+cube 1 12 uniform_released_policy
+cube 0 20 uniform_released_policy
+regular 0 20 uniform_released_policy
+regular 1 12 graded
+cube 0 20 uniform_strict
+regular 0 20 uniform_strict
+cube 1 12 uniform_strict
+cube 1 20 graded
+regular 1 12 uniform_released_policy
+cube 1 20 uniform_released_policy
+regular 1 20 graded
+cube 1 20 uniform_strict
+regular 1 12 uniform_strict
+regular 1 20 uniform_released_policy
+regular 1 20 uniform_strict
+cube 0 12 all graded minus strict [161.58477216 156.89132154] tuned [5985.77585349 5681.72964493] peaks [np.float64(6139.1), np.float64(5985.78), np.float64(5977.52)]
+cube 0 12 interior graded minus strict [-1.54873518 -1.16818951] tuned [1594.28411367 1474.28437213] peaks [np.float64(1595.7), np.float64(1594.28), np.float64(1597.25)]
+regular 0 12 all graded minus strict [8.98458644 6.42938753] tuned [1442.26572192 1306.06456317] peaks [np.float64(1452.23), np.float64(1442.27), np.float64(1443.24)]
+regular 0 12 interior graded minus strict [8.98458644 6.42938753] tuned [1442.26572192 1306.19505798] peaks [np.float64(1452.23), np.float64(1442.27), np.float64(1443.24)]
+cube 1 12 all graded minus strict [84.63983199 79.50860545] tuned [2898.04836771 2603.56985047] peaks [np.float64(2977.31), np.float64(2898.05), np.float64(2892.67)]
+cube 1 12 interior graded minus strict [-3.16851772 -3.27158527] tuned [1468.53238025 1337.44299867] peaks [np.float64(1468.11), np.float64(1468.53), np.float64(1471.28)]
+regular 1 12 all graded minus strict [-2.30421282 -2.09541637] tuned [1310.51780162 1186.00254238] peaks [np.float64(1310.7), np.float64(1310.52), np.float64(1313.01)]
+regular 1 12 interior graded minus strict [-2.30421282 -2.09541637] tuned [1310.51780162 1186.13303719] peaks [np.float64(1310.7), np.float64(1310.52), np.float64(1313.01)]
+cube 0 20 all graded minus strict [150.43027068 152.8404229 ] tuned [5973.85417406 5662.31532495] peaks [np.float64(6115.97), np.float64(5973.85), np.float64(5965.54)]
+cube 0 20 interior graded minus strict [-1.51454697 -1.19563758] tuned [1592.23731619 1473.26756013] peaks [np.float64(1593.67), np.float64(1592.24), np.float64(1595.18)]
+regular 0 20 all graded minus strict [8.6586387 6.2209052] tuned [1442.79155488 1309.18763526] peaks [np.float64(1452.48), np.float64(1442.79), np.float64(1443.82)]
+regular 0 20 interior graded minus strict [8.6586387 6.2209052] tuned [1442.79155488 1309.31813007] peaks [np.float64(1452.48), np.float64(1442.79), np.float64(1443.82)]
+cube 1 20 all graded minus strict [84.78647208 79.50072531] tuned [2897.58101591 2602.96111194] peaks [np.float64(2976.98), np.float64(2897.58), np.float64(2892.2)]
+cube 1 20 interior graded minus strict [-3.03914924 -3.25897644] tuned [1468.74429025 1338.91638167] peaks [np.float64(1468.44), np.float64(1468.74), np.float64(1471.48)]
+regular 1 20 all graded minus strict [-2.2935735  -2.10645724] tuned [1309.05878432 1186.20179547] peaks [np.float64(1309.25), np.float64(1309.06), np.float64(1311.54)]
+regular 1 20 interior graded minus strict [-2.2935735  -2.10645724] tuned [1309.05878432 1186.33229029] peaks [np.float64(1309.25), np.float64(1309.06), np.float64(1311.54)]

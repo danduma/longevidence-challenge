@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "The cached Figure S4 Prism observations and S16–S17 support the scoped comparison. With shared nonnegative synthesis and independent constant losses, the one-SD high-light 1 h caps are 0.0503 and 0.0626 µM under the two middle-light labels, below the observed lower edge of 0.2213 µM. The distinct increment is the parameter-wide exclusion of the published square-root-loss feedback model at 1.5 plotted SDs under both label and start treatments, using only middle- and high-light observations. The read-only verification replay passed, and inspection of the crossing inequalities and infeasibility checks supports the exclusion independently of optimizer fit quality. The 2023 precedent supports light-driven loss but supplies no transferable CaM-matched rate. The ledger and closest prior work contain a saturation pilot and a preliminary loss-only bound, with no prior receipt for the joint adequacy question. The tolerances are descriptive, and this agent audit supplies no human review or biological validation.",
+  "strongest_objection": "The feedback exclusion depends on the published square-root loss law. In a separate read-only Radau check, allowing feedback with an independent constant loss at each of the two lights gave feasible curves anchored at the observed starts, with worst discrepancies of about 1.473 and 1.475 plotted SDs for the 3.80 and 3.3 labels. This narrows the finding to the published feedback family. The trajectories leave molecular self-templating unresolved, and the shared-source and closed-pair assumptions remain untested.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "bartus-wf-yf-feedback-versus-light-dependent-loss",
+    "question": "Can a shared-source closed-pair model with independent constant losses, or the published square-root-loss feedback model, account for the released CaM-containing WF–YF trajectories?",
+    "relation": "independent",
+    "rationale": "The study answers a joint kinetic adequacy question absent from the ledger’s investigations. The earlier saturation pilot assessed trajectory shape with separate per-light fits, and the selection review supplied a preliminary loss-only bound. The absolute feedback exclusion changes the interpretation of Figure S4. The label, start and low-light sensitivities belong to this same investigation."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "Equal weighting of held-out groups changes the evaluation target and is distinct from the ledger’s donor weighting, training-loss weighting, and group-deletion analyses. This revision resolves the earlier comparator omission. Across eligible nested fits, component-purged KNN leads pooled equal-group Spearman (0.46924 versus 0.39977 for ordinary full-direct ridge), while ridge has lower log10 RMSE (0.24630 versus 0.26776). Within the common direct pool, equal-group weighting narrows the ridge rank lead over nested median-group KNN from 0.13675 to 0.07992. The audit checked deposited target values and row order, traced nested predictions and all 66 training pools to predecessor artifacts, and reproduced all 294 score records in memory. The independent tied-rank verifier also passed. Prior work establishes the estimator, and the ledger shows this revision completes the previously returned task without counting it twice.",
+  "strongest_objection": "The comparison is descriptive for one historical panel, one fold assignment, and one grouping rule. Pooled rank includes cross-fold comparisons, nested fits were tuned with row-weighted validation, and the fixed-k and matched-draw extrema were chosen retrospectively. The results therefore leave prospective model preference and sampling uncertainty unresolved. This was an agent computational audit. Human review and biological validation remain unestablished.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-kc-equal-group-inner-selection"
+  ]
+}

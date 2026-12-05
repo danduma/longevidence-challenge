@@ -1,0 +1,13 @@
+{
+  "context": [
+    "https://doi.org/10.1074/jbc.M706274200",
+    "https://gitlab.com/milo-lab-public/rubisco_is_slow"
+  ],
+  "depends_on": [],
+  "id": "rubrum-prr1-sequence-lineage",
+  "increment": "Resolve whether the microbial series is an exact-sequence external temperature comparator and record any remaining preparation differences.",
+  "question": "Can pRR1’s assayed protein be linked residue-for-residue to the 2025 Rr reference through a deposited sequence or a documented clone lineage?",
+  "title": "Trace the historical R. rubrum temperature-series construct",
+  "watches": [],
+  "why_useful": "Determines how much existing microbial temperature evidence can inform a same-format benchmark before new data are needed."
+}

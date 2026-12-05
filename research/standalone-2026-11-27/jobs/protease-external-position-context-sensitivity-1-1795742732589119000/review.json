@@ -1,0 +1,15 @@
+{
+  "verdict": "accept",
+  "reason": "The ledger and controlling reassessment distinguish this sensitivity analysis from the earlier hard-rule audit and the known-motif, held-enzyme comparison. A fresh read-only rerun reproduced the saved results exactly, and the separate verifier reconstructed the signed targets and checked nested model selection. On the same 780 pairs, both reporter fits improved mean held-position RMSE with equal training weights under the tested external-context specification. This narrows the earlier conclusion that restricted fitting was needed to recover a reporter gain. The primary studies support the qualitative context, and the report identifies the numerical anchors as analyst choices. The finding is conditional on this retrospective panel and frozen corrected AUC. It received an agent audit and establishes neither human acceptance nor biological validation.",
+  "strongest_objection": "P5 drives the difference between the tuned and fixed-blend regimes. In an exploratory audit check, substituting a canonical-rate prediction of 1.0 at P5 lowered the fixed sequence-only baseline from 0.24675 to 0.21804, beating both submitted fixed-blend reporter scores. Applying that same P5 prediction to all arms preserved a smaller reporter advantage across the remaining positions. The matched comparison survives, but the gain depends on the comparator and has no established practical threshold.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": []
+}

@@ -1,0 +1,13 @@
+{
+  "context": [
+    "https://www.nature.com/articles/s41467-025-60622-7",
+    "https://github.com/JeschekLab/ProtRec"
+  ],
+  "depends_on": [],
+  "id": "protease-reporter-calibration-independent-benchmark-inventory",
+  "increment": "Establish whether the exploratory context comparison can be validated between studies with compatible endpoints.",
+  "question": "Do public tag-cleavage datasets contain an independent paired reporter and relative initial-rate panel with documented normalization?",
+  "title": "Check for an independent paired calibration panel",
+  "watches": [],
+  "why_useful": "Would distinguish reproducibility on these six enzymes from transport to a separate assay panel."
+}

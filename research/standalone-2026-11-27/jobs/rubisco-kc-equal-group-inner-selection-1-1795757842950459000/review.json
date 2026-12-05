@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The ledger predecessor rescored frozen outer predictions. This audit changes which settings can win inside each outer fold while holding candidate fits, eligibility and outer scoring fixed. The cached Version 3 tuner confirms pooled row-weighted inner Spearman. The [published benchmark](https://www.mdpi.com/3042-6723/1/2/7), [clustered-rank method](https://doi.org/10.1002/sim.10326) and [Rubisco genus-holdout and KNN precedent](https://pmc.ncbi.nlm.nih.gov/articles/PMC9833099/) establish the relevant prior art. An in-memory replay reproduced the saved outputs exactly, and the separate verifier reproduced the choices and metrics. Eight of 35 choices changed. Component KNN retained the nested rank lead, and the preferred nested capped KNN switched in the direct pool. The offered follow-up addresses a distinct decision and can test whether inner error minimization recovers the fixed k=3 error advantage without using outer outcomes to choose k.",
+  "strongest_objection": "The result is conditional on one historical panel, one fold assignment and inherited grouping and alignment caches. Pooled rank includes cross-fold comparisons. Retrospective component k=1 gives higher rank (0.48602), and component k=3 gives lower log10 RMSE (0.23139) than nested selection. The embedding references use frozen row-tuned predictions. The supported conclusion concerns sensitivity to the inner objective within the tested arms. Sampling uncertainty, external transfer and biological validation remain untested. This is an agent audit.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-kc-inner-group-rmse-selection"
+  ]
+}

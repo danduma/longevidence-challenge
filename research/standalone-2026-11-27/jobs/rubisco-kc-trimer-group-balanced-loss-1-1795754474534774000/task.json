@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367"
+  ],
+  "depends_on": [
+    "rubisco-kc-donor-group-weighting"
+  ],
+  "id": "rubisco-kc-trimer-group-balanced-loss",
+  "increment": "Refit weighted and unweighted trimer ridge on the same eligible rows, using group sizes computed separately inside each fit and tuning ridge regularization on the same inner folds.",
+  "question": "Does inverse group-size weighting in the trimer ridge training loss change its direct-pool lead over group-capped KNN?",
+  "title": "Test whether donor multiplicity changes the trimer ridge fit",
+  "watches": [],
+  "why_useful": "Tests sensitivity of the stronger model to donor multiplicity in its own loss. The predecessor's public sequences and fold inputs support the comparison now."
+}

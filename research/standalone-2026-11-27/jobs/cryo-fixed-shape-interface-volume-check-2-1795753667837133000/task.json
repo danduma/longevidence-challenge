@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://github.com/Marc-Dvci/Vitrify/blob/1d498ee5c583e0112a762e60892d576ec2e27f57/src/vitrify/geometry.py"
+  ],
+  "depends_on": [
+    "cryo-heart-wall-contact-continuous-gap"
+  ],
+  "id": "cryo-fixed-shape-interface-volume-check",
+  "increment": "Freeze the 1.1 mm phantom exponent and loading origin, then compare a volume-integrated cut-cell or fitted mesh against the gap-state approximation and a refined voxel run at a common converged time step.",
+  "question": "Does the strict half-y reversal survive when the same continuous phantom supplies actual cut-cell volumes and interfacial areas?",
+  "title": "Check the startup reversal with fitted interface volumes",
+  "watches": [],
+  "why_useful": "Tests the main remaining modelling choice behind the spatial reversal with public geometry and fixed schedules."
+}

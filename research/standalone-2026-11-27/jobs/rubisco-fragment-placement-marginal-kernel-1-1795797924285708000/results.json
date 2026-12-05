@@ -1,0 +1,1891 @@
+{
+  "single": {
+    "summary": {
+      "all": {
+        "tree": {
+          "publication": 0.5529644535139214,
+          "pair": 0.6296454506621102
+        },
+        "tree_esm": {
+          "publication": 0.6608930900848288,
+          "pair": 0.6386159760785989
+        },
+        "tree_trimer": {
+          "publication": 0.6459572542335434,
+          "pair": 0.6347714651858181
+        },
+        "trimer": {
+          "publication": 0.6426374584508343,
+          "pair": 0.6510038445108928
+        },
+        "neighbor": {
+          "publication": 0.6329713979754098,
+          "pair": 0.6653139683895771
+        },
+        "patristic_neighbor": {
+          "publication": 0.5553127586510123,
+          "pair": 0.6460914139256728
+        }
+      },
+      "without_kubien": {
+        "tree": {
+          "publication": 0.5904311362418238,
+          "pair": 0.6359878154917319
+        },
+        "tree_esm": {
+          "publication": 0.6406884484690403,
+          "pair": 0.6355526544821584
+        },
+        "tree_trimer": {
+          "publication": 0.6535192540077707,
+          "pair": 0.6355526544821584
+        },
+        "trimer": {
+          "publication": 0.6297916468673986,
+          "pair": 0.6494778067885117
+        },
+        "neighbor": {
+          "publication": 0.6220669797459832,
+          "pair": 0.664490861618799
+        },
+        "patristic_neighbor": {
+          "publication": 0.5665368404516552,
+          "pair": 0.6492602262837249
+        }
+      },
+      "without_orr": {
+        "tree": {
+          "publication": 0.5395495486907185,
+          "pair": 0.5243161094224924
+        },
+        "tree_esm": {
+          "publication": 0.6628965619146128,
+          "pair": 0.5881458966565349
+        },
+        "tree_trimer": {
+          "publication": 0.6470695799590399,
+          "pair": 0.6139817629179332
+        },
+        "trimer": {
+          "publication": 0.641429461177551,
+          "pair": 0.6504559270516718
+        },
+        "neighbor": {
+          "publication": 0.6257673687739418,
+          "pair": 0.5547112462006079
+        },
+        "patristic_neighbor": {
+          "publication": 0.5400677480294443,
+          "pair": 0.5486322188449848
+        }
+      }
+    },
+    "papers": {
+      "10.1016/0003-9861(83)90472-1": {
+        "tree": {
+          "setting": [
+            1.0,
+            0.0,
+            0.001
+          ],
+          "counts": [
+            4,
+            0,
+            2
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            3.0,
+            0.3,
+            0.01
+          ],
+          "counts": [
+            6,
+            0,
+            0
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            3.0,
+            1.0,
+            0.001
+          ],
+          "counts": [
+            5,
+            0,
+            1
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.001
+          ],
+          "counts": [
+            6,
+            0,
+            0
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            6,
+            0,
+            0
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            3
+          ],
+          "counts": [
+            3,
+            3,
+            0
+          ]
+        }
+      },
+      "10.1023/a:1006020424581": {
+        "tree": {
+          "setting": [
+            1.0,
+            0.0,
+            0.1
+          ],
+          "counts": [
+            2,
+            0,
+            1
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            0.1,
+            0.3,
+            1
+          ],
+          "counts": [
+            2,
+            0,
+            1
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            3.0,
+            3.0,
+            0.01
+          ],
+          "counts": [
+            2,
+            0,
+            1
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.01
+          ],
+          "counts": [
+            1,
+            0,
+            2
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            2,
+            0,
+            1
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            1,
+            0,
+            2
+          ]
+        }
+      },
+      "18227079": {
+        "tree": {
+          "setting": [
+            3.0,
+            0.0,
+            0.01
+          ],
+          "counts": [
+            10,
+            5,
+            28
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            1.0,
+            0.3,
+            1
+          ],
+          "counts": [
+            32,
+            5,
+            6
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            0.1,
+            3.0,
+            0.01
+          ],
+          "counts": [
+            23,
+            5,
+            15
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.1
+          ],
+          "counts": [
+            29,
+            5,
+            9
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            23,
+            15,
+            5
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            3,
+            35,
+            5
+          ]
+        }
+      },
+      "24861241": {
+        "tree": {
+          "setting": [
+            1.0,
+            0.0,
+            0.1
+          ],
+          "counts": [
+            39,
+            22,
+            21
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            3.0,
+            0.1,
+            0.1
+          ],
+          "counts": [
+            39,
+            22,
+            21
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            0.1,
+            3.0,
+            0.1
+          ],
+          "counts": [
+            39,
+            22,
+            21
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.1
+          ],
+          "counts": [
+            54,
+            22,
+            6
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            21,
+            22,
+            39
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            0,
+            82,
+            0
+          ]
+        }
+      },
+      "26798025": {
+        "tree": {
+          "setting": [
+            0.3,
+            0.0,
+            0.1
+          ],
+          "counts": [
+            11,
+            7,
+            16
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            0.1,
+            1.0,
+            0.1
+          ],
+          "counts": [
+            14,
+            7,
+            13
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            0.1,
+            1.0,
+            0.01
+          ],
+          "counts": [
+            16,
+            7,
+            11
+          ]
+        },
+        "trimer": {
+          "setting": [
+            100
+          ],
+          "counts": [
+            11,
+            7,
+            16
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            7,
+            11,
+            16
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            5,
+            27,
+            2
+          ]
+        }
+      },
+      "27329223": {
+        "tree": {
+          "setting": [
+            0.3,
+            0.0,
+            0.01
+          ],
+          "counts": [
+            45,
+            0,
+            41
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            0.1,
+            0.1,
+            0.01
+          ],
+          "counts": [
+            39,
+            0,
+            47
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            0.1,
+            3.0,
+            0.01
+          ],
+          "counts": [
+            47,
+            0,
+            39
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.1
+          ],
+          "counts": [
+            44,
+            0,
+            42
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            47,
+            0,
+            39
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            51,
+            4,
+            31
+          ]
+        }
+      },
+      "27342312": {
+        "tree": {
+          "setting": [
+            0.3,
+            0.0,
+            0.01
+          ],
+          "counts": [
+            1300,
+            3,
+            709
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            0.3,
+            0.0,
+            0.01
+          ],
+          "counts": [
+            1300,
+            3,
+            709
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            0.1,
+            3.0,
+            0.001
+          ],
+          "counts": [
+            1283,
+            2,
+            727
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.1
+          ],
+          "counts": [
+            1309,
+            2,
+            701
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            3
+          ],
+          "counts": [
+            1322,
+            106,
+            584
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            1202,
+            260,
+            550
+          ]
+        }
+      },
+      "27892943": {
+        "tree": {
+          "setting": [
+            3.0,
+            0.0,
+            0.001
+          ],
+          "counts": [
+            44,
+            1,
+            30
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            3.0,
+            0.0,
+            0.001
+          ],
+          "counts": [
+            44,
+            1,
+            30
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            3.0,
+            0.1,
+            0.001
+          ],
+          "counts": [
+            53,
+            0,
+            22
+          ]
+        },
+        "trimer": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            52,
+            0,
+            23
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            52,
+            1,
+            22
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            3
+          ],
+          "counts": [
+            32,
+            20,
+            23
+          ]
+        }
+      }
+    }
+  },
+  "sampled": {
+    "summary": {
+      "all": {
+        "tree": {
+          "publication": 0.576605909044305,
+          "pair": 0.6270824434002563
+        },
+        "tree_esm": {
+          "publication": 0.6574972984985552,
+          "pair": 0.6356258009397693
+        },
+        "tree_trimer": {
+          "publication": 0.6448497326961015,
+          "pair": 0.6381888082016233
+        },
+        "trimer": {
+          "publication": 0.6426374584508343,
+          "pair": 0.6510038445108928
+        },
+        "neighbor": {
+          "publication": 0.6329713979754098,
+          "pair": 0.6653139683895771
+        },
+        "patristic_neighbor": {
+          "publication": 0.5553127586510123,
+          "pair": 0.6460914139256728
+        }
+      },
+      "without_kubien": {
+        "tree": {
+          "publication": 0.600838646881199,
+          "pair": 0.631201044386423
+        },
+        "tree_esm": {
+          "publication": 0.6368075437990133,
+          "pair": 0.6325065274151436
+        },
+        "tree_trimer": {
+          "publication": 0.652253515107837,
+          "pair": 0.6390339425587467
+        },
+        "trimer": {
+          "publication": 0.6297916468673986,
+          "pair": 0.6494778067885117
+        },
+        "neighbor": {
+          "publication": 0.6220669797459832,
+          "pair": 0.664490861618799
+        },
+        "patristic_neighbor": {
+          "publication": 0.5665368404516552,
+          "pair": 0.6492602262837249
+        }
+      },
+      "without_orr": {
+        "tree": {
+          "publication": 0.5678108997427672,
+          "pair": 0.5592705167173252
+        },
+        "tree_esm": {
+          "publication": 0.6602582019761959,
+          "pair": 0.6200607902735562
+        },
+        "tree_trimer": {
+          "publication": 0.6451648180542779,
+          "pair": 0.6109422492401215
+        },
+        "trimer": {
+          "publication": 0.641429461177551,
+          "pair": 0.6504559270516718
+        },
+        "neighbor": {
+          "publication": 0.6257673687739418,
+          "pair": 0.5547112462006079
+        },
+        "patristic_neighbor": {
+          "publication": 0.5400677480294443,
+          "pair": 0.5486322188449848
+        }
+      }
+    },
+    "papers": {
+      "10.1016/0003-9861(83)90472-1": {
+        "tree": {
+          "setting": [
+            1.0,
+            0.0,
+            0.001
+          ],
+          "counts": [
+            4,
+            0,
+            2
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            3.0,
+            0.3,
+            0.01
+          ],
+          "counts": [
+            5,
+            0,
+            1
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            1.0,
+            3.0,
+            0.001
+          ],
+          "counts": [
+            5,
+            0,
+            1
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.001
+          ],
+          "counts": [
+            6,
+            0,
+            0
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            6,
+            0,
+            0
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            3
+          ],
+          "counts": [
+            3,
+            3,
+            0
+          ]
+        }
+      },
+      "10.1023/a:1006020424581": {
+        "tree": {
+          "setting": [
+            1.0,
+            0.0,
+            0.1
+          ],
+          "counts": [
+            2,
+            0,
+            1
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            0.1,
+            0.3,
+            1
+          ],
+          "counts": [
+            2,
+            0,
+            1
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            3.0,
+            3.0,
+            0.01
+          ],
+          "counts": [
+            2,
+            0,
+            1
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.01
+          ],
+          "counts": [
+            1,
+            0,
+            2
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            2,
+            0,
+            1
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            1,
+            0,
+            2
+          ]
+        }
+      },
+      "18227079": {
+        "tree": {
+          "setting": [
+            3.0,
+            0.0,
+            0.01
+          ],
+          "counts": [
+            15,
+            5,
+            23
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            1.0,
+            0.3,
+            1
+          ],
+          "counts": [
+            32,
+            5,
+            6
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            0.1,
+            3.0,
+            0.01
+          ],
+          "counts": [
+            23,
+            5,
+            15
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.1
+          ],
+          "counts": [
+            29,
+            5,
+            9
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            23,
+            15,
+            5
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            3,
+            35,
+            5
+          ]
+        }
+      },
+      "24861241": {
+        "tree": {
+          "setting": [
+            1.0,
+            0.0,
+            0.1
+          ],
+          "counts": [
+            39,
+            22,
+            21
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            3.0,
+            0.1,
+            0.1
+          ],
+          "counts": [
+            54,
+            22,
+            6
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            0.1,
+            1.0,
+            0.01
+          ],
+          "counts": [
+            39,
+            22,
+            21
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.1
+          ],
+          "counts": [
+            54,
+            22,
+            6
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            21,
+            22,
+            39
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            0,
+            82,
+            0
+          ]
+        }
+      },
+      "26798025": {
+        "tree": {
+          "setting": [
+            0.3,
+            0.0,
+            0.1
+          ],
+          "counts": [
+            11,
+            7,
+            16
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            0.1,
+            0.3,
+            0.1
+          ],
+          "counts": [
+            14,
+            7,
+            13
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            3.0,
+            0.1,
+            0.001
+          ],
+          "counts": [
+            16,
+            7,
+            11
+          ]
+        },
+        "trimer": {
+          "setting": [
+            100
+          ],
+          "counts": [
+            11,
+            7,
+            16
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            7,
+            11,
+            16
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            5,
+            27,
+            2
+          ]
+        }
+      },
+      "27329223": {
+        "tree": {
+          "setting": [
+            1.0,
+            0.0,
+            0.01
+          ],
+          "counts": [
+            48,
+            0,
+            38
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            0.1,
+            1.0,
+            0.01
+          ],
+          "counts": [
+            32,
+            0,
+            54
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            0.1,
+            3.0,
+            0.01
+          ],
+          "counts": [
+            47,
+            0,
+            39
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.1
+          ],
+          "counts": [
+            44,
+            0,
+            42
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            47,
+            0,
+            39
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            51,
+            4,
+            31
+          ]
+        }
+      },
+      "27342312": {
+        "tree": {
+          "setting": [
+            0.3,
+            0.0,
+            0.01
+          ],
+          "counts": [
+            1283,
+            2,
+            727
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            0.3,
+            0.0,
+            0.01
+          ],
+          "counts": [
+            1283,
+            2,
+            727
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            0.1,
+            3.0,
+            0.01
+          ],
+          "counts": [
+            1292,
+            2,
+            718
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.1
+          ],
+          "counts": [
+            1309,
+            2,
+            701
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            3
+          ],
+          "counts": [
+            1322,
+            106,
+            584
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            1202,
+            260,
+            550
+          ]
+        }
+      },
+      "27892943": {
+        "tree": {
+          "setting": [
+            1.0,
+            0.0,
+            1
+          ],
+          "counts": [
+            48,
+            0,
+            27
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            1.0,
+            0.0,
+            1
+          ],
+          "counts": [
+            48,
+            0,
+            27
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            1.0,
+            0.3,
+            1
+          ],
+          "counts": [
+            52,
+            0,
+            23
+          ]
+        },
+        "trimer": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            52,
+            0,
+            23
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            52,
+            1,
+            22
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            3
+          ],
+          "counts": [
+            32,
+            20,
+            23
+          ]
+        }
+      }
+    }
+  },
+  "exact": {
+    "summary": {
+      "all": {
+        "tree": {
+          "publication": 0.5620710253233747,
+          "pair": 0.624946604015378
+        },
+        "tree_esm": {
+          "publication": 0.6574972984985552,
+          "pair": 0.6356258009397693
+        },
+        "tree_trimer": {
+          "publication": 0.6448497326961015,
+          "pair": 0.6381888082016233
+        },
+        "trimer": {
+          "publication": 0.6426374584508343,
+          "pair": 0.6510038445108928
+        },
+        "neighbor": {
+          "publication": 0.6329713979754098,
+          "pair": 0.6653139683895771
+        },
+        "patristic_neighbor": {
+          "publication": 0.5553127586510123,
+          "pair": 0.6460914139256728
+        }
+      },
+      "without_kubien": {
+        "tree": {
+          "publication": 0.600838646881199,
+          "pair": 0.631201044386423
+        },
+        "tree_esm": {
+          "publication": 0.6368075437990133,
+          "pair": 0.6325065274151436
+        },
+        "tree_trimer": {
+          "publication": 0.652253515107837,
+          "pair": 0.6390339425587467
+        },
+        "trimer": {
+          "publication": 0.6297916468673986,
+          "pair": 0.6494778067885117
+        },
+        "neighbor": {
+          "publication": 0.6220669797459832,
+          "pair": 0.664490861618799
+        },
+        "patristic_neighbor": {
+          "publication": 0.5665368404516552,
+          "pair": 0.6492602262837249
+        }
+      },
+      "without_orr": {
+        "tree": {
+          "publication": 0.5511996040617041,
+          "pair": 0.5440729483282675
+        },
+        "tree_esm": {
+          "publication": 0.6602582019761959,
+          "pair": 0.6200607902735562
+        },
+        "tree_trimer": {
+          "publication": 0.6451648180542779,
+          "pair": 0.6109422492401215
+        },
+        "trimer": {
+          "publication": 0.641429461177551,
+          "pair": 0.6504559270516718
+        },
+        "neighbor": {
+          "publication": 0.6257673687739418,
+          "pair": 0.5547112462006079
+        },
+        "patristic_neighbor": {
+          "publication": 0.5400677480294443,
+          "pair": 0.5486322188449848
+        }
+      }
+    },
+    "papers": {
+      "10.1016/0003-9861(83)90472-1": {
+        "tree": {
+          "setting": [
+            1.0,
+            0.0,
+            0.001
+          ],
+          "counts": [
+            4,
+            0,
+            2
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            3.0,
+            0.3,
+            0.01
+          ],
+          "counts": [
+            5,
+            0,
+            1
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            1.0,
+            3.0,
+            0.001
+          ],
+          "counts": [
+            5,
+            0,
+            1
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.001
+          ],
+          "counts": [
+            6,
+            0,
+            0
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            6,
+            0,
+            0
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            3
+          ],
+          "counts": [
+            3,
+            3,
+            0
+          ]
+        }
+      },
+      "10.1023/a:1006020424581": {
+        "tree": {
+          "setting": [
+            1.0,
+            0.0,
+            0.1
+          ],
+          "counts": [
+            2,
+            0,
+            1
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            0.1,
+            0.3,
+            1
+          ],
+          "counts": [
+            2,
+            0,
+            1
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            3.0,
+            3.0,
+            0.01
+          ],
+          "counts": [
+            2,
+            0,
+            1
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.01
+          ],
+          "counts": [
+            1,
+            0,
+            2
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            2,
+            0,
+            1
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            1,
+            0,
+            2
+          ]
+        }
+      },
+      "18227079": {
+        "tree": {
+          "setting": [
+            3.0,
+            0.0,
+            0.01
+          ],
+          "counts": [
+            10,
+            5,
+            28
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            1.0,
+            0.3,
+            1
+          ],
+          "counts": [
+            32,
+            5,
+            6
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            0.1,
+            3.0,
+            0.01
+          ],
+          "counts": [
+            23,
+            5,
+            15
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.1
+          ],
+          "counts": [
+            29,
+            5,
+            9
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            23,
+            15,
+            5
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            3,
+            35,
+            5
+          ]
+        }
+      },
+      "24861241": {
+        "tree": {
+          "setting": [
+            1.0,
+            0.0,
+            0.1
+          ],
+          "counts": [
+            39,
+            22,
+            21
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            3.0,
+            0.1,
+            0.1
+          ],
+          "counts": [
+            54,
+            22,
+            6
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            0.1,
+            1.0,
+            0.01
+          ],
+          "counts": [
+            39,
+            22,
+            21
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.1
+          ],
+          "counts": [
+            54,
+            22,
+            6
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            21,
+            22,
+            39
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            0,
+            82,
+            0
+          ]
+        }
+      },
+      "26798025": {
+        "tree": {
+          "setting": [
+            0.3,
+            0.0,
+            0.1
+          ],
+          "counts": [
+            11,
+            7,
+            16
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            0.1,
+            0.3,
+            0.1
+          ],
+          "counts": [
+            14,
+            7,
+            13
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            3.0,
+            0.1,
+            0.001
+          ],
+          "counts": [
+            16,
+            7,
+            11
+          ]
+        },
+        "trimer": {
+          "setting": [
+            100
+          ],
+          "counts": [
+            11,
+            7,
+            16
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            7,
+            11,
+            16
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            5,
+            27,
+            2
+          ]
+        }
+      },
+      "27329223": {
+        "tree": {
+          "setting": [
+            1.0,
+            0.0,
+            0.01
+          ],
+          "counts": [
+            48,
+            0,
+            38
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            0.1,
+            1.0,
+            0.01
+          ],
+          "counts": [
+            32,
+            0,
+            54
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            0.1,
+            3.0,
+            0.01
+          ],
+          "counts": [
+            47,
+            0,
+            39
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.1
+          ],
+          "counts": [
+            44,
+            0,
+            42
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            47,
+            0,
+            39
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            51,
+            4,
+            31
+          ]
+        }
+      },
+      "27342312": {
+        "tree": {
+          "setting": [
+            0.3,
+            0.0,
+            0.01
+          ],
+          "counts": [
+            1283,
+            2,
+            727
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            0.3,
+            0.0,
+            0.01
+          ],
+          "counts": [
+            1283,
+            2,
+            727
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            0.1,
+            3.0,
+            0.01
+          ],
+          "counts": [
+            1292,
+            2,
+            718
+          ]
+        },
+        "trimer": {
+          "setting": [
+            0.1
+          ],
+          "counts": [
+            1309,
+            2,
+            701
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            3
+          ],
+          "counts": [
+            1322,
+            106,
+            584
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            1202,
+            260,
+            550
+          ]
+        }
+      },
+      "27892943": {
+        "tree": {
+          "setting": [
+            1.0,
+            0.0,
+            1
+          ],
+          "counts": [
+            48,
+            0,
+            27
+          ]
+        },
+        "tree_esm": {
+          "setting": [
+            1.0,
+            0.0,
+            1
+          ],
+          "counts": [
+            48,
+            0,
+            27
+          ]
+        },
+        "tree_trimer": {
+          "setting": [
+            1.0,
+            0.3,
+            1
+          ],
+          "counts": [
+            52,
+            0,
+            23
+          ]
+        },
+        "trimer": {
+          "setting": [
+            1
+          ],
+          "counts": [
+            52,
+            0,
+            23
+          ]
+        },
+        "neighbor": {
+          "setting": [
+            20
+          ],
+          "counts": [
+            52,
+            1,
+            22
+          ]
+        },
+        "patristic_neighbor": {
+          "setting": [
+            3
+          ],
+          "counts": [
+            32,
+            20,
+            23
+          ]
+        }
+      }
+    }
+  },
+  "kernel_check": {
+    "draws": 4096,
+    "seed": 1701,
+    "max_absolute_mc_error": 0.006667522409343429
+  }
+}

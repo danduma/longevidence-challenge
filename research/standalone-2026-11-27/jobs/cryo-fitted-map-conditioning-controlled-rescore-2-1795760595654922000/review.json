@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The ledger predecessor changed sampling locations and weights together. This contribution holds the fields and retained sampling locations fixed, then separately re-solves on a shape-regular mesh. Dropping 0.65035% of the original cloud's volume weight flips both scores toward graded on both original meshes. On the same physical points, the seven-block re-solve reduces sampled peaks from 2.892–6.139 MPa to 1.309–1.452 MPa, yet both scores still switch from favoring uniform strict on the coarse mesh to favoring graded on the fine mesh. The read-only rerun reproduced all 24 trajectories from cached donor histories, and a separate aggregation confirmed the archived gaps and the tuned uniform comparator's narrow lead. The pinned Vitrify solver and prior work establish the stress-score scale and [seven-block geometry precedent](https://academic.oup.com/gji/article/149/2/390/727101). The distinct result is the matched-support test, which shows why filtering the old fields cannot substitute for remeshing. The tuned uniform schedule remains a benchmark reference and the runner-up order remains unresolved.",
+  "strongest_objection": "Remeshing also changes element counts, phase labels, projected temperatures and cell-center Maxwell histories. The exploratory mask and two mesh levels on one finite sampling cloud cannot isolate Jacobian conditioning as the sole cause, establish stress convergence or resolve the tuned comparator's 0.112 kPa minimum smooth lead. The rerun shares the equilibrium and transfer code. This is agent-checked computational evidence with no human review or biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "cryo-regular-map-frozen-thermal-forcing"
+  ]
+}

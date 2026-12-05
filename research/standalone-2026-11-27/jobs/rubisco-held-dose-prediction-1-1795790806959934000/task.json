@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://github.com/SavageLab/rubiscodms/blob/b033bdc8ec6c170fa301a20be11152e416c6391f/notebooks/figure_notebooks/2023_09_08_Ru_enrich_fits.csv"
+  ],
+  "depends_on": [
+    "rubisco-co2-titration-affinity-baseline"
+  ],
+  "id": "rubisco-held-dose-prediction",
+  "increment": "Use the released endpoint replicates to predict intermediate-dose enrichments from the two-parameter model. Compare prediction errors to split-replicate noise at those intermediate doses and record endpoint-incompatible cases separately. This tests held-dose growth prediction across the library.",
+  "question": "Do the two endpoints predict intermediate-dose fitness within the variation of held-out replicate measurements?",
+  "title": "Test whether endpoint fits predict growth at held-out CO₂ doses",
+  "watches": [],
+  "why_useful": "The released data can identify where omitted conditions reveal model misfit even when purified affinity ranks agree on a small panel."
+}

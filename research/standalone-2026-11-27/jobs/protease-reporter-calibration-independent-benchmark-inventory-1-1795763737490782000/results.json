@@ -1,0 +1,40 @@
+{
+  "kinetic_pair_count": 4,
+  "noncanonical_pair_count": 2,
+  "substitution_positions": [
+    1
+  ],
+  "maximum_nonempty_position_folds": 1,
+  "trainable_held_position_folds": 0,
+  "trace_time_seconds": [
+    [
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      180,
+      195,
+      210,
+      225,
+      240,
+      255,
+      270,
+      285,
+      300
+    ]
+  ],
+  "trace_columns": 72,
+  "alternate_over_canonical_rfu_slope": {
+    "TEVESNp": {
+      "50": 16.85515548,
+      "25": 10.40625528
+    },
+    "TEVEp": {
+      "50": 1.39343471,
+      "25": 0.56018013
+    }
+  },
+  "archived_slope_count": 70
+}

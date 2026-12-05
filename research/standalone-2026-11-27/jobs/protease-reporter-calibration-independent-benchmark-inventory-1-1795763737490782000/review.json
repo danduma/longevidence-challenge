@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "Accept the bounded PERRC release audit as the first accepted receipt for this benchmark eligibility question. The workbook checksum matched, the read-only verifier passed, and a fresh analysis replay matched the saved results. The four workbook pairs reconcile with manuscript Table 1. Both noncanonical pairs vary P1, so holding out P1 leaves zero noncanonical training positions even if every reporter pair can be joined. The relevant comparator is the training-only restricted context fit. The reassessment’s stronger same-motif comparator requires training outcomes for the test motifs, which are unavailable in this split. The result supports excluding this release from multi-position validation. External calibration performance, human review, and biological validation remain unestablished.",
+  "strongest_objection": "The scripts and numerical outputs are byte-for-byte identical to attempt 3. This submission corrects the classification of that previously unaccepted audit and warrants a single receipt for the underlying work. Its coverage bound applies to the inspected release. The Yi supplement remains inaccessible, full reporter–FRET construct identity is unresolved, and the concentration-dependent fluorescence slopes do not establish equivalence to ProtRec’s normalized initial-rate endpoint. The broader data gate remains open.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "protease-independent-benchmark-eligibility",
+    "question": "Can the released PERRC reporter and biochemical panels support an external held-position calibration benchmark with a comparator fitted only on training positions?",
+    "relation": "independent",
+    "rationale": "The ledger’s counted investigation asks whether reporter AUC improves prediction within ProtRec. This audit addresses a separate dataset and decision by establishing that PERRC lacks the positional coverage required for that external comparison. It replaces attempt 3’s rejected data-gap classification within the same eligibility audit family. The historical receipt should be preserved, and the resubmission adds only one investigation count."
+  }
+}

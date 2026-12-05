@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "The cached primary tables and construct methods support the fixed-RbcL comparisons. A read-only rerun verified all 55 pair-endpoint comparisons, and the analysis reproduced the saved results. The geometric mean is the optimal common prediction even with access to both labels. Against that oracle, the engineered algal pair has a measured-mean oxygen-free CO₂ affinity floor of 0.23094 log10 units, compared with the archived Table 3 RMSE of 0.23953. The native algal pair has a smaller floor of 0.07985, and all specificity point estimates fall below the archived median absolute specificity error. The primary literature and benchmark already discuss small-subunit effects. The useful increment is showing which effects a sequence-only predictor cannot resolve at a scale relevant to the benchmark, supporting a separate preparation-level affinity evaluation. This is an agent-checked computational result based on published measurements.",
+  "strongest_objection": "The near-RMSE result comes from one engineered background with three preparations per group. Its pointwise 95% interval of 0.04633–0.57397 log10 units spans the benchmark RMSE and does not account for selection of the largest contrast. The benchmark pools heterogeneous wild-type measurements by species, so the comparison gives an error scale and cannot estimate how much benchmark error is attributable to small-subunit composition.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "rubisco-fixed-rbcl-holoenzyme-error-floor",
+    "question": "How much affinity and specificity error is unavoidable when an RbcL-only predictor must assign one value to matched preparations with different small-subunit compositions?",
+    "relation": "independent",
+    "rationale": "The ledger's reconstruction and transfer investigations ask how released inputs, data splits, and model choices affect performance across enzymes. This investigation holds the input sequence fixed and tests whether any sequence-only prediction can distinguish preparations. Its endpoint-specific bounds stand independently of model rankings or benchmark reconstruction. The offered transfer follow-up does not establish that the cited panels contain enough repeated substitutions across backgrounds for a held-out test."
+  }
+}

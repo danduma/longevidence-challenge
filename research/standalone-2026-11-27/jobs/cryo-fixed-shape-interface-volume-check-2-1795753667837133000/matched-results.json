@@ -1,0 +1,11 @@
+{
+  "dt_s": 0.0005,
+  "diffusion_theta": 0.5,
+  "initial_myocardial_source_only_c_per_min": 52.60605180421059,
+  "minima_c_per_min": {
+    "voxel_1.1": 51.2222948424969,
+    "gap_1.1": 52.60554234815045,
+    "cut_1.1_q24": 52.60516821184254,
+    "voxel_0.75": 52.59969815975896
+  }
+}

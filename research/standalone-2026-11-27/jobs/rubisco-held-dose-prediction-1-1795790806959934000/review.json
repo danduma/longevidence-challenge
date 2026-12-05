@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The pinned data and source code support a library-wide held-dose benchmark. The read-only verifier reproduced all row classifications and comparator scores. An independent calculation confirmed that, among 6,614 endpoint-compatible substitutions within the source bounds, curve RMSE at 0.3% and 0.4% CO₂ was 0.06795 and 0.07769, versus split-replicate disagreement of 0.06335 and 0.06417. Simple endpoint-only controls also beat the curve. The strongest submitted comparator, position-held-out calibration using same-series target-dose labels, reached 0.04753 and 0.03925. This establishes a practical risk in replacing the lower intermediate measurements with the physical endpoint curve. The original full-titration analysis and later held-position sequence benchmark address different prediction questions. [Prywes et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11839469/) [Young et al.](https://www.mdpi.com/3042-6723/1/2/7)",
+  "strongest_objection": "Shared normalization, culture and day effects can produce coherent residuals across variants, and selecting on noisy endpoint means can contribute to the bias. In an exploratory audit check, subtracting only a dose-specific offset learned on other positions reduced RMSE to 0.05683 and 0.06063, both below the split-replicate benchmark. The supported finding concerns the uncalibrated curve in this selection series. Split-replicate disagreement is a descriptive reference scale, and these agent checks establish neither independent-batch performance nor biological validation or human review.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-held-dose-normalization-audit"
+  ],
+  "investigation": {
+    "id": "rubisco-held-dose-prediction",
+    "question": "How accurately do the 0.2% and 5% CO₂ endpoint measurements predict normalized enrichment at omitted intermediate doses in the released Rubisco screen, relative to replicate disagreement and feasible comparators?",
+    "relation": "independent",
+    "rationale": "The ledger’s CO₂ titration investigation tests ranking against purified affinity on biochemical panels. This benchmark withholds whole growth conditions and assesses absolute enrichment error across the library, supporting a separate decision about retaining low intermediate doses for growth measurement. The normalization follow-up would refine this same investigation."
+  }
+}

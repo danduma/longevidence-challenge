@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "The read-only rerun reproduced the receipt. The pinned releases trace one fresh-biomass Nostoc aggregate to 27 training labels and seven of 39 positive test labels. The pilot already had the focal arithmetic and provisional bounds. The new increment is the exact cross-release row and target trace, the same-citation aggregation controls, and the check that Table 6's rounded AUCs still permit either balanced-accuracy ordering or a tie after excluding the seven rows from scoring. The attainable NFEmbed-C minus Carmna difference is −3.125 to +7.8125 percentage points. The published full-test comparison remains valid as reported. The papers disclose dataset reuse, but the ledger and limited prior-art search showed no accepted duplicate of this source-specific audit. [NFEmbed Table 6](https://pmc.ncbi.nlm.nih.gov/articles/PMC12417089/#vbaf204-T6)",
+  "strongest_objection": "The original strain-level assay table was unavailable, and the release links the aggregate to the triplets through species and value rather than an assay-level key. The protein denominator, assay conditions, and strain-to-triplet mapping remain unresolved. No row-keyed predictions for both inherited models were available within the audit constraints, so the bounds establish compatibility with published summaries only. The audit establishes neither a specific class flip nor an observed subset ranking, retrained performance, human acceptance, or biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "nitrogenase-shared-label-benchmark-audit",
+    "question": "Does the released evidence support the shared Nostoc high-activity labels on the stated protein-mass basis, and does Table 6 identify classifier ordering after those test labels are excluded from scoring?",
+    "relation": "independent",
+    "rationale": "The ledger has no existing investigation for this source-specific provenance and ranking question. The preliminary pilot is part of the same investigation. The cross-release joins, same-citation controls, and AUC constraint support one investigation and add no separate investigation counts."
+  }
+}

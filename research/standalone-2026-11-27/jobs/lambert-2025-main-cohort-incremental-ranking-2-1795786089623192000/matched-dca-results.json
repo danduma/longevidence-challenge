@@ -1,0 +1,88 @@
+{
+  "folds": {
+    "BPR": {
+      "budget": 135,
+      "precision_dca": 0.8148148148148148,
+      "precision_both": 0.7851851851851852,
+      "gain": -0.02962962962962956,
+      "average_precision_dca": 0.8785436855735221,
+      "average_precision_both": 0.868081418301629,
+      "headroom": 0.18518518518518523
+    },
+    "BPR-3D": {
+      "budget": 135,
+      "precision_dca": 0.9185185185185185,
+      "precision_both": 0.9407407407407408,
+      "gain": 0.022222222222222254,
+      "average_precision_dca": 0.8755632370175639,
+      "average_precision_both": 0.8729188259842939,
+      "headroom": 0.08148148148148149
+    },
+    "DCA": {
+      "budget": 471,
+      "precision_dca": 0.9978768577494692,
+      "precision_both": 1.0,
+      "gain": 0.002123142250530785,
+      "average_precision_dca": 0.9506907827726495,
+      "average_precision_both": 0.9606849259078573,
+      "headroom": 0.002123142250530785
+    },
+    "DCA-SB": {
+      "budget": 419,
+      "precision_dca": 1.0,
+      "precision_both": 1.0,
+      "gain": 0.0,
+      "average_precision_dca": 0.9880801826488246,
+      "average_precision_both": 0.9888371818186958,
+      "headroom": 0.0
+    },
+    "RDM": {
+      "budget": 167,
+      "precision_dca": 0.8922155688622755,
+      "precision_both": 0.8562874251497006,
+      "gain": -0.03592814371257491,
+      "average_precision_dca": 0.9354251491882747,
+      "average_precision_both": 0.9160652578738709,
+      "headroom": 0.10778443113772451
+    },
+    "SB": {
+      "budget": 416,
+      "precision_dca": 0.6394230769230769,
+      "precision_both": 0.6394230769230769,
+      "gain": 0.0,
+      "average_precision_dca": 0.9331913925105663,
+      "average_precision_both": 0.9304003126955159,
+      "headroom": 0.016826923076923128
+    },
+    "SB-3D": {
+      "budget": 135,
+      "precision_dca": 0.8962962962962963,
+      "precision_both": 0.9111111111111111,
+      "gain": 0.014814814814814836,
+      "average_precision_dca": 0.8352987780140491,
+      "average_precision_both": 0.8506493774536162,
+      "headroom": 0.10370370370370374
+    },
+    "VAE": {
+      "budget": 278,
+      "precision_dca": 1.0,
+      "precision_both": 0.9820143884892086,
+      "gain": -0.017985611510791366,
+      "average_precision_dca": 0.9404595509128854,
+      "average_precision_both": 0.9324570311449009,
+      "headroom": 0.0
+    },
+    "profile": {
+      "budget": 180,
+      "precision_dca": 0.95,
+      "precision_both": 0.9444444444444444,
+      "gain": -0.005555555555555536,
+      "average_precision_dca": 0.9414123099226923,
+      "average_precision_both": 0.9556604536370452,
+      "headroom": 0.050000000000000044
+    }
+  },
+  "at_least_five": 0,
+  "tied_or_lost": 6,
+  "ceiling_limited": 4
+}

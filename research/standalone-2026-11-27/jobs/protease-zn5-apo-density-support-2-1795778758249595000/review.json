@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "Equal-complexity refinements against the deposited Zn5 reflections favor the reported coarse Glu75 and His107 placements over the screened displacements. His111 gives conflicting local map metrics. The strongest apo comparator, a His107 distal flip, changes the modeled histidine donor separation from 3.506 to 3.897 Å with nearly identical local residual RMS and a paired ΔR-free interval of −0.237 to +0.139 percentage points. That comparison limits the geometric precision warranted by the published preorganization interpretation. I independently recomputed the archived metrics in read-only mode and matched results.json. The recorded verification runs replayed the decisive apo and native holo pairs and checked holdout isolation. Prior-art review covered Chen's structural comparison, ZETA_2, and higher-resolution qFit re-refinement. The result concerns these deposited crystals and tested models. The verification is computational agent review and establishes neither a causal zinc effect nor solution-state populations, biological validation, or human acceptance. [Chen et al.](https://www.nature.com/articles/s41586-026-11167-2) [Apo deposition](https://www.rcsb.org/experimental/11CR) [Holo deposition](https://www.rcsb.org/structure/11CE)",
+  "strongest_objection": "The omit maps retain phases influenced by the surrounding deposited model, and the steric screen advances only one displaced canonical χ1 start per residue. The evidence supports a relative preference among tested models. It cannot establish a unique rotamer, and the global R-free interval supplies neither an equivalence test nor a confidence interval for the donor distance.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "protease-zn5-apo-density-support",
+    "question": "How precisely do the deposited apo Zn5 diffraction observations distinguish the published side-chain placements and donor geometry from plausible alternatives?",
+    "relation": "independent",
+    "rationale": "The ledger has no accepted investigation answering this diffraction-identifiability question. The coordinate pilot measured differences between deposited models, whereas this contribution tests competing models against the same measured reflections. The earlier attempt failed the verifier-command contract, so this retry supplies the first accepted receipt for the same question. Holo, restraint, occupancy, and packing comparisons belong to this investigation."
+  }
+}

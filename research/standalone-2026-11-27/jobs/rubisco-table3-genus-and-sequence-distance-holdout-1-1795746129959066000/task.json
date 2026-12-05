@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://doi.org/10.5281/zenodo.19546367",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9833099/"
+  ],
+  "depends_on": [
+    "rubisco-table3-sequence-grouped-replay"
+  ],
+  "id": "rubisco-table3-genus-and-sequence-distance-holdout",
+  "increment": "Extend the matched comparison to prespecified genus and full-length alignment identity components on the cached release, reporting training coverage and the same trimer comparator.",
+  "question": "How do grouped S and KC ranks change when training excludes close homologs and genera represented in each test fold?",
+  "title": "Test rank transfer beyond close RbcL homologs",
+  "watches": [],
+  "why_useful": "Distinguishes interpolation among near relatives from transfer to more distant enzymes with existing data."
+}

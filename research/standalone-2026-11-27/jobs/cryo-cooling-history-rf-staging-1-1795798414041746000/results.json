@@ -1,0 +1,374 @@
+[
+  {
+    "spacing_mm": 1.4,
+    "stride": 5,
+    "thermal_step_s": 0.09518110491713937,
+    "mechanics_nominal_step_s": 0.47590552458569685,
+    "storage_tolerance_c": 0.01,
+    "cooling_step_factor": 1,
+    "cooling_mechanics_steps": 477,
+    "segments": [
+      {
+        "duration_s": 153.0,
+        "max_offset_c": 71.03711370149367
+      },
+      {
+        "duration_s": 669.9797975117525,
+        "max_offset_c": 0.009992563639357854
+      },
+      {
+        "duration_s": 42.0,
+        "max_offset_c": 26.15940372710992
+      },
+      {
+        "duration_s": 500.7477929690242,
+        "max_offset_c": 0.009991671489132159
+      }
+    ],
+    "residual_max_tension_mpa": 0.07997935420732528,
+    "residual_min_principal_mpa": -0.04144443452894577,
+    "staged": {
+      "endpoint_s": 70.05317936640901,
+      "reset": {
+        "mpa": 1.1784844976025335,
+        "time_s": 8.566299442542544,
+        "specimen_cell": 424,
+        "coldest_active_c": -136.1434307392169
+      },
+      "inherited": {
+        "mpa": 1.1922714044272498,
+        "time_s": 8.566299442542544,
+        "specimen_cell": 424,
+        "coldest_active_c": -136.1434307392169
+      }
+    },
+    "full": {
+      "endpoint_s": 66.79439749054546,
+      "reset": {
+        "mpa": 1.2863228261123625,
+        "time_s": 7.138582868785453,
+        "specimen_cell": 424,
+        "coldest_active_c": -137.52544295149255
+      },
+      "inherited": {
+        "mpa": 1.2997006329189307,
+        "time_s": 7.138582868785453,
+        "specimen_cell": 424,
+        "coldest_active_c": -137.52544295149255
+      }
+    },
+    "reset_gap_mpa": 0.107838328509829,
+    "inherited_gap_mpa": 0.1074292284916809,
+    "gap_change_mpa": -0.0004091000181480897
+  },
+  {
+    "spacing_mm": 1.4,
+    "stride": 2,
+    "thermal_step_s": 0.09518110491713937,
+    "mechanics_nominal_step_s": 0.19036220983427873,
+    "storage_tolerance_c": 0.01,
+    "cooling_step_factor": 1,
+    "cooling_mechanics_steps": 477,
+    "segments": [
+      {
+        "duration_s": 153.0,
+        "max_offset_c": 71.03711370149367
+      },
+      {
+        "duration_s": 669.9797975117525,
+        "max_offset_c": 0.009992563639357854
+      },
+      {
+        "duration_s": 42.0,
+        "max_offset_c": 26.15940372710992
+      },
+      {
+        "duration_s": 500.7477929690242,
+        "max_offset_c": 0.009991671489132159
+      }
+    ],
+    "residual_max_tension_mpa": 0.07997935420732528,
+    "residual_min_principal_mpa": -0.04144443452894577,
+    "staged": {
+      "endpoint_s": 70.05317936640901,
+      "reset": {
+        "mpa": 1.1792139229959235,
+        "time_s": 8.566299442542544,
+        "specimen_cell": 424,
+        "coldest_active_c": -136.1434307392169
+      },
+      "inherited": {
+        "mpa": 1.1930246818167287,
+        "time_s": 8.566299442542544,
+        "specimen_cell": 424,
+        "coldest_active_c": -136.1434307392169
+      }
+    },
+    "full": {
+      "endpoint_s": 66.79439749054546,
+      "reset": {
+        "mpa": 1.2875585893580388,
+        "time_s": 7.233763973702592,
+        "specimen_cell": 424,
+        "coldest_active_c": -137.2771968608904
+      },
+      "inherited": {
+        "mpa": 1.3007954115654259,
+        "time_s": 7.233763973702592,
+        "specimen_cell": 424,
+        "coldest_active_c": -137.2771968608904
+      }
+    },
+    "reset_gap_mpa": 0.10834466636211526,
+    "inherited_gap_mpa": 0.10777072974869717,
+    "gap_change_mpa": -0.0005739366134180912
+  },
+  {
+    "spacing_mm": 1.4,
+    "stride": 1,
+    "thermal_step_s": 0.09518110491713937,
+    "mechanics_nominal_step_s": 0.09518110491713937,
+    "storage_tolerance_c": 0.01,
+    "cooling_step_factor": 1,
+    "cooling_mechanics_steps": 477,
+    "segments": [
+      {
+        "duration_s": 153.0,
+        "max_offset_c": 71.03711370149367
+      },
+      {
+        "duration_s": 669.9797975117525,
+        "max_offset_c": 0.009992563639357854
+      },
+      {
+        "duration_s": 42.0,
+        "max_offset_c": 26.15940372710992
+      },
+      {
+        "duration_s": 500.7477929690242,
+        "max_offset_c": 0.009991671489132159
+      }
+    ],
+    "residual_max_tension_mpa": 0.07997935420732528,
+    "residual_min_principal_mpa": -0.04144443452894577,
+    "staged": {
+      "endpoint_s": 70.05317936640901,
+      "reset": {
+        "mpa": 1.1796281006451907,
+        "time_s": 8.566299442542544,
+        "specimen_cell": 424,
+        "coldest_active_c": -136.1434307392169
+      },
+      "inherited": {
+        "mpa": 1.1934575172746742,
+        "time_s": 8.566299442542544,
+        "specimen_cell": 424,
+        "coldest_active_c": -136.1434307392169
+      }
+    },
+    "full": {
+      "endpoint_s": 66.79439749054546,
+      "reset": {
+        "mpa": 1.288546428064684,
+        "time_s": 7.328945078619731,
+        "specimen_cell": 424,
+        "coldest_active_c": -137.02862189446518
+      },
+      "inherited": {
+        "mpa": 1.3016414739708568,
+        "time_s": 7.328945078619731,
+        "specimen_cell": 424,
+        "coldest_active_c": -137.02862189446518
+      }
+    },
+    "reset_gap_mpa": 0.10891832741949314,
+    "inherited_gap_mpa": 0.10818395669618264,
+    "gap_change_mpa": -0.0007343707233105068
+  },
+  {
+    "spacing_mm": 1.2,
+    "stride": 2,
+    "thermal_step_s": 0.0699289750411636,
+    "mechanics_nominal_step_s": 0.1398579500823272,
+    "storage_tolerance_c": 0.01,
+    "cooling_step_factor": 1,
+    "cooling_mechanics_steps": 481,
+    "segments": [
+      {
+        "duration_s": 153.0,
+        "max_offset_c": 71.10564440177934
+      },
+      {
+        "duration_s": 672.2971660457223,
+        "max_offset_c": 0.009992558187931877
+      },
+      {
+        "duration_s": 42.0,
+        "max_offset_c": 26.166348560076415
+      },
+      {
+        "duration_s": 502.2298987455475,
+        "max_offset_c": 0.00999963775043966
+      }
+    ],
+    "residual_max_tension_mpa": 0.07711237340431411,
+    "residual_min_principal_mpa": -0.04382907459870304,
+    "staged": {
+      "endpoint_s": 65.29529724033533,
+      "reset": {
+        "mpa": 1.196639134763656,
+        "time_s": 8.53133495502196,
+        "specimen_cell": 590,
+        "coldest_active_c": -133.38397959269162
+      },
+      "inherited": {
+        "mpa": 1.2120228826202226,
+        "time_s": 8.53133495502196,
+        "specimen_cell": 590,
+        "coldest_active_c": -133.38397959269162
+      }
+    },
+    "full": {
+      "endpoint_s": 62.012828449293345,
+      "reset": {
+        "mpa": 1.3172551561299124,
+        "time_s": 7.272613404281015,
+        "specimen_cell": 590,
+        "coldest_active_c": -134.18189500567954
+      },
+      "inherited": {
+        "mpa": 1.3321341467018426,
+        "time_s": 7.272613404281015,
+        "specimen_cell": 590,
+        "coldest_active_c": -134.18189500567954
+      }
+    },
+    "reset_gap_mpa": 0.12061602136625638,
+    "inherited_gap_mpa": 0.12011126408161998,
+    "gap_change_mpa": -0.0005047572846363924
+  },
+  {
+    "spacing_mm": 1.2,
+    "stride": 1,
+    "thermal_step_s": 0.0699289750411636,
+    "mechanics_nominal_step_s": 0.0699289750411636,
+    "storage_tolerance_c": 0.01,
+    "cooling_step_factor": 1,
+    "cooling_mechanics_steps": 481,
+    "segments": [
+      {
+        "duration_s": 153.0,
+        "max_offset_c": 71.10564440177934
+      },
+      {
+        "duration_s": 672.2971660457223,
+        "max_offset_c": 0.009992558187931877
+      },
+      {
+        "duration_s": 42.0,
+        "max_offset_c": 26.166348560076415
+      },
+      {
+        "duration_s": 502.2298987455475,
+        "max_offset_c": 0.00999963775043966
+      }
+    ],
+    "residual_max_tension_mpa": 0.07711237340431411,
+    "residual_min_principal_mpa": -0.04382907459870304,
+    "staged": {
+      "endpoint_s": 65.29529724033533,
+      "reset": {
+        "mpa": 1.1967429899256266,
+        "time_s": 8.53133495502196,
+        "specimen_cell": 590,
+        "coldest_active_c": -133.38397959269162
+      },
+      "inherited": {
+        "mpa": 1.2121594012637806,
+        "time_s": 8.461405979980796,
+        "specimen_cell": 590,
+        "coldest_active_c": -133.5629923453216
+      }
+    },
+    "full": {
+      "endpoint_s": 62.012828449293345,
+      "reset": {
+        "mpa": 1.317468828842186,
+        "time_s": 7.202684429239851,
+        "specimen_cell": 590,
+        "coldest_active_c": -134.38232375297773
+      },
+      "inherited": {
+        "mpa": 1.332464909945867,
+        "time_s": 7.202684429239851,
+        "specimen_cell": 590,
+        "coldest_active_c": -134.38232375297773
+      }
+    },
+    "reset_gap_mpa": 0.12072583891655952,
+    "inherited_gap_mpa": 0.12030550868208634,
+    "gap_change_mpa": -0.0004203302344731874
+  },
+  {
+    "spacing_mm": 1.4,
+    "stride": 2,
+    "thermal_step_s": 0.04759055245856968,
+    "mechanics_nominal_step_s": 0.09518110491713937,
+    "storage_tolerance_c": 0.001,
+    "cooling_step_factor": 0.5,
+    "cooling_mechanics_steps": 1023,
+    "segments": [
+      {
+        "duration_s": 153.0,
+        "max_offset_c": 71.0387236548097
+      },
+      {
+        "duration_s": 827.6948883596264,
+        "max_offset_c": 0.000999895690597441
+      },
+      {
+        "duration_s": 42.0,
+        "max_offset_c": 26.151698629350406
+      },
+      {
+        "duration_s": 641.1875132744243,
+        "max_offset_c": 0.0009998371202186718
+      }
+    ],
+    "residual_max_tension_mpa": 0.07880408792681791,
+    "residual_min_principal_mpa": -0.03935394340573024,
+    "staged": {
+      "endpoint_s": 70.0807869868386,
+      "reset": {
+        "mpa": 1.1770253248289646,
+        "time_s": 8.566299442542544,
+        "specimen_cell": 424,
+        "coldest_active_c": -136.1383597371022
+      },
+      "inherited": {
+        "mpa": 1.1893808619150013,
+        "time_s": 8.566299442542544,
+        "specimen_cell": 424,
+        "coldest_active_c": -136.1383597371022
+      }
+    },
+    "full": {
+      "endpoint_s": 66.82899360146418,
+      "reset": {
+        "mpa": 1.284851129227909,
+        "time_s": 7.328945078619731,
+        "specimen_cell": 424,
+        "coldest_active_c": -137.02268333816275
+      },
+      "inherited": {
+        "mpa": 1.296462362957298,
+        "time_s": 7.328945078619731,
+        "specimen_cell": 424,
+        "coldest_active_c": -137.02268333816275
+      }
+    },
+    "reset_gap_mpa": 0.1078258043989444,
+    "inherited_gap_mpa": 0.10708150104229675,
+    "gap_change_mpa": -0.0007443033566476576
+  }
+]

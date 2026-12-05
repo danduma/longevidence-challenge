@@ -1,0 +1,19 @@
+{
+  "recipe": "embedding-batches/recipe.json",
+  "new_batches_first_run": 8,
+  "new_batches_resume": 1,
+  "durable_rows": 140,
+  "required_rows": 14331,
+  "complete_matrix_emitted": false,
+  "batch_sha256": {
+    "embedding-batches/batch-08624.npz": "d03ebd6626f73c31f6f39e76deacb4c51ea366fdf234343058190a68a692a5ac",
+    "embedding-batches/batch-08640.npz": "bbd54f78aceb08439c8b7bc8fde4db730ae7bb9ee3858e51958a8e32f8457642",
+    "embedding-batches/batch-08656.npz": "96c4955867db07b20b56760b5ccd30b60097785c43fb93f4ec4d77f7d4e772f9",
+    "embedding-batches/batch-08672.npz": "2d042e87c751fc43ecb48e61f5a4591430f3ea6eaef46e0eb24174e12e41e8c5",
+    "embedding-batches/batch-08688.npz": "6d2431ecb5b67bcfc0a51a8f61dfa3f64b00bd1be18cf12e22a7441b63466f93",
+    "embedding-batches/batch-08704.npz": "625fb077d79d08d97422f955e0220ebcb9240e280e2d8b6731e57ad4eaad48b5",
+    "embedding-batches/batch-08720.npz": "a0d3cbb5dddd5f23b07f2a1b0d9d0c9d86dee672f3afeae3d9bd662eead336fe",
+    "embedding-batches/batch-08736.npz": "3dafa953ea0ac53c5a0c61bddfd24d78140bbf88eb8d61c308220949231de604",
+    "embedding-batches/batch-08752.npz": "c4b06c6ea59952eac343551f42efc2bd68cd170134c201b156db5f356ce97411"
+  }
+}

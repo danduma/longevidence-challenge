@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://doi.org/10.1038/s41586-024-08455-0",
+    "https://github.com/SavageLab/rubiscodms/tree/b033bdc8ec6c170fa301a20be11152e416c6391f"
+  ],
+  "depends_on": [
+    "rubisco-held-dose-prediction"
+  ],
+  "id": "rubisco-held-dose-normalization-audit",
+  "increment": "Trace the published normalization against available barcode-level counts and reference-control identities, then test whether plausible independently estimated reference changes explain the dose-level bias. Establish count and batch provenance before scoring.",
+  "question": "How much of the 0.3% and 0.4% residual is attributable to the WT and loss-of-function reference normalization?",
+  "title": "Trace held-dose bias to growth-score normalization",
+  "watches": [],
+  "why_useful": "A shared normalization offset would change how the held-dose residual is interpreted and whether calibration can transfer across selection runs."
+}

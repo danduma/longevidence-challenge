@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "A fresh read-only rerun reproduced all four multipart checksums, VDB validation results, and complete decode totals of 32,591,835 reads and 13,963,618,293 bases. It matched 383,733 ENA prefix records and 3,250 earlier SRA prefix records by identifier, sequence, and quality. All eight cached conditional byte probes matched, and the verifier rejected the one-byte corruption control. The ledger pilot established metadata totals and prefix access. This receipt verifies the complete payloads recovered from the timed-out attempt and shows that an exact /ccs suffix filter would discard 46,159 records, or 2.39% of the PacBio run. The documented NCBI prefetch and conversion workflow is the standard acquisition comparator, and the candidate claims no advantage over it. The offered suffix-sensitivity test depends on a fixed reference join and a working baseline replay, which remain outstanding. [NCBI Toolkit workflow](https://github.com/ncbi/sra-tools/wiki/08.-prefetch-and-fasterq-dump)",
+  "strongest_objection": "ENA totals and prefix agreement leave full-export record identity untested. VDB also reported missing embedded checksums, although all object bytes matched the pinned multipart ETags. The suffix census establishes which records a filter would remove. Its effects on barcode membership, historical read weights, and raw WT and catalytic anchor scores remain unknown. This is agent computational verification with no human review or biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "rubisco-held-dose-prediction",
+    "question": "How accurately do the 0.2% and 5% CO₂ endpoint measurements predict normalized enrichment at omitted intermediate doses in the released Rubisco screen, relative to replicate disagreement and feasible comparators?",
+    "relation": "validation",
+    "rationale": "Complete archive verification removes an input-access obstacle for the existing investigation's barcode replay and identifies records a suffix filter would drop before scoring. The receipt establishes input readiness for the single-pair replay. It adds zero independent investigations."
+  }
+}

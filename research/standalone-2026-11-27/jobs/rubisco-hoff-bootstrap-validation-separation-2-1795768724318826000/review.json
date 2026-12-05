@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The Version 3 code and paper support the bootstrap audit. A fresh read-only replay reproduced all recorded overlap and coverage checkpoints. The manifest-named seed schedule shared assay IDs in 100/100 first-round fits, affecting 1,191/2,000 validation positions. In the two-start weighted XGBoost indicator control, the released split shared 4,660/7,800 validation positions and the split-first arm shared zero. Against the matched released-split comparator, coverage differed at 27/50 post-initial checkpoints, with differences in both directions. Both arms recovered 14/80 feasible hits at 1,400 assays in each start. This adds an informative paired control beyond the earlier single-arm diagnostic. Bootstrap overlap is established prior art. The useful increment is the measured effect of the protocol change on greedy coverage in this setting. This is an agent-verified retrospective computation. Human review and biological validation remain unestablished. [Young et al.](https://www.mdpi.com/3042-6723/1/2/7) [Version 3 deposit](https://doi.org/10.5281/zenodo.19546367) [Efron and Tibshirani](https://doi.org/10.1080/01621459.1997.10474007)",
+  "strongest_objection": "Splitting before bootstrapping changes the training rows as well as the early-stopping validation set, so the interim differences cannot be attributed to overlap alone. Equal terminal counts do not establish equal hit identities, robustness across starts, or applicability to the archived ESM2 campaigns.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-hoff-out-of-bag-stopping-control"
+  ],
+  "investigation": {
+    "id": "rubisco-hoff-sequential-acquisition",
+    "question": "At 1,400 assays on the archived Hoffmann screen, does the released greedy policy improve feasible hit coverage or the best feasible score over a label-reveal additive policy?",
+    "relation": "validation",
+    "rationale": "The paired split control tests a training-protocol choice within the existing Hoffmann acquisition benchmark. It adds zero independent investigations and leaves the earlier archived policy comparison intact. The approved out-of-bag control can isolate the stopping signal by holding the revealed rows, bootstrap training draws, and fitted tree sequence fixed."
+  }
+}

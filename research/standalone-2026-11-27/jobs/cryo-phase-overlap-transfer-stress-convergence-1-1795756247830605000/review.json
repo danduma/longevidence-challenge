@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "This is a distinct computational sensitivity finding. The predecessor varied thermal representation at fixed mechanics, while the pinned Vitrify sweep refined the native thermal and mechanical grids together. This candidate holds each schedule’s cut-cell thermal history fixed and crosses mechanical spacing with IDW8, constant overlap, and affine-reproducing overlap. I checked the code, cached primary evidence, ledger, and all 39 stress records in the fresh-solve log against the archive. My read-only rerun also reproduced the three thermal event records and sampled stress paths. The affine-overlap graded-minus-strict smooth gap was −0.238, +1.070, and −0.483 kPa. That 1.553 kPa span exceeds the finest-grid gap, while the alternate fine-grid quadrature changes the gap by only 0.003 kPa. The tuned uniform release-policy comparator leads on both stress measures throughout the tested matrix. Withholding the runner-up rank is justified for this benchmark. Human review and biological validation remain unestablished. Intersection-based transfer is established prior art. [Farrell and Maddison](https://doi.org/10.1016/j.cma.2010.07.015)",
+  "strongest_objection": "Mechanical refinement changes the stair-stepped specimen geometry, temperature averaging, and spatial stress sampling together. The affine patch tests establish reproduction against the computed overlap moments. Accuracy on the actual non-affine histories and continuum convergence remain unresolved, especially with one donor resolution, one stress cadence, extrapolated SAR, and a stress-free start. The offered phase-fitted comparison directly tests the stair-step explanation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "cryo-interface-fitted-mechanics-paired-stress"
+  ]
+}

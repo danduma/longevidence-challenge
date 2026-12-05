@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "The read-only rerun reproduced 16 publication holdouts and 2,364 jointly untied pairs from the pinned S1 data and cached sequence features. Training labels were rebuilt after excluding each held-out publication and its test identity components. The revision makes the prior audit’s nearest-neighbor diagnostic reproducible for both endpoints and corrects the ridge-only KC comparison. Pair-weighted KC concordance was 0.690 for nearest neighbors, 0.663 for trimer ridge, and 0.621 for embedding ridge. Independent aggregation confirmed that omitting Orr 2016 was the only single-publication scoring omission that changed the leader. Trimer ridge also led for KC under equal publication weighting. The Young release, Iqbal’s relatedness-aware evaluation, and the ledger’s fixed-score analysis use different designs.",
+  "strongest_objection": "Orr 2016 contributes 85.1% of eligible pairs, so the pair-weighted lead depends heavily on one study. The omission reweights fixed predictions, and the publication folds share training data and can retain close relatives. Released sequence mappings proxy assayed constructs, and the embedding comparison uses cached t12 features. The finding supports a panel-specific benchmark interpretation. Human review, biological validation, and prospective transfer remain unestablished.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-external-common-assay-matched-endpoint-transfer"
+  ],
+  "investigation": {
+    "id": "rubisco-table3-relatedness-and-baselines",
+    "question": "How well do specificity and KC rankings transfer to held-out publications after excluding test enzyme identity groups, and which sequence comparator leads under publication and pair weighting?",
+    "relation": "validation",
+    "rationale": "The ledger assigns the publication-held-out refit to this existing investigation. The nested nearest-neighbor comparator changes the method choice relative to the prior ridge-only comparison and warrants a validation receipt with zero additional investigation count. The earlier ridge scores and fixed-score receipt remain valid for their respective designs."
+  }
+}

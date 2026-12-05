@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The ledger credits the grouped replay and component-purge results separately. The new contribution is the fixed-test comparison with direct exclusion and 64 row-count-matched draws. The deposited tuner and archived labels support the benchmark construction, and a fresh read-only rerun reproduced the eligibility checks, nested fits and reported contrasts from cached repaired ESM2-t12 features. Direct exclusion recovered 7–33 rows per fold while respecting the operational genus and identity boundary. Trimer ridge beat ESM2-t12 on pooled rank and log10 RMSE for both full direct fits. Component KC identity KNN beat all 64 retuned matched draws on both metrics. An exploratory fixed-k recomputation preserved the pooled rank advantage over every draw at k=1 and k=3, with weaker or reversed results at larger k. Petti–Eddy, GraphPart and earlier Rubisco holdouts establish the methodological precedent. The benchmark-specific comparison adds evidence that purge choice can change model rankings at equal outer training counts. The row-level attribution follow-up addresses where that difference comes from.",
+  "strongest_objection": "Matching outer row counts leaves training composition, inner fit sizes and retuning coupled. The result is conditional on one fixed, row-weighted historical panel, a first-token genus proxy and gap-inclusive global identity. Draw quantiles describe subsampling on those folds. The audit provides computational evidence without human review or biological validation.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-table3-kc-neighbor-transfer-attribution"
+  ]
+}

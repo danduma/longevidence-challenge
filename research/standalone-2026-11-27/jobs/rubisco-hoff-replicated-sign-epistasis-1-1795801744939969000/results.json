@@ -1,0 +1,5196 @@
+{
+  "catalog_squares": 149,
+  "eligible_squares": 122,
+  "eligible_directed_contrasts": 244,
+  "strict_eligible_squares": 37,
+  "discovery_channels": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "held_channels": [
+    2,
+    4,
+    6
+  ],
+  "pooled_reversals_among_eligible": 59,
+  "discovery_candidates": 97,
+  "untestable_discovery_candidates": 0,
+  "candidate_focal_counts": {
+    "H141L": 7,
+    "H265A": 8,
+    "H265E": 5,
+    "H265K": 2,
+    "K261D": 6,
+    "M154D": 4,
+    "M154E": 5,
+    "M154K": 7,
+    "H141V": 11,
+    "K261A": 7,
+    "S446I": 9,
+    "Q406E": 2,
+    "S446A": 8,
+    "S446T": 2,
+    "K261E": 5,
+    "K261F": 5,
+    "H265R": 1,
+    "M154S": 3
+  },
+  "test_means_reproduce": 70,
+  "all_discovery_channels_reproduce": 19,
+  "all_test_channels_reproduce": 15,
+  "all_seven_channels_reproduce": 5,
+  "all_seven_at_ten_starting_reads": 1,
+  "pooled_reversal_same_orientation": 48,
+  "pooled_agreement_and_unanimous_held": 12,
+  "unique_squares_all_held_channels": 13,
+  "all_held_with_two_barcodes_per_genotype_channel": 3,
+  "all_seven_with_two_barcodes_per_genotype_channel": 1,
+  "all_seven_at_ten_reads_with_two_barcodes_per_genotype_channel": 0,
+  "conditional_t_holm_confirmed": 0,
+  "conditional_sign_holm_confirmed": 0,
+  "candidates": [
+    {
+      "double": "H141L,H265A",
+      "focal": "H141L",
+      "background": "H265A",
+      "discovery_means": [
+        -0.8836298917578109,
+        0.9735391797243504
+      ],
+      "test_means": [
+        -0.13695997177523056,
+        0.006949905495339581
+      ],
+      "effects": {
+        "1": [
+          -0.704565195714987,
+          1.030188946831961
+        ],
+        "3": [
+          -0.8009120630941144,
+          0.5953233973175838
+        ],
+        "5": [
+          -1.1971754128649834,
+          1.110218315940314
+        ],
+        "7": [
+          -0.8318668953571589,
+          1.158426058807543
+        ],
+        "2": [
+          -0.5007866715617881,
+          0.22570099869713234
+        ],
+        "4": [
+          0.29247150299192404,
+          -0.5401499006670919
+        ],
+        "6": [
+          -0.20256474675582758,
+          0.3352986184559783
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.4910784000736114
+    },
+    {
+      "double": "H141L,H265A",
+      "focal": "H265A",
+      "background": "H141L",
+      "discovery_means": [
+        -0.9702367689856141,
+        0.8869323024965473
+      ],
+      "test_means": [
+        -1.0361049849925006,
+        -0.8921951077219306
+      ],
+      "effects": {
+        "1": [
+          -0.9719360993731183,
+          0.7628180431738296
+        ],
+        "3": [
+          -0.9203681106656569,
+          0.4758673497460413
+        ],
+        "5": [
+          -1.2225939040225002,
+          1.0847998247827972
+        ],
+        "7": [
+          -0.7660489618811808,
+          1.224243992283521
+        ],
+        "2": [
+          -0.9401758409811525,
+          -0.213688170722232
+        ],
+        "4": [
+          -0.8403973454226503,
+          -1.6730187490816664
+        ],
+        "6": [
+          -1.3277417685736992,
+          -0.7898784033618933
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 1.0,
+      "t_p": 0.9148735255173895
+    },
+    {
+      "double": "H141L,H265E",
+      "focal": "H141L",
+      "background": "H265E",
+      "discovery_means": [
+        -0.8836298917578109,
+        0.5663695197022094
+      ],
+      "test_means": [
+        -0.13695997177523056,
+        -0.026387937542591056
+      ],
+      "effects": {
+        "1": [
+          -0.704565195714987,
+          0.9176096711418774
+        ],
+        "3": [
+          -0.8009120630941144,
+          0.6065469101787254
+        ],
+        "5": [
+          -1.1971754128649834,
+          0.8267313781848964
+        ],
+        "7": [
+          -0.8318668953571589,
+          -0.08540988069666144
+        ],
+        "2": [
+          -0.5007866715617881,
+          0.3304047813669707
+        ],
+        "4": [
+          0.29247150299192404,
+          -0.13732037217777848
+        ],
+        "6": [
+          -0.20256474675582758,
+          -0.2722482218169654
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.5508283960440349
+    },
+    {
+      "double": "H141L,H265E",
+      "focal": "H265E",
+      "background": "H141L",
+      "discovery_means": [
+        -1.4398698044510991,
+        0.010129607008921238
+      ],
+      "test_means": [
+        -1.3291064334071632,
+        -1.2185343991745237
+      ],
+      "effects": {
+        "1": [
+          -1.8322332831234327,
+          -0.21005841626656818
+        ],
+        "3": [
+          -1.5680639384414983,
+          -0.1606049651686583
+        ],
+        "5": [
+          -1.82078477896106,
+          0.20312201208881975
+        ],
+        "7": [
+          -0.5383972172784057,
+          0.20805979738209168
+        ],
+        "2": [
+          -1.7924215127812584,
+          -0.9612300598524994
+        ],
+        "4": [
+          -0.7204184864800443,
+          -1.1502103616497468
+        ],
+        "6": [
+          -1.474479300960187,
+          -1.5441627760213248
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 1.0,
+      "t_p": 0.9903576402631054
+    },
+    {
+      "double": "H141L,H265K",
+      "focal": "H141L",
+      "background": "H265K",
+      "discovery_means": [
+        -0.8836298917578109,
+        1.8332276692752743
+      ],
+      "test_means": [
+        -0.13695997177523056,
+        1.283958459766845
+      ],
+      "effects": {
+        "1": [
+          -0.704565195714987,
+          1.2611554834215961
+        ],
+        "3": [
+          -0.8009120630941144,
+          1.6934532677506111
+        ],
+        "5": [
+          -1.1971754128649834,
+          1.610828824668984
+        ],
+        "7": [
+          -0.8318668953571589,
+          2.767473101259906
+        ],
+        "2": [
+          -0.5007866715617881,
+          1.9987418954697058
+        ],
+        "4": [
+          0.29247150299192404,
+          0.6598225183357991
+        ],
+        "6": [
+          -0.20256474675582758,
+          1.19331096549503
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.3069158015491392
+    },
+    {
+      "double": "H141L,H265K",
+      "focal": "H265K",
+      "background": "H141L",
+      "discovery_means": [
+        -2.1118077732027674,
+        0.6050497878303178
+      ],
+      "test_means": [
+        -2.2662711256227785,
+        -0.8453526940807029
+      ],
+      "effects": {
+        "1": [
+          -1.0856194090719105,
+          0.8801012700646726
+        ],
+        "3": [
+          -2.04090375106213,
+          0.4534615797825958
+        ],
+        "5": [
+          -2.9793979521041383,
+          -0.17139371457017116
+        ],
+        "7": [
+          -2.3413099805728907,
+          1.2580300160441742
+        ],
+        "2": [
+          -2.172505159021667,
+          0.3270234080098269
+        ],
+        "4": [
+          -1.980521640128023,
+          -1.613170624784148
+        ],
+        "6": [
+          -2.645786577718645,
+          -1.2499108654677875
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.8542226158506594
+    },
+    {
+      "double": "H141L,K261D",
+      "focal": "K261D",
+      "background": "H141L",
+      "discovery_means": [
+        -0.3677888952883248,
+        0.32279786039390446
+      ],
+      "test_means": [
+        -0.5035046415300395,
+        -0.43343132623983877
+      ],
+      "effects": {
+        "1": [
+          -0.774780609900791,
+          -0.058663622057717246
+        ],
+        "3": [
+          -0.21802215017814008,
+          0.656032198608026
+        ],
+        "5": [
+          -0.3685369522841797,
+          0.6984497889226979
+        ],
+        "7": [
+          -0.10981586879018845,
+          -0.004626923897388835
+        ],
+        "2": [
+          -0.2929907302532042,
+          -0.20837359598528615
+        ],
+        "4": [
+          -0.412710704998134,
+          -0.3254307028983363
+        ],
+        "6": [
+          -0.8048124893387802,
+          -0.7664896798358938
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 1.0,
+      "t_p": 0.937287382453568
+    },
+    {
+      "double": "H141L,M154D",
+      "focal": "H141L",
+      "background": "M154D",
+      "discovery_means": [
+        -0.8836298917578109,
+        0.7734435508411546
+      ],
+      "test_means": [
+        -0.13695997177523056,
+        1.10792770232557
+      ],
+      "effects": {
+        "1": [
+          -0.704565195714987,
+          0.8276543441115776
+        ],
+        "3": [
+          -0.8009120630941144,
+          0.7119191590200367
+        ],
+        "5": [
+          -1.1971754128649834,
+          0.09637746970523864
+        ],
+        "7": [
+          -0.8318668953571589,
+          1.4578232305277656
+        ],
+        "2": [
+          -0.5007866715617881,
+          -0.21572049081181954
+        ],
+        "4": [
+          0.29247150299192404,
+          3.0167648196084524
+        ],
+        "6": [
+          -0.20256474675582758,
+          0.5227387781800774
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.3069158015491392
+    },
+    {
+      "double": "H141L,M154D",
+      "focal": "M154D",
+      "background": "H141L",
+      "discovery_means": [
+        -1.366779008314454,
+        0.29029443428451157
+      ],
+      "test_means": [
+        -1.1568188284997032,
+        0.08806884560109747
+      ],
+      "effects": {
+        "1": [
+          -0.690973299654486,
+          0.8412462401720786
+        ],
+        "3": [
+          -1.5778000093339712,
+          -0.06496878721982013
+        ],
+        "5": [
+          -1.5170231139784736,
+          -0.2234702314082515
+        ],
+        "7": [
+          -1.6813196102908852,
+          0.6083705155940393
+        ],
+        "2": [
+          -1.1590456130575624,
+          -0.8739794323075938
+        ],
+        "4": [
+          -1.1891968874685668,
+          1.5350964291479618
+        ],
+        "6": [
+          -1.1222139849729806,
+          -0.39691046003707564
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.45787352203292375
+    },
+    {
+      "double": "H141L,M154E",
+      "focal": "H141L",
+      "background": "M154E",
+      "discovery_means": [
+        -0.8836298917578109,
+        0.7697081313835636
+      ],
+      "test_means": [
+        -0.13695997177523056,
+        1.130267194720767
+      ],
+      "effects": {
+        "1": [
+          -0.704565195714987,
+          1.1429868325874502
+        ],
+        "3": [
+          -0.8009120630941144,
+          -0.5200046740689639
+        ],
+        "5": [
+          -1.1971754128649834,
+          0.8066567639956519
+        ],
+        "7": [
+          -0.8318668953571589,
+          1.6491936030201166
+        ],
+        "2": [
+          -0.5007866715617881,
+          1.2253071530709094
+        ],
+        "4": [
+          0.29247150299192404,
+          -0.04447578960099641
+        ],
+        "6": [
+          -0.20256474675582758,
+          2.209970220692388
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.3069158015491392
+    },
+    {
+      "double": "H141L,M154E",
+      "focal": "M154E",
+      "background": "H141L",
+      "discovery_means": [
+        -0.8362458198391975,
+        0.817092203302177
+      ],
+      "test_means": [
+        -1.4057998010984845,
+        -0.138572634602487
+      ],
+      "effects": {
+        "1": [
+          -0.8257650741896967,
+          1.0217869541127405
+        ],
+        "3": [
+          0.27177204602644345,
+          0.552679435051594
+        ],
+        "5": [
+          -1.0782727883555134,
+          0.9255593885051219
+        ],
+        "7": [
+          -1.7127174628380237,
+          0.7683430355392518
+        ],
+        "2": [
+          -1.1386494010063364,
+          0.5874444236263612
+        ],
+        "4": [
+          -0.3848781494575573,
+          -0.7218254420504777
+        ],
+        "6": [
+          -2.6938718528315597,
+          -0.28133688538334445
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.6234324631986435
+    },
+    {
+      "double": "H141L,M154K",
+      "focal": "H141L",
+      "background": "M154K",
+      "discovery_means": [
+        -0.8836298917578109,
+        0.6158935834865638
+      ],
+      "test_means": [
+        -0.13695997177523056,
+        0.40249033714542015
+      ],
+      "effects": {
+        "1": [
+          -0.704565195714987,
+          0.10648187625400962
+        ],
+        "3": [
+          -0.8009120630941144,
+          0.2443874135162032
+        ],
+        "5": [
+          -1.1971754128649834,
+          0.8344642040743437
+        ],
+        "7": [
+          -0.8318668953571589,
+          1.2782408401016987
+        ],
+        "2": [
+          -0.5007866715617881,
+          0.4761913003156566
+        ],
+        "4": [
+          0.29247150299192404,
+          -0.08885871361853304
+        ],
+        "6": [
+          -0.20256474675582758,
+          0.8201384247391369
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.3069158015491392
+    },
+    {
+      "double": "H141L,M154K",
+      "focal": "M154K",
+      "background": "H141L",
+      "discovery_means": [
+        -1.0485532829507658,
+        0.4509701922936089
+      ],
+      "test_means": [
+        -1.052606829788734,
+        -0.5131565208680834
+      ],
+      "effects": {
+        "1": [
+          -0.5570735146836092,
+          0.2539735572853874
+        ],
+        "3": [
+          -1.2705773276616075,
+          -0.22527785105128983
+        ],
+        "5": [
+          -1.1352016588190494,
+          0.8964379581202777
+        ],
+        "7": [
+          -1.2313606306387972,
+          0.8787471048200604
+        ],
+        "2": [
+          -1.1086303436689833,
+          -0.13165237179153855
+        ],
+        "4": [
+          -0.3777638813841493,
+          -0.7590940979946064
+        ],
+        "6": [
+          -1.6714262643130695,
+          -0.6487230928181051
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 1.0,
+      "t_p": 0.9412414714075301
+    },
+    {
+      "double": "H141L,S446T",
+      "focal": "H141L",
+      "background": "S446T",
+      "discovery_means": [
+        -0.8836298917578109,
+        0.12348121570826953
+      ],
+      "test_means": [
+        -0.13695997177523056,
+        0.6958556046688731
+      ],
+      "effects": {
+        "1": [
+          -0.704565195714987,
+          -0.10838463836882184
+        ],
+        "3": [
+          -0.8009120630941144,
+          0.11576763013425007
+        ],
+        "5": [
+          -1.1971754128649834,
+          1.2879085504600378
+        ],
+        "7": [
+          -0.8318668953571589,
+          -0.8013666793923879
+        ],
+        "2": [
+          -0.5007866715617881,
+          1.2830915268717438
+        ],
+        "4": [
+          0.29247150299192404,
+          0.6656998319276863
+        ],
+        "6": [
+          -0.20256474675582758,
+          0.13877545520718915
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.3069158015491392
+    },
+    {
+      "double": "H141V,H265A",
+      "focal": "H141V",
+      "background": "H265A",
+      "discovery_means": [
+        -0.16836237081999156,
+        0.2576118559473842
+      ],
+      "test_means": [
+        -0.17160827377116697,
+        0.7173149672527747
+      ],
+      "effects": {
+        "1": [
+          0.27738279923614684,
+          0.09469985300939032
+        ],
+        "3": [
+          0.048432119518120764,
+          0.08047728223808948
+        ],
+        "5": [
+          -0.7546415534527517,
+          0.48123365862319245
+        ],
+        "7": [
+          -0.2446228485814821,
+          0.37403662991886466
+        ],
+        "2": [
+          0.5287692866611016,
+          0.47175474767818315
+        ],
+        "4": [
+          -0.5071176681514129,
+          0.702161644623903
+        ],
+        "6": [
+          -0.5364764398231896,
+          0.978028509456238
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.33633549749942193
+    },
+    {
+      "double": "H141V,H265E",
+      "focal": "H141V",
+      "background": "H265E",
+      "discovery_means": [
+        -0.16836237081999156,
+        0.9374752538977261
+      ],
+      "test_means": [
+        -0.17160827377116697,
+        0.8688438733870917
+      ],
+      "effects": {
+        "1": [
+          0.27738279923614684,
+          1.6444737211751437
+        ],
+        "3": [
+          0.048432119518120764,
+          0.7146748614892481
+        ],
+        "5": [
+          -0.7546415534527517,
+          0.9585127665018751
+        ],
+        "7": [
+          -0.2446228485814821,
+          0.43223966642463774
+        ],
+        "2": [
+          0.5287692866611016,
+          1.5666159741697983
+        ],
+        "4": [
+          -0.5071176681514129,
+          0.49235222453053273
+        ],
+        "6": [
+          -0.5364764398231896,
+          0.547563421460944
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.33633549749942193
+    },
+    {
+      "double": "H141V,H265R",
+      "focal": "H141V",
+      "background": "H265R",
+      "discovery_means": [
+        -0.16836237081999156,
+        0.9748628508954549
+      ],
+      "test_means": [
+        -0.17160827377116697,
+        1.2943377057129148
+      ],
+      "effects": {
+        "1": [
+          0.27738279923614684,
+          1.305552557881947
+        ],
+        "3": [
+          0.048432119518120764,
+          1.029263768163002
+        ],
+        "5": [
+          -0.7546415534527517,
+          -0.5855161742144481
+        ],
+        "7": [
+          -0.2446228485814821,
+          2.1501512517513186
+        ],
+        "2": [
+          0.5287692866611016,
+          1.4523048916954648
+        ],
+        "4": [
+          -0.5071176681514129,
+          1.5854389323487155
+        ],
+        "6": [
+          -0.5364764398231896,
+          0.8452692930945644
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.33633549749942193
+    },
+    {
+      "double": "H141V,K261A",
+      "focal": "H141V",
+      "background": "K261A",
+      "discovery_means": [
+        -0.16836237081999156,
+        1.0508040422606164
+      ],
+      "test_means": [
+        -0.17160827377116697,
+        0.960552978842954
+      ],
+      "effects": {
+        "1": [
+          0.27738279923614684,
+          1.03426200243025
+        ],
+        "3": [
+          0.048432119518120764,
+          0.036670337179040224
+        ],
+        "5": [
+          -0.7546415534527517,
+          1.472588294832764
+        ],
+        "7": [
+          -0.2446228485814821,
+          1.6596955346004116
+        ],
+        "2": [
+          0.5287692866611016,
+          1.088617703714224
+        ],
+        "4": [
+          -0.5071176681514129,
+          1.4151657542941702
+        ],
+        "6": [
+          -0.5364764398231896,
+          0.37787547852046766
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.33633549749942193
+    },
+    {
+      "double": "H141V,K261A",
+      "focal": "K261A",
+      "background": "H141V",
+      "discovery_means": [
+        -0.49818232431794135,
+        0.7209840887626666
+      ],
+      "test_means": [
+        -0.4132157341783316,
+        0.7189455184357894
+      ],
+      "effects": {
+        "1": [
+          -0.5150696650174644,
+          0.24180953817663875
+        ],
+        "3": [
+          -0.09459117701241082,
+          -0.10635295935149136
+        ],
+        "5": [
+          -0.9288052077658047,
+          1.298424640519711
+        ],
+        "7": [
+          -0.4542632474760855,
+          1.4500551357058082
+        ],
+        "2": [
+          -0.48148946145409033,
+          0.07835895559903205
+        ],
+        "4": [
+          -0.7195107640552454,
+          1.2027726583903378
+        ],
+        "6": [
+          -0.038646977025659,
+          0.8757049413179983
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.125,
+      "t_p": 0.08706535934531406
+    },
+    {
+      "double": "H141V,K261E",
+      "focal": "H141V",
+      "background": "K261E",
+      "discovery_means": [
+        -0.16836237081999156,
+        0.3859620957338905
+      ],
+      "test_means": [
+        -0.17160827377116697,
+        0.6106905255808024
+      ],
+      "effects": {
+        "1": [
+          0.27738279923614684,
+          0.3977743676711021
+        ],
+        "3": [
+          0.048432119518120764,
+          0.04217000204268828
+        ],
+        "5": [
+          -0.7546415534527517,
+          0.7857333298973548
+        ],
+        "7": [
+          -0.2446228485814821,
+          0.3181706833244169
+        ],
+        "2": [
+          0.5287692866611016,
+          1.1006027802269114
+        ],
+        "4": [
+          -0.5071176681514129,
+          0.27457816984265593
+        ],
+        "6": [
+          -0.5364764398231896,
+          0.45689062667283986
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.33633549749942193
+    },
+    {
+      "double": "H141V,K261F",
+      "focal": "H141V",
+      "background": "K261F",
+      "discovery_means": [
+        -0.16836237081999156,
+        1.023467620651648
+      ],
+      "test_means": [
+        -0.17160827377116697,
+        1.2239878179130546
+      ],
+      "effects": {
+        "1": [
+          0.27738279923614684,
+          1.2025762139733875
+        ],
+        "3": [
+          0.048432119518120764,
+          0.2748651448829047
+        ],
+        "5": [
+          -0.7546415534527517,
+          1.718875482577309
+        ],
+        "7": [
+          -0.2446228485814821,
+          0.8975536411729905
+        ],
+        "2": [
+          0.5287692866611016,
+          1.1023657312015867
+        ],
+        "4": [
+          -0.5071176681514129,
+          1.0926699147321368
+        ],
+        "6": [
+          -0.5364764398231896,
+          1.4769278078054402
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.33633549749942193
+    },
+    {
+      "double": "H141V,M154D",
+      "focal": "H141V",
+      "background": "M154D",
+      "discovery_means": [
+        -0.16836237081999156,
+        0.7561012891556124
+      ],
+      "test_means": [
+        -0.17160827377116697,
+        0.4119835897021435
+      ],
+      "effects": {
+        "1": [
+          0.27738279923614684,
+          0.24333792546274924
+        ],
+        "3": [
+          0.048432119518120764,
+          1.3229373357094154
+        ],
+        "5": [
+          -0.7546415534527517,
+          0.9104730534483165
+        ],
+        "7": [
+          -0.2446228485814821,
+          0.5476568420019682
+        ],
+        "2": [
+          0.5287692866611016,
+          0.6134927636213754
+        ],
+        "4": [
+          -0.5071176681514129,
+          0.44954108073937205
+        ],
+        "6": [
+          -0.5364764398231896,
+          0.172916924745683
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.33633549749942193
+    },
+    {
+      "double": "H141V,M154E",
+      "focal": "H141V",
+      "background": "M154E",
+      "discovery_means": [
+        -0.16836237081999156,
+        0.9486295420677799
+      ],
+      "test_means": [
+        -0.17160827377116697,
+        1.445059168796165
+      ],
+      "effects": {
+        "1": [
+          0.27738279923614684,
+          0.627530128211431
+        ],
+        "3": [
+          0.048432119518120764,
+          -0.58274211188425
+        ],
+        "5": [
+          -0.7546415534527517,
+          1.2007325811087322
+        ],
+        "7": [
+          -0.2446228485814821,
+          2.5489975708352066
+        ],
+        "2": [
+          0.5287692866611016,
+          0.9626995761332899
+        ],
+        "4": [
+          -0.5071176681514129,
+          0.3076937866241607
+        ],
+        "6": [
+          -0.5364764398231896,
+          3.0647841436310443
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.33633549749942193
+    },
+    {
+      "double": "H141V,M154E",
+      "focal": "M154E",
+      "background": "H141V",
+      "discovery_means": [
+        -0.8362458198391975,
+        0.28074609304857395
+      ],
+      "test_means": [
+        -1.4057998010984845,
+        0.2108676414688475
+      ],
+      "effects": {
+        "1": [
+          -0.8257650741896967,
+          -0.4756177452144126
+        ],
+        "3": [
+          0.27177204602644345,
+          -0.3594021853759273
+        ],
+        "5": [
+          -1.0782727883555134,
+          0.8771013462059705
+        ],
+        "7": [
+          -1.7127174628380237,
+          1.0809029565786652
+        ],
+        "2": [
+          -1.1386494010063364,
+          -0.704719111534148
+        ],
+        "4": [
+          -0.3848781494575573,
+          0.4299333053180163
+        ],
+        "6": [
+          -2.6938718528315597,
+          0.9073887306226742
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.3511333443918687
+    },
+    {
+      "double": "H141V,M154K",
+      "focal": "H141V",
+      "background": "M154K",
+      "discovery_means": [
+        -0.16836237081999156,
+        0.9466239361678699
+      ],
+      "test_means": [
+        -0.17160827377116697,
+        0.6414226837743103
+      ],
+      "effects": {
+        "1": [
+          0.27738279923614684,
+          0.45518721584624644
+        ],
+        "3": [
+          0.048432119518120764,
+          0.9401079269693762
+        ],
+        "5": [
+          -0.7546415534527517,
+          1.6228477943649535
+        ],
+        "7": [
+          -0.2446228485814821,
+          0.7683528074909036
+        ],
+        "2": [
+          0.5287692866611016,
+          0.018211999664618617
+        ],
+        "4": [
+          -0.5071176681514129,
+          -0.2927053633369445
+        ],
+        "6": [
+          -0.5364764398231896,
+          2.198761414995257
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.33633549749942193
+    },
+    {
+      "double": "H141V,M154K",
+      "focal": "M154K",
+      "background": "H141V",
+      "discovery_means": [
+        -1.0485532829507658,
+        0.06643302403709567
+      ],
+      "test_means": [
+        -1.052606829788734,
+        -0.2395758722432567
+      ],
+      "effects": {
+        "1": [
+          -0.5570735146836092,
+          -0.3792690980735096
+        ],
+        "3": [
+          -1.2705773276616075,
+          -0.37890152021035206
+        ],
+        "5": [
+          -1.1352016588190494,
+          1.2422876889986558
+        ],
+        "7": [
+          -1.2313606306387972,
+          -0.21838497456641148
+        ],
+        "2": [
+          -1.1086303436689833,
+          -1.6191876306654662
+        ],
+        "4": [
+          -0.3777638813841493,
+          -0.1633515765696809
+        ],
+        "6": [
+          -1.6714262643130695,
+          1.063811590505377
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.6067134943402199
+    },
+    {
+      "double": "H141V,S446I",
+      "focal": "H141V",
+      "background": "S446I",
+      "discovery_means": [
+        -0.16836237081999156,
+        1.8135212964794882
+      ],
+      "test_means": [
+        -0.17160827377116697,
+        1.1584802821396867
+      ],
+      "effects": {
+        "1": [
+          0.27738279923614684,
+          1.7227680378320143
+        ],
+        "3": [
+          0.048432119518120764,
+          1.3672366555329964
+        ],
+        "5": [
+          -0.7546415534527517,
+          2.748071995023456
+        ],
+        "7": [
+          -0.2446228485814821,
+          1.4160084975294864
+        ],
+        "2": [
+          0.5287692866611016,
+          1.0515518914313446
+        ],
+        "4": [
+          -0.5071176681514129,
+          1.2872961655499389
+        ],
+        "6": [
+          -0.5364764398231896,
+          1.1365927894377763
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.33633549749942193
+    },
+    {
+      "double": "H141V,S446I",
+      "focal": "S446I",
+      "background": "H141V",
+      "discovery_means": [
+        -0.5762003176392488,
+        1.405683349660231
+      ],
+      "test_means": [
+        -0.3814049232845773,
+        0.9486836326262763
+      ],
+      "effects": {
+        "1": [
+          -0.6164063208919743,
+          0.8289789177038931
+        ],
+        "3": [
+          -0.30094580108679825,
+          1.0178587349280774
+        ],
+        "5": [
+          -0.6806227738919726,
+          2.822090774584235
+        ],
+        "7": [
+          -0.7068263746862502,
+          0.9538049714247183
+        ],
+        "2": [
+          -0.916009350164336,
+          -0.39322674539409297
+        ],
+        "4": [
+          -0.5340497417372376,
+          1.2603640919641141
+        ],
+        "6": [
+          0.30584432204784173,
+          1.9789135513088076
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.20068751027901915
+    },
+    {
+      "double": "H141V,S446T",
+      "focal": "H141V",
+      "background": "S446T",
+      "discovery_means": [
+        -0.16836237081999156,
+        1.0063943857886852
+      ],
+      "test_means": [
+        -0.17160827377116697,
+        1.7767171678331897
+      ],
+      "effects": {
+        "1": [
+          0.27738279923614684,
+          1.0095013761785823
+        ],
+        "3": [
+          0.048432119518120764,
+          0.6442708109650095
+        ],
+        "5": [
+          -0.7546415534527517,
+          2.377300782907569
+        ],
+        "7": [
+          -0.2446228485814821,
+          -0.005495426896419353
+        ],
+        "2": [
+          0.5287692866611016,
+          2.427860266153584
+        ],
+        "4": [
+          -0.5071176681514129,
+          1.3281192622175797
+        ],
+        "6": [
+          -0.5364764398231896,
+          1.5741719751284053
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.33633549749942193
+    },
+    {
+      "double": "H265A,Q406E",
+      "focal": "Q406E",
+      "background": "H265A",
+      "discovery_means": [
+        0.4190497405592491,
+        -0.10552893501686655
+      ],
+      "test_means": [
+        -0.2516416552525202,
+        -0.004362072637736618
+      ],
+      "effects": {
+        "1": [
+          0.5868914872848454,
+          0.12406426295980144
+        ],
+        "3": [
+          -1.2028609516547462,
+          0.07190272531072317
+        ],
+        "5": [
+          1.6532170852144614,
+          -0.4604002142820496
+        ],
+        "7": [
+          0.6389513413924357,
+          -0.15768251405594125
+        ],
+        "2": [
+          -0.3219378750049673,
+          -0.2556472226060833
+        ],
+        "4": [
+          0.14184472625987432,
+          -0.34156117971416733
+        ],
+        "6": [
+          -0.5748318170124675,
+          0.5841221844070408
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.8233640476942143
+    },
+    {
+      "double": "H265A,S446A",
+      "focal": "S446A",
+      "background": "H265A",
+      "discovery_means": [
+        -0.34675388332448354,
+        0.38346660380773745
+      ],
+      "test_means": [
+        -0.19162157304420013,
+        0.5220411237218116
+      ],
+      "effects": {
+        "1": [
+          0.9283426414099427,
+          0.36658702329656556
+        ],
+        "3": [
+          0.2978799191187651,
+          0.03434934924034949
+        ],
+        "5": [
+          -0.9716551602322179,
+          0.8746163041231867
+        ],
+        "7": [
+          -1.641582933594424,
+          0.25831373857084805
+        ],
+        "2": [
+          -0.2760654745973241,
+          0.6486300715155078
+        ],
+        "4": [
+          -0.41404800564870836,
+          0.2275303462487508
+        ],
+        "6": [
+          0.11524876111343207,
+          0.6899629534011762
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 3,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.1751275522587551
+    },
+    {
+      "double": "H265A,S446I",
+      "focal": "H265A",
+      "background": "S446I",
+      "discovery_means": [
+        -0.9702367689856141,
+        0.19684731125337585
+      ],
+      "test_means": [
+        -1.0361049849925006,
+        -0.116786988342593
+      ],
+      "effects": {
+        "1": [
+          -0.9719360993731183,
+          -0.14654016003353076
+        ],
+        "3": [
+          -0.9203681106656569,
+          -0.41667630853867665
+        ],
+        "5": [
+          -1.2225939040225002,
+          0.4436481821492946
+        ],
+        "7": [
+          -0.7660489618811808,
+          0.9069575314364162
+        ],
+        "2": [
+          -0.9401758409811525,
+          1.0091221102957775
+        ],
+        "4": [
+          -0.8403973454226503,
+          -0.563665192698215
+        ],
+        "6": [
+          -1.3277417685736992,
+          -0.7958178826253415
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.875,
+      "t_p": 0.5720711103544794
+    },
+    {
+      "double": "H265A,S446I",
+      "focal": "S446I",
+      "background": "H265A",
+      "discovery_means": [
+        -0.5762003176392488,
+        0.5908837625997411
+      ],
+      "test_means": [
+        -0.3814049232845773,
+        0.5379130733653303
+      ],
+      "effects": {
+        "1": [
+          -0.6164063208919743,
+          0.2089896184476132
+        ],
+        "3": [
+          -0.30094580108679825,
+          0.20274600104018203
+        ],
+        "5": [
+          -0.6806227738919726,
+          0.9856193122798222
+        ],
+        "7": [
+          -0.7068263746862502,
+          0.9661801186313468
+        ],
+        "2": [
+          -0.916009350164336,
+          1.033288601112594
+        ],
+        "4": [
+          -0.5340497417372376,
+          -0.25731758901280233
+        ],
+        "6": [
+          0.30584432204784173,
+          0.8377682079961994
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.5,
+      "t_p": 0.20068751027901915
+    },
+    {
+      "double": "H265A,S446T",
+      "focal": "H265A",
+      "background": "S446T",
+      "discovery_means": [
+        -0.9702367689856141,
+        0.5685756680899775
+      ],
+      "test_means": [
+        -1.0361049849925006,
+        -0.004211952521088265
+      ],
+      "effects": {
+        "1": [
+          -0.9719360993731183,
+          0.23067015481394337
+        ],
+        "3": [
+          -0.9203681106656569,
+          0.9323614932373361
+        ],
+        "5": [
+          -1.2225939040225002,
+          0.5486444464612497
+        ],
+        "7": [
+          -0.7660489618811808,
+          0.5626265778473809
+        ],
+        "2": [
+          -0.9401758409811525,
+          -0.19806608841409412
+        ],
+        "4": [
+          -0.8403973454226503,
+          -0.30879377622243664
+        ],
+        "6": [
+          -1.3277417685736992,
+          0.49422400707326597
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.875,
+      "t_p": 0.5059263259047413
+    },
+    {
+      "double": "H265A,V337A",
+      "focal": "H265A",
+      "background": "V337A",
+      "discovery_means": [
+        -0.9702367689856141,
+        0.2557413605591019
+      ],
+      "test_means": [
+        -1.0361049849925006,
+        -0.8576633728859626
+      ],
+      "effects": {
+        "1": [
+          -0.9719360993731183,
+          -0.9116633663703473
+        ],
+        "3": [
+          -0.9203681106656569,
+          -0.005550913374078981
+        ],
+        "5": [
+          -1.2225939040225002,
+          1.2710029287402955
+        ],
+        "7": [
+          -0.7660489618811808,
+          0.6691767932405384
+        ],
+        "2": [
+          -0.9401758409811525,
+          -1.4526639957549652
+        ],
+        "4": [
+          -0.8403973454226503,
+          -0.8425677377159903
+        ],
+        "6": [
+          -1.3277417685736992,
+          -0.2777583851869323
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 1.0,
+      "t_p": 0.9363656461075764
+    },
+    {
+      "double": "H265E,V337A",
+      "focal": "H265E",
+      "background": "V337A",
+      "discovery_means": [
+        -1.4398698044510991,
+        0.031841794413428104
+      ],
+      "test_means": [
+        -1.3291064334071632,
+        -0.2588582686563785
+      ],
+      "effects": {
+        "1": [
+          -1.8322332831234327,
+          -0.016306133048255456
+        ],
+        "3": [
+          -1.5680639384414983,
+          -0.42335986076802934
+        ],
+        "5": [
+          -1.82078477896106,
+          -0.13662220185329765
+        ],
+        "7": [
+          -0.5383972172784057,
+          0.7036553733232949
+        ],
+        "2": [
+          -1.7924215127812584,
+          0.3629426292453778
+        ],
+        "4": [
+          -0.7204184864800443,
+          -0.6023072066349312
+        ],
+        "6": [
+          -1.474479300960187,
+          -0.5372102285795821
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.7533291282147743
+    },
+    {
+      "double": "H265K,S446I",
+      "focal": "S446I",
+      "background": "H265K",
+      "discovery_means": [
+        -0.5762003176392488,
+        0.5959597287474065
+      ],
+      "test_means": [
+        -0.3814049232845773,
+        1.4056159844171856
+      ],
+      "effects": {
+        "1": [
+          -0.6164063208919743,
+          -0.7238426772969486
+        ],
+        "3": [
+          -0.30094580108679825,
+          0.8331322691220822
+        ],
+        "5": [
+          -0.6806227738919726,
+          0.7260081466998274
+        ],
+        "7": [
+          -0.7068263746862502,
+          1.5485411764646653
+        ],
+        "2": [
+          -0.916009350164336,
+          1.598033438706658
+        ],
+        "4": [
+          -0.5340497417372376,
+          0.023740995978972668
+        ],
+        "6": [
+          0.30584432204784173,
+          2.595073518565926
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.20068751027901915
+    },
+    {
+      "double": "H265R,S446T",
+      "focal": "S446T",
+      "background": "H265R",
+      "discovery_means": [
+        0.20327328159156288,
+        -0.8377759269778214
+      ],
+      "test_means": [
+        0.05669047007893294,
+        -0.2598390477941607
+      ],
+      "effects": {
+        "1": [
+          0.13287306107632935,
+          -0.6851583118175694
+        ],
+        "3": [
+          -0.06875848936381557,
+          -1.032088567948356
+        ],
+        "5": [
+          -0.03102538613937389,
+          -1.5372301320295816
+        ],
+        "7": [
+          0.7800039407931116,
+          -0.09662669611577891
+        ],
+        "2": [
+          0.39949116321808953,
+          -0.0826579686315505
+        ],
+        "4": [
+          -0.01815826510948071,
+          -0.5308106063963223
+        ],
+        "6": [
+          -0.21126148787180998,
+          -0.16604856835460935
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.39144836901160357
+    },
+    {
+      "double": "K261A,H265A",
+      "focal": "K261A",
+      "background": "H265A",
+      "discovery_means": [
+        -0.49818232431794135,
+        1.0982206388248201
+      ],
+      "test_means": [
+        -0.4132157341783316,
+        0.660848046816704
+      ],
+      "effects": {
+        "1": [
+          -0.5150696650174644,
+          2.06604399093103
+        ],
+        "3": [
+          -0.09459117701241082,
+          0.5140812787523239
+        ],
+        "5": [
+          -0.9288052077658047,
+          1.6385662482539614
+        ],
+        "7": [
+          -0.4542632474760855,
+          0.17419103736196506
+        ],
+        "2": [
+          -0.48148946145409033,
+          0.2999673813575634
+        ],
+        "4": [
+          -0.7195107640552454,
+          0.358233718757474
+        ],
+        "6": [
+          -0.038646977025659,
+          1.3243430403350744
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": true,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 3,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.125,
+      "t_p": 0.09247226486999727
+    },
+    {
+      "double": "K261A,H265A",
+      "focal": "H265A",
+      "background": "K261A",
+      "discovery_means": [
+        -0.9702367689856141,
+        0.6261661941571474
+      ],
+      "test_means": [
+        -1.0361049849925006,
+        0.03795879600253486
+      ],
+      "effects": {
+        "1": [
+          -0.9719360993731183,
+          1.609177556575376
+        ],
+        "3": [
+          -0.9203681106656569,
+          -0.3116956549009222
+        ],
+        "5": [
+          -1.2225939040225002,
+          1.3447775519972658
+        ],
+        "7": [
+          -0.7660489618811808,
+          -0.13759467704313022
+        ],
+        "2": [
+          -0.9401758409811525,
+          -0.15871899816949875
+        ],
+        "4": [
+          -0.8403973454226503,
+          0.23734713739006907
+        ],
+        "6": [
+          -1.3277417685736992,
+          0.03524824878703425
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 3,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.385735244628278
+    },
+    {
+      "double": "K261A,Q406E",
+      "focal": "K261A",
+      "background": "Q406E",
+      "discovery_means": [
+        -0.49818232431794135,
+        0.033129653137148385
+      ],
+      "test_means": [
+        -0.4132157341783316,
+        0.6693992009476735
+      ],
+      "effects": {
+        "1": [
+          -0.5150696650174644,
+          0.3031990485843399
+        ],
+        "3": [
+          -0.09459117701241082,
+          1.6289130946114405
+        ],
+        "5": [
+          -0.9288052077658047,
+          -1.596637042604637
+        ],
+        "7": [
+          -0.4542632474760855,
+          -0.20295648804254984
+        ],
+        "2": [
+          -0.48148946145409033,
+          0.47535399937736145
+        ],
+        "4": [
+          -0.7195107640552454,
+          0.4971610575828431
+        ],
+        "6": [
+          -0.038646977025659,
+          1.0356825458828158
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.125,
+      "t_p": 0.08706535934531406
+    },
+    {
+      "double": "K261A,S446I",
+      "focal": "K261A",
+      "background": "S446I",
+      "discovery_means": [
+        -0.49818232431794135,
+        1.9373597950709502
+      ],
+      "test_means": [
+        -0.4132157341783316,
+        1.3561661419691888
+      ],
+      "effects": {
+        "1": [
+          -0.5150696650174644,
+          1.7584855476777967
+        ],
+        "3": [
+          -0.09459117701241082,
+          1.0530256249048255
+        ],
+        "5": [
+          -0.9288052077658047,
+          1.3494599596848948
+        ],
+        "7": [
+          -0.4542632474760855,
+          3.588468048016284
+        ],
+        "2": [
+          -0.48148946145409033,
+          0.20889863022488542
+        ],
+        "4": [
+          -0.7195107640552454,
+          2.9344819218885076
+        ],
+        "6": [
+          -0.038646977025659,
+          0.9251178737941737
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": true,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.125,
+      "t_p": 0.11916393670710412
+    },
+    {
+      "double": "K261A,S446I",
+      "focal": "S446I",
+      "background": "K261A",
+      "discovery_means": [
+        -0.5762003176392488,
+        1.8593418017496428
+      ],
+      "test_means": [
+        -0.3814049232845773,
+        1.387976952862943
+      ],
+      "effects": {
+        "1": [
+          -0.6164063208919743,
+          1.6571488918032868
+        ],
+        "3": [
+          -0.30094580108679825,
+          0.8466710008304381
+        ],
+        "5": [
+          -0.6806227738919726,
+          1.597642393558727
+        ],
+        "7": [
+          -0.7068263746862502,
+          3.335904920806119
+        ],
+        "2": [
+          -0.916009350164336,
+          -0.2256212584853603
+        ],
+        "4": [
+          -0.5340497417372376,
+          3.119942944206515
+        ],
+        "6": [
+          0.30584432204784173,
+          1.2696091728676744
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.20068751027901915
+    },
+    {
+      "double": "K261A,S446T",
+      "focal": "K261A",
+      "background": "S446T",
+      "discovery_means": [
+        -0.49818232431794135,
+        1.367712189694067
+      ],
+      "test_means": [
+        -0.4132157341783316,
+        1.7459197519111929
+      ],
+      "effects": {
+        "1": [
+          -0.5150696650174644,
+          1.40823603353833
+        ],
+        "3": [
+          -0.09459117701241082,
+          1.588126659239769
+        ],
+        "5": [
+          -0.9288052077658047,
+          1.7688293751585515
+        ],
+        "7": [
+          -0.4542632474760855,
+          0.7056566908396174
+        ],
+        "2": [
+          -0.48148946145409033,
+          1.3437856261862886
+        ],
+        "4": [
+          -0.7195107640552454,
+          1.864047124238256
+        ],
+        "6": [
+          -0.038646977025659,
+          2.0299265053090343
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": true,
+      "all_seven_at_ten_starting_reads": true,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.125,
+      "t_p": 0.08706535934531406
+    },
+    {
+      "double": "K261D,H265A",
+      "focal": "K261D",
+      "background": "H265A",
+      "discovery_means": [
+        -0.3677888952883248,
+        0.8678042960792296
+      ],
+      "test_means": [
+        -0.5035046415300395,
+        1.009098897624935
+      ],
+      "effects": {
+        "1": [
+          -0.774780609900791,
+          1.06048764623412
+        ],
+        "3": [
+          -0.21802215017814008,
+          0.5637460230525755
+        ],
+        "5": [
+          -0.3685369522841797,
+          1.007046656116796
+        ],
+        "7": [
+          -0.10981586879018845,
+          0.8399368589134271
+        ],
+        "2": [
+          -0.2929907302532042,
+          1.8885371647858495
+        ],
+        "4": [
+          -0.412710704998134,
+          0.5714803891097935
+        ],
+        "6": [
+          -0.8048124893387802,
+          0.5672791389791623
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": true,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.125,
+      "t_p": 0.07433570928015903
+    },
+    {
+      "double": "K261D,H265A",
+      "focal": "H265A",
+      "background": "K261D",
+      "discovery_means": [
+        -0.9702367689856141,
+        0.26535642238194035
+      ],
+      "test_means": [
+        -1.0361049849925006,
+        0.47649855416247394
+      ],
+      "effects": {
+        "1": [
+          -0.9719360993731183,
+          0.8633321567617926
+        ],
+        "3": [
+          -0.9203681106656569,
+          -0.13859993743494137
+        ],
+        "5": [
+          -1.2225939040225002,
+          0.15298970437847537
+        ],
+        "7": [
+          -0.7660489618811808,
+          0.18370376582243475
+        ],
+        "2": [
+          -0.9401758409811525,
+          1.2413520540579013
+        ],
+        "4": [
+          -0.8403973454226503,
+          0.14379374868527717
+        ],
+        "6": [
+          -1.3277417685736992,
+          0.044349859744243325
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.125,
+      "t_p": 0.16998810047443497
+    },
+    {
+      "double": "K261D,H265K",
+      "focal": "K261D",
+      "background": "H265K",
+      "discovery_means": [
+        -0.3677888952883248,
+        0.1585601296087774
+      ],
+      "test_means": [
+        -0.5035046415300395,
+        0.15660742222670068
+      ],
+      "effects": {
+        "1": [
+          -0.774780609900791,
+          -0.47433418351159573
+        ],
+        "3": [
+          -0.21802215017814008,
+          0.3770565746089842
+        ],
+        "5": [
+          -0.3685369522841797,
+          0.6873487987924956
+        ],
+        "7": [
+          -0.10981586879018845,
+          0.04416932854522563
+        ],
+        "2": [
+          -0.2929907302532042,
+          0.08571849659146383
+        ],
+        "4": [
+          -0.412710704998134,
+          -0.3013572463390031
+        ],
+        "6": [
+          -0.8048124893387802,
+          0.6854610164276413
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.5,
+      "t_p": 0.32004624702039647
+    },
+    {
+      "double": "K261D,S446A",
+      "focal": "K261D",
+      "background": "S446A",
+      "discovery_means": [
+        -0.3677888952883248,
+        0.49898075817164933
+      ],
+      "test_means": [
+        -0.5035046415300395,
+        0.5420719522287132
+      ],
+      "effects": {
+        "1": [
+          -0.774780609900791,
+          -0.5128472335243957
+        ],
+        "3": [
+          -0.21802215017814008,
+          -0.09987854526012008
+        ],
+        "5": [
+          -0.3685369522841797,
+          1.1160135768512882
+        ],
+        "7": [
+          -0.10981586879018845,
+          1.4926352346198248
+        ],
+        "2": [
+          -0.2929907302532042,
+          1.2864977339450774
+        ],
+        "4": [
+          -0.412710704998134,
+          0.9592047785531612
+        ],
+        "6": [
+          -0.8048124893387802,
+          -0.619486655812099
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.22708877351308665
+    },
+    {
+      "double": "K261D,S446A",
+      "focal": "S446A",
+      "background": "K261D",
+      "discovery_means": [
+        -0.34675388332448354,
+        0.5200157701354906
+      ],
+      "test_means": [
+        -0.19162157304420013,
+        0.8539550207145525
+      ],
+      "effects": {
+        "1": [
+          0.9283426414099427,
+          1.190276017786338
+        ],
+        "3": [
+          0.2978799191187651,
+          0.4160235240367851
+        ],
+        "5": [
+          -0.9716551602322179,
+          0.51289536890325
+        ],
+        "7": [
+          -1.641582933594424,
+          -0.0391318301844108
+        ],
+        "2": [
+          -0.2760654745973241,
+          1.3034229896009575
+        ],
+        "4": [
+          -0.41404800564870836,
+          0.9578674779025869
+        ],
+        "6": [
+          0.11524876111343207,
+          0.30057459464011327
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.1751275522587551
+    },
+    {
+      "double": "K261D,S446T",
+      "focal": "K261D",
+      "background": "S446T",
+      "discovery_means": [
+        -0.3677888952883248,
+        0.5215899100778691
+      ],
+      "test_means": [
+        -0.5035046415300395,
+        0.6865740069741048
+      ],
+      "effects": {
+        "1": [
+          -0.774780609900791,
+          0.8095583218892717
+        ],
+        "3": [
+          -0.21802215017814008,
+          1.032986547286217
+        ],
+        "5": [
+          -0.3685369522841797,
+          0.3220950481395408
+        ],
+        "7": [
+          -0.10981586879018845,
+          -0.07828027700355289
+        ],
+        "2": [
+          -0.2929907302532042,
+          1.0499352858426554
+        ],
+        "4": [
+          -0.412710704998134,
+          0.3605030690381952
+        ],
+        "6": [
+          -0.8048124893387802,
+          0.6492836660414638
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.125,
+      "t_p": 0.04135709792959347
+    },
+    {
+      "double": "K261E,H265K",
+      "focal": "K261E",
+      "background": "H265K",
+      "discovery_means": [
+        -0.682855177510008,
+        0.5500377097358605
+      ],
+      "test_means": [
+        -0.5529892877025419,
+        1.2514263496498061
+      ],
+      "effects": {
+        "1": [
+          -0.6447168892866513,
+          0.5319892391415466
+        ],
+        "3": [
+          -0.557476070076188,
+          -0.04348935709699797
+        ],
+        "5": [
+          -1.1238776552311922,
+          1.8902925099336816
+        ],
+        "7": [
+          -0.40535009544600076,
+          -0.17864155303478832
+        ],
+        "2": [
+          -0.2221715437479177,
+          -0.14385861042891657
+        ],
+        "4": [
+          -0.5455084968472339,
+          0.6744157756737847
+        ],
+        "6": [
+          -0.8912878225124741,
+          3.2237218837045503
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.17125222978546983
+    },
+    {
+      "double": "K261E,Q406E",
+      "focal": "Q406E",
+      "background": "K261E",
+      "discovery_means": [
+        0.4190497405592491,
+        -0.040291586197000795
+      ],
+      "test_means": [
+        -0.2516416552525202,
+        -0.15502814102810245
+      ],
+      "effects": {
+        "1": [
+          0.5868914872848454,
+          0.8886428364614005
+        ],
+        "3": [
+          -1.2028609516547462,
+          -0.4597944927118476
+        ],
+        "5": [
+          1.6532170852144614,
+          -0.804535169434063
+        ],
+        "7": [
+          0.6389513413924357,
+          0.21452048089650688
+        ],
+        "2": [
+          -0.3219378750049673,
+          -1.7120372131682724
+        ],
+        "4": [
+          0.14184472625987432,
+          -0.7826110593136409
+        ],
+        "6": [
+          -0.5748318170124675,
+          2.029563849397606
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.8233640476942143
+    },
+    {
+      "double": "K261E,S446A",
+      "focal": "K261E",
+      "background": "S446A",
+      "discovery_means": [
+        -0.682855177510008,
+        0.07346866191760454
+      ],
+      "test_means": [
+        -0.5529892877025419,
+        -0.16491907679815734
+      ],
+      "effects": {
+        "1": [
+          -0.6447168892866513,
+          -0.7434351294968353
+        ],
+        "3": [
+          -0.557476070076188,
+          -0.8837901201791447
+        ],
+        "5": [
+          -1.1238776552311922,
+          0.10132238889410039
+        ],
+        "7": [
+          -0.40535009544600076,
+          1.8197775084522978
+        ],
+        "2": [
+          -0.2221715437479177,
+          -0.2195675304144209
+        ],
+        "4": [
+          -0.5455084968472339,
+          -0.04861570638623891
+        ],
+        "6": [
+          -0.8912878225124741,
+          -0.22657399359381225
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 1.0,
+      "t_p": 0.947398899732452
+    },
+    {
+      "double": "K261E,S446A",
+      "focal": "S446A",
+      "background": "K261E",
+      "discovery_means": [
+        -0.34675388332448354,
+        0.4095699561031291
+      ],
+      "test_means": [
+        -0.19162157304420013,
+        0.1964486378601844
+      ],
+      "effects": {
+        "1": [
+          0.9283426414099427,
+          0.8296244011997587
+        ],
+        "3": [
+          0.2978799191187651,
+          -0.028434130984191563
+        ],
+        "5": [
+          -0.9716551602322179,
+          0.2535448838930747
+        ],
+        "7": [
+          -1.641582933594424,
+          0.5835446703038745
+        ],
+        "2": [
+          -0.2760654745973241,
+          -0.2734614612638273
+        ],
+        "4": [
+          -0.41404800564870836,
+          0.08284478481228663
+        ],
+        "6": [
+          0.11524876111343207,
+          0.7799625900320939
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.2951860696284597
+    },
+    {
+      "double": "K261E,S446I",
+      "focal": "K261E",
+      "background": "S446I",
+      "discovery_means": [
+        -0.682855177510008,
+        0.24922258661743873
+      ],
+      "test_means": [
+        -0.5529892877025419,
+        0.7395237109814289
+      ],
+      "effects": {
+        "1": [
+          -0.6447168892866513,
+          0.4784344606622568
+        ],
+        "3": [
+          -0.557476070076188,
+          -0.3562414295174363
+        ],
+        "5": [
+          -1.1238776552311922,
+          0.3781672345817635
+        ],
+        "7": [
+          -0.40535009544600076,
+          0.49653008074317095
+        ],
+        "2": [
+          -0.2221715437479177,
+          0.5885209370407125
+        ],
+        "4": [
+          -0.5455084968472339,
+          1.1402952932159776
+        ],
+        "6": [
+          -0.8912878225124741,
+          0.4897549026875967
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.125,
+      "t_p": 0.05172860136988022
+    },
+    {
+      "double": "K261E,S446I",
+      "focal": "S446I",
+      "background": "K261E",
+      "discovery_means": [
+        -0.5762003176392488,
+        0.35587744648819797
+      ],
+      "test_means": [
+        -0.3814049232845773,
+        0.9111080753993935
+      ],
+      "effects": {
+        "1": [
+          -0.6164063208919743,
+          0.5067450290569337
+        ],
+        "3": [
+          -0.30094580108679825,
+          -0.09971116052804652
+        ],
+        "5": [
+          -0.6806227738919726,
+          0.8214221159209831
+        ],
+        "7": [
+          -0.7068263746862502,
+          0.1950538015029215
+        ],
+        "2": [
+          -0.916009350164336,
+          -0.10531686937570583
+        ],
+        "4": [
+          -0.5340497417372376,
+          1.1517540483259738
+        ],
+        "6": [
+          0.30584432204784173,
+          1.6868870472479125
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.20068751027901915
+    },
+    {
+      "double": "K261E,V337S",
+      "focal": "K261E",
+      "background": "V337S",
+      "discovery_means": [
+        -0.682855177510008,
+        1.2755822721925538
+      ],
+      "test_means": [
+        -0.5529892877025419,
+        -1.1268632862350598
+      ],
+      "effects": {
+        "1": [
+          -0.6447168892866513,
+          1.3763089014469245
+        ],
+        "3": [
+          -0.557476070076188,
+          1.3912459993637103
+        ],
+        "5": [
+          -1.1238776552311922,
+          0.7613012225839978
+        ],
+        "7": [
+          -0.40535009544600076,
+          1.5734729653755828
+        ],
+        "2": [
+          -0.2221715437479177,
+          -1.9112719060755792
+        ],
+        "4": [
+          -0.5455084968472339,
+          -0.84507983959986
+        ],
+        "6": [
+          -0.8912878225124741,
+          -0.6242381130297403
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 1.0,
+      "t_p": 0.9474502077797267
+    },
+    {
+      "double": "K261F,H265K",
+      "focal": "K261F",
+      "background": "H265K",
+      "discovery_means": [
+        -1.4417726107635207,
+        0.7049325179291958
+      ],
+      "test_means": [
+        -1.4606416531845392,
+        1.2238831624410897
+      ],
+      "effects": {
+        "1": [
+          -1.1889535539334104,
+          1.2261772500087331
+        ],
+        "3": [
+          -1.4432332335757994,
+          0.4914336508852792
+        ],
+        "5": [
+          -1.8981888800143047,
+          0.6085208207701525
+        ],
+        "7": [
+          -1.2367147755305685,
+          0.4935983500526183
+        ],
+        "2": [
+          -1.8355507868340557,
+          1.5278839516040161
+        ],
+        "4": [
+          -0.7292385694270356,
+          1.5615127754845899
+        ],
+        "6": [
+          -1.8171356032925265,
+          0.5822527602346632
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": true,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.125,
+      "t_p": 0.03120286591810989
+    },
+    {
+      "double": "K261F,H265K",
+      "focal": "H265K",
+      "background": "K261F",
+      "discovery_means": [
+        -2.1118077732027674,
+        0.03489735548994921
+      ],
+      "test_means": [
+        -2.2662711256227785,
+        0.4182536900028506
+      ],
+      "effects": {
+        "1": [
+          -1.0856194090719105,
+          1.329511394870233
+        ],
+        "3": [
+          -2.04090375106213,
+          -0.10623686660105125
+        ],
+        "5": [
+          -2.9793979521041383,
+          -0.4726882513196812
+        ],
+        "7": [
+          -2.3413099805728907,
+          -0.6109968549897038
+        ],
+        "2": [
+          -2.172505159021667,
+          1.1909295794164048
+        ],
+        "4": [
+          -1.980521640128023,
+          0.31022970478360246
+        ],
+        "6": [
+          -2.645786577718645,
+          -0.24639821419145536
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.5,
+      "t_p": 0.2114020689974359
+    },
+    {
+      "double": "K261F,H265R",
+      "focal": "K261F",
+      "background": "H265R",
+      "discovery_means": [
+        -1.4417726107635207,
+        0.6748971740946
+      ],
+      "test_means": [
+        -1.4606416531845392,
+        2.3191822267947795
+      ],
+      "effects": {
+        "1": [
+          -1.1889535539334104,
+          0.3527021793039312
+        ],
+        "3": [
+          -1.4432332335757994,
+          1.6693573491207112
+        ],
+        "5": [
+          -1.8981888800143047,
+          -1.5552028373870186
+        ],
+        "7": [
+          -1.2367147755305685,
+          2.232732005340776
+        ],
+        "2": [
+          -1.8355507868340557,
+          2.9710220563522327
+        ],
+        "4": [
+          -0.7292385694270356,
+          2.7592436804789995
+        ],
+        "6": [
+          -1.8171356032925265,
+          1.2272809435531058
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.125,
+      "t_p": 0.028678684087282524
+    },
+    {
+      "double": "K261F,H265R",
+      "focal": "H265R",
+      "background": "K261F",
+      "discovery_means": [
+        -1.734824957247249,
+        0.38184482761087185
+      ],
+      "test_means": [
+        -2.0363958777928057,
+        1.743428002186513
+      ],
+      "effects": {
+        "1": [
+          -1.7383187034785972,
+          -0.19666297024125567
+        ],
+        "3": [
+          -1.9886000419346859,
+          1.1239905407618247
+        ],
+        "5": [
+          -0.8411447052654337,
+          -0.4981586626381475
+        ],
+        "7": [
+          -2.371236378310279,
+          1.098210402561066
+        ],
+        "2": [
+          -1.907757284960578,
+          2.8988155582257105
+        ],
+        "4": [
+          -2.0286430634484596,
+          1.4598391864575755
+        ],
+        "6": [
+          -2.1727872849693792,
+          0.8716292618762529
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.125,
+      "t_p": 0.05072654055740433
+    },
+    {
+      "double": "K261F,S446A",
+      "focal": "S446A",
+      "background": "K261F",
+      "discovery_means": [
+        -0.34675388332448354,
+        0.6816768495194421
+      ],
+      "test_means": [
+        -0.19162157304420013,
+        0.6596912405028736
+      ],
+      "effects": {
+        "1": [
+          0.9283426414099427,
+          0.5911736884264014
+        ],
+        "3": [
+          0.2978799191187651,
+          0.641204730512259
+        ],
+        "5": [
+          -0.9716551602322179,
+          1.1209349761221419
+        ],
+        "7": [
+          -1.641582933594424,
+          0.373394003016966
+        ],
+        "2": [
+          -0.2760654745973241,
+          0.7372460828428821
+        ],
+        "4": [
+          -0.41404800564870836,
+          0.15850804983240452
+        ],
+        "6": [
+          0.11524876111343207,
+          1.0833195888333342
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 3,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.1751275522587551
+    },
+    {
+      "double": "K261F,S446I",
+      "focal": "K261F",
+      "background": "S446I",
+      "discovery_means": [
+        -1.4417726107635207,
+        0.17669612600528872
+      ],
+      "test_means": [
+        -1.4606416531845392,
+        -1.4172376420692454
+      ],
+      "effects": {
+        "1": [
+          -1.1889535539334104,
+          -0.08164747735148303
+        ],
+        "3": [
+          -1.4432332335757994,
+          -0.08886916769797049
+        ],
+        "5": [
+          -1.8981888800143047,
+          0.3114482905217415
+        ],
+        "7": [
+          -1.2367147755305685,
+          0.5658528585488669
+        ],
+        "2": [
+          -1.8355507868340557,
+          -0.9868093298716935
+        ],
+        "4": [
+          -0.7292385694270356,
+          -1.826907339978451
+        ],
+        "6": [
+          -1.8171356032925265,
+          -1.4379962563575917
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 1.0,
+      "t_p": 0.9859478286325959
+    },
+    {
+      "double": "K261F,S446I",
+      "focal": "S446I",
+      "background": "K261F",
+      "discovery_means": [
+        -0.5762003176392488,
+        1.0422684191295606
+      ],
+      "test_means": [
+        -0.3814049232845773,
+        -0.33800091216928346
+      ],
+      "effects": {
+        "1": [
+          -0.6164063208919743,
+          0.49089975568995303
+        ],
+        "3": [
+          -0.30094580108679825,
+          1.0534182647910306
+        ],
+        "5": [
+          -0.6806227738919726,
+          1.5290143966440737
+        ],
+        "7": [
+          -0.7068263746862502,
+          1.0957412593931852
+        ],
+        "2": [
+          -0.916009350164336,
+          -0.0672678932019739
+        ],
+        "4": [
+          -0.5340497417372376,
+          -1.631718512288653
+        ],
+        "6": [
+          0.30584432204784173,
+          0.6849836689827766
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.6652891517275624
+    },
+    {
+      "double": "K261F,S446T",
+      "focal": "K261F",
+      "background": "S446T",
+      "discovery_means": [
+        -1.4417726107635207,
+        0.1755048417372358
+      ],
+      "test_means": [
+        -1.4606416531845392,
+        0.9285172019761013
+      ],
+      "effects": {
+        "1": [
+          -1.1889535539334104,
+          1.0678466514226796
+        ],
+        "3": [
+          -1.4432332335757994,
+          0.39981913522296697
+        ],
+        "5": [
+          -1.8981888800143047,
+          0.05796369486155539
+        ],
+        "7": [
+          -1.2367147755305685,
+          -0.8236101145582588
+        ],
+        "2": [
+          -1.8355507868340557,
+          -0.8470047138214878
+        ],
+        "4": [
+          -0.7292385694270356,
+          0.9350121449523008
+        ],
+        "6": [
+          -1.8171356032925265,
+          2.697544174797491
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.2299788876217168
+    },
+    {
+      "double": "K261F,V337A",
+      "focal": "K261F",
+      "background": "V337A",
+      "discovery_means": [
+        -1.4417726107635207,
+        0.4503893659094828
+      ],
+      "test_means": [
+        -1.4606416531845392,
+        -0.09192380081024014
+      ],
+      "effects": {
+        "1": [
+          -1.1889535539334104,
+          -0.3571109911509358
+        ],
+        "3": [
+          -1.4432332335757994,
+          0.11110427247611465
+        ],
+        "5": [
+          -1.8981888800143047,
+          0.7614077674248503
+        ],
+        "7": [
+          -1.2367147755305685,
+          1.286156414887902
+        ],
+        "2": [
+          -1.8355507868340557,
+          -0.1339460063192388
+        ],
+        "4": [
+          -0.7292385694270356,
+          0.3481598454887592
+        ],
+        "6": [
+          -1.8171356032925265,
+          -0.4899852416002408
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 4,
+      "minimum_barcodes_at_ten_starting_reads": 2,
+      "sign_p": 0.875,
+      "t_p": 0.629270727094743
+    },
+    {
+      "double": "M154D,H265K",
+      "focal": "M154D",
+      "background": "H265K",
+      "discovery_means": [
+        -1.366779008314454,
+        0.1632824976387716
+      ],
+      "test_means": [
+        -1.1568188284997032,
+        0.10899922322834492
+      ],
+      "effects": {
+        "1": [
+          -0.690973299654486,
+          0.37440572274546535
+        ],
+        "3": [
+          -1.5778000093339712,
+          0.4905014733255812
+        ],
+        "5": [
+          -1.5170231139784736,
+          -0.03255447338068429
+        ],
+        "7": [
+          -1.6813196102908852,
+          -0.17922273213527587
+        ],
+        "2": [
+          -1.1590456130575624,
+          0.37688030009201656
+        ],
+        "4": [
+          -1.1891968874685668,
+          -0.3289832735549753
+        ],
+        "6": [
+          -1.1222139849729806,
+          0.2791006431479935
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.5,
+      "t_p": 0.33521893959603044
+    },
+    {
+      "double": "M154D,S446I",
+      "focal": "M154D",
+      "background": "S446I",
+      "discovery_means": [
+        -1.366779008314454,
+        0.11217160872229681
+      ],
+      "test_means": [
+        -1.1568188284997032,
+        -0.05703107865246445
+      ],
+      "effects": {
+        "1": [
+          -0.690973299654486,
+          0.3144995365737304
+        ],
+        "3": [
+          -1.5778000093339712,
+          -0.6271552972747749
+        ],
+        "5": [
+          -1.5170231139784736,
+          0.3494095547348095
+        ],
+        "7": [
+          -1.6813196102908852,
+          0.41193264085542225
+        ],
+        "2": [
+          -1.1590456130575624,
+          0.9419140735376716
+        ],
+        "4": [
+          -1.1891968874685668,
+          -0.24044894385967375
+        ],
+        "6": [
+          -1.1222139849729806,
+          -0.8725583656353912
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 3,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.875,
+      "t_p": 0.5378098418403526
+    },
+    {
+      "double": "M154D,S446I",
+      "focal": "S446I",
+      "background": "M154D",
+      "discovery_means": [
+        -0.5762003176392488,
+        0.9027502993975021
+      ],
+      "test_means": [
+        -0.3814049232845773,
+        0.7183828265626615
+      ],
+      "effects": {
+        "1": [
+          -0.6164063208919743,
+          0.38906651533624204
+        ],
+        "3": [
+          -0.30094580108679825,
+          0.6496989109723981
+        ],
+        "5": [
+          -0.6806227738919726,
+          1.1858098948213105
+        ],
+        "7": [
+          -0.7068263746862502,
+          1.3864258764600574
+        ],
+        "2": [
+          -0.916009350164336,
+          1.184950336430898
+        ],
+        "4": [
+          -0.5340497417372376,
+          0.4146982018716554
+        ],
+        "6": [
+          0.30584432204784173,
+          0.5554999413854311
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 3,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.5,
+      "t_p": 0.20068751027901915
+    },
+    {
+      "double": "M154D,S446T",
+      "focal": "S446T",
+      "background": "M154D",
+      "discovery_means": [
+        0.20327328159156288,
+        -0.24823368663697815
+      ],
+      "test_means": [
+        0.05669047007893294,
+        -0.12719163923269386
+      ],
+      "effects": {
+        "1": [
+          0.13287306107632935,
+          0.505136744997235
+        ],
+        "3": [
+          -0.06875848936381557,
+          0.3226053823788333
+        ],
+        "5": [
+          -0.03102538613937389,
+          -3.3878705646168363
+        ],
+        "7": [
+          0.7800039407931116,
+          1.5671936906928554
+        ],
+        "2": [
+          0.39949116321808953,
+          -0.9341216804293169
+        ],
+        "4": [
+          -0.01815826510948071,
+          1.9551657050527858
+        ],
+        "6": [
+          -0.21126148787180998,
+          -1.4026189423215505
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.45732559725692196
+    },
+    {
+      "double": "M154D,V337A",
+      "focal": "M154D",
+      "background": "V337A",
+      "discovery_means": [
+        -1.366779008314454,
+        0.6644812321962645
+      ],
+      "test_means": [
+        -1.1568188284997032,
+        -1.6065853819840383
+      ],
+      "effects": {
+        "1": [
+          -0.690973299654486,
+          0.6389026959872293
+        ],
+        "3": [
+          -1.5778000093339712,
+          0.2887752378145645
+        ],
+        "5": [
+          -1.5170231139784736,
+          -0.12703777279858408
+        ],
+        "7": [
+          -1.6813196102908852,
+          1.8572847677818485
+        ],
+        "2": [
+          -1.1590456130575624,
+          -1.6722427207112351
+        ],
+        "4": [
+          -1.1891968874685668,
+          -0.62277830658807
+        ],
+        "6": [
+          -1.1222139849729806,
+          -2.52473511865281
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 1.0,
+      "t_p": 0.9500271896765714
+    },
+    {
+      "double": "M154E,H265A",
+      "focal": "M154E",
+      "background": "H265A",
+      "discovery_means": [
+        -0.8362458198391975,
+        1.4481631187837132
+      ],
+      "test_means": [
+        -1.4057998010984845,
+        1.124090102505146
+      ],
+      "effects": {
+        "1": [
+          -0.8257650741896967,
+          1.3719353400052288
+        ],
+        "3": [
+          0.27177204602644345,
+          1.1457631777493322
+        ],
+        "5": [
+          -1.0782727883555134,
+          2.4760068273241744
+        ],
+        "7": [
+          -1.7127174628380237,
+          0.7989471300561177
+        ],
+        "2": [
+          -1.1386494010063364,
+          2.25547968883234
+        ],
+        "4": [
+          -0.3848781494575573,
+          0.2652563424179384
+        ],
+        "6": [
+          -2.6938718528315597,
+          0.8515342762651599
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.125,
+      "t_p": 0.09863003096412132
+    },
+    {
+      "double": "M154E,H265A",
+      "focal": "H265A",
+      "background": "M154E",
+      "discovery_means": [
+        -0.9702367689856141,
+        1.3141721696372968
+      ],
+      "test_means": [
+        -1.0361049849925006,
+        1.49378491861113
+      ],
+      "effects": {
+        "1": [
+          -0.9719360993731183,
+          1.2257643148218071
+        ],
+        "3": [
+          -0.9203681106656569,
+          -0.046376978942768154
+        ],
+        "5": [
+          -1.2225939040225002,
+          2.3316857116571876
+        ],
+        "7": [
+          -0.7660489618811808,
+          1.7456156310129607
+        ],
+        "2": [
+          -0.9401758409811525,
+          2.453953248857524
+        ],
+        "4": [
+          -0.8403973454226503,
+          -0.19026285354715466
+        ],
+        "6": [
+          -1.3277417685736992,
+          2.2176643605230204
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.10952409067414276
+    },
+    {
+      "double": "M154E,H265E",
+      "focal": "M154E",
+      "background": "H265E",
+      "discovery_means": [
+        -0.8362458198391975,
+        1.3533609542462242
+      ],
+      "test_means": [
+        -1.4057998010984845,
+        0.8277359895160015
+      ],
+      "effects": {
+        "1": [
+          -0.8257650741896967,
+          1.6957906447031061
+        ],
+        "3": [
+          0.27177204602644345,
+          1.082161693258838
+        ],
+        "5": [
+          -1.0782727883555134,
+          1.0280321242193857
+        ],
+        "7": [
+          -1.7127174628380237,
+          1.6074593548035665
+        ],
+        "2": [
+          -1.1386494010063364,
+          1.7084344699055083
+        ],
+        "4": [
+          -0.3848781494575573,
+          -0.9436083717864567
+        ],
+        "6": [
+          -2.6938718528315597,
+          1.7183818704289529
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.2243325519233248
+    },
+    {
+      "double": "M154E,H265E",
+      "focal": "H265E",
+      "background": "M154E",
+      "discovery_means": [
+        -1.4398698044510991,
+        0.7497369696343225
+      ],
+      "test_means": [
+        -1.3291064334071632,
+        0.9044293572073226
+      ],
+      "effects": {
+        "1": [
+          -1.8322332831234327,
+          0.6893224357693701
+        ],
+        "3": [
+          -1.5680639384414983,
+          -0.7576742912091037
+        ],
+        "5": [
+          -1.82078477896106,
+          0.2855201336138391
+        ],
+        "7": [
+          -0.5383972172784057,
+          2.7817796003631843
+        ],
+        "2": [
+          -1.7924215127812584,
+          1.0546623581305863
+        ],
+        "4": [
+          -0.7204184864800443,
+          -1.2791487088089437
+        ],
+        "6": [
+          -1.474479300960187,
+          2.9377744223003255
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.2678053393804454
+    },
+    {
+      "double": "M154E,H265K",
+      "focal": "M154E",
+      "background": "H265K",
+      "discovery_means": [
+        -0.8362458198391975,
+        0.684533906454749
+      ],
+      "test_means": [
+        -1.4057998010984845,
+        0.37073733048374097
+      ],
+      "effects": {
+        "1": [
+          -0.8257650741896967,
+          -0.43320237499263226
+        ],
+        "3": [
+          0.27177204602644345,
+          -0.3153967065500305
+        ],
+        "5": [
+          -1.0782727883555134,
+          0.4112496220519668
+        ],
+        "7": [
+          -1.7127174628380237,
+          3.075485085309692
+        ],
+        "2": [
+          -1.1386494010063364,
+          0.6071200028021685
+        ],
+        "4": [
+          -0.3848781494575573,
+          0.07959536836652437
+        ],
+        "6": [
+          -2.6938718528315597,
+          0.42549662028253
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.125,
+      "t_p": 0.0872808967514222
+    },
+    {
+      "double": "M154E,S446A",
+      "focal": "S446A",
+      "background": "M154E",
+      "discovery_means": [
+        -0.34675388332448354,
+        0.47024686100116375
+      ],
+      "test_means": [
+        -0.19162157304420013,
+        0.6239443672465225
+      ],
+      "effects": {
+        "1": [
+          0.9283426414099427,
+          0.6577937346421043
+        ],
+        "3": [
+          0.2978799191187651,
+          -0.9523666803058384
+        ],
+        "5": [
+          -0.9716551602322179,
+          1.2052799133731322
+        ],
+        "7": [
+          -1.641582933594424,
+          0.9702804762952568
+        ],
+        "2": [
+          -0.2760654745973241,
+          0.5214815967410291
+        ],
+        "4": [
+          -0.41404800564870836,
+          -0.21181898740052585
+        ],
+        "6": [
+          0.11524876111343207,
+          1.562170492399064
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.1751275522587551
+    },
+    {
+      "double": "M154K,H265A",
+      "focal": "M154K",
+      "background": "H265A",
+      "discovery_means": [
+        -1.0485532829507658,
+        0.10248962953571905
+      ],
+      "test_means": [
+        -1.052606829788734,
+        0.12905886595741478
+      ],
+      "effects": {
+        "1": [
+          -0.5570735146836092,
+          0.43565766855938914
+        ],
+        "3": [
+          -1.2705773276616075,
+          0.26901949854212615
+        ],
+        "5": [
+          -1.1352016588190494,
+          0.00541035685508473
+        ],
+        "7": [
+          -1.2313606306387972,
+          -0.3001290058137238
+        ],
+        "2": [
+          -1.1086303436689833,
+          0.8192522664885116
+        ],
+        "4": [
+          -0.3777638813841493,
+          -0.41803860820229977
+        ],
+        "6": [
+          -1.6714262643130695,
+          -0.014037060413967462
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.875,
+      "t_p": 0.3784932101196909
+    },
+    {
+      "double": "M154K,H265A",
+      "focal": "H265A",
+      "background": "M154K",
+      "discovery_means": [
+        -0.9702367689856141,
+        0.18080614350087082
+      ],
+      "test_means": [
+        -1.0361049849925006,
+        0.14556071075364818
+      ],
+      "effects": {
+        "1": [
+          -0.9719360993731183,
+          0.02079508386988005
+        ],
+        "3": [
+          -0.9203681106656569,
+          0.6192287155380767
+        ],
+        "5": [
+          -1.2225939040225002,
+          -0.08198188834836606
+        ],
+        "7": [
+          -0.7660489618811808,
+          0.1651826629438926
+        ],
+        "2": [
+          -0.9401758409811525,
+          0.9877067691763424
+        ],
+        "4": [
+          -0.8403973454226503,
+          -0.8806720722408008
+        ],
+        "6": [
+          -1.3277417685736992,
+          0.32964743532540297
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.5,
+      "t_p": 0.4075642689366265
+    },
+    {
+      "double": "M154K,H265E",
+      "focal": "M154K",
+      "background": "H265E",
+      "discovery_means": [
+        -1.0485532829507658,
+        0.6425320285505309
+      ],
+      "test_means": [
+        -1.052606829788734,
+        0.4199614733389881
+      ],
+      "effects": {
+        "1": [
+          -0.5570735146836092,
+          1.3154307020239728
+        ],
+        "3": [
+          -1.2705773276616075,
+          1.1238150418535158
+        ],
+        "5": [
+          -1.1352016588190494,
+          0.8263410433341392
+        ],
+        "7": [
+          -1.2313606306387972,
+          -0.6954586730095043
+        ],
+        "2": [
+          -1.1086303436689833,
+          1.7860154971850992
+        ],
+        "4": [
+          -0.3777638813841493,
+          -0.8086614417451083
+        ],
+        "6": [
+          -1.6714262643130695,
+          0.28253036457697334
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.316389602132796
+    },
+    {
+      "double": "M154K,H265E",
+      "focal": "H265E",
+      "background": "M154K",
+      "discovery_means": [
+        -1.4398698044510991,
+        0.25121550705019763
+      ],
+      "test_means": [
+        -1.3291064334071632,
+        0.14346186972055894
+      ],
+      "effects": {
+        "1": [
+          -1.8322332831234327,
+          0.04027093358414957
+        ],
+        "3": [
+          -1.5680639384414983,
+          0.8263284310736252
+        ],
+        "5": [
+          -1.82078477896106,
+          0.14075792319212854
+        ],
+        "7": [
+          -0.5383972172784057,
+          -0.002495259649112791
+        ],
+        "2": [
+          -1.7924215127812584,
+          1.1022243280728241
+        ],
+        "4": [
+          -0.7204184864800443,
+          -1.1513160468410033
+        ],
+        "6": [
+          -1.474479300960187,
+          0.479477327929856
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.42535483035935506
+    },
+    {
+      "double": "M154K,K261A",
+      "focal": "M154K",
+      "background": "K261A",
+      "discovery_means": [
+        -1.0485532829507658,
+        0.6140291053712115
+      ],
+      "test_means": [
+        -1.052606829788734,
+        0.050869254942932006
+      ],
+      "effects": {
+        "1": [
+          -0.5570735146836092,
+          0.5207525770369565
+        ],
+        "3": [
+          -1.2705773276616075,
+          -0.00476232834955681
+        ],
+        "5": [
+          -1.1352016588190494,
+          0.8873889236118706
+        ],
+        "7": [
+          -1.2313606306387972,
+          1.0527372491855758
+        ],
+        "2": [
+          -1.1086303436689833,
+          -0.003231550407636119
+        ],
+        "4": [
+          -0.3777638813841493,
+          0.3062952749160315
+        ],
+        "6": [
+          -1.6714262643130695,
+          -0.15045595967959935
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 3,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.875,
+      "t_p": 0.3709108560297721
+    },
+    {
+      "double": "M154K,K261A",
+      "focal": "K261A",
+      "background": "M154K",
+      "discovery_means": [
+        -0.49818232431794135,
+        1.164400064004036
+      ],
+      "test_means": [
+        -0.4132157341783316,
+        0.6902603505533345
+      ],
+      "effects": {
+        "1": [
+          -0.5150696650174644,
+          0.5627564267031013
+        ],
+        "3": [
+          -0.09459117701241082,
+          1.1712238222996398
+        ],
+        "5": [
+          -0.9288052077658047,
+          1.0937853746651154
+        ],
+        "7": [
+          -0.4542632474760855,
+          1.8298346323482875
+        ],
+        "2": [
+          -0.48148946145409033,
+          0.6239093318072568
+        ],
+        "4": [
+          -0.7195107640552454,
+          -0.03545160775506462
+        ],
+        "6": [
+          -0.038646977025659,
+          1.4823233276078112
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 3,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.5,
+      "t_p": 0.1283980131794457
+    },
+    {
+      "double": "M154K,K261E",
+      "focal": "K261E",
+      "background": "M154K",
+      "discovery_means": [
+        -0.682855177510008,
+        0.07400377392516203
+      ],
+      "test_means": [
+        -0.5529892877025419,
+        -0.2970273153091119
+      ],
+      "effects": {
+        "1": [
+          -0.6447168892866513,
+          -0.12432241565215363
+        ],
+        "3": [
+          -0.557476070076188,
+          0.21265801657326344
+        ],
+        "5": [
+          -1.1238776552311922,
+          0.6083449883684326
+        ],
+        "7": [
+          -0.40535009544600076,
+          -0.40066549358889436
+        ],
+        "2": [
+          -0.2221715437479177,
+          -0.5070438879126061
+        ],
+        "4": [
+          -0.5455084968472339,
+          -0.7034187981498448
+        ],
+        "6": [
+          -0.8912878225124741,
+          0.3193807401351152
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.7783714182468063
+    },
+    {
+      "double": "M154K,K261F",
+      "focal": "M154K",
+      "background": "K261F",
+      "discovery_means": [
+        -1.0485532829507658,
+        0.0986315989856435
+      ],
+      "test_means": [
+        -1.052606829788734,
+        -0.14007070931368212
+      ],
+      "effects": {
+        "1": [
+          -0.5570735146836092,
+          -0.10128181399894709
+        ],
+        "3": [
+          -1.2705773276616075,
+          -0.19524467765057074
+        ],
+        "5": [
+          -1.1352016588190494,
+          0.1811937112060611
+        ],
+        "7": [
+          -1.2313606306387972,
+          0.5098591763860307
+        ],
+        "2": [
+          -1.1086303436689833,
+          0.34701537213511946
+        ],
+        "4": [
+          -0.3777638813841493,
+          -1.0447913476900719
+        ],
+        "6": [
+          -1.6714262643130695,
+          0.27756384761390607
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 4,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 0.5,
+      "t_p": 0.6068422497808338
+    },
+    {
+      "double": "M154K,S446A",
+      "focal": "M154K",
+      "background": "S446A",
+      "discovery_means": [
+        -1.0485532829507658,
+        0.7937252939044769
+      ],
+      "test_means": [
+        -1.052606829788734,
+        -0.37870173281487157
+      ],
+      "effects": {
+        "1": [
+          -0.5570735146836092,
+          -0.506072730148035
+        ],
+        "3": [
+          -1.2705773276616075,
+          0.02260946178014933
+        ],
+        "5": [
+          -1.1352016588190494,
+          2.041456425816543
+        ],
+        "7": [
+          -1.2313606306387972,
+          1.6169080181692501
+        ],
+        "2": [
+          -1.1086303436689833,
+          -0.48344078060131235
+        ],
+        "4": [
+          -0.3777638813841493,
+          0.0365702947966422
+        ],
+        "6": [
+          -1.6714262643130695,
+          -0.6892347126399445
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.8891966798080697
+    },
+    {
+      "double": "M154K,S446A",
+      "focal": "S446A",
+      "background": "M154K",
+      "discovery_means": [
+        -0.34675388332448354,
+        1.4955246935307591
+      ],
+      "test_means": [
+        -0.19162157304420013,
+        0.4822835239296624
+      ],
+      "effects": {
+        "1": [
+          0.9283426414099427,
+          0.9793434259455169
+        ],
+        "3": [
+          0.2978799191187651,
+          1.591066708560522
+        ],
+        "5": [
+          -0.9716551602322179,
+          2.2050029244033746
+        ],
+        "7": [
+          -1.641582933594424,
+          1.2066857152136232
+        ],
+        "2": [
+          -0.2760654745973241,
+          0.3491240884703468
+        ],
+        "4": [
+          -0.41404800564870836,
+          0.0002861705320831298
+        ],
+        "6": [
+          0.11524876111343207,
+          1.0974403127865573
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.1751275522587551
+    },
+    {
+      "double": "M154S,H265E",
+      "focal": "M154S",
+      "background": "H265E",
+      "discovery_means": [
+        -0.9895077022122944,
+        0.9434808207677776
+      ],
+      "test_means": [
+        -0.763252128905305,
+        0.5897969229745509
+      ],
+      "effects": {
+        "1": [
+          -0.8647360801515298,
+          1.3759096554811494
+        ],
+        "3": [
+          -0.6972870761904513,
+          1.0960311932782432
+        ],
+        "5": [
+          -0.8653790620710102,
+          1.4012505627053102
+        ],
+        "7": [
+          -1.5306285904361867,
+          -0.09926812839359234
+        ],
+        "2": [
+          -0.82230136324588,
+          0.8358081634368718
+        ],
+        "4": [
+          -0.6889715641721077,
+          0.2547294775009963
+        ],
+        "6": [
+          -0.7784834592979275,
+          0.6788531279857845
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": true,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.125,
+      "t_p": 0.038375865210278526
+    },
+    {
+      "double": "M154S,H265E",
+      "focal": "H265E",
+      "background": "M154S",
+      "discovery_means": [
+        -1.4398698044510991,
+        0.49311871852897293
+      ],
+      "test_means": [
+        -1.3291064334071632,
+        0.023942618472692745
+      ],
+      "effects": {
+        "1": [
+          -1.8322332831234327,
+          0.4084124525092465
+        ],
+        "3": [
+          -1.5680639384414983,
+          0.22525433102719616
+        ],
+        "5": [
+          -1.82078477896106,
+          0.4458448458152604
+        ],
+        "7": [
+          -0.5383972172784057,
+          0.8929632447641886
+        ],
+        "2": [
+          -1.7924215127812584,
+          -0.13431198609850648
+        ],
+        "4": [
+          -0.7204184864800443,
+          0.22328255519305973
+        ],
+        "6": [
+          -1.474479300960187,
+          -0.01714271367647502
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": true,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.4205953145579111
+    },
+    {
+      "double": "M154S,K261A",
+      "focal": "K261A",
+      "background": "M154S",
+      "discovery_means": [
+        -0.49818232431794135,
+        0.11078104929180532
+      ],
+      "test_means": [
+        -0.4132157341783316,
+        0.17106271953338562
+      ],
+      "effects": {
+        "1": [
+          -0.5150696650174644,
+          0.5213764499868587
+        ],
+        "3": [
+          -0.09459117701241082,
+          -0.3517799084758335
+        ],
+        "5": [
+          -0.9288052077658047,
+          -0.3064158545814095
+        ],
+        "7": [
+          -0.4542632474760855,
+          0.5799435102376056
+        ],
+        "2": [
+          -0.48148946145409033,
+          1.3140629404568513
+        ],
+        "4": [
+          -0.7195107640552454,
+          -0.6657737474557012
+        ],
+        "6": [
+          -0.038646977025659,
+          -0.1351010344009933
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.875,
+      "t_p": 0.3998535149579342
+    },
+    {
+      "double": "M154S,K261D",
+      "focal": "K261D",
+      "background": "M154S",
+      "discovery_means": [
+        -0.3677888952883248,
+        0.2307398572699698
+      ],
+      "test_means": [
+        -0.5035046415300395,
+        -0.3256773555601811
+      ],
+      "effects": {
+        "1": [
+          -0.774780609900791,
+          -0.5541776080647988
+        ],
+        "3": [
+          -0.21802215017814008,
+          0.04009896572179361
+        ],
+        "5": [
+          -0.3685369522841797,
+          0.04355588983224612
+        ],
+        "7": [
+          -0.10981586879018845,
+          1.3934821815906382
+        ],
+        "2": [
+          -0.2929907302532042,
+          -0.2880925844851612
+        ],
+        "4": [
+          -0.412710704998134,
+          -0.16430219044569672
+        ],
+        "6": [
+          -0.8048124893387802,
+          -0.5246372917496855
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 1,
+      "sign_p": 1.0,
+      "t_p": 0.9544167085410209
+    },
+    {
+      "double": "M154S,K261F",
+      "focal": "M154S",
+      "background": "K261F",
+      "discovery_means": [
+        -0.9895077022122944,
+        0.17674094013721384
+      ],
+      "test_means": [
+        -0.763252128905305,
+        0.6738106781178509
+      ],
+      "effects": {
+        "1": [
+          -0.8647360801515298,
+          0.3086527500942049
+        ],
+        "3": [
+          -0.6972870761904513,
+          -0.08515748512755472
+        ],
+        "5": [
+          -0.8653790620710102,
+          0.5908036329098857
+        ],
+        "7": [
+          -1.5306285904361867,
+          -0.10733513732768052
+        ],
+        "2": [
+          -0.82230136324588,
+          0.7725047960514674
+        ],
+        "4": [
+          -0.6889715641721077,
+          -0.908593973511123
+        ],
+        "6": [
+          -0.7784834592979275,
+          2.1575212118132083
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.2632900044324952
+    },
+    {
+      "double": "M154S,S446A",
+      "focal": "M154S",
+      "background": "S446A",
+      "discovery_means": [
+        -0.9895077022122944,
+        0.38324737366590667
+      ],
+      "test_means": [
+        -0.763252128905305,
+        -0.14776036488093078
+      ],
+      "effects": {
+        "1": [
+          -0.8647360801515298,
+          -0.6624244421825956
+        ],
+        "3": [
+          -0.6972870761904513,
+          0.49820061378781677
+        ],
+        "5": [
+          -0.8653790620710102,
+          0.7236943350233962
+        ],
+        "7": [
+          -1.5306285904361867,
+          0.9735189880350092
+        ],
+        "2": [
+          -0.82230136324588,
+          0.211278808587549
+        ],
+        "4": [
+          -0.6889715641721077,
+          0.1426087710822479
+        ],
+        "6": [
+          -0.7784834592979275,
+          -0.7971686743125892
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.6528969458089378
+    },
+    {
+      "double": "M154S,S446A",
+      "focal": "S446A",
+      "background": "M154S",
+      "discovery_means": [
+        -0.34675388332448354,
+        1.0260011925537176
+      ],
+      "test_means": [
+        -0.19162157304420013,
+        0.42387019098017414
+      ],
+      "effects": {
+        "1": [
+          0.9283426414099427,
+          1.130654279378877
+        ],
+        "3": [
+          0.2978799191187651,
+          1.4933676090970331
+        ],
+        "5": [
+          -0.9716551602322179,
+          0.6174182368621886
+        ],
+        "7": [
+          -1.641582933594424,
+          0.8625646448767719
+        ],
+        "2": [
+          -0.2760654745973241,
+          0.7575146972361049
+        ],
+        "4": [
+          -0.41404800564870836,
+          0.41753232960564723
+        ],
+        "6": [
+          0.11524876111343207,
+          0.09656354609877038
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.1751275522587551
+    },
+    {
+      "double": "Q406E,S446I",
+      "focal": "S446I",
+      "background": "Q406E",
+      "discovery_means": [
+        -0.5762003176392488,
+        0.40269080859425516
+      ],
+      "test_means": [
+        -0.3814049232845773,
+        1.0316403743895217
+      ],
+      "effects": {
+        "1": [
+          -0.6164063208919743,
+          0.029415839336643046
+        ],
+        "3": [
+          -0.30094580108679825,
+          1.938936098508803
+        ],
+        "5": [
+          -0.6806227738919726,
+          -0.40341573577690015
+        ],
+        "7": [
+          -0.7068263746862502,
+          0.045827032308474625
+        ],
+        "2": [
+          -0.916009350164336,
+          1.2999641697436894
+        ],
+        "4": [
+          -0.5340497417372376,
+          0.7809716196481635
+        ],
+        "6": [
+          0.30584432204784173,
+          1.013985333776712
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 1,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.20068751027901915
+    },
+    {
+      "double": "V337S,S446A",
+      "focal": "S446A",
+      "background": "V337S",
+      "discovery_means": [
+        -0.34675388332448354,
+        0.11169987849976992
+      ],
+      "test_means": [
+        -0.19162157304420013,
+        -0.47267959933625237
+      ],
+      "effects": {
+        "1": [
+          0.9283426414099427,
+          -0.16109619387371477
+        ],
+        "3": [
+          0.2978799191187651,
+          1.015959396166738
+        ],
+        "5": [
+          -0.9716551602322179,
+          -0.27699876518117605
+        ],
+        "7": [
+          -1.641582933594424,
+          -0.1310649231127674
+        ],
+        "2": [
+          -0.2760654745973241,
+          -0.7281964769384356
+        ],
+        "4": [
+          -0.41404800564870836,
+          -0.40784302174067255
+        ],
+        "6": [
+          0.11524876111343207,
+          -0.28199929932964896
+        ]
+      },
+      "pooled_reversal_same_orientation": false,
+      "test_means_reproduce": false,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 3,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 1.0,
+      "t_p": 0.9646547216213681
+    },
+    {
+      "double": "V337S,S446I",
+      "focal": "S446I",
+      "background": "V337S",
+      "discovery_means": [
+        -0.5762003176392488,
+        0.3078615756651815
+      ],
+      "test_means": [
+        -0.3814049232845773,
+        0.3288109309462981
+      ],
+      "effects": {
+        "1": [
+          -0.6164063208919743,
+          -0.24022028448369315
+        ],
+        "3": [
+          -0.30094580108679825,
+          2.5478933516772866
+        ],
+        "5": [
+          -0.6806227738919726,
+          -0.02869148144480871
+        ],
+        "7": [
+          -0.7068263746862502,
+          -1.0475352830880587
+        ],
+        "2": [
+          -0.916009350164336,
+          0.15173576067182165
+        ],
+        "4": [
+          -0.5340497417372376,
+          0.7000277769361776
+        ],
+        "6": [
+          0.30584432204784173,
+          0.134669255230895
+        ]
+      },
+      "pooled_reversal_same_orientation": true,
+      "test_means_reproduce": true,
+      "all_discovery_channels_reproduce": false,
+      "all_test_channels_reproduce": false,
+      "all_seven_channels_reproduce": false,
+      "all_seven_at_ten_starting_reads": false,
+      "minimum_barcodes_at_one_starting_read": 2,
+      "minimum_barcodes_at_ten_starting_reads": 0,
+      "sign_p": 0.5,
+      "t_p": 0.20068751027901915
+    }
+  ]
+}

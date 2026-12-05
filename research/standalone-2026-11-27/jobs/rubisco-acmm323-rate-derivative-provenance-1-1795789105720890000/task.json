@@ -1,0 +1,14 @@
+{
+  "context": [
+    "https://pubmed.ncbi.nlm.nih.gov/3921534/",
+    "https://doi.org/10.1021/acs.biochem.9b00237.s002",
+    "https://pubmed.ncbi.nlm.nih.gov/20142476/"
+  ],
+  "depends_on": [],
+  "id": "rubisco-acmm323-rate-derivative-provenance",
+  "increment": "Join Table II endpoints to the direct S1 kinetic row and derivative historical compilations, then compare the resulting measurement genealogy with a row-count baseline.",
+  "question": "Which published PCC 7002 rate and affinity labels inherit the homologously reassembled ACMM 323 Table II measurements, and how many independent verified PCC 7002 measurements remain after de-duplication?",
+  "title": "Trace derivative rate and affinity records to the Table II preparation",
+  "watches": [],
+  "why_useful": "This can separate genuine PCC 7002 rate and affinity evidence from repeated re-expression of a different strain's assay using public papers and tables available now."
+}

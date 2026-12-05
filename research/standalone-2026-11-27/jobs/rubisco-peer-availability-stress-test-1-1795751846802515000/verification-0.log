@@ -1,0 +1,16 @@
+{
+  "ratio": 0.2652866022395968,
+  "published": 0.2671946687546135,
+  "history": 0.3000143968002133,
+  "full_midpoint": 0.2575563752618347,
+  "one_peer_midpoint": 0.26510136747371404,
+  "one_peer_fit": 0.2778570764175379,
+  "prior_cohort": {
+    "ratio": 0.2652866022395968,
+    "one_peer_with_fallback": 0.2638281620151205
+  },
+  "all_ratio_eligible": {
+    "ratio": 0.26341697256764607,
+    "one_peer_with_fallback": 0.2621964066504769
+  }
+}

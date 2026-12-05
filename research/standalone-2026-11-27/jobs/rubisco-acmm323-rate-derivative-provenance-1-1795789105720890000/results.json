@@ -1,0 +1,84 @@
+{
+  "endpoint_order": [
+    "vC",
+    "KC",
+    "KRuBP"
+  ],
+  "s1_species_label_candidates": 2,
+  "s1_primary_wt_candidates": 1,
+  "s1_verified_pcc7002_counts": [
+    0,
+    0,
+    0
+  ],
+  "released_log10_targets": {
+    "vC": 1.0644579892269184,
+    "KC": 2.2671717284030137,
+    "KRuBP": 1.842609239610562
+  },
+  "model_input_pair_2026": [
+    13.4,
+    246.0
+  ],
+  "raw_paired_records_including_model_input": 9,
+  "s1_rate_and_affinity_aliases_and_other_citations": {
+    "7002_rate_andrews1985": [
+      11.6,
+      185.0,
+      69.6
+    ],
+    "7002_savir": [
+      13.4,
+      246.0,
+      null
+    ],
+    "tcherkez2006": [
+      13.4,
+      246.0,
+      null
+    ],
+    "cummins2018": [
+      13.4,
+      246.0,
+      null
+    ],
+    "cai2014_discussion": [
+      13.4,
+      246.0,
+      null
+    ]
+  },
+  "table_ii_assay_preparation_count_behind_historical_pairs": 1,
+  "raw_paired_records": 8,
+  "distinct_numeric_pairs": 5,
+  "raw_endpoint_counts": [
+    8,
+    8,
+    2
+  ],
+  "verified_preparation_level_endpoint_counts": [
+    3,
+    3,
+    1
+  ],
+  "verified_study_records": {
+    "cai2014_table1": [
+      6.7,
+      131.5,
+      51.8
+    ],
+    "zhang2021_table1": [
+      12.3,
+      194.6,
+      null
+    ],
+    "cai2025_figure_s9": [
+      14.31,
+      277.71,
+      null
+    ]
+  },
+  "study_records_with_explicit_cabp_turnover_normalization": 1,
+  "table_ii_apparent_turnover_at_52kDa_all_sites_active_s-1": 11.613333333333335,
+  "apparent_pKa_shift_if_concentration_scaling_only": 0.12376337870036531
+}

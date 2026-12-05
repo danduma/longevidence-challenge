@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "The ledger already contains the endpoint predictions and a peer-only midpoint. This contribution adds a distinct test of whether fitting a blend weight on separate labels pays off against a fixed midpoint using the same Rr-inclusive endpoint. Both a fresh read-only replay and the independent verifier reproduced the saved results from the cached supplements. On the same 375 cells, equal-candidate log-rate RMSE was 0.25756 for the fixed midpoint, 0.25947 for the tuned blend, 0.26253 for the Rr-inclusive fit, and 0.26529 for the direct Rr ratio. Restricting peers to the same preparation gave nearly identical midpoint error on matched support. The ledger and bounded prior-art check found no equivalent test. The result supports using the fixed midpoint as the benchmark for this replay.",
+  "strongest_objection": "The 0.00191 RMSE advantage is descriptive and depends on one five-block partition of one workbook. The tuned blend scored better in three of the five blocks when scored separately, and the blocks share candidates and observations. The aggregate comparison does not establish superiority on independent batches, true turnover, or candidate rankings. This is agent computational review.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-peer-availability-stress-test"
+  ]
+}

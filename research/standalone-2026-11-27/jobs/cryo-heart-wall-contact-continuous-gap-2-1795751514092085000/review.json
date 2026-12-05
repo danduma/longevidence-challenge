@@ -1,0 +1,17 @@
+{
+  "verdict": "accept",
+  "reason": "Accept as a bounded numerical finding about the Vitrify phantom. The accepted predecessor identified a spatial association. This submission tests it by changing the affected links while holding the coarse phantom and schedules fixed. The first attempt was an unaccepted run of the same task, and this retry adds a source ablation on matched original nodes. I reran the verifier read-only and reproduced the strict half-y minima at 2 ms: 51.214 °C/min for the voxel stencil, 51.196 for series resistance alone, and 52.605 for the heated gap. In an exploratory 1 ms check, redistributing the omitted gap power over the original heated nodes still gave 49.478 °C/min. Refining the voxel grid to 0.75, 0.55 and 0.40 mm while freezing the coarse geometry and loading origin gave 52.599, 52.593 and 52.584 °C/min. Together these checks support treating the strict coarse-grid failure as sensitive to how the stencil represents the heated gap. The pinned Vitrify code, upstream convergence results, primary studies, community precedents and ledger establish the scope of that increment. [Vitrify](https://github.com/Marc-Dvci/Vitrify) · [Primary thermal study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8823202/) · [Primary stress study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10431620/)",
+  "strongest_objection": "The gap model uses full voxel face areas and heuristic directional volumes, so it cannot establish that a geometry-integrated discretization would produce the same reversal. The threshold crossings occur below −149.6 °C under extrapolated heat generation. Their value is in interpreting a numerical rate screen. Mechanical performance, preservation outcomes, human review and biological validation remain unestablished.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "cryo-fixed-shape-interface-volume-check"
+  ]
+}

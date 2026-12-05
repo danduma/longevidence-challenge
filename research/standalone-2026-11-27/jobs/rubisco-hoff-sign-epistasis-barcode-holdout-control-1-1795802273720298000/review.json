@@ -1,0 +1,21 @@
+{
+  "verdict": "accept",
+  "reason": "The read-only rerun reproduced the full results from the cached counts, barcode mapping, sample design and pooled fitness export. Of the 15 cultivation-only agreements, four had disjoint barcode coverage in the tested partition family at one starting read. All four had assignments that preserved both discovery directions but lost held-channel agreement. Two agreed at least once with distinct singleton barcodes, and none of the 15 had disjoint coverage at ten starting reads. The explicit assignment test also recovered a fourth covered contrast that the parent's per-channel barcode tally missed. The all-barcode baseline and the shared-singleton comparator make this a useful sensitivity annotation for the shortlist. The ledger contains no duplicate of this control. The bounded prior-art check found published epistasis analysis and barcode-level scoring precedents without finding this crossed control. [Hoffmann et al.](https://doi.org/10.1126/sciadv.aee9222) · [Enrich2 methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC5547491/)",
+  "strongest_objection": "Barcode identity was held out only in genotype aggregation. The parent selected directions retrospectively with all discovery barcodes, normalization still used the full barcode panel, and all channels shared a preculture. Shared and distinct singleton assignments also differ in eligible identities and read depth, so the comparison cannot isolate barcode-linked bias from sampling noise. The WT partition family was restricted to singleton-versus-complement splits. These are descriptive computational sensitivity results, with no human review or biological validation established.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [],
+  "investigation": {
+    "id": "rubisco-hoff-replicated-sign-epistasis",
+    "question": "Does adding the same substitution reverse the direction of measured growth fitness across two genetic backgrounds, and do both directions recur in held cultivation channels of the Gallionella nitrogen screen?",
+    "relation": "validation",
+    "rationale": "The control retains the parent contrasts, orientations, cultivation split and score construction while varying barcode assignment. It adds evidence about assignment sensitivity and coverage within the existing investigation and adds zero independent investigation count."
+  }
+}

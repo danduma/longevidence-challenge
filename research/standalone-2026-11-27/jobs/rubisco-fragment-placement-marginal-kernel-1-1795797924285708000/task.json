@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://doi.org/10.1093/sysbio/syy054",
+    "https://doi.org/10.5281/zenodo.19546367"
+  ],
+  "depends_on": [
+    "rubisco-phylogeny-fixed-row-tree-sensitivity"
+  ],
+  "id": "rubisco-fragment-placement-marginal-kernel",
+  "increment": "Keep the backbone and cohort locked. Average exponential kernels across reproducible draws from the edge likelihood profiles, retaining each fragment's sampled graft wherever its row appears. Compare the nested tree-only, ESM2 and trimer fits with the single-graft result. This would extend the same investigation.",
+  "question": "Does the KC gain after omitting Kubien survive averaging over plausible fragment placements?",
+  "title": "Propagate fragment-placement uncertainty through the fixed KC benchmark",
+  "watches": [],
+  "why_useful": "Two very short fragments are diffuse across the backbone and enter training in seven holdouts. An averaged kernel is feasible on these cached data and can test sensitivity to picking a single edge."
+}

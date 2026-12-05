@@ -1,0 +1,16 @@
+{
+  "context": [
+    "https://github.com/Marc-Dvci/Vitrify/tree/1d498ee5c583e0112a762e60892d576ec2e27f57",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8823202/",
+    "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0290063"
+  ],
+  "depends_on": [
+    "cryo-fixed-shape-interface-volume-check"
+  ],
+  "id": "cryo-fixed-interface-coupled-stress-event",
+  "increment": "First reproduce the pinned voxel thermomechanical baseline. Drive the same mechanics discretization with matched fixed-shape refined voxel and cut-cell temperature histories. Evaluate the tensile-stress objective from startup through the coldest-heart −35 °C event. Evaluate each local warming rate after that location crosses glass transition and track the endpoint hot spot. Keep the initial mechanical state fixed and report sensitivity to the documented low-temperature SAR conventions.",
+  "question": "Does changing the thermal interface representation change the ranking of the same fixed schedules by Vitrify’s tensile-stress objective under the temperature-based constraints?",
+  "title": "Check the schedule ordering under the coupled stress objective",
+  "watches": [],
+  "why_useful": "Tests whether the startup discretization effect matters to the original mechanical objective and feasible schedule ordering. Public code and material assumptions support a conditional benchmark. Stop if thermal-to-mechanical mapping or model support overwhelms any ranking change."
+}

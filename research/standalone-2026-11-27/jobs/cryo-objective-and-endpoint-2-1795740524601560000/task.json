@@ -1,0 +1,15 @@
+{
+  "context": [
+    "research/reassessment-2026-11-26/README.md",
+    "research/cryopreservation",
+    "https://github.com/Marc-Dvci/Vitrify",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8823202/"
+  ],
+  "depends_on": [],
+  "id": "cryo-objective-and-endpoint",
+  "increment": "Do not add another warming-rate parameter sweep. Inspect actual upstream mechanics, material laws and stopping rule. A contribution must evaluate a decision under the actual objective or establish a concrete reproducible limitation of that calculation, beyond the known absence of stress calculations in C01-C05.",
+  "question": "Can the source model's mechanical objective be independently reproduced under temperature-based termination, and does that alter an existing claimed design choice?",
+  "title": "Evaluate the actual thermal-mechanical objective under a physical stopping rule",
+  "watches": [],
+  "why_useful": "Separates thermal proxy improvements from the mechanical endpoint that motivates staged heating."
+}

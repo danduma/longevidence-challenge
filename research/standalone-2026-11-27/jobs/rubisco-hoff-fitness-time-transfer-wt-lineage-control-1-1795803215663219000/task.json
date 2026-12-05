@@ -1,0 +1,15 @@
+{
+  "context": [
+    "https://github.com/ute-hoffmann/CbbMLargeLibrary/blob/8b40abcc5ec4d9b31130bcd956f8711f765e323d/PacBio_code/input/all_counts.tsv",
+    "https://doi.org/10.1093/molbev/msae152"
+  ],
+  "depends_on": [
+    "rubisco-hoff-fitness-time-transfer"
+  ],
+  "id": "rubisco-hoff-fitness-time-transfer-wt-lineage-control",
+  "increment": "Use the released WT-labeled barcode rows to construct depth-matched pseudo-variants with an independent WT reference, then repeat the channel and barcode holdouts. Record this as a negative-control receipt within the existing investigation.",
+  "question": "How much apparent rate change and cross-channel residual recurrence can the same encoded CbbM base produce across different barcodes?",
+  "title": "Measure interval-transfer artifacts among CbbM base barcodes",
+  "watches": [],
+  "why_useful": "A sizable recurrence among barcodes assigned to the same protein would bound the evidence for protein-specific growth changes from the current split."
+}

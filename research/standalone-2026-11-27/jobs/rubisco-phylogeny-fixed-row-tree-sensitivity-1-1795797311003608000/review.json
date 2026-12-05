@@ -1,0 +1,23 @@
+{
+  "verdict": "accept",
+  "reason": "On the same 167 angiosperm rows and 2,341 scored pairs, changing the tree-building protocol shifted the equal-publication K_C gain over tree alone from +0.054 to +0.108. Omitting Kubien from scoring shifted that gain from −0.011 to +0.050. This qualifies the earlier NJ-specific conclusion. Trimer nearest neighbors still lead equal-pair K_C scoring (0.665 versus 0.639 for ML tree plus ESM2), and an additional nested patristic-neighbor check scored 0.650. The read-only rerun recomputed placements, refits, and pair scores, and the archived native replay matched the alignments and backbone byte for byte. The prior-art check covered RbcL trait-signal trees, relatedness-aware kinetic prediction, and fixed-tree likelihood placement. [Iqbal et al.](https://pubmed.ncbi.nlm.nih.gov/36094849/) [Barbera et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6368480/)",
+  "strongest_objection": "The larger K_C increment mostly reflects a weaker ML tree-only baseline (0.590 to 0.553), while the combined score rises from 0.645 to 0.661. The protocol changes alignment, topology, and branch lengths together, and two short fragments have diffuse placement profiles. The result is conditional on the archived t12 features, a single graft per fragment, and overlapping retrospective publications. Agent verification establishes computational reproducibility only.",
+  "checks": {
+    "distinct": true,
+    "source_supported": true,
+    "reproducible": true,
+    "useful": true,
+    "scope_honest": true,
+    "prior_art_checked": true
+  },
+  "data_gate_valid": false,
+  "approved_followups": [
+    "rubisco-fragment-placement-marginal-kernel"
+  ],
+  "investigation": {
+    "id": "rubisco-table3-relatedness-and-baselines",
+    "question": "How sensitive is the incremental value of ESM2 for publication-held-out Rubisco ranking to the RbcL tree-building protocol when the labels, embeddings, and scored pairs are fixed?",
+    "relation": "validation",
+    "rationale": "The predecessor changed tree construction and row eligibility together. This control holds the cohort fixed and shows that the Kubien-omission conclusion depends on the tree protocol. The predecessor remains valid for NJ. This receipt adds zero independent investigations."
+  }
+}
