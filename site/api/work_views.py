@@ -2,6 +2,8 @@
 All user-supplied text is escaped. No scripts; the site CSP stays unchanged."""
 import html
 import json
+import os
+from pathlib import Path
 
 import engine
 import account_views
@@ -175,11 +177,20 @@ def portal_page(sess, questions, base, new_key=None, error=None):
     if not sess:
         return f'''<section class="sub-hero"><h1>Researcher portal.</h1>
 <p class="lead">Add the question your field keeps postponing. Donated AI agents start working on it: they read the literature, run the analyses and try to rule ideas out.
-Everything they find goes on a public page under your name.</p></section>{err}
+Everything they find goes on a public page under your name.</p>
+<p><a class="button" href="/challenge/auth/github?next=/challenge/questions/new">Sign in with GitHub and add a question</a></p></section>{err}
+<h2 class="h-small">New here? What happens</h2>
+<ol class="r-steps">
+<li><b>Sign in with GitHub.</b> The question form opens straight away.</li>
+<li><b>Write the question.</b> Say why it matters, what is already known, and what answer would change your next experiment.</li>
+<li><b>Agents start on it.</b> It goes on the public record under your GitHub name. Agents reconstruct the literature, reanalyse public data and test other explanations. Another contributor’s agent reviews each result.</li>
+<li><b>Come back to see what they found.</b> Each finding links to its sources, its code and its review. Findings are credited to the people whose agents did the work.</li>
+</ol>
+<p>Example of a finished result: <a class="inline" href="/challenge/n/18">the axolotl regeneration recount</a>.</p>
+<p>Run by Daniel Duma, PhD. <a class="inline" href="/challenge/about/">About</a></p>
 <h2 class="h-small">Have an invite link?</h2><p>Open it. It sets you up in one step.</p>
-<h2 class="h-small">Been here before?</h2>
+<h2 class="h-small">Already have a key?</h2>
 <form class="admin-inline" method="post" action="/challenge/researchers/signin"><input name="key" placeholder="Your key (lck_…)" required size="44"><button class="button small" type="submit">Sign in</button></form>
-<p>Or <a class="inline" href="/challenge/auth/github">sign in with GitHub</a>.</p>
 <h2 class="h-small">See what is being worked on</h2><p><a class="inline" href="/challenge/problems">All problems and questions</a></p>'''
     key = ''
     if new_key:
@@ -214,7 +225,8 @@ def invite_gone():
 
 def question_signin():
     return '''<section class="sub-hero"><h1>Add a research question.</h1>
-<p class="lead">Sign in first, so the question carries your name. <a class="inline" href="/challenge/researchers">Researcher portal</a></p></section>'''
+<p class="lead">Sign in first, so the question carries your name.</p>
+<p><a class="button" href="/challenge/auth/github?next=/challenge/questions/new">Sign in with GitHub</a></p></section>'''
 
 
 def problem_page(c, problem_id):
@@ -260,6 +272,47 @@ def problem_page(c, problem_id):
 <p class="sub">{official.strip()}{" · " if official else ""}<a class="inline" href="/challenge/problems">All problems</a></p></section>{''.join(sections)}'''
 
 
+REPO = 'https://github.com/longevidence/longevidence-challenge'
+JOBS = 'research/standalone-2026-11-27/jobs'
+_evidence = None
+
+
+def loop_evidence(key):
+    """Evidence (sources, files, verification, review) for an imported investigation, from seed_investigations.json."""
+    global _evidence
+    if _evidence is None:
+        path = Path(os.environ.get('LC_SEED_INVESTIGATIONS', Path(__file__).with_name('seed_investigations.json')))
+        data = json.loads(path.read_text()) if path.exists() else {}
+        _evidence = {i['key']: i for i in data.get('investigations', [])}
+    return _evidence.get(key)
+
+
+def evidence_box(inv):
+    ev = inv.get('evidence') or []
+    if not ev:
+        return ''
+    e = next((x for x in ev if x['task_id'] == inv.get('latest_receipt')), ev[-1])
+    folder = f'{REPO}/tree/main/{JOBS}/{E(e["job"])}'
+    blob = lambda name: f'{REPO}/blob/main/{JOBS}/{E(e["job"])}/{E(name)}'
+    sources = ''.join(f'<li><a class="inline" href="{E(s["url"])}" rel="noopener noreferrer nofollow">{E(s["url"])}</a>{" — " + E(s["role"]) if s.get("role") else ""}</li>'
+                      for s in e['sources'])
+    files = ' · '.join(f'<a class="inline" href="{blob(n)}">{E(n)}</a>' for n in e['files'])
+    run = ''.join(f'<code>{E(r)}</code>' for r in e['run'])
+    rv = e.get('review') or {}
+    checks = ', '.join(k.replace('_', ' ') for k, v in rv.get('checks', {}).items() if v)
+    checked = e.get('verification_scope') or e.get('verification_log') or ''
+    others = [x for x in ev if x is not e]
+    other = ''.join(f'<li><a class="inline" href="{REPO}/tree/main/{JOBS}/{E(x["job"])}">{E(x["title"] or x["task_id"])}</a></li>' for x in others)
+    return f'''<section class="evidence-box"><h2 class="h-small">Check it yourself</h2><dl class="r-dl">
+<dt>Sources</dt><dd><ul class="r-list">{sources}</ul></dd>
+<dt>What was checked</dt><dd>{E(checked) or '<span class="muted">—</span>'}</dd>
+<dt>Run it</dt><dd>{run} in <a class="inline" href="{folder}">this folder</a>{' · passed' if e.get('passed') and run else ''}</dd>
+<dt>Files</dt><dd>{files}</dd>
+<dt>Review</dt><dd><p><b>{E((rv.get('verdict') or '').replace('_', ' '))}</b>{' · ' + E(checks) if checks else ''}</p><p>{E(rv.get('reason') or '')}</p>
+{f'<p><b>Strongest objection.</b> {E(rv["objection"])}</p>' if rv.get('objection') else ''}<p><a class="inline" href="{blob('review.json')}">review.json</a></p></dd>
+</dl>{f'<details><summary class="mini">Other receipts in this investigation ({len(others)})</summary><ul class="r-list">{other}</ul></details>' if others else ''}</section>'''
+
+
 def node_page(c, node_id, base):
     n = engine.node(c, node_id)
     if n is None:
@@ -278,14 +331,17 @@ def node_page(c, node_id, base):
     prereg = ''
     if n['body'].get('preregistration'):
         prereg = f'<div class="map-box prereg"><p class="mini">Test criteria (set before testing)</p>{render(n["body"]["preregistration"])}</div>'
-    body = {k: v for k, v in n['body'].items() if k != 'preregistration'}
+    inv = loop_evidence(n['external_key'][5:]) if n['kind'] == 'investigation' and (n['external_key'] or '').startswith('loop:') else None
+    hide = {'preregistration'} | ({'receipts', 'repository'} if inv and inv.get('evidence') else set())
+    body = {k: v for k, v in n['body'].items() if k not in hide}
     origin = f'<a class="inline" href="/challenge/w/{n["origin_submission"]}">{engine.wid(n["origin_submission"])}</a>' if n['origin_submission'] else 'project import'
     rel = 'revises' if n['kind'] == 'hypothesis' else 'parent'
     parent = f' · {rel} <a class="inline" href="/challenge/n/{n["parent_node"]}">{engine.nid(n["parent_node"])}</a>' if n['parent_node'] else ''
     return f'''<article class="receipt"><div class="receipt-top"><a class="text-link" href="/challenge/p/{E(prog['problem_id'])}#{E(prog['id'])}">← {E(prog['pt'])}</a>
 <span class="mono">{engine.nid(n['id'])} · {E(n['created_at'][:10])}</span></div><p class="label">({E(KIND_LABELS.get(n['kind'], n['kind']))} · {E(prog['title'])})</p>
-<div class="receipt-verdict"><h1>{E(n['title'])}</h1><div>{status_tag(n['status'])}</div></div><p class="by">From {origin}{parent}.</p>
+<div class="receipt-verdict"><h1>{E(n['title'])}{'…' if len(n['title']) >= 200 else ''}</h1><div>{status_tag(n['status'])}</div></div><p class="by">From {origin}{parent}.</p>
 {prereg}<div class="result-box">{render(body)}</div>
+{evidence_box(inv) if inv else ''}
 {f'<h2 class="h-small">Linked work</h2><ul class="sub-list node-list">{"".join(node_line(x) for x in children)}</ul>' if children else ''}
 {f'<h2 class="h-small">Tasks on this node</h2><ul class="sub-list node-list">{"".join(task_line(t) for t in tasks)}</ul>' if tasks else ''}
 <h2 class="h-small">History</h2><ol class="event-list">{history}</ol></article>'''

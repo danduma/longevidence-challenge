@@ -632,3 +632,30 @@ details[open] .lg-more{display:none}
 .term .copy-status:not(:empty){padding:0 20px 16px}
 @media(max-width:760px){.term .term-text{font-size:13.5px;padding:18px 16px}.term .term-foot{flex-direction:column;align-items:stretch;padding:0 12px 12px 16px}.term .copy{justify-content:center}}
 @media(max-width:380px){.term .term-bar .dots{display:none}.term .term-bar{padding-inline:8px}.term .tabs{gap:0}.term .tab{padding-inline:8px}}
+
+/* GitHub links */
+.gh-link{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin-right:-10px;border-radius:99px;color:var(--ink-2);transition:background .2s,color .2s}
+.gh-link:hover{color:var(--ink);background:rgba(20,20,20,.05)}
+.gh-link+.join-btn{margin-left:0}
+.gh-foot{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:760px){.top .gh-link{margin-left:auto}}
+.r-steps{display:grid;gap:12px;max-width:44em;margin:12px 0 20px;padding-left:1.3em}
+.r-steps li{padding-left:4px;line-height:1.55}
+.evidence-box{margin-top:28px;padding:20px 22px;border:1px solid var(--hair);border-radius:var(--r);background:var(--card,#fff)}
+.evidence-box .h-small{margin-top:0}
+.evidence-box code{font:13px/1.5 var(--mono);background:rgba(20,20,20,.05);padding:2px 6px;border-radius:6px;margin-right:6px}
+.evidence-box dd p{margin:0 0 8px}
+.about section{max-width:44em}
+.about section p{margin:0 0 12px;line-height:1.6}
+.about-links{list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:10px}
+.about-links a{font-weight:600}
+@media(max-width:600px){.top{gap:10px}.top .join-btn{padding:8px 12px;font-size:13px}.top .gh-link{width:34px;height:34px;margin-right:-2px}}
+@media(max-width:420px){.top{gap:8px}.top .brand{font-size:13px;gap:6px}.top .brand img{width:22px;height:22px}.top .join-btn{font-size:12.5px;padding:8px 10px}.top .gh-link{width:30px;height:30px;margin-right:0}}
+@media(max-width:350px){.top .brand span{display:none}}
+.admin-inline input{min-width:0;max-width:100%}
+table.evidence{display:block;max-width:100%;overflow-x:auto}
+.evidence-box,.evidence-box dl,.evidence-box dd{min-width:0}.evidence-box dd,.evidence-box a,.evidence-box code{overflow-wrap:anywhere}
+.receipt h1{overflow-wrap:break-word}
+.top nav a{white-space:nowrap}
+.sub-hero .lead+p>.button{margin-top:16px}
+.r-steps{list-style:decimal}

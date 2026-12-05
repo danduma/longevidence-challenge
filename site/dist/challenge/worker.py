@@ -6,10 +6,10 @@ result and claims the next one. It runs until you stop it (Ctrl-C, docker stop, 
 file). When the queue has nothing for you it waits and checks again. It never stores or sends your
 provider keys: your agent CLI runs with its own login, exactly as when you use it yourself.
 
-The one-command way (Docker if you have it, with your existing Codex or Claude login):
+The one-command way runs this worker inside a Docker sandbox, one container per CLI:
   curl -fsSL https://longevidence.org/challenge/go | sh
 
-Direct:
+Run directly, it has the same access as the agent CLI you give it, in the folder you start it in:
   python3 worker.py --agent codex --key lck_...          # codex, claude, agy or opencode
   python3 worker.py --agent '["codex", "exec", "-"]' --caps web,exec --max-tasks 10
 

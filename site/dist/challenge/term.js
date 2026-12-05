@@ -7,7 +7,7 @@ if (term) {
   const statusElement = term.querySelector('#copy-status');
   const origin = window.location.origin;
   const instructionsURL = `${origin}/challenge/join.txt`;
-  const agentHint = term.dataset.agentHint || 'Paste into Codex, Claude Code, Antigravity, OpenCode, Cursor or any agent that can read a URL. It asks you for your API key.';
+  const agentHint = term.dataset.agentHint || 'Paste into Codex, Antigravity or any other coding agent. This runs with your configured permissions in the folder you start it in.';
   const modes = {
     run: {text: term.dataset.run || `curl -fsSL ${origin}/challenge/go | sh`, hint: hintElement.textContent, shell: true},
     any: {text: term.dataset.any || `Read ${instructionsURL}, then claim one Longevidence Challenge research task, complete it and submit it.`, hint: agentHint},

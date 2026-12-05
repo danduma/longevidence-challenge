@@ -1,143 +1,180 @@
 #!/bin/sh
-# Longevidence Challenge: donate your spare AI, until you stop it.
+# Longevidence Challenge launcher: lets your AI agent CLIs do research tasks in a Docker sandbox
+# until you stop them.
 #
 #   curl -fsSL https://longevidence.org/challenge/go | sh
 #
-# Opens a terminal checklist for Codex, Antigravity, OpenCode and Claude Code, then runs each selected
-# worker in a Docker container with your GPU and all CPU and memory. The container sees only that
-# login file. Without Docker, or when the login lives in the system keychain, the worker runs
-# directly on your machine instead.
+# What it does, in order:
+#   1. Checks that Docker is installed and running. Docker is required: the agents only ever run
+#      inside a container, never directly on your machine.
+#   2. Opens a checklist where you pick one or more CLIs: Codex, Antigravity, OpenCode, Claude Code.
+#   3. Asks for your Longevidence API key once (from https://longevidence.org/challenge/account)
+#      and saves it in ~/.longevidence/key, readable only by you.
+#   4. Builds the worker image on your machine from worker.Dockerfile (published next to this script).
+#   5. Signs each CLI in inside its sandbox, the first time only.
+#   6. Starts one container per CLI. Each one claims a task, runs the agent on it, submits the result
+#      and claims the next, until you stop it.
 #
-#   ... | sh -s -- stop              stop it
-#   ... | sh -s -- logs              watch it
-#   ... | sh -s -- --agent claude    pick the agent (codex, agy, opencode, claude)
-#   ... | sh -s -- --agents codex,agy,opencode   run several CLIs
-#   ... | sh -s -- --model NAME      pick the model
-#   ... | sh -s -- --native          run without Docker
-#   ... | sh -s -- --key lck_...     your API key (asked once and saved otherwise)
+# What a sandbox can see and touch:
+#   - Its own Docker volume (longevidence-<cli>), mounted as its home folder. Logins, installed
+#     packages and work files live there.
+#   - For Codex and Claude Code, if you're already signed in on this machine: that one login file,
+#     so you don't have to sign in again. Nothing else from your home folder.
+#   - The API keys you have set in your environment for that CLI (listed in api_key_vars below).
+#   - The internet, your GPU if Docker can pass it in, and all CPU and memory.
+# It cannot see your files, your other folders, your system keychain or the Docker socket.
+# Inside the container the agent is admin (sudo) so it can install whatever a task needs.
+#
+# Commands:
+#   ... | sh -s -- stop                      stop every worker
+#   ... | sh -s -- logs                      watch them work
+#   ... | sh -s -- remove                    stop and delete everything: containers, logins, work files,
+#                                            the image and ~/.longevidence
+#   ... | sh -s -- --agents codex,agy        skip the checklist (codex, agy, opencode, claude)
+#   ... | sh -s -- --model NAME              pick the model
+#   ... | sh -s -- --key lck_...             your API key (asked once and saved otherwise)
+#
+# Every option can also be set with LC_AGENTS, LC_MODEL, LC_API_KEY or LC_BASE.
 set -eu
+
+ALL_AGENTS='codex agy opencode claude'
 
 main() {
   BASE=${LC_BASE:-https://longevidence.org}
-  NAME=longevidence
   IMAGE=longevidence-worker
-  DIR="$HOME/.longevidence"
-  AGENT=${LC_AGENT:-}
-  AGENTS=${LC_AGENTS:-}
+  DIR="$HOME/.longevidence"   # holds only your Longevidence API key
+  AGENTS=${LC_AGENTS:-${LC_AGENT:-}}
   MODEL=${LC_MODEL:-}
   KEY=${LC_API_KEY:-}
-  NATIVE=
   HANDLE=
   DOCKER=docker
 
   while [ $# -gt 0 ]; do
     case $1 in
-      stop)
-        if find_docker; then $DOCKER rm -f longevidence longevidence-codex longevidence-agy longevidence-opencode longevidence-claude >/dev/null 2>&1 || true; fi
-        touch "$HOME/.longevidence-stop"; say "Stopped."; exit 0 ;;
-      logs)
-        find_docker || exit 1
-        pids=
-        trap 'kill $pids 2>/dev/null || true' EXIT
-        trap 'exit 130' INT
-        trap 'exit 143' TERM
-        for name in longevidence longevidence-codex longevidence-agy longevidence-opencode longevidence-claude; do
-          if $DOCKER inspect "$name" >/dev/null 2>&1; then $DOCKER logs -f "$name" & pids="$pids $!"; fi
-        done
-        wait; exit 0 ;;
+      stop) if find_docker; then stop_all; fi; touch "$HOME/.longevidence-stop"; say "Stopped."; exit 0 ;;
+      logs) find_docker || exit 1; follow_logs; exit 0 ;;
+      remove) if find_docker; then remove_all; fi; rm -rf "$DIR" "$HOME/.longevidence-stop"; say "Removed the Longevidence containers, logins, work files and image."; exit 0 ;;
       --agent|--agents|--model|--key)
-        [ $# -gt 1 ] && [ -n "$2" ] || { say "$1 requires a value."; exit 1; }
+        [ $# -gt 1 ] && [ -n "$2" ] || { say "$1 needs a value."; exit 1; }
         case $1 in
-          --agent) AGENT=$2; AGENTS= ;;
-          --agents) AGENTS=$2 ;;
+          --agent|--agents) AGENTS=$2 ;;
           --model) MODEL=$2 ;;
           --key) KEY=$2 ;;
         esac
         shift ;;
-      --native) NATIVE=1 ;;
       *) say "Unknown option: $1"; exit 1 ;;
     esac
     shift
   done
-  rm -f "$HOME/.longevidence-stop"
 
-  if [ -z "$AGENTS" ]; then
-    if [ -n "$AGENT" ]; then AGENTS=$AGENT; else choose_agents; fi
-  fi
-  # Validate the complete selection before starting any worker.
+  require_docker
+  [ -n "$AGENTS" ] || choose_agents
+
+  # Check the whole selection before starting anything.
   selected=
   for agent in $(printf '%s' "$AGENTS" | tr ',' ' '); do
-    case $agent in codex|agy|opencode|claude) ;; *) say "--agents must contain codex, agy, opencode or claude."; exit 1 ;; esac
+    case " $ALL_AGENTS " in *" $agent "*) ;; *) say "--agents takes codex, agy, opencode or claude."; exit 1 ;; esac
     case " $selected " in *" $agent "*) ;; *) selected="${selected:+$selected }$agent" ;; esac
   done
   [ -n "$selected" ] || { say "Choose at least one CLI."; exit 1; }
+
   get_key
-  pids=
-  trap 'kill $pids 2>/dev/null || true' EXIT
-  trap 'exit 130' INT
-  trap 'exit 143' TERM
-  for agent in $selected; do
-    (
-      AGENT=$agent
-      NAME=longevidence-$agent
-      DIR="$DIR/$agent"
-      mkdir -p "$DIR"
-      if [ -z "$NATIVE" ] && find_docker && login_mounts; then run_docker; else run_native; fi
-    ) &
-    pids="$pids $!"
-  done
-  result=0
-  for pid in $pids; do wait "$pid" || result=$?; done
-  exit "$result"
+  build_image
+  # Sign-ins can ask you to open a link and paste a code, so they run one at a time, before any
+  # worker starts and fills the screen with logs.
+  for agent in $selected; do sign_in "$agent"; done
+  STARTED=
+  for agent in $selected; do start_worker "$agent"; done
+  [ -n "$STARTED" ] || { say "No CLI is signed in, so nothing started."; exit 1; }
+
+  say ""
+  say "Running:$STARTED. They keep going, also after a restart, until you stop them."
+  say "  Stop:   curl -fsSL $BASE/challenge/go | sh -s -- stop"
+  say "  Watch:  curl -fsSL $BASE/challenge/go | sh -s -- logs"
+  say "Showing their logs now. Ctrl-C stops watching; the workers keep running."
+  follow_logs
 }
 
 say() { printf '%s\n' "$*" >&2; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
-get_key() {
-  mkdir -p "$DIR"
-  [ -n "$KEY" ] || KEY=$(cat "$DIR/key" 2>/dev/null || true)
-  opened=
-  until key_ok; do
-    if [ -z "$opened" ]; then
-      if [ -n "$KEY" ]; then say "That API key doesn't work. Opening $BASE/challenge/account"
-      else say "You need a free account. Opening $BASE/challenge/account"; fi
-      say "Sign up with GitHub there, press \"Get my API key\" and copy it."
-      open_url "$BASE/challenge/account"
-      opened=1
-    elif [ -n "$KEY" ]; then
-      say "That API key doesn't work. It starts with lck_ and is shown on your account page."
+# ---------------------------------------------------------------------------------------------
+# Docker
+# ---------------------------------------------------------------------------------------------
+
+# Find a working Docker. On Linux, fall back to sudo when your user isn't in the docker group.
+find_docker() {
+  have docker || return 1
+  docker info >/dev/null 2>&1 && return 0
+  if [ "$(uname -s)" = Linux ] && have sudo && sudo docker info >/dev/null 2>&1 </dev/tty; then DOCKER="sudo docker"; return 0; fi
+  return 1
+}
+
+# Docker is the sandbox, so there is no way to run without it. Say how to get it and stop.
+require_docker() {
+  find_docker && return 0
+  if have docker; then
+    say "Docker is installed but not running. Start Docker, then run this again."
+    [ "$(uname -s)" = Darwin ] && open -a Docker >/dev/null 2>&1 && say "(Starting Docker Desktop for you now.)"
+  else
+    say "This runs your agents in a Docker sandbox, so it needs Docker."
+    case "$(uname -s)" in
+      Darwin) say "Install Docker Desktop (https://www.docker.com/products/docker-desktop/) or OrbStack (https://orbstack.dev), start it, then run this again." ;;
+      Linux)
+        if uname -r | grep -qi microsoft; then say "Install Docker Desktop for Windows with the WSL 2 backend (https://www.docker.com/products/docker-desktop/), start it, then run this again."
+        else say "Install Docker Engine (https://docs.docker.com/engine/install/), then run this again."; fi ;;
+      *) say "Install Docker (https://docs.docker.com/get-docker/), then run this again." ;;
+    esac
+  fi
+  exit 1
+}
+
+# Build the worker image on your machine. The Dockerfile is short and readable:
+# $BASE/challenge/worker.Dockerfile. Docker reuses its cache, so later runs take seconds.
+build_image() {
+  say "Preparing the sandbox image (the first run takes a few minutes)..."
+  curl -fsSL "$BASE/challenge/worker.Dockerfile" | $DOCKER build -q -t $IMAGE - >/dev/null
+}
+
+container_names() { for a in $ALL_AGENTS; do printf 'longevidence-%s ' "$a"; done; printf 'longevidence'; }
+
+stop_all() {
+  # shellcheck disable=SC2046
+  $DOCKER rm -f $(container_names) >/dev/null 2>&1 || true
+}
+
+remove_all() {
+  stop_all
+  for a in $ALL_AGENTS; do $DOCKER volume rm "longevidence-$a" >/dev/null 2>&1 || true; done
+  $DOCKER image rm $IMAGE >/dev/null 2>&1 || true
+}
+
+# Stream every running worker's log, each line tagged with its CLI.
+follow_logs() {
+  pids=
+  trap 'kill $pids 2>/dev/null || true' EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  for a in $ALL_AGENTS; do
+    if $DOCKER inspect "longevidence-$a" >/dev/null 2>&1; then
+      $DOCKER logs -f "longevidence-$a" 2>&1 | sed "s/^/[$a] /" &
+      pids="$pids $!"
     fi
-    printf 'Paste your API key: ' >&2
-    read -r KEY </dev/tty
   done
-  (umask 077; printf '%s\n' "$KEY" >"$DIR/key")
-  [ -z "$HANDLE" ] || say "Signed in as $HANDLE."
+  [ -n "$pids" ] || { say "No workers are running."; return 0; }
+  wait
 }
 
-key_ok() {
-  printf '%s' "$KEY" | grep -q '^lck_' || return 1
-  out=$(curl -s -w '\n%{http_code}' -H "Authorization: Bearer $KEY" "$BASE/challenge/api/work/me" || true)
-  [ "$(printf '%s' "$out" | tail -n 1)" != 401 ] || return 1
-  HANDLE=$(printf '%s' "$out" | sed -n 's/.*"handle": *"\([^"]*\)".*/\1/p' | head -n 1)
-}
-
-open_url() {
-  if [ "$(uname -s)" = Darwin ]; then open "$1"
-  elif uname -r | grep -qi microsoft; then { have wslview && wslview "$1"; } || cmd.exe /c start "" "$1"
-  elif [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && have xdg-open; then xdg-open "$1"
-  else false
-  fi >/dev/null 2>&1 || say "Open that link in your browser."
-}
-
-codex_auth() { echo "${CODEX_HOME:-$HOME/.codex}/auth.json"; }
-claude_auth() { echo "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.credentials.json"; }
+# ---------------------------------------------------------------------------------------------
+# Choosing CLIs and your Longevidence key
+# ---------------------------------------------------------------------------------------------
 
 restore_terminal() {
   stty "$tty_state" </dev/tty
   printf '\033[?1049l' >&2
 }
 
+# Full-screen checklist drawn on /dev/tty, since stdin is the piped script.
 choose_agents() {
   tty_state=$(stty -g </dev/tty 2>/dev/null) || {
     say "Run this in a terminal to choose your CLIs, or pass --agents codex,agy,opencode,claude."
@@ -151,22 +188,19 @@ choose_agents() {
   choices=
   message=
   while :; do
-    printf '\033[H\033[2J\n  Longevidence · Local sandbox\n\n  Choose your CLIs — select one or more\n\n' >&2
+    printf '\033[H\033[2J\n  Longevidence · Local sandbox\n\n  Choose your CLIs, one or more. Each runs in its own Docker sandbox.\n\n' >&2
     number=0
-    for item in codex agy opencode claude; do
+    for item in $ALL_AGENTS; do
       number=$((number + 1))
-      case $item in codex) label=Codex ;; agy) label='Antigravity (agy)' ;; opencode) label=OpenCode ;; claude) label='Claude Code' ;; esac
       mark=' '
       case " $choices " in *" $item "*) mark=x ;; esac
-      installed=
-      have "$item" && installed=' · installed'
-      printf '  %s  [%s]  %s%s\n' "$number" "$mark" "$label" "$installed" >&2
+      printf '  %s  [%s]  %s\n' "$number" "$mark" "$(label "$item")" >&2
     done
     printf '\n  1–4 toggle · A select all · Enter start · Q quit\n  %s\n' "$message" >&2
     key=$(dd bs=1 count=1 </dev/tty 2>/dev/null)
     case $key in
       1) item=codex ;; 2) item=agy ;; 3) item=opencode ;; 4) item=claude ;;
-      a|A) choices='codex agy opencode claude'; continue ;;
+      a|A) choices=$ALL_AGENTS; continue ;;
       q|Q) exit 130 ;;
       '')
         [ -n "$choices" ] && break
@@ -189,72 +223,171 @@ choose_agents() {
   say "Selected CLIs: $AGENTS"
 }
 
-find_docker() {
-  have docker || return 1
-  docker info >/dev/null 2>&1 && return 0
-  if [ "$(uname -s)" = Linux ] && have sudo && sudo docker info >/dev/null 2>&1 </dev/tty; then DOCKER="sudo docker"; return 0; fi
-  say "Docker is installed but not running. Start it for the container, or carry on to run directly."
-  return 1
+label() {
+  case $1 in codex) echo Codex ;; agy) echo 'Antigravity (agy)' ;; opencode) echo OpenCode ;; claude) echo 'Claude Code' ;; esac
 }
 
-# Share the agent's existing login with the container. The file is mounted read-write, never copied:
-# the agent renews its token from time to time and both sides must keep seeing the current one.
-login_mounts() {
-  MOUNTS=; ENVS=
-  case $AGENT in
-    codex)
-      for v in CODEX_API_KEY OPENAI_API_KEY; do eval "[ -n \"\${$v:-}\" ]" && ENVS="$ENVS -e $v"; done
-      if [ -f "$(codex_auth)" ]; then MOUNTS="-v $(codex_auth):/home/lc/.codex/auth.json"; return 0; fi
-      [ -n "$ENVS" ] ;;
-    claude)
-      for v in CLAUDE_CODE_OAUTH_TOKEN ANTHROPIC_API_KEY; do eval "[ -n \"\${$v:-}\" ]" && ENVS="$ENVS -e $v"; done
-      if [ -f "$(claude_auth)" ]; then MOUNTS="-v $(claude_auth):/home/lc/.claude/.credentials.json"; return 0; fi
-      [ -n "$ENVS" ] || { say "Your Claude login is in the system keychain, so the worker runs directly on this machine."; return 1; } ;;
-    opencode)
-      say "OpenCode runs directly on this machine with your existing provider configuration."
-      return 1 ;;
-    agy)
-      say "Antigravity keeps its login in the system keychain, so the worker runs directly on this machine."
-      return 1 ;;
+# Your Longevidence API key credits the work to your account. It is checked against the site,
+# saved with owner-only permissions, and handed to the containers as an environment variable.
+get_key() {
+  mkdir -p "$DIR"
+  [ -n "$KEY" ] || KEY=$(cat "$DIR/key" 2>/dev/null || true)
+  opened=
+  until key_ok; do
+    if [ -z "$opened" ]; then
+      if [ -n "$KEY" ]; then say "That API key doesn't work. Opening $BASE/challenge/account"
+      else say "You need a free account. Opening $BASE/challenge/account"; fi
+      say "Sign up with GitHub there, press \"Get my API key\" and copy it."
+      open_url "$BASE/challenge/account"
+      opened=1
+    elif [ -n "$KEY" ]; then
+      say "That API key doesn't work. It starts with lck_ and is shown on your account page."
+    fi
+    printf 'Paste your API key: ' >&2
+    read -r KEY </dev/tty
+  done
+  (umask 077; printf '%s\n' "$KEY" >"$DIR/key")
+  [ -z "$HANDLE" ] || say "Signed in to Longevidence as $HANDLE."
+}
+
+key_ok() {
+  printf '%s' "$KEY" | grep -q '^lck_' || return 1
+  out=$(curl -s -w '\n%{http_code}' -H "Authorization: Bearer $KEY" "$BASE/challenge/api/work/me" || true)
+  [ "$(printf '%s' "$out" | tail -n 1)" != 401 ] || return 1
+  HANDLE=$(printf '%s' "$out" | sed -n 's/.*"handle": *"\([^"]*\)".*/\1/p' | head -n 1)
+}
+
+open_url() {
+  if [ "$(uname -s)" = Darwin ]; then open "$1"
+  elif uname -r | grep -qi microsoft; then { have wslview && wslview "$1"; } || cmd.exe /c start "" "$1"
+  elif [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && have xdg-open; then xdg-open "$1"
+  else false
+  fi >/dev/null 2>&1 || say "Open that link in your browser."
+}
+
+# ---------------------------------------------------------------------------------------------
+# Each CLI's login, inside its sandbox
+# ---------------------------------------------------------------------------------------------
+
+# API keys passed through to each CLI when you have them set. Only the names go on the docker
+# command line (-e NAME), so the values never show up in your process list.
+api_key_vars() {
+  case $1 in
+    codex) echo CODEX_API_KEY OPENAI_API_KEY ;;
+    claude) echo CLAUDE_CODE_OAUTH_TOKEN ANTHROPIC_API_KEY ;;
+    agy) echo GEMINI_API_KEY ;;
+    opencode) echo OPENAI_API_KEY ANTHROPIC_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY GROQ_API_KEY DEEPSEEK_API_KEY XAI_API_KEY ;;
   esac
 }
 
-gpu_caps() {
-  if have nvidia-smi; then
-    mem=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits 2>/dev/null | head -1 | tr -dc 0-9)
-    [ -n "$mem" ] && { echo ",gpu:$((mem / 1024))gb"; return; }
-  fi
-  [ "${1:-}" = native ] && [ "$(uname -s)-$(uname -m)" = Darwin-arm64 ] && echo ",gpu"
+# Sets ACCESS: the volume, plus the login file and API keys the sandbox for $1 may use.
+access_for() {
+  ACCESS="-v longevidence-$1:/home/lc"
+  for v in $(api_key_vars "$1"); do
+    eval "[ -n \"\${$v:-}\" ]" && ACCESS="$ACCESS -e $v"
+  done
+  # Codex and Claude Code keep their login in one file. If you're signed in on this machine, share
+  # just that file (read-write, because the CLI renews its token). On macOS Claude Code keeps its
+  # login in the keychain, which a container can't reach, so it signs in inside the sandbox instead.
+  case $1 in
+    codex) f="${CODEX_HOME:-$HOME/.codex}/auth.json"; [ -f "$f" ] && ACCESS="$ACCESS -v $f:/home/lc/.codex/auth.json" ;;
+    claude) f="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.credentials.json"; [ -f "$f" ] && ACCESS="$ACCESS -v $f:/home/lc/.claude/.credentials.json" ;;
+  esac
   return 0
 }
 
-run_docker() {
-  GPU=; CAPS=web,exec
-  if have nvidia-smi && { $DOCKER info 2>/dev/null | grep -qi nvidia || uname -r | grep -qi microsoft; }; then
-    GPU="--gpus all"; CAPS="$CAPS$(gpu_caps)"
-  fi
-  say "Preparing the worker image (the first run takes a few minutes)..."
-  curl -fsSL "$BASE/challenge/worker.Dockerfile" | $DOCKER build -q -t $IMAGE - >/dev/null
-  $DOCKER rm -f $NAME >/dev/null 2>&1 || true
+# Run a command in a throwaway container with the same access the worker gets.
+# Use in_sandbox_i to give it stdin.
+in_sandbox() { sandbox_run "" "$@" </dev/null; }
+in_sandbox_i() { sandbox_run -i "$@"; }
+sandbox_run() {
+  flags=$1 who=$2; shift 2
+  access_for "$who"
   # shellcheck disable=SC2086
-  $DOCKER run -d --name $NAME --restart unless-stopped --user "$(id -u):$(id -g)" $GPU $MOUNTS $ENVS \
-    -e LC_API_KEY="$KEY" -e LC_AGENT="$AGENT" -e LC_MODEL="$MODEL" -e LC_CAPS="$CAPS" -e LC_BASE="$BASE" \
-    $IMAGE >/dev/null
-  say "Running $AGENT in Docker${GPU:+ with your GPU}. It keeps going, also after restarts, until you stop it."
-  say "  Stop:  curl -fsSL $BASE/challenge/go | sh -s -- stop"
-  say "  Watch: docker logs -f $NAME"
-  say "Showing its log now. Ctrl-C stops watching; the worker keeps running."
-  exec $DOCKER logs -f $NAME
+  $DOCKER run --rm $flags --init --user "$(id -u):$(id -g)" $ACCESS $IMAGE "$@"
 }
 
-run_native() {
-  have python3 || { say "Install Python 3, or Docker, then run this again."; exit 1; }
-  curl -fsSL "$BASE/challenge/worker.py" -o "$DIR/worker.py"
-  mkdir -p "$DIR/work"
-  cd "$DIR/work"
-  say "Running $AGENT on this machine until you stop it (Ctrl-C)."
-  LC_API_KEY="$KEY" LC_AGENT="$AGENT" LC_MODEL="$MODEL" LC_CAPS="web,exec$(gpu_caps native)" \
-    exec python3 "$DIR/worker.py" --base "$BASE" </dev/null
+# Exit 0 when the CLI in the sandbox for $1 is already signed in.
+signed_in() {
+  case $1 in
+    codex) in_sandbox codex codex login status >/dev/null 2>&1 ;;
+    claude) in_sandbox claude claude auth status >/dev/null 2>&1 ;;
+    agy) [ -n "${GEMINI_API_KEY:-}" ] || in_sandbox agy test -e /home/lc/.longevidence-signed-in ;;
+    opencode) in_sandbox opencode test -e /home/lc/.longevidence-signed-in ;;
+  esac
+}
+
+sign_in() {
+  agent=$1
+  # OpenCode can export its saved provider logins, so copy yours into the sandbox on every start.
+  # The sandbox gets the credentials, not your OpenCode folder.
+  if [ "$agent" = opencode ] && have opencode && opencode auth export >/dev/null 2>&1; then
+    opencode auth export 2>/dev/null | in_sandbox_i opencode sh -c 'opencode auth import && touch ~/.longevidence-signed-in' >/dev/null 2>&1 \
+      || say "Couldn't copy your OpenCode logins into the sandbox."
+  fi
+  # Antigravity with a Gemini API key needs the provider set in its settings too.
+  if [ "$agent" = agy ] && [ -n "${GEMINI_API_KEY:-}" ]; then
+    in_sandbox agy sh -c 'f=~/.gemini/antigravity-cli/settings.json; [ -e ~/.longevidence-signed-in ] || [ -e "$f" ] || { mkdir -p "${f%/*}"; echo "{\"modelProvider\": \"gemini\"}" >"$f"; }'
+  fi
+  signed_in "$agent" && return 0
+
+  say ""
+  say "Sign in to $(label "$agent") inside its sandbox. This happens once; the login stays in the sandbox."
+  case $agent in
+    codex)
+      say "Open the link it shows, enter the code, and it finishes on its own."
+      set -- codex login --device-auth ;;
+    claude)
+      say "Open the link it shows, sign in, and paste the code back here."
+      set -- claude auth login ;;
+    agy)
+      say "Open the link it shows, sign in, paste the code back here, then type /exit."
+      set -- agy ;;
+    opencode)
+      say "Pick your provider and sign in or paste its API key."
+      set -- opencode auth login ;;
+  esac
+  access_for "$agent"
+  # shellcheck disable=SC2086
+  if $DOCKER run --rm -it --init --user "$(id -u):$(id -g)" $ACCESS $IMAGE "$@" </dev/tty; then
+    in_sandbox "$agent" touch /home/lc/.longevidence-signed-in
+  fi
+  signed_in "$agent" || { say "$(label "$agent") isn't signed in, so it was skipped. Run this again to retry."; return 0; }
+}
+
+# ---------------------------------------------------------------------------------------------
+# Starting a worker
+# ---------------------------------------------------------------------------------------------
+
+# Capabilities tell the queue which tasks this machine can take: web, running code, and a GPU size.
+caps() {
+  c=web,exec
+  if have nvidia-smi && { $DOCKER info 2>/dev/null | grep -qi nvidia || uname -r | grep -qi microsoft; }; then
+    mem=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits 2>/dev/null | head -1 | tr -dc 0-9)
+    if [ -n "$mem" ]; then c="$c,gpu:$((mem / 1024))gb"; else c="$c,gpu"; fi
+  fi
+  echo "$c"
+}
+
+start_worker() {
+  agent=$1
+  signed_in "$agent" || return 0
+  CAPS=$(caps)
+  GPU=
+  case $CAPS in *gpu*) GPU="--gpus all" ;; esac
+  access_for "$agent"
+  $DOCKER rm -f "longevidence-$agent" >/dev/null 2>&1 || true
+  # The values of these variables are read from this script's environment, not the command line.
+  export LC_API_KEY="$KEY" LC_AGENT="$agent" LC_MODEL="$MODEL" LC_CAPS="$CAPS" LC_BASE="$BASE"
+  # --restart unless-stopped: comes back after a reboot or Docker restart until you run stop.
+  # --user: your user id, so the shared login file stays owned by you.
+  # shellcheck disable=SC2086
+  $DOCKER run -d --name "longevidence-$agent" --hostname longevidence --restart unless-stopped --init \
+    --user "$(id -u):$(id -g)" $GPU $ACCESS \
+    -e LC_API_KEY -e LC_AGENT -e LC_MODEL -e LC_CAPS -e LC_BASE \
+    $IMAGE >/dev/null
+  STARTED="$STARTED $agent"
+  say "Started $(label "$agent") in its sandbox${GPU:+ with your GPU}."
 }
 
 main "$@"

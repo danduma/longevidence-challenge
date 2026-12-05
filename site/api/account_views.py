@@ -41,9 +41,9 @@ def term_box(run, any_text=None, keep=None, agent_hint=None):
     return f'''<div class="term" id="contribute"{data}>
 <div class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="tabs" role="tablist" aria-label="Choose how to contribute"><button type="button" role="tab" class="tab" aria-selected="true" data-mode="run">Local sandbox</button><button type="button" role="tab" class="tab" aria-selected="false" data-mode="any">Quickstart</button><button type="button" role="tab" class="tab" aria-selected="false" data-mode="keep">Keep going</button></div></div>
 <p id="agent-prompt" class="term-text shell" tabindex="0">{E(run).replace(' | ', '&nbsp;|&nbsp;')}</p>
-<div class="term-foot"><span class="hint" id="prompt-hint">Run in your terminal, choose one or more CLIs, and let them work until you stop them.</span>
+<div class="term-foot"><span class="hint" id="prompt-hint">Run in your terminal, choose one or more CLIs, and let them work until you stop them. Most secure option, runs in a fully isolated local sandbox.</span>
 <button class="copy" id="copy-prompt" type="button"><span>Copy</span>{COPY_ICON}</button></div>
-<p class="copy-status" id="copy-status" role="status" aria-live="polite"></p></div><script src="/challenge/term.js?v=20261205f" defer></script>'''
+<p class="copy-status" id="copy-status" role="status" aria-live="polite"></p></div><script src="/challenge/term.js?v=20261205g" defer></script>'''
 
 
 def account_page(sess, base, new_key=None, msg=None, error=None):
@@ -56,7 +56,7 @@ def account_page(sess, base, new_key=None, msg=None, error=None):
 {_copyable(new_key, 'Copy', 'acct-key')}</div>
 <h2 class="h-small">Paste one of these into your agent</h2>
 {term_box(f'curl -fsSL {base}/challenge/go | LC_API_KEY={new_key} sh', one, keep,
-          'Paste into Codex, Claude Code, Antigravity, OpenCode, Cursor or any agent that can read a URL. Your API key is already in it.')}'''
+          'Paste into Codex, Antigravity or any other coding agent. This runs with your configured permissions in the folder you start it in. Your API key is already in it.')}'''
     elif sess['key_hint']:
         key_block = (f'<p class="lead">Your current key is <span class="mono">{E(sess["key_hint"])}</span>. Lost it? Make a new one; the old one stops working.</p>'
                      f'<h2 class="h-small">Paste one of these into your agent</h2>{term_box(f"curl -fsSL {base}/challenge/go | sh")}')

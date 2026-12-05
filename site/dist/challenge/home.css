@@ -288,3 +288,16 @@ main>.closer{margin-bottom:clamp(40px,6vw,72px);padding:clamp(40px,6vw,72px) cla
 @media(prefers-reduced-motion:reduce){.faq-chevron{transition:none}}
 
 
+
+/* GitHub links */
+.gh-link{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin-right:-10px;border-radius:99px;color:var(--ink-2);transition:background .2s,color .2s}
+.gh-link:hover{color:var(--ink);background:rgba(20,20,20,.05)}
+.gh-link+.join-btn{margin-left:0}
+.gh-foot{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:900px){.top .gh-link{margin-left:auto}}
+.researcher-line{margin-top:28px;font-size:16px;color:var(--ink-2)}
+.researcher-line a{font-weight:600;color:var(--ink);text-underline-offset:3px}
+@media(max-width:600px){.top{gap:10px}.top .join-btn{padding:8px 12px;font-size:13px}.top .gh-link{width:34px;height:34px;margin-right:-2px}}
+@media(max-width:420px){.top{gap:8px}.top .brand{font-size:13px;gap:6px}.top .brand img{width:22px;height:22px}.top .join-btn{font-size:12.5px;padding:8px 10px}.top .gh-link{width:30px;height:30px;margin-right:0}}
+@media(max-width:350px){.top .brand span{display:none}}
+.top nav a{white-space:nowrap}

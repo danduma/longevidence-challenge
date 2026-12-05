@@ -20,10 +20,6 @@
     "sha256": "0495bacf3b0384ab39b4283d2a3f20c38213060aa99a2fc044dd2b7dfd7ce967"
   },
   {
-    "file": ".github/workflows/check.yml",
-    "sha256": "cc525a1116511f42fae1caab65db459e58924fc1d013da3c5d3832258b2faa89"
-  },
-  {
     "file": ".gitignore",
     "sha256": "a6b634811d39a427f3846eb9ca75b7a6f43306005584c71e4d29be6e35b82be2"
   },
@@ -4944,8 +4940,100 @@
     "sha256": "5e713e7c4462a325d2f2a67d476911d69b272b04ae6babd87fe1ace8a39d9df9"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/bartus-wf-yf-feedback-versus-light-dependent-loss-1-1795781146289682000/PUBLIC_FILES.json",
+    "sha256": "dbafd9e018d4a0ef14a268682514c15c9dbd8368eb7451be24c6aa3ac14b0c65"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/bartus-wf-yf-feedback-versus-light-dependent-loss-1-1795781146289682000/analysis.py",
+    "sha256": "50cdfa868acba7eb0b7c74ebeaaff0b70c924ffe51331737534ac41c7f760eb1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/bartus-wf-yf-feedback-versus-light-dependent-loss-1-1795781146289682000/certificate.py",
+    "sha256": "4230248e22c3b5d3c83e83855cf281a7aa8c504285e8110ac3958e66d55c34b6"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/bartus-wf-yf-feedback-versus-light-dependent-loss-1-1795781146289682000/report.md",
+    "sha256": "3b51495cb768c9e39c8fed66df1ff318ec11d7d7a917ec4798062a0e63deae02"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/bartus-wf-yf-feedback-versus-light-dependent-loss-1-1795781146289682000/requirements.txt",
+    "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/bartus-wf-yf-feedback-versus-light-dependent-loss-1-1795781146289682000/results.json",
+    "sha256": "58349474033ba7bf5e679b79d8e8bf48e15bf14bccbd58283c9484d5efbde889"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/bartus-wf-yf-feedback-versus-light-dependent-loss-1-1795781146289682000/review.json",
+    "sha256": "9d1bf4ff1147e907ee528ac4f658a5e4bbbc3e8caa04796107c9d86a3b167555"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/bartus-wf-yf-feedback-versus-light-dependent-loss-1-1795781146289682000/task.json",
+    "sha256": "cb1eae1494eef8403f9b465192d19ef6ebe095705f10e0d8c1a8f3a716ca4af4"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/bartus-wf-yf-feedback-versus-light-dependent-loss-1-1795781146289682000/verification-0.log",
+    "sha256": "01adea5c2cc68aceda28b578e85dcc3a27c9050923ad1c0ff1700acb9883d39b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/bartus-wf-yf-feedback-versus-light-dependent-loss-1-1795781146289682000/verify-environment.sh",
+    "sha256": "ead38b095d989c0133236b8d2293dc34fceffe9ca9325bf15d845f241631c246"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/bartus-wf-yf-feedback-versus-light-dependent-loss-1-1795781146289682000/verify.py",
+    "sha256": "282041b3d77f760d95181cc8549335b1fc95c088580df6b00b1c033752ffcf86"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-cooling-history-rf-staging-1-1795798414041746000/PUBLIC_FILES.json",
+    "sha256": "8931854e8dbdaf23d8cd0030bda788fc6191028240cc0640f59945cf5bdf1597"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-cooling-history-rf-staging-1-1795798414041746000/analysis.py",
+    "sha256": "c32c20ea6ecd75c09fc857db05f2c039c5ea21698a8a7632a0a47efdc73ff391"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-cooling-history-rf-staging-1-1795798414041746000/baseline.py",
+    "sha256": "46a809e8e33231641737cdd6cbba5b4a70d3905c845507387c74aecedb5da1bc"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-cooling-history-rf-staging-1-1795798414041746000/report.md",
+    "sha256": "2dcb2467c3ebcb93d5ecd4fc3dd174471d264d2e170f4601dd09977b5925ce62"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-cooling-history-rf-staging-1-1795798414041746000/requirements.txt",
+    "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-cooling-history-rf-staging-1-1795798414041746000/resolution.json",
+    "sha256": "0c8801bf0099f847edab2c93c84bd0aca0fc729468bdba7a254ab1009103d149"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-cooling-history-rf-staging-1-1795798414041746000/results.json",
+    "sha256": "22163d1044f83b69d32a91812119ebe283721f27f220ca0f95001aa2ac848986"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-cooling-history-rf-staging-1-1795798414041746000/review.json",
+    "sha256": "76a5641e38f7a0e04bd06a69efd32ef5b5edf626c09291b2306a3e6e1c8c0ed6"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-cooling-history-rf-staging-1-1795798414041746000/task.json",
+    "sha256": "c62432ab67dd9d8c7ba9e97590f6008e11a8b1bf071e0d7f10228b51d18676dc"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-cooling-history-rf-staging-1-1795798414041746000/verification-0.log",
+    "sha256": "27cc3a9e5f2d42ef7db272b26efc0a3b08b5f7678306b79e0e6ed48d27f2b156"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-cooling-history-rf-staging-1-1795798414041746000/verify-environment.sh",
+    "sha256": "d532307f008234e07846211bed451526e54fcf40ab8b9ec381fe6c0a134ee0bb"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-cooling-history-rf-staging-1-1795798414041746000/verify.py",
+    "sha256": "3ee9859ad0c592c6c31de952ea59f54de4d885be3b0088f4f4a9d62bce1b0160"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-emg308-cp-only-window-explanation-1-1795749771865661000/PUBLIC_FILES.json",
-    "sha256": "69898cd50b889eddbfed59929f6b68bf9a73dbe69064a2237fc3b034f98977c2"
+    "sha256": "8ba50580e8961f97ecb40144563e4a8c94a709a40f09b541f3fdbf64dfd201c8"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-emg308-cp-only-window-explanation-1-1795749771865661000/PUBLIC_STATUS.md",
@@ -4960,6 +5048,22 @@
     "sha256": "f5d65397d56e8fa52fbd05295e939d685b79831ed8390b350d5c66e88b40cb08"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-emg308-cp-only-window-explanation-1-1795749771865661000/results.json",
+    "sha256": "1db1d5c0756b37886c6880c00093b48c3eb497079768e025baf5f0a483a83799"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-emg308-cp-only-window-explanation-1-1795749771865661000/review.json",
+    "sha256": "a803ee3fa2e501c2dc4fad1e825ce899094b3a1afcc5062e7bc0e304abb56299"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-emg308-cp-only-window-explanation-1-1795749771865661000/task.json",
+    "sha256": "358895c280cabab688789c92433abfb0c4941dfa980127639e828ce71a35f45d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-emg308-cp-only-window-explanation-1-1795749771865661000/verification-0.log",
+    "sha256": "a1dcc7d2d189935f11353d3b608cd7746c376ef325206622532096b4a3ca2b74"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-emg308-cp-only-window-explanation-1-1795749771865661000/verify.py",
     "sha256": "9a39f4f63061f2dd7ab8622c87b7f79d07510b3f9c906b2c9c5c37696300ed34"
   },
@@ -4969,7 +5073,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-emg308-equal-loading-window-transfer-2-1795745878994968000/PUBLIC_FILES.json",
-    "sha256": "665e2bf76ab3a7de1b523c71ea0103e266a98cafe5b678bade6bc0afc89575af"
+    "sha256": "b14d548ef4c2502856993db0437959b49e98da1d6f4517f9521da93c29185c51"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-emg308-equal-loading-window-transfer-2-1795745878994968000/PUBLIC_STATUS.md",
@@ -4984,6 +5088,22 @@
     "sha256": "3d7ae679820df4ec7ce1d19cc257db80d544dc88395242b48d865dcd5bb5c45a"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-emg308-equal-loading-window-transfer-2-1795745878994968000/results.json",
+    "sha256": "dd3d027d9f3729dc1198c2649499d1715d0a683616a5e4d27325f043285ae81b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-emg308-equal-loading-window-transfer-2-1795745878994968000/review.json",
+    "sha256": "985456a8b381b88635ba40afbb0b239cd9a8d3b8c275681e45d5fa98c6025c2b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-emg308-equal-loading-window-transfer-2-1795745878994968000/task.json",
+    "sha256": "3e0bc890c1c1a8c1f3d56d05d3a3b5031d18b370b2438af4e3e7d41778026091"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-emg308-equal-loading-window-transfer-2-1795745878994968000/verification-0.log",
+    "sha256": "552d0755c2436b546142a2b04177d1ac83ee1dc1146447d4e4d568a4f9e35583"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-emg308-equal-loading-window-transfer-2-1795745878994968000/verify.py",
     "sha256": "696426b38c10f03691b10f3fc61b11f5ca3a6da33c413db338eb8f57c8925cc9"
   },
@@ -4993,7 +5113,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-common-physical-stress-sampling-1-1795759119436103000/PUBLIC_FILES.json",
-    "sha256": "8bf92ff1421349cd3efd058e7c3b290c458ccf32a4e957e452efb828b67be993"
+    "sha256": "cdf962989e2bf9b839bc0213660c44f380527aa65374392fc284e623b1bb3bae"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-common-physical-stress-sampling-1-1795759119436103000/PUBLIC_STATUS.md",
@@ -5002,6 +5122,10 @@
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-common-physical-stress-sampling-1-1795759119436103000/analysis.py",
     "sha256": "0c49ecce36cdcea270f02f00e464f3477d116c89aa725e7f05ace30b605ae9f7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fitted-common-physical-stress-sampling-1-1795759119436103000/candidates.json",
+    "sha256": "4553d2797c9289926e2d3ac614833873674ef8a47377c2b737069f75154271f9"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-common-physical-stress-sampling-1-1795759119436103000/check_claim.py",
@@ -5044,8 +5168,24 @@
     "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fitted-common-physical-stress-sampling-1-1795759119436103000/results.json",
+    "sha256": "898f6a5913f06dfdae2edf855c1b2cb1d15770c5d2169dc035181fbd6634d19d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fitted-common-physical-stress-sampling-1-1795759119436103000/review.json",
+    "sha256": "da40fbc6374331a0a9d711012fae572eae363d838be0aeb5023c081d875ffc2f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fitted-common-physical-stress-sampling-1-1795759119436103000/task.json",
+    "sha256": "3ffbc3c8337f80a08e89e0c729ddb4de7fd23808ace60f3d272308b427de448e"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-common-physical-stress-sampling-1-1795759119436103000/thermal_graph.py",
     "sha256": "f20fcaba509b41c94edfcdfc0f02923c734e45e71fd06df6de7095b40ab0e26d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fitted-common-physical-stress-sampling-1-1795759119436103000/verification-0.log",
+    "sha256": "8bafd35446a558f1c653e0e781ef2d9c47fe347b2e431a5fd1722503e8ca1b87"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-common-physical-stress-sampling-1-1795759119436103000/verify.py",
@@ -5057,7 +5197,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/PUBLIC_FILES.json",
-    "sha256": "338a1ef6438170011ce32d284bf34ecf76206b6d63aed6b6debaa094d42a0ce5"
+    "sha256": "9782392f957c5467b15cdd1cd65909508d0c5a69457e716d88e92b40dcc42bed"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/PUBLIC_STATUS.md",
@@ -5068,12 +5208,24 @@
     "sha256": "19235807af02b2bd78e8320b1d731a5a0455503c472cea01a84babc88110eb9b"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/candidates.json",
+    "sha256": "4553d2797c9289926e2d3ac614833873674ef8a47377c2b737069f75154271f9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/coordinator-verify.log",
+    "sha256": "0a164e711a21db0cbd496de6fc81ba6b4de1b0a2edf88b80733896e9cd78751c"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/coupled.py",
     "sha256": "66c1210b65f621a33cfa356ef88eaf16282f2a48bd99239624aa75a0310fe377"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/cut_geometry.py",
     "sha256": "b51896ba061437fa08640035e5e86f843256a0edde8d7676f07b6a6bdd8460f2"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/events.json",
+    "sha256": "f65be5d64176a46a4b365ec75fb31ba344ee67c622c35b9348c8a1b16a048d23"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/fitted.py",
@@ -5112,6 +5264,14 @@
     "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/results.json",
+    "sha256": "9244fd907d0f77e7b3b24a7d3162e983336bbbc6b95cbb8b14ed50f7dbcf1315"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/review.json",
+    "sha256": "a6d65159a8f06555d795159bf07c92f692feedc99c3dce19709c97f0bfc62639"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/run_verification.py",
     "sha256": "177484f4422a9da09ec5288e7f76bf2f54047c14e49d073e81b991615b62515d"
   },
@@ -5120,8 +5280,16 @@
     "sha256": "d5197c3d6485a5715ab4e0d5035d80bc6f6d8e0fb22447c406f0ccfc5b79da5e"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/task.json",
+    "sha256": "eee7ad0c2b43c3a54d97266ab40efa33512783807e1104b730b0b4324ad66454"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/thermal_graph.py",
     "sha256": "f20fcaba509b41c94edfcdfc0f02923c734e45e71fd06df6de7095b40ab0e26d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/verification-0.log",
+    "sha256": "61cc7a5175c94b3473aba3ac22233ae4132a25b914cb150dd51e116c089f0d94"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fitted-map-conditioning-controlled-rescore-2-1795760595654922000/verify.py",
@@ -5129,7 +5297,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/PUBLIC_FILES.json",
-    "sha256": "d6357d05d9bc41e610806bc41778d6f86f4b99f136d5a59aefa127b95de316de"
+    "sha256": "7a621444d55b61ea8ea5a7e97deb6b21a95f3456583874dd5c646f4640beeb52"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/PUBLIC_STATUS.md",
@@ -5142,6 +5310,10 @@
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/baseline.py",
     "sha256": "3ca98e95100a869b32bacd209d3d46bed7eb7c359b2c2267420580368111e58b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/candidates.json",
+    "sha256": "4553d2797c9289926e2d3ac614833873674ef8a47377c2b737069f75154271f9"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/check_masks.py",
@@ -5164,6 +5336,10 @@
     "sha256": "1a819c65289a85d529e623c8effe535fa3c5834f0531a3685a027728f8e983fb"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/myocardium-check.log",
+    "sha256": "a00e4eb2ab4cc0afb6609e8a4fe2592c1fd0609694e4b07549ae53a6f4cfc5e0"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/report.md",
     "sha256": "c5eba4242d78939ad3c846fe6e24e88573981e50b6cff2e25f5c348633806d04"
   },
@@ -5172,8 +5348,28 @@
     "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/results.json",
+    "sha256": "51b81458fdeb337a0f2e541062670eefc51c276a813c8b41bf4413678535df3f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/review.json",
+    "sha256": "bc3479b268d6abce0b1fc91ff6c5ca643405d33c5bfd373cc6074e8f2c9ff947"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/task.json",
+    "sha256": "6f019105d9aee597d74a2aaada0ee965f88bd4d3718cb67ad9e564f34e7e068b"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/thermal_graph.py",
     "sha256": "f20fcaba509b41c94edfcdfc0f02923c734e45e71fd06df6de7095b40ab0e26d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/verification-0.log",
+    "sha256": "0f21cadbdf1281a2ba4c86ee6684ddc776c0a1df44060cb3a2a385b93d5da75f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/verification.log",
+    "sha256": "a57d5ba7fc2bc8ab7ad058595c76b6a3b646cf7816c534b1504de7827fa6eb0a"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-interface-coupled-stress-event-1-1795754785389980000/verify.py",
@@ -5185,7 +5381,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/PUBLIC_FILES.json",
-    "sha256": "0c3ef84afe35edabecd8d2d4cdd68d291c57bd29e2b012e38310ce90cdd75d4b"
+    "sha256": "6a805ae368cb3a22a70f0a49b1288aafeef548930bce36415f77b54caf912e28"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/PUBLIC_STATUS.md",
@@ -5194,6 +5390,10 @@
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/analysis.py",
     "sha256": "f20fcaba509b41c94edfcdfc0f02923c734e45e71fd06df6de7095b40ab0e26d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/candidates.json",
+    "sha256": "4553d2797c9289926e2d3ac614833873674ef8a47377c2b737069f75154271f9"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/cut_geometry.py",
@@ -5208,12 +5408,40 @@
     "sha256": "fa7ab8ba45702e2b1fc9365a6f347e857b158ea3c9b776f63bee78d0cf9300c1"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/matched-results.json",
+    "sha256": "ba3012a2d3b42b88897154b8aa87969bf04de6e080f3c55a4ec404dd42c272e6"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/report.md",
     "sha256": "079bfc3de6bf34727ea4cb3e05480fb8aff3e8711ac73ccccb14216719666281"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/requirements.txt",
     "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/results.json",
+    "sha256": "204733ac43e37600ca3417071e016a8ce5b29f6d0b6ea7b168f1f2dc7af8d040"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/review.json",
+    "sha256": "5a4d0b935f98104819f19ae6079d1ec115d200ed35fdd7b12033a0874e8d675d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/task.json",
+    "sha256": "be85e8f46a067314529329ceb4fd730744d1e0763c377765a692203f373a7a51"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/verification-0.log",
+    "sha256": "e0c796beb14c4efaf7276d285512d3a044781e47812de933bb593870299206b2"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/verification-matched.log",
+    "sha256": "ba3012a2d3b42b88897154b8aa87969bf04de6e080f3c55a4ec404dd42c272e6"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/verification.log",
+    "sha256": "072761812bc9cfc42aabfecbf4cad9f93057b7ab3e654c1f41838fcd809e0127"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-fixed-shape-interface-volume-check-2-1795753667837133000/verify.py",
@@ -5229,7 +5457,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/PUBLIC_FILES.json",
-    "sha256": "5a2d760664794400f4b3540f44b1718eff151cd3b30ac62f8f17a7a7684374d4"
+    "sha256": "72735bd908f12bb04e4e96ba91115e20c166d2f054506cc906944ca45da26bc4"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/PUBLIC_STATUS.md",
@@ -5240,8 +5468,16 @@
     "sha256": "8abe50af21d6fd6f6a33094023ca7bc4017f76d127578d0c41feab8ed6536d17"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/candidates.json",
+    "sha256": "4553d2797c9289926e2d3ac614833873674ef8a47377c2b737069f75154271f9"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/lattice.py",
     "sha256": "0818ff9a8aa421b448e29565abdac6141476dd23e7dd24ad1a193fa6e199502e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/protocol.json",
+    "sha256": "1a26cb10bcf0930ea323eaade10c3ec07236d75de0ea8b7390bf412fc1ba3ea6"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/report.md",
@@ -5250,6 +5486,34 @@
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/requirements.txt",
     "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/results.json",
+    "sha256": "f95baa0caa0c647155b93db1c534c5bd81a8bfc9c81f7cfe3ebd07e0d01d6001"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/review.json",
+    "sha256": "0ae6c3093aed19a3cf4b04aa3790b5f7b5b15661567d616746bf57612eba18f7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/startup-original-nodes.json",
+    "sha256": "f19dbe9a162fcd18a0140badbeafa585c0610fd76c3a2135ed44b15b0d77858b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/startup-refined.json",
+    "sha256": "c685487850b4f32c82c2679bf619885cc1a9131dfd95e318dc96f418b16f7256"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/task.json",
+    "sha256": "c57179f77d724bf1736b0031994809039eaf1f5e5aaefe5c2c01e7f09708381b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/verification-0.log",
+    "sha256": "76b4c2c5fafafcafb39c88d3cf50e30894667b398342ccac79f9e5a023f0cadb"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/verification-final.log",
+    "sha256": "76b4c2c5fafafcafb39c88d3cf50e30894667b398342ccac79f9e5a023f0cadb"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-heart-wall-contact-continuous-gap-2-1795751514092085000/verify.py",
@@ -5261,7 +5525,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-interface-fitted-mechanics-paired-stress-1-1795758181811175000/PUBLIC_FILES.json",
-    "sha256": "8ef4c5b38ca27da3a36ba161656ad876754983b7ebcd32a25a0590b862b74199"
+    "sha256": "6e4b884c60c0c32787f707169c4332c6fb962c76c02842057ec163b39a07fc4c"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-interface-fitted-mechanics-paired-stress-1-1795758181811175000/PUBLIC_STATUS.md",
@@ -5270,6 +5534,10 @@
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-interface-fitted-mechanics-paired-stress-1-1795758181811175000/analysis.py",
     "sha256": "6a47a2def657af105eed3843ed102f280b8966c54c2fba10b029c5db4e22208c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-interface-fitted-mechanics-paired-stress-1-1795758181811175000/candidates.json",
+    "sha256": "4553d2797c9289926e2d3ac614833873674ef8a47377c2b737069f75154271f9"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-interface-fitted-mechanics-paired-stress-1-1795758181811175000/coupled.py",
@@ -5304,8 +5572,24 @@
     "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-interface-fitted-mechanics-paired-stress-1-1795758181811175000/results.json",
+    "sha256": "234b7e9dff9f562630879a8a9738dccb00e306f790bbfdf54dde65ff6b76e52d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-interface-fitted-mechanics-paired-stress-1-1795758181811175000/review.json",
+    "sha256": "2ac9fcfc4230ef0ad63c9b74b03d3759254982c0258704addde0091c8526bb17"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-interface-fitted-mechanics-paired-stress-1-1795758181811175000/task.json",
+    "sha256": "51c069f24cc8de99a9bda1b1d7ce974407c6d2c642fb3aab0dabe474eae13f2c"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-interface-fitted-mechanics-paired-stress-1-1795758181811175000/thermal_graph.py",
     "sha256": "f20fcaba509b41c94edfcdfc0f02923c734e45e71fd06df6de7095b40ab0e26d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-interface-fitted-mechanics-paired-stress-1-1795758181811175000/verification-0.log",
+    "sha256": "b8a1b6aaedb98bdea7c68a1b788a01aef1a20808434865585a767bd2c0aac058"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-interface-fitted-mechanics-paired-stress-1-1795758181811175000/verify.py",
@@ -5317,7 +5601,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/PUBLIC_FILES.json",
-    "sha256": "48451730b5d718ff0c265ea5a24d918065c0b5fe64f972fe9ecb9348edbdf7d4"
+    "sha256": "156ccb63da311901f6294dc014982128e741b071d83c670464eea4cb2c4c20aa"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/PUBLIC_STATUS.md",
@@ -5336,8 +5620,16 @@
     "sha256": "b913120cd74b2b078765ccaf45cdf771f7ab7cacb29efd6aa521486084fd6b3f"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/candidates.json",
+    "sha256": "4553d2797c9289926e2d3ac614833873674ef8a47377c2b737069f75154271f9"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/forward.py",
     "sha256": "728ee07cd0d7f8abb595f0b9b4e379149c7375afb9285165d0bf2cf2d078ce67"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/protocol.json",
+    "sha256": "1a26cb10bcf0930ea323eaade10c3ec07236d75de0ea8b7390bf412fc1ba3ea6"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/report.md",
@@ -5348,8 +5640,36 @@
     "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/results.json",
+    "sha256": "1a986702fd73729bff2403b05d6cb9686f7f3c54bda81f76c8680d95b05905c9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/review.json",
+    "sha256": "8aa8b9a32a4a26dce2ae9d0ff2cd7e25599a3a220e92e233442df182a09262e9"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/summarize_results.py",
     "sha256": "e3c34e70fd24efe26f35cc446aaa9587980f20fa41764d228d14c6e5d27aec3d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/task.json",
+    "sha256": "9ea1ace4cfb41da56109188e66056c11352141be6c068952fd38424b3392ec49"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/thermal-verification.log",
+    "sha256": "ddd4aca646e853491a4973f1477c4290be7e90c96c31da4cafff3f35196adcda"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/thermal.json",
+    "sha256": "1b3e26f9a792b5e11362dc69c652f696b3afe26f36b350f17bd099161ddf81ff"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/verification-0.log",
+    "sha256": "67e7aa50b14c115cae2e47d732c2199bcc5bbd44082014ade41f29d8e6812753"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/verification.log",
+    "sha256": "861891be49bbe68b107da0f76b50bc598968e03c3a3d12a6cb445bfe6d4eb2f8"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-margin-grid-origin-sensitivity-1-1795747113850646000/verify.py",
@@ -5361,7 +5681,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-objective-and-endpoint-2-1795740524601560000/PUBLIC_FILES.json",
-    "sha256": "360b085be03a57479ef355c232edd0091ffa7eca6512fe5ea8dc75d141089633"
+    "sha256": "a1c9f0c68dfdb171dc6958d2cf3f2c6dec136682f11db1e1d20e7e012ab586c7"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-objective-and-endpoint-2-1795740524601560000/PUBLIC_STATUS.md",
@@ -5370,6 +5690,10 @@
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-objective-and-endpoint-2-1795740524601560000/analysis.py",
     "sha256": "1a819c65289a85d529e623c8effe535fa3c5834f0531a3685a027728f8e983fb"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-objective-and-endpoint-2-1795740524601560000/margin-results.json",
+    "sha256": "67c4f2e1b23cb5cba1307cc5edef84834310de4daa0d820c35c9cece37017ea9"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-objective-and-endpoint-2-1795740524601560000/margin.py",
@@ -5384,6 +5708,26 @@
     "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-objective-and-endpoint-2-1795740524601560000/results.json",
+    "sha256": "641d5534269b879ec1de84b4960b43a4344f8bdc49233336a893c847d0a0f3c0"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-objective-and-endpoint-2-1795740524601560000/review.json",
+    "sha256": "fbc6132611c9cba2663d5c1deefd8c5aa03eaa9dabce838c240c57786d9c8091"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-objective-and-endpoint-2-1795740524601560000/task.json",
+    "sha256": "659354e01574b69028ef7a6c716b7075264de5cbe5e849ff1d12fdbcb43297d3"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-objective-and-endpoint-2-1795740524601560000/verification-0.log",
+    "sha256": "3efca0eef7ceb52294bf01592839ceae4dba7142a26b4aeb3883d437a413845d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-objective-and-endpoint-2-1795740524601560000/verification-1.log",
+    "sha256": "5793e6f8d91650aab47297aaab88168d5c741f5463ac6aa89b6c049eac2777c2"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-objective-and-endpoint-2-1795740524601560000/verify.py",
     "sha256": "6014a967d09b64673d07a0cbea877a0a2bb3c756e4e04347edc839e067cde123"
   },
@@ -5393,7 +5737,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/PUBLIC_FILES.json",
-    "sha256": "1a3e1de0f66299b5e61002147bc966a8df82591c30637881212cd9ecab03d978"
+    "sha256": "57ee8de00851272b52575da2bb74c02191dafbd668eb16b71fb31029f5da25f7"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/PUBLIC_STATUS.md",
@@ -5402,6 +5746,10 @@
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/analysis.py",
     "sha256": "d4be9c11bd26a54015f2072c6a10f798ae471167edbfbca5e98288177438faef"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/candidates.json",
+    "sha256": "4553d2797c9289926e2d3ac614833873674ef8a47377c2b737069f75154271f9"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/coupled.py",
@@ -5448,8 +5796,28 @@
     "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/results.json",
+    "sha256": "c8617d02430826e19b6120fcee03e6103d6348113397abe5d424aad49e706b2b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/review.json",
+    "sha256": "f82bc713d9c19e284429ab09015baf940358b71f1ac01abf78de3d0ff75620b7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/task.json",
+    "sha256": "825da0bade33f57444c3a0d36d22cc466169c553114354703f67c8af7ff2adc6"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/thermal_graph.py",
     "sha256": "f20fcaba509b41c94edfcdfc0f02923c734e45e71fd06df6de7095b40ab0e26d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/verification-0.log",
+    "sha256": "2652c514ac385dd012ffa7f77d833d8d9b61997eca1a9653972d48ee83e37356"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/verify.log",
+    "sha256": "781cecfc64e67934d9f0699caf1394dc873fced755a288bd3ba47006b68ec4af"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-phase-overlap-transfer-stress-convergence-1-1795756247830605000/verify.py",
@@ -5460,8 +5828,280 @@
     "sha256": "da090bdf088b8b4c78bc2bbd294940e65b78f62316af0fd01f5a181a242194c8"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-preexisting-ice-growth-ordering-1-1795800788418047000/PUBLIC_FILES.json",
+    "sha256": "cdf58ad9d47a4cda609cd36e97ace3e71eae2e2a1bd9b3a06e01052c21190b5e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-preexisting-ice-growth-ordering-1-1795800788418047000/analysis.py",
+    "sha256": "caef316b8cac04a818fa36c5d4a70b4a590b0e00acc539a2528af782b4a8a072"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-preexisting-ice-growth-ordering-1-1795800788418047000/observer.hpp",
+    "sha256": "8fb986dd068f1f5ce0aa0cfb89287f19791b565f8b82f04422bf39e9c83395bc"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-preexisting-ice-growth-ordering-1-1795800788418047000/report.md",
+    "sha256": "b3435de3ff1e8fd7700218b8be68a61b863d7fb6e28ca5edbe38037242465f5d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-preexisting-ice-growth-ordering-1-1795800788418047000/requirements.txt",
+    "sha256": "8532953aa6cef3597602c2a8763b6eeb59c3cc9034eaf19185bc58a6d72090ae"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-preexisting-ice-growth-ordering-1-1795800788418047000/results.json",
+    "sha256": "e3a8d036a0b108118ca022e9ba97dfe4253b368b07f67f562afa73ef32b58cb1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-preexisting-ice-growth-ordering-1-1795800788418047000/review.json",
+    "sha256": "ed0606fee9f14a62d08c166289444c7cb636cf25fcf24335f96dba5c4a4446ca"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-preexisting-ice-growth-ordering-1-1795800788418047000/task.json",
+    "sha256": "192f3796a3bc728d3d909f69db16441073b2c11ccb0dc9637d34712ee98e52aa"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-preexisting-ice-growth-ordering-1-1795800788418047000/verification-0.log",
+    "sha256": "62bfdee77bbd91cc1984a7d1598159bb31a947361820532284ccb84e4225509a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-preexisting-ice-growth-ordering-1-1795800788418047000/verify-environment.sh",
+    "sha256": "ead38b095d989c0133236b8d2293dc34fceffe9ca9325bf15d845f241631c246"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-preexisting-ice-growth-ordering-1-1795800788418047000/verify.py",
+    "sha256": "f6ee233f99eed765992aee5b7de5d231defbd72df3845e720563fb707ce8ef72"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-clearance-urine-flow-reconstruction-2-1795779097628047000/PUBLIC_FILES.json",
+    "sha256": "63c66827301345fd1a9de64792e0ad79167db9f942e5939a76da4754ab3124c0"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-clearance-urine-flow-reconstruction-2-1795779097628047000/analysis.py",
+    "sha256": "d3dc7a9b369ecb49f0260fd2017e539013c5c59a274c863392619332ff3d91f4"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-clearance-urine-flow-reconstruction-2-1795779097628047000/report.md",
+    "sha256": "82de01c6cb626040900bd03ca6bd274419a6d5d9602e8675d4ca7d2ca3f37872"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-clearance-urine-flow-reconstruction-2-1795779097628047000/results.json",
+    "sha256": "bb1358dc8385470d9e2658772d1669435388d7a4d2821f47a691419f27cebd31"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-clearance-urine-flow-reconstruction-2-1795779097628047000/review.json",
+    "sha256": "4b219c29941dde6fc887164e14db5c5fe0f6af1c029c7aa2d5d89b53c5973850"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-clearance-urine-flow-reconstruction-2-1795779097628047000/submission.json",
+    "sha256": "12f47527030930b6b0b0c57bec0da6c4604d0bc217ceb0c3d018ba5b40e70fa9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-clearance-urine-flow-reconstruction-2-1795779097628047000/task.json",
+    "sha256": "ec40b9f7bbf8dbd54e68ef16982fd8be9e1292ad0efffa03baa0c1afcd62c073"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-clearance-urine-flow-reconstruction-2-1795779097628047000/verification-0.log",
+    "sha256": "22a9d0794309c149725cd4478c503a2a4d669b8e150f67826cab6264667b7ba5"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-clearance-urine-flow-reconstruction-2-1795779097628047000/verify.py",
+    "sha256": "0be115a62c1a441570b0192192ecb3199b377549804b863eab91a01dbaa3ca18"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-clearance-urine-flow-reconstruction-2-1795779097628047000/workbook.py",
+    "sha256": "0c68f9794fdf1e5bf38e45acbcce5abe9287a9bfd3bac0e1efc988f109a4390b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-transplant-creatinine-recovery-burden-1-1795782361257893000/PUBLIC_FILES.json",
+    "sha256": "c4497015a45dac4fe104377af969d061f50abb9be3e799d004df1200fa952956"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-transplant-creatinine-recovery-burden-1-1795782361257893000/analysis.py",
+    "sha256": "ffeab0265979a7856eb6b46d77fbd000d8be2052c9a20cb973167dc05eb4e15c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-transplant-creatinine-recovery-burden-1-1795782361257893000/report.md",
+    "sha256": "54393e3ef92e92a9b8ed8f4a65d541071c620e5ea65034d750189f63fb9240f3"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-transplant-creatinine-recovery-burden-1-1795782361257893000/results.json",
+    "sha256": "08a89e628f93c8850fe78c38a6f366222fc9d0a96a489802a1f55c381b78c74c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-transplant-creatinine-recovery-burden-1-1795782361257893000/review.json",
+    "sha256": "e70fdb22ab142266c9530e8dee06f3a40b464501886678bfcda3bbd8e7cb2238"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-transplant-creatinine-recovery-burden-1-1795782361257893000/task.json",
+    "sha256": "5204e9621475e2f6707a25b04b7c07b386d79200449532e105c70b66a2ebcb14"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-transplant-creatinine-recovery-burden-1-1795782361257893000/verification-0.log",
+    "sha256": "8c7e331b0ed882d14f147830d3f6e2cf87246f910ebb6f10234eb3966bc61915"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-rat-transplant-creatinine-recovery-burden-1-1795782361257893000/verify.py",
+    "sha256": "80f8cef2dc2babdaaa436efc7cde2141303cdb5106df8e6c9ff0f47fc20f54eb"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/PUBLIC_FILES.json",
+    "sha256": "7fbd668ab36b9c7cb6d230bfb67495464311b8a969e60477058ebe8a1d003f76"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/analysis.py",
+    "sha256": "e48abd1f9ed79bc21c108de871c1e0ea77b6b41072301daa5d30bd12c5ad6991"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/archive/baseline-0-12.json",
+    "sha256": "16e1681a47171311881ea8d1e9f44eeef5fe2835a42a1edee5d1fe6f24e29666"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/archive/baseline-0-20.json",
+    "sha256": "85f16628146669d6ac04369973f8f10ecc3fbadcd29609906a3e1570d81720ef"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/archive/baseline-1-12.json",
+    "sha256": "b831f2c6b59d25ef22860db5b8d56442a127195e070ac94ea2b6c5ddfee2619d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/archive/baseline-1-20.json",
+    "sha256": "66eb545da147de1c1d4b04eb34c10aead1937e279745dd1f7a052867008acd9d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/archive/fixed-0-3.json",
+    "sha256": "98ca5c454b8685fa73d53cd6507fe27b3461e10d91e550be1df9422f5a7a9b47"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/archive/fixed-0-4.json",
+    "sha256": "bd9f70a66fba1aef2481d69e05367b70f5233ea0362b35c2bf46cb9476642207"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/archive/fixed-1-3.json",
+    "sha256": "c8042f3506e0cf8f9ee6322573ed3a539845f19043229f1195e12d7837460336"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/archive/fixed-1-4.json",
+    "sha256": "db87ced9c585894c926adb3f2f10ba6c7a7a3df04486e171e7719399a27d5596"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/candidates.json",
+    "sha256": "4553d2797c9289926e2d3ac614833873674ef8a47377c2b737069f75154271f9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/collect_receipt.py",
+    "sha256": "1d7fc14133ee6b527a052b3efdf57593b4c59314a26b04e610b8a31ce12a7cf6"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/coupled.py",
+    "sha256": "66c1210b65f621a33cfa356ef88eaf16282f2a48bd99239624aa75a0310fe377"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/cut_geometry.py",
+    "sha256": "b51896ba061437fa08640035e5e86f843256a0edde8d7676f07b6a6bdd8460f2"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/events.json",
+    "sha256": "f65be5d64176a46a4b365ec75fb31ba344ee67c622c35b9348c8a1b16a048d23"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/fitted.py",
+    "sha256": "d17f5c3883eef061ec38828a045c66a3e152c82dcd394e76a690b9c67833350e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/gap_model.py",
+    "sha256": "53f082afd3b7a9eab421b302698b7e6f156d7a4500d209cb318c7107d65a25c0"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/heat_cache.py",
+    "sha256": "f647e5135e8464eefa5bc166d5c6a4d90461a6dd9addc85ce86fbdd3f610a0da"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/independent.py",
+    "sha256": "8780c3c815cc403d6008a7bd07020f585b4bad58ec3102bb2a86915e749f652e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/inherited.py",
+    "sha256": "be92cdcc2ea7d7785f1b7dd00dfa6f69944174ea2896576c80a1b33518dd1d3d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/lattice.py",
+    "sha256": "fa7ab8ba45702e2b1fc9365a6f347e857b158ea3c9b776f63bee78d0cf9300c1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/matched-fixed-0-3.json",
+    "sha256": "023b895222b660acd5e5d9953f0cbb6584af218098d52c0ce31b02fa70c3f0f7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/matched-fixed-0-4.json",
+    "sha256": "4f168b2545301349936e6417f6115d3c02d8cd5d012a76c6c769d1f2da003c8e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/matched-fixed-1-3.json",
+    "sha256": "4aaa045a49ae876d8fcae6c8c18df33eec1f944e6b75d8afe23dce96efb01ee9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/matched-fixed-1-4.json",
+    "sha256": "3809ab9531b95a4c858702ebb8b3dd4c943c70371b74e72c97ef351d70ffeb26"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/mechanics.py",
+    "sha256": "1a819c65289a85d529e623c8effe535fa3c5834f0531a3685a027728f8e983fb"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/predecessor.py",
+    "sha256": "19235807af02b2bd78e8320b1d731a5a0455503c472cea01a84babc88110eb9b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/predecessor_checks.py",
+    "sha256": "d7842f04b88442723f318b6dc67a96b64dc11db499a9efdaaee389db9af16b45"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/regular.py",
+    "sha256": "77a21c2365718e6e638b5656ab671fcf48ca1cbd08b8e6d0ec0ee5fde5455421"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/report.md",
+    "sha256": "5c507943683af823a1a7694f1de1c1310f0740ef63b64be8906eb2c4e0138b85"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/requirements.txt",
+    "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/results.json",
+    "sha256": "ffa0396fb78de7af7c970a875c0452d60e72a1742c049a07f5cf5892854adc57"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/review.json",
+    "sha256": "87d93b6c0eaab781d8b1aefd7cd526ec8936a1f4d200a159912f2e38c6774b70"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/run_verification.py",
+    "sha256": "03b2a8ea20f86c93ede6262397ea5f34e8f1f36a487f7dc544ce67b013d0c37a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/task.json",
+    "sha256": "9265fcc0f9bccc67dd220041d8fc12061ae30a3395ee2980c47bb2f3eefcab6b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/thermal_graph.py",
+    "sha256": "f20fcaba509b41c94edfcdfc0f02923c734e45e71fd06df6de7095b40ab0e26d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/verification-0.log",
+    "sha256": "8b7880f85656fcf6ba912b3d7cb55d63a53f8f17c43facca36742a9a4cb84dfe"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/verification.log",
+    "sha256": "2d4e41a5197e73c77ec62798352ed865382bbb3bfb391f84475c46baf1be69ec"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-regular-map-frozen-thermal-forcing-4-1795764337487850000/verify.py",
+    "sha256": "45ddd8290d4b64d25def1a71aea196d820213926f85f38a940abdc75534d2079"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/PUBLIC_FILES.json",
-    "sha256": "a2a7419d9383828537d57561d768ae819edc786ed272165ed4a71b7f3be88ef8"
+    "sha256": "ecd2d2a72e157d497475aa4f2365f4f402541797cbaeac45cb3d721b62f24358"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/PUBLIC_STATUS.md",
@@ -5476,8 +6116,20 @@
     "sha256": "42431f75c30ce238055b4392db577a83f6038779c49259179618f8a6efd13e6c"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/bounded-released.log",
+    "sha256": "805062fc0c046776bb3601e058123be2dd08444e4af37762eace31c207df5589"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/candidates.json",
+    "sha256": "4553d2797c9289926e2d3ac614833873674ef8a47377c2b737069f75154271f9"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/diagnose.py",
     "sha256": "00e057f8c9aae64c603a2d682776f438f4bcc1bfdf4334f2c2309ba22e417908"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/limiting-voxels.json",
+    "sha256": "32d3a9a6f3a550632f07768205523963a2888f3221b276bf56cae56182ac544a"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/report.md",
@@ -5488,8 +6140,32 @@
     "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/results.json",
+    "sha256": "4cbddd264723786d7525fc4b13330d34f1696429de97c4a8bb5a9de24ace9d84"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/review.json",
+    "sha256": "7f851783ed9e422026f9e5092f08720958515d7c0542cd211432a65cde262bb4"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/search.py",
     "sha256": "3fdac2092ab51f5af8d21bbb6b2d8a760ad6fc692f28d41044e7423894651cd6"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/sensitivity.log",
+    "sha256": "5229360b5559db72a264b0067b5c7d28af394a95fa77939cdd4c4663f5734c1e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/task.json",
+    "sha256": "2462288d2e628f45089f94a7e990ba155595d68f6535bcf7c27850dea30c3e17"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/verification-0.log",
+    "sha256": "9525e090019f39d856b0e1b902bc961ca8b4040716bb24cddd68d5d19fe160ff"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/verification-quick.log",
+    "sha256": "50c967dc0969efd8e287d6055300d128c7c9e457c657f8efeb7f1451bb3e58f4"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/cryo-uniform-robust-margin-1-1795744333604004000/verify.py",
@@ -5504,8 +6180,184 @@
     "sha256": "e7616f369215a04ea0e6d174c20d6c49d3044b87d420305864e4d71ee086243f"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/delivery-sleeq-cell-transfer-baselines-1-1795779321765479000/PUBLIC_FILES.json",
+    "sha256": "d9321019d4472e901c6989eb293fb431e9b0ccb634b32f08befc8c98949f7982"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/delivery-sleeq-cell-transfer-baselines-1-1795779321765479000/analysis.py",
+    "sha256": "63a06a4384d52f0f6e0b4d8f84ac8f3476c984863e1f02ce59e5d5e5282e526e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/delivery-sleeq-cell-transfer-baselines-1-1795779321765479000/report.md",
+    "sha256": "91ec7640e64052bfc2d001a0b6d984d120b739e06dbc4d062e32bb5f6216f370"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/delivery-sleeq-cell-transfer-baselines-1-1795779321765479000/results.json",
+    "sha256": "51d0c7adff0288548aee591e4c85ee4c4756ad4a1cb448bac71dd831a04135bc"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/delivery-sleeq-cell-transfer-baselines-1-1795779321765479000/review.json",
+    "sha256": "16a7ee4dc677119f287dd0c887fbc0ae3b3121cfcb1f1df8ccd12286c2d791d7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/delivery-sleeq-cell-transfer-baselines-1-1795779321765479000/task.json",
+    "sha256": "edec539e783093c1af7f3554fae2b865e200a155b8225f2f10754deb46d56607"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/delivery-sleeq-cell-transfer-baselines-1-1795779321765479000/verification-0.log",
+    "sha256": "87595e7826588c40f57f1af98c70a3bb7bc1c7cc6c7ee729956563e29aabf2c5"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/delivery-sleeq-cell-transfer-baselines-1-1795779321765479000/verify.py",
+    "sha256": "7807643b9e6a2cdf244e0c4adb3f6aa3bb409b448395745ef7ee1941abaa754a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/delivery-sleeq-cell-transfer-baselines-1-1795779321765479000/verify.sh",
+    "sha256": "f353449ae9c175494462a9b9c0427108ce613219b8279b9f882220ea2f2794c8"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/delivery-sleeq-cell-transfer-baselines-1-1795779321765479000/workbook.py",
+    "sha256": "c64932d4fa60127b9dea87d1c51e4ab97630964aaf7a495cd688056da561cbee"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/PUBLIC_FILES.json",
+    "sha256": "f5b4509dce0bda1a33fc93dd431a9caa9f8e2c30cd04f02e35ab29978d16f725"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/analysis.py",
+    "sha256": "3db37320d3e0f2ac9f1b9b0b1586c81e819171c56296d7b4a83a47bfd8c8fa42"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/matched-dca-audit.py",
+    "sha256": "0812b50e7604e2db98166b5d9fd410c6c74e547ef15dae8f865f3ff508965ba0"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/matched-dca-report.md",
+    "sha256": "e788814899fc1b0a60aad201aff94820ec2eaa7c18b93eb3d913e5781ad5dad7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/matched-dca-results.json",
+    "sha256": "e55805b7eecdcaa8cab81151c84b57e4d979ae405f19c98878597717669a8711"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/prespec.md",
+    "sha256": "41bb3210726b31daa6aba452576579df0edf0f182271f9e57fa3b7c9ed952d99"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/previous-review.json",
+    "sha256": "5f522168c224526cd1fbc39e4e2698482c89ffbeecf1f6dfdec517dd6837cb0e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/provenance.md",
+    "sha256": "e68dbe071f28dae4da5ee14383d12811276a207681467ee72bb22591eaeb3b86"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/report.md",
+    "sha256": "f80ab50e195df6cdfeb711d0ebda1fd8d18bfd7ec7ee0fb512ceea2e729a2353"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/report.py",
+    "sha256": "57c58978d6059db043f2135c5dbfa9d99d501abc89f34f2c5dea43a610b80719"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/requirements.txt",
+    "sha256": "5eb309b741d13e50b0673c9c64e8e8d4b62ab666af286d8ce638a8dcd4d2559f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/results.json",
+    "sha256": "adfeba6b1cbaf5a2a18466c5407eb0ed665c76a2be7442a548e08c8eedf76988"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/review.json",
+    "sha256": "9ebed8eb26a31ecc6e5b9d29c8b26e9569ce61bf3d20719adab60e41db01a0b1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/task.json",
+    "sha256": "9e13cc3137d72bfbec8d1b23da1b81a7f1ea6849984e6a3d6d040f511760feed"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/verification-0.log",
+    "sha256": "4fc1c4c6a46c6f472e6d7ae55a050e7064399c704812a70d283297852979a27d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/verify-environment.sh",
+    "sha256": "a841b7f8e9784735a03cdce043648efd79f788488e8fed1b97647f46e6aa2c74"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lambert-2025-main-cohort-incremental-ranking-2-1795786089623192000/verify.py",
+    "sha256": "8a2fca98352f149bfc84ae0327cdbc6f74f8ab9523b4a39a64813b8b9f1f9120"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lopez-fig3r-bilateral-digit-recovery-bounds-1-1795781833015566000/PUBLIC_FILES.json",
+    "sha256": "b6d6d978429a5c23a860792e64de6d0c51b346ecaea72ddacc2d2a5ef79baa35"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lopez-fig3r-bilateral-digit-recovery-bounds-1-1795781833015566000/analysis.py",
+    "sha256": "9afd808d12e7e8f09e243b45f76fdee55256b9ac472af49436b5a100c11146b7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lopez-fig3r-bilateral-digit-recovery-bounds-1-1795781833015566000/counts.json",
+    "sha256": "2b6be15e2a0fe3ecf3cea467707daf7aed0a377d12e14a8976a10f1ed812365a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lopez-fig3r-bilateral-digit-recovery-bounds-1-1795781833015566000/report.md",
+    "sha256": "c3e5a7e9d99f50fe5da3f4c7770f947e2f311abc4ab761258ac1973c1f1b45b7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lopez-fig3r-bilateral-digit-recovery-bounds-1-1795781833015566000/results.json",
+    "sha256": "a18467f045ae4f605fc2238e3251f1a99d32ef620a59d8b23ae701cd2fd45f80"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lopez-fig3r-bilateral-digit-recovery-bounds-1-1795781833015566000/review.json",
+    "sha256": "9132ff301c17369d076edbd3f6b8b3588466cfcef86e4a582c3c29fcb8414a59"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lopez-fig3r-bilateral-digit-recovery-bounds-1-1795781833015566000/source-hashes.json",
+    "sha256": "798656f3ba523015ce24294ea239254b182fccbc64463e9dd9cf544eb3845c71"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lopez-fig3r-bilateral-digit-recovery-bounds-1-1795781833015566000/task.json",
+    "sha256": "e83650ec9b8a8001aa95b5503e0f8149d751ae4afff6d5233b885c59c6799f59"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lopez-fig3r-bilateral-digit-recovery-bounds-1-1795781833015566000/verification-0.log",
+    "sha256": "2e177dc9f23c75cb38fc82345676312518e6f82f40b48fdba19aab3d462b05b7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/lopez-fig3r-bilateral-digit-recovery-bounds-1-1795781833015566000/verify.py",
+    "sha256": "8e39b0d83f3375bacbe8192ac2270d8b7835d82e2975b4d8ddfdd65810dfab22"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/nitrogenase-shared-label-benchmark-audit-1-1795780415088930000/PUBLIC_FILES.json",
+    "sha256": "40ec9078fcf7db8a573e95f633719a6fabd32011338beabfe48a755b0e36656c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/nitrogenase-shared-label-benchmark-audit-1-1795780415088930000/report.md",
+    "sha256": "eab4a2ee4240479662407a04e06d9887a0ade5ae86f56209d42e5b4c869c521a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/nitrogenase-shared-label-benchmark-audit-1-1795780415088930000/results.json",
+    "sha256": "a0b81cf0624459f1a3018d82e75597ff194a1c9b18c061b8018646e44e48334b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/nitrogenase-shared-label-benchmark-audit-1-1795780415088930000/review.json",
+    "sha256": "de89798c05dabc25994be164e80af7bb08e1d2750eafdb23337fa1f82ddf6f84"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/nitrogenase-shared-label-benchmark-audit-1-1795780415088930000/task.json",
+    "sha256": "5465d242d4f78862db39d5930d99bb27d9a5a1efd0f1f3cd8209ef2448cce0eb"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/nitrogenase-shared-label-benchmark-audit-1-1795780415088930000/verification-0.log",
+    "sha256": "2801dfab1834720d69c53c4d713581578153f7a18c20d5b70e1bbc37b03f41ad"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/nitrogenase-shared-label-benchmark-audit-1-1795780415088930000/verify.py",
+    "sha256": "7997de3e7d7aa4d202e96881054488fc0fdd3f428d696551c5f28962c8ef012a"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/protease-external-position-context-sensitivity-1-1795742732589119000/PUBLIC_FILES.json",
-    "sha256": "5d7ddad11eb30322df3af90e288d0c7516679829d5862ee975c1eb4051340a5a"
+    "sha256": "3a0f5e75e780d9472c77b66dfbd2945850b5d8ec0f1e308b5b854153105fca62"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/protease-external-position-context-sensitivity-1-1795742732589119000/PUBLIC_STATUS.md",
@@ -5524,12 +6376,28 @@
     "sha256": "2af4bf1b76146d244c8ab09ea1c18fdad8feddc180cd486dc049c67e55718431"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/protease-external-position-context-sensitivity-1-1795742732589119000/results.json",
+    "sha256": "8154574374c204e7c3fae036aaa7600e7baef146f1a079d548a6d01645082c01"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-external-position-context-sensitivity-1-1795742732589119000/review.json",
+    "sha256": "0a695a4626519ee727fbc4e06e06e1c03453bfbeebc85d2e90a7aa6d2b19d595"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-external-position-context-sensitivity-1-1795742732589119000/task.json",
+    "sha256": "c18f9d388f7b62c121fcbfdfc98bb3f37459dac4f089ec3d49262e11f1a6ca29"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-external-position-context-sensitivity-1-1795742732589119000/verification-0.log",
+    "sha256": "4fc7cc764a7d2cc2d785be0b84f043d375b720cebc70e0fde22f88bd2dc54b19"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/protease-external-position-context-sensitivity-1-1795742732589119000/verify.py",
     "sha256": "c06cbafacf6b5415d9a2c4e3d7a17467e9f3768f9a0d9de925a7d9ed5125f38d"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/protease-reporter-calibration-independent-benchmark-inventory-1-1795763737490782000/PUBLIC_FILES.json",
-    "sha256": "ce77bbd6ba713f8790428d74e1383dc447c02c22c84d1bed5b687759905424e3"
+    "sha256": "18fe9dfbe4f4811e157cd68e42c1f556844a959c9f4c75bebec545b3510ddaee"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/protease-reporter-calibration-independent-benchmark-inventory-1-1795763737490782000/PUBLIC_STATUS.md",
@@ -5544,12 +6412,28 @@
     "sha256": "a2e71446b8b0be61c05e8f205ed2a5bfd8558f125cb631549288a8aefce3ebca"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/protease-reporter-calibration-independent-benchmark-inventory-1-1795763737490782000/results.json",
+    "sha256": "f090ab1413bd5f4c5d75b3031f52a09aae181482eefcd73ca0e33594cb0ae118"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-reporter-calibration-independent-benchmark-inventory-1-1795763737490782000/review.json",
+    "sha256": "d0d59c2b5ba0b6203a36f84bbeac2067d8c06a05447ba5bde0fa6c7f47d4e792"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-reporter-calibration-independent-benchmark-inventory-1-1795763737490782000/task.json",
+    "sha256": "69774203bf861744d7e922ceded773504b7035ea2ffe8ad6e3cc53d669dc8d91"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-reporter-calibration-independent-benchmark-inventory-1-1795763737490782000/verification-0.log",
+    "sha256": "64084070cc04d31fdc98597eb04fd6966e4c4471d5c2c31c2128946ceba2a612"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/protease-reporter-calibration-independent-benchmark-inventory-1-1795763737490782000/verify.py",
     "sha256": "179231d7a81b2d0113ef270eca0a0040cfe1a6b9cde0e3ad94d58f98d39cdd61"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/protease-unseen-context-baseline-4-1795738443929731000/PUBLIC_FILES.json",
-    "sha256": "86172cadbd47ddcb14d54beba559e42468ef22661c5f35652d6bbcb561d9038c"
+    "sha256": "462a6933949191d50d56e88f5006b5a92bfd3ddd3ee14c9e4aded067e93be0b8"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/protease-unseen-context-baseline-4-1795738443929731000/PUBLIC_STATUS.md",
@@ -5564,12 +6448,144 @@
     "sha256": "b02423e48f7803ed9c3fadae12415568aaa8864eb95fd77d665cce70d56df672"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/protease-unseen-context-baseline-4-1795738443929731000/results.json",
+    "sha256": "80b3bb9d3f792caae6d3d02de4d5898a49977bb4dfdb9072fd9a73449e05ccf1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-unseen-context-baseline-4-1795738443929731000/review.json",
+    "sha256": "2a00cf258acd20abadad5c0cba2f124a3af5fe5289d3f90c1c32dc33c4e6b01c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-unseen-context-baseline-4-1795738443929731000/task.json",
+    "sha256": "c8cbe28202c413729a61cffc35c80767906490c8a18a5e22e729243db0f4ad92"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-unseen-context-baseline-4-1795738443929731000/verification-0.log",
+    "sha256": "5c2a0c2612b088560dad31af473075307a366f73e3f4a7d163fc67b7b3db0308"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/protease-unseen-context-baseline-4-1795738443929731000/verify.py",
     "sha256": "0d217de0afff31ccb800e01ec19ebdbf63288f33cd271ec617189b8524c138a2"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/PUBLIC_FILES.json",
+    "sha256": "f79511925bff7b03fb5f775ee7f12396f08d264f383a301a9678a1df23c49a90"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/analysis.py",
+    "sha256": "bca654055ea0373631f17cad9981a1309852305bd0d8b26dc8ce4e78a7e5679e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/bootstrap.sh",
+    "sha256": "cb28f51592375d5b3548fecc27433526f7d426029904b770e09d22bfc80ce281"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/extra_runs.py",
+    "sha256": "8181b1b6d5e8adf0060190f78426d30c2b10da9d9ececc6d095b7928a5ab14cd"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/final-verification.log",
+    "sha256": "5c8d6cd4b5c2ba7820b33d8a057aa63c9ec8d5f3b14edf56542ba06b075a4dae"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/isolation_check.py",
+    "sha256": "764cd68fa9a022c5be89d485d97dd5f2f7e5ae089da042823c6b5a0e5cb9e029"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/preflight.py",
+    "sha256": "3eba743b82230d9e7de17695fb99c3d2ba0aac2a4f76bf1708b3db1f4f34d52a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/reflections.py",
+    "sha256": "b84dbd0b7eddb7dcaa8a8bfdcff5442ed2465994bb3fd3d0e80004a98bd83c21"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/report.md",
+    "sha256": "4da45871df5ce457480da8f63cbcde81ef27e6b08007817003e466094bbcc6a7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/requirements.txt",
+    "sha256": "abd118bea6d151f19a914a2ad649c396894179e9eb84a32fb8470c09bc9c8b32"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/results.json",
+    "sha256": "efe367e7d316898b74d46e4d59d8611e0c5097d706b366dfa8d1d24b98ce18e6"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/review.json",
+    "sha256": "7aebcc1638af3048029f89f32d3f7563f9380704fc79c4f7f1b9590877e7fd77"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/rotamers.py",
+    "sha256": "5f8cf0347e35a22b06be43b4d258332aa9b7c628fd32577611a7a41eaa099c49"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/singles.py",
+    "sha256": "a924653f4ee63577fe4a897a92443ca3eb258bf49f42b65b99a0776826a6caca"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/summarize.py",
+    "sha256": "70edcc02cbb356ae3498a084d0eafaac53d4687e1bb4088ae96e5aeb4b84ffcf"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/task.json",
+    "sha256": "c6458cac7c40d89e93b160cf2dc25a4c0d36a0d8cd5dbecbf4ed31251308384e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/verification-0.log",
+    "sha256": "5c8d6cd4b5c2ba7820b33d8a057aa63c9ec8d5f3b14edf56542ba06b075a4dae"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/verify-environment.sh",
+    "sha256": "4b9ffcedcddf8ab594e4019f3d74dc7b0b17eb66697b670db9973ee8940b944e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/verify.py",
+    "sha256": "82f32e096630176e1b04b8bc3c491a95cf7d441d96ae4c538ac20af36ec911d9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/work_only.py",
+    "sha256": "c2bad48afa5b7dbe43715bc7b9c595a610c9cd68502c0ac299ce6bb6db9d676b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/protease-zn5-apo-density-support-2-1795778758249595000/zinc_omit.py",
+    "sha256": "5537f76133e8cd058080d7f6ef826e1edac81043ae28210ca5bd9bd4a00f3afb"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-acmm323-rate-derivative-provenance-1-1795789105720890000/PUBLIC_FILES.json",
+    "sha256": "35d99bf5caf359afae5f6608d91ca38986ae1307e235e0ed977616eed370630f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-acmm323-rate-derivative-provenance-1-1795789105720890000/analysis.py",
+    "sha256": "8de811eef139205f62990fac4323afa8ade29ffb733ef06f999922eeaf9ed14b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-acmm323-rate-derivative-provenance-1-1795789105720890000/report.md",
+    "sha256": "c86d429549ab89b1aac03c9e669f9f2728fb3019c69566ae96bed5a283ae544f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-acmm323-rate-derivative-provenance-1-1795789105720890000/results.json",
+    "sha256": "e6bc9d0db88db75dc757f2b0d6c546a2f515e1aa5011793689c293d654f7914c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-acmm323-rate-derivative-provenance-1-1795789105720890000/review.json",
+    "sha256": "b981931660df85df7453b671b84a4208db2f6c2fd480b98cb6b71bbaf2aa96d7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-acmm323-rate-derivative-provenance-1-1795789105720890000/task.json",
+    "sha256": "eee42a8f9a9dbddaeecc260736b7e06bc5c823a0a9003e8b69657e7f748f2b63"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-acmm323-rate-derivative-provenance-1-1795789105720890000/verification-0.log",
+    "sha256": "8d93b7dccc514781b9194daf4825eb52053d8907999e1de5c23a702006264d47"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-acmm323-rate-derivative-provenance-1-1795789105720890000/verify.py",
+    "sha256": "9856969faadae7e9813e345bcd946c1059927aac9576ff5cebc6592bfe620ecf"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-assay-overlap-ranking-1-1795743601599975000/PUBLIC_FILES.json",
-    "sha256": "4b9610c329c39a768939b8b4a68640393ac6f3418d0ed68fd3f224d8aa7bde2e"
+    "sha256": "53a25d7202d54ac75c6cbb393560f6ada1c9beb0fa98b2750d70d325fa6f11fb"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-assay-overlap-ranking-1-1795743601599975000/PUBLIC_STATUS.md",
@@ -5588,12 +6604,456 @@
     "sha256": "94d5fca35f61d03ddcc86ff397d17aa48675264e85fe7bf354d3b468e9b8f0ff"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-assay-overlap-ranking-1-1795743601599975000/results.json",
+    "sha256": "1b364e9d8d34eda2bf0803f88fe1fb503930631195552637c1f6202bf9b50b74"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-assay-overlap-ranking-1-1795743601599975000/review.json",
+    "sha256": "bf68a58a92dc068494f4d8a7a78823cf9fd61112a391a031a330d1cf14f47138"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-assay-overlap-ranking-1-1795743601599975000/task.json",
+    "sha256": "a6bc6dccda9c7d1254a7d0e002593dd63f6b36eccb041634d933604a28f511bc"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-assay-overlap-ranking-1-1795743601599975000/verification-0.log",
+    "sha256": "113b4a11e4ce947267dd9c094492a30efd6e5e61a4bfc71c26dd9ff6b5f9442c"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-assay-overlap-ranking-1-1795743601599975000/verify.py",
     "sha256": "243980310b1e3d241f3bcdd5f126d16ef9215ae36881ad06e64ca721a7eb978b"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-stage-four-range-verified-sra-objects-2-1795796125406427000/PUBLIC_FILES.json",
+    "sha256": "7ffa9f8b8003c8120b1b4a25864a8a7b1be0ce401edd026e38a3285549ee1811"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-stage-four-range-verified-sra-objects-2-1795796125406427000/analysis.py",
+    "sha256": "86e0998d8067d2611a55292bfa9cfdc504e42197cb6143df0b3fd2a2041ca618"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-stage-four-range-verified-sra-objects-2-1795796125406427000/range_probe.py",
+    "sha256": "3926186e5b736e303393e4f2b0fd6c02dddc87b5f987d5b9a055c8b68b13931c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-stage-four-range-verified-sra-objects-2-1795796125406427000/report.md",
+    "sha256": "79134d90b6f297820fc0bd73b82dfb3ff16d05ca144b2601bc1cb698d46d6391"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-stage-four-range-verified-sra-objects-2-1795796125406427000/results.json",
+    "sha256": "d934629bc356cbcb1beccd2a0c0a2e2684768b630636740da35ed38b6f17ae04"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-stage-four-range-verified-sra-objects-2-1795796125406427000/review.json",
+    "sha256": "a641432ebf83a67af24d3310d923d0c664cbdbc07b13631a23549e60f4a45c3d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-stage-four-range-verified-sra-objects-2-1795796125406427000/setup-toolkit.sh",
+    "sha256": "938a9dd5fa2d9fa77dcb0f1fdd7b50a56eb064638c699abb9c58594678deba99"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-stage-four-range-verified-sra-objects-2-1795796125406427000/task.json",
+    "sha256": "ca30709ee13786f985f1d098c48dd05b35dd7209ff4112bd7359371b8f6c9752"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-stage-four-range-verified-sra-objects-2-1795796125406427000/verification-0.log",
+    "sha256": "7843159d185b9d2c84f75e53e6e466b32181187fc265d26ef6c8fe429221ea69"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-stage-four-range-verified-sra-objects-2-1795796125406427000/verification-1.log",
+    "sha256": "bea1e2d1f6e0712f9ad47564ae2c5ac7c18ffbe0a7cef98fe90e8c733d56dc09"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-stage-four-range-verified-sra-objects-2-1795796125406427000/verification.log",
+    "sha256": "7843159d185b9d2c84f75e53e6e466b32181187fc265d26ef6c8fe429221ea69"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-stage-four-range-verified-sra-objects-2-1795796125406427000/verify.py",
+    "sha256": "709b97edcade8a53320b287b856889dc0211c04ebb3a8cf46c8c58f322c33040"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-titration-affinity-baseline-1-1795790216885100000/PUBLIC_FILES.json",
+    "sha256": "64427dc79c8efef342a12946bfdac00f18d060f9202d983f59bcf2b038fb9845"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-titration-affinity-baseline-1-1795790216885100000/analysis.py",
+    "sha256": "a5afad1718a694d9af146f9673100d96c07a211f569285ad146110b224397117"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-titration-affinity-baseline-1-1795790216885100000/design.md",
+    "sha256": "b00e2b1bad3c7274f986a0ee5b00d5c2b964f9756613d70de04a25c9aa568f93"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-titration-affinity-baseline-1-1795790216885100000/report.md",
+    "sha256": "bf2445ed38469fd9b8a586f38072235318bb342e45391083643bdef2fe399e8d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-titration-affinity-baseline-1-1795790216885100000/results.json",
+    "sha256": "b7b7c26f82eb83e86920da1a0b61c21d5072b281da6c7044fb473a0c08301233"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-titration-affinity-baseline-1-1795790216885100000/review.json",
+    "sha256": "dd4d610faff5e08ae101fccc7f5a8e8107987938af453829a2f45dcd8a172126"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-titration-affinity-baseline-1-1795790216885100000/task.json",
+    "sha256": "2e07007a54b7e809362c21e016c15b1036975853da807cfd1847454acda7311d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-titration-affinity-baseline-1-1795790216885100000/verification-0.log",
+    "sha256": "04017f87ceb31e40f63c5d686fa552051b170b6685c9f7d826a8fa054485eb9e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-co2-titration-affinity-baseline-1-1795790216885100000/verify.py",
+    "sha256": "f393795aea3e6a7108cd7ab09ed53b266a2d4edb209359d45ed9906dd1420139"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-cross-ortholog-residue-ranking-1-1795776487190008000/PUBLIC_FILES.json",
+    "sha256": "d4911b6679af06d61392339ba014397e761116975b9daec618863e9194c38eb9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-cross-ortholog-residue-ranking-1-1795776487190008000/analysis.py",
+    "sha256": "20f54d2dbde4e378dc5661a75dbf42bd6085594257c5b30c1040cdbccde1afab"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-cross-ortholog-residue-ranking-1-1795776487190008000/input-hashes.json",
+    "sha256": "6485aabba1fb75258d119f3ca055beb0d22022b0cffb3166aaf359b22ab074f2"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-cross-ortholog-residue-ranking-1-1795776487190008000/report.md",
+    "sha256": "87253367750bf6bf244fb3d44949caff8a114f01e79986271bb28ff156915e43"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-cross-ortholog-residue-ranking-1-1795776487190008000/results.json",
+    "sha256": "42cd6fd003be5c79cd95499cbd91cab826abc8a2718eecf855fab0291c64ce00"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-cross-ortholog-residue-ranking-1-1795776487190008000/review.json",
+    "sha256": "75a284ee2b5327132250a0cf676b9bb0fed28d7e8d52224fc1dec6055889b857"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-cross-ortholog-residue-ranking-1-1795776487190008000/task.json",
+    "sha256": "e183db246006452605df5e26cf53ca3f39fc60ffdff24b80109de10701ec2d69"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-cross-ortholog-residue-ranking-1-1795776487190008000/verification-0.log",
+    "sha256": "bdb1b73c102986577c44c7a83ecca47e40b9e2d0d8c82ac1e6fca33c15b50d29"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-cross-ortholog-residue-ranking-1-1795776487190008000/verify.py",
+    "sha256": "933c5e49b6dcd11697ba50dc6c0955674ace3b46e80e4d9b691de331c27910d4"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/PUBLIC_FILES.json",
+    "sha256": "9cca8b3dedf54f25d221b8acc714cc15a67c8ebe3c767288add321aab32c016d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/analysis.py",
+    "sha256": "57dfb3f586d074240eb521915d6de1c6fa0918f79ec4f0e4ca08eba5881da385"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/cache-taxonomy.py",
+    "sha256": "ec0f6f5fde7dd8417d5b55a2e9391cf20057d266bd397cf88ceaf5502f6fa553"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/matched.py",
+    "sha256": "31b0dde3ec4c23461883baeb7f5651affd276346c457390dd03afa357d12541b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/rbcl-440.nwk",
+    "sha256": "f2f7644a91ddcb8bd7d4be01e14ad765cf59262dcf4fb2dd27e85057e9b5fd6b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/rbcl.nwk",
+    "sha256": "ccd54a68eb7214e3c70f6caf863503062f147dfc7cbbfdcf142e60e3a3ba8912"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/report.md",
+    "sha256": "2b89495c32c5c82ef1f24f2415e20482cc6ebcb545d5a48268672d338763e843"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/requirements.txt",
+    "sha256": "dbe7e60344905362ef7ff19b9a4a89359fd3078a497fa01f4ef088353231a794"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/results-440.json",
+    "sha256": "703d6ae1bcc6b3849afed472152a9354305322dbce6b4e1c362e3ab3b9ac9dd4"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/results.json",
+    "sha256": "5ba2adbca457a37c1959f594f30c90bea970717be816b2637df2079bc2a6df20"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/review.json",
+    "sha256": "17edc04aa4e906580f81dc0b77dc06b59052835b7ce72e5f84ce0eef7239a326"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/task.json",
+    "sha256": "927b21f244a3fd0fc58aad9e379973039cc26dd378305ddec87a41426fc0f443"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/verification-0.log",
+    "sha256": "03bbf63885bf460d37c756d3a4c3f4b32572e10017f5767144683b2a5eb354c8"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/verify-environment.sh",
+    "sha256": "a285a1470910bf9e40bbf9b81a284088b93b47e29408e158c35af746727e40e0"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-embedding-increment-over-phylogeny-1-1795796751411276000/verify.py",
+    "sha256": "a6ce06cf82b693164d6e7bc7417fb66f3a9fd0500f60ab6cb31aa69b299bab4b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-external-common-assay-matched-endpoint-transfer-1-1795787779748686000/PUBLIC_FILES.json",
+    "sha256": "6c6ec2b4a2f1f360fb9de7f2ab4b15ebb5fea48969838a6dd3556c52b5c7a03c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-external-common-assay-matched-endpoint-transfer-1-1795787779748686000/analysis.py",
+    "sha256": "9c7ad109a3e4825fac218b912bd45fbaceb2ff86a15a463fb06b36aede315a31"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-external-common-assay-matched-endpoint-transfer-1-1795787779748686000/report.md",
+    "sha256": "9b0a7302a061f43dd65ccd2b3507b7ea630a40d0887532633ab3c1b65101a6f3"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-external-common-assay-matched-endpoint-transfer-1-1795787779748686000/requirements.txt",
+    "sha256": "8532953aa6cef3597602c2a8763b6eeb59c3cc9034eaf19185bc58a6d72090ae"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-external-common-assay-matched-endpoint-transfer-1-1795787779748686000/results.json",
+    "sha256": "f37a59a6b8e6dc9eba87f9eb4c4bff827f0962b3fb04ebbf392ce1540840bc74"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-external-common-assay-matched-endpoint-transfer-1-1795787779748686000/review.json",
+    "sha256": "b7b266d81c82aba4cebe186ade83a3ab62936a9e0fc63d6e254ffec9ab946934"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-external-common-assay-matched-endpoint-transfer-1-1795787779748686000/scoring-design.md",
+    "sha256": "d8d1222dc17f7787e63d3d8bb03814b2a04430d6feaf3e1d2de1d79a1feafbc9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-external-common-assay-matched-endpoint-transfer-1-1795787779748686000/task.json",
+    "sha256": "09db97604d75fd3255b5f2bc7f8930b5a2098e38b4b050905fc7bbb42c900de4"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-external-common-assay-matched-endpoint-transfer-1-1795787779748686000/verification-0.log",
+    "sha256": "aec989f5a08659dd9d094e71910ae3e5a77022aca7a93f60cefdd728f531aaa3"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-external-common-assay-matched-endpoint-transfer-1-1795787779748686000/verify-environment.sh",
+    "sha256": "ead38b095d989c0133236b8d2293dc34fceffe9ca9325bf15d845f241631c246"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-external-common-assay-matched-endpoint-transfer-1-1795787779748686000/verify.py",
+    "sha256": "38e4123ea4b7ba95289674b65845596fa921bd57c5759742d2aa385bbd0adcf8"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-figure6-additive-acquisition-control-1-1795765594349579000/PUBLIC_FILES.json",
+    "sha256": "e233f45e5a40c69e539607f29e6336e3660fc4f1ef905ac3aeb7ed7f617df859"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-figure6-additive-acquisition-control-1-1795765594349579000/analysis.py",
+    "sha256": "1be0f149675e36310ffcd27c305b1db941cc834b13510ee74b8079325d746396"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-figure6-additive-acquisition-control-1-1795765594349579000/report.md",
+    "sha256": "4e6d8bc25b92e41c2610af1419e69050756921d6b72dd303a8ba0c65f23eda48"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-figure6-additive-acquisition-control-1-1795765594349579000/requirements.txt",
+    "sha256": "5d31a6e64f4859296f2e0f06b352c450ea3fb5490da3c3cf46e397ec4eb24bc2"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-figure6-additive-acquisition-control-1-1795765594349579000/results.json",
+    "sha256": "791db7bd3b3aab345be351621b0c97dff4ed1d54b05ff8ef9f0db597e0d8e251"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-figure6-additive-acquisition-control-1-1795765594349579000/review.json",
+    "sha256": "f75a8f5067b4872e53c4290aea8fd507c756f7b2545b4533f09c49be54c16cd1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-figure6-additive-acquisition-control-1-1795765594349579000/task.json",
+    "sha256": "75c2f12010030f273291cbfa140f613e17a03662b8fa35a06287de1b101caaf7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-figure6-additive-acquisition-control-1-1795765594349579000/verification-0.log",
+    "sha256": "ae922b3df9ca0c361f26ee7e278af3e0c34783e691837068716c5fe8d4c92722"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-figure6-additive-acquisition-control-1-1795765594349579000/verify.py",
+    "sha256": "688a6acda1033a029d8fec486ccdb7f6866298a41a93bb6e848f6c9a9d5ffe01"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fixed-rbcl-holoenzyme-error-floor-1-1795800286373518000/PUBLIC_FILES.json",
+    "sha256": "9c3169195de3740b08acddf5534d7debd9aeb34bfea2e2dbd753e5c3f69d641b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fixed-rbcl-holoenzyme-error-floor-1-1795800286373518000/analysis.py",
+    "sha256": "8a40e58ebac4f534456a5b749561f937b29b4b7ad935f4ec2c0d28d2191164b5"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fixed-rbcl-holoenzyme-error-floor-1-1795800286373518000/report.md",
+    "sha256": "8f741cebd70d5f41599d796f2eca882f66ed2768f68386e27bdfd3882212e268"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fixed-rbcl-holoenzyme-error-floor-1-1795800286373518000/results.json",
+    "sha256": "6d656cf5ba5e6f4248461a1fe4a701ab6838af0c6ec5da242d8f5c324e444c13"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fixed-rbcl-holoenzyme-error-floor-1-1795800286373518000/review.json",
+    "sha256": "f7700d811cdf6e1a8248d93577a23668a78b293f4b4d0daf032f20d1fd9a2761"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fixed-rbcl-holoenzyme-error-floor-1-1795800286373518000/task.json",
+    "sha256": "cda0d3984aed0e7b744fc72092192568d0ac97cbdcfbae1d52e2099a7fff01e1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fixed-rbcl-holoenzyme-error-floor-1-1795800286373518000/verification-0.log",
+    "sha256": "146483de37cce261b78a2fbe68b7f80813fa596b4e9a85450b21c22a12756ff5"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fixed-rbcl-holoenzyme-error-floor-1-1795800286373518000/verify.py",
+    "sha256": "8efbca41e9a895a323e491e40a5c93ca03090cd1762f834473353dd26a03eb0c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/PUBLIC_FILES.json",
+    "sha256": "eb88953df6e241ddbd8e50ebaa830a9bd94f2a51396b02c5977d3eb93a531544"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/analysis.py",
+    "sha256": "ade29de0ffb936abba46f10aaa28aa750c9027371bdc5579dc67ed0f87741733"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/cohort.json",
+    "sha256": "260385a579ac41a5a6d3cb8d794596496387658ee5f12f10d66ffb4399709bb9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/inherited.py",
+    "sha256": "57dfb3f586d074240eb521915d6de1c6fa0918f79ec4f0e4ca08eba5881da385"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/matched.py",
+    "sha256": "31b0dde3ec4c23461883baeb7f5651affd276346c457390dd03afa357d12541b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/placement.py",
+    "sha256": "bb6b44a53c4a673f62cdbf2b9fad3a73ef2a6b6d5255950aa785dd4c8b6310f4"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/placements.json",
+    "sha256": "39a5175ba12213335b88016bff91806c0ed3254e4227bca6cbd8823ef9d2aef7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/prepare.py",
+    "sha256": "b5b5cadae8d686ab8a16a1d7cbecee904df362923b4e0d1b9ba25f7384b448f7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/report.md",
+    "sha256": "ab8b48fb19fea2906017eee37bcd204c231428ae2f3c21f017ca599a5bdd8255"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/requirements.txt",
+    "sha256": "dbe7e60344905362ef7ff19b9a4a89359fd3078a497fa01f4ef088353231a794"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/results.json",
+    "sha256": "780db60da32c82c8c307fa95cf7a6f45e75a9b1f5f8c0441f3de049a07afc6b9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/review.json",
+    "sha256": "b8c1cee65818b0fc91cf51a1e195bcba53e0d4e8080b7cd46362e23701c9fd1c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/task.json",
+    "sha256": "77caaf35d77fd6faf155a15b2c38e9a5d1ff6da9c95cac619d93cdd0f8e60eaa"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/verification-0.log",
+    "sha256": "2963137cd0d53435113247a780e820c4e330c1e8fc26ef2fd278dc713b136901"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/verify-environment.sh",
+    "sha256": "d532307f008234e07846211bed451526e54fcf40ab8b9ec381fe6c0a134ee0bb"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-fragment-placement-marginal-kernel-1-1795797924285708000/verify.py",
+    "sha256": "83521381aeaa8407f0e41ab07c4976e45036e6c67d604663b8fac2fd7cabc1ce"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-normalization-audit-2-1795791598847630000/PUBLIC_FILES.json",
+    "sha256": "1ef72c9c79f75d6dbfb7fd648c90d2f6dffcdd86c5830389066f849f691606c6"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-normalization-audit-2-1795791598847630000/analysis.py",
+    "sha256": "03a3231c89de6abf205592f8db06bb0a180726c5afb06aaadbb38134d0861e12"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-normalization-audit-2-1795791598847630000/baseline.py",
+    "sha256": "78b22c6b5cf985cda151a059ea077b5b895c369bc5826256125decb17344947a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-normalization-audit-2-1795791598847630000/report.md",
+    "sha256": "cc1aa889df4b705c5e4f3163613feb991648bc7d637e9ecf9dc35ae3aacf163f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-normalization-audit-2-1795791598847630000/results.json",
+    "sha256": "f4c32366d2f218744753cf06b3295eaa8e7a3c9a2b556e4a65f16d18d0bd0c99"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-normalization-audit-2-1795791598847630000/review.json",
+    "sha256": "04e5d8f729be1807fcf57b92dc2d33c93ff8a08dbe2ae9df894f068dbea0cdf0"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-normalization-audit-2-1795791598847630000/task.json",
+    "sha256": "760e91297323cc3458d88fd7fd620870e29b57e0b5f4f6034c12468f543c9e2f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-normalization-audit-2-1795791598847630000/verification-0.log",
+    "sha256": "43760daa29bef7291462ea4e72c21e68c34d54f7129e9ea3afb713f801450ea2"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-normalization-audit-2-1795791598847630000/verify.py",
+    "sha256": "5ac2afc2f85dca23271e57d5e4136acf72b21f1217873741ab2099f8ed928a71"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-prediction-1-1795790806959934000/PUBLIC_FILES.json",
+    "sha256": "9daad43d57f611a8f9bc0fad393cce97f0f81fead8bda7621acbf43e74befecd"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-prediction-1-1795790806959934000/analysis.py",
+    "sha256": "78b22c6b5cf985cda151a059ea077b5b895c369bc5826256125decb17344947a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-prediction-1-1795790806959934000/endpoint-status.csv",
+    "sha256": "afb749c36e43b0a6fbe617478f782cd99d8e734cec3ba679940dbcca65aff021"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-prediction-1-1795790806959934000/report.md",
+    "sha256": "561e9e6b58a337453e086e6ae66b34ac5f0287d0383d8df1912c01f2c33e3dcd"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-prediction-1-1795790806959934000/results.json",
+    "sha256": "42986bfa6869688f41f9e17bc945f61801dd28b171dd9354c5931b5c890fd23f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-prediction-1-1795790806959934000/review.json",
+    "sha256": "0b69332ee6d52f3b780e043ab1b40467899ea58ca115c0798e526ef9d047734a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-prediction-1-1795790806959934000/task.json",
+    "sha256": "ceab82f90bae5c32354aff3de457ebbac619b0f2998b887536304b74f89129be"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-prediction-1-1795790806959934000/verification-0.log",
+    "sha256": "53764800ac99be09d980af914be93175eee77a303618700ed3f09e38ad916dda"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-held-dose-prediction-1-1795790806959934000/verify.py",
+    "sha256": "c1d98017523a42005e49b9cc57659b216ad7a81352f4b510c8d4a43e3812728a"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-heldout-label-transfer-2-1795746882869077000/PUBLIC_FILES.json",
-    "sha256": "0612d898808817f72f836d8712d52683dac18f44aa0fe4430b22f2748bdccfee"
+    "sha256": "02a523649321a48ec96b20e530dc519e67e9bee09fdc79c35cdebfd5e958115d"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-heldout-label-transfer-2-1795746882869077000/PUBLIC_STATUS.md",
@@ -5612,12 +7072,464 @@
     "sha256": "5a5a523b1d239f8abebffa4ef71c5287601955e2c452e36f8cd1bca34fd031a8"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-heldout-label-transfer-2-1795746882869077000/results.json",
+    "sha256": "afb2c2f7ba215e5be358370cd4f46f8d98c2ac1def98d803d492159a58cfae0c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-heldout-label-transfer-2-1795746882869077000/review.json",
+    "sha256": "f0556bbb3b025797e3184e3669a4824bc979deb8c4e94f5c1919c0d5a9044217"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-heldout-label-transfer-2-1795746882869077000/task.json",
+    "sha256": "8de188929bd40a9fc6faf827dd5a1e1ba877cedad4b9a5ee5678d17483604a2c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-heldout-label-transfer-2-1795746882869077000/verification-0.log",
+    "sha256": "8dd6fe2c9848622279d7fe6b447f178d1acd42bb9f72c585c2d53fb1bd6d4136"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-heldout-label-transfer-2-1795746882869077000/verify.py",
     "sha256": "da27e5f4d94b809a3415d7096db800ea32d67227c2cf9d274d6860cc41fd0032"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/PUBLIC_FILES.json",
+    "sha256": "b647b692aed225ebe0d094d1a21c799bd2554f144ee5fc708e789c1ccbe86556"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/analysis.py",
+    "sha256": "46a0570cb88925c6176674c335fbc9c6007a109e860b43da4b599b65cad1d910"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/archive_data.py",
+    "sha256": "2109470ea4c031c7ff575acf579b8f377655fe4917d99ca16d218fb87b969452"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/embedding-batches/recipe.json",
+    "sha256": "a7dbbb79c0fb1ddd670c53f99edc2518efe865f78391e48f0039df0a3afe9f52"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/embedding-progress.json",
+    "sha256": "a2afd00e4d01be6d3929f4526af8a89a6bb3a20de47487af373d16348d4fcab8"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/geometry_gate.py",
+    "sha256": "38454a6b8a9e7325cb808772276331f44fcb4a6e2d6141cd056514008233bfbe"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/regenerate.py",
+    "sha256": "1bb72c33f1afd86360b6c0916c56ce70ee7291ce1d2fb1f31840d461a6d2e617"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/replay.py",
+    "sha256": "89a03846d9abaf07f668da18aef748749afd22be708ac9f437708637d6acbf80"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/report.md",
+    "sha256": "7b7452e1f22bbbd0d231537ba00ff0440661db50f52899033c32ad59a310b692"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/requirements-replay.txt",
+    "sha256": "c07970e570eb81481a9bfa75b3326f96fa54f7e031c7958bae87b79f9493291a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/results.json",
+    "sha256": "7730369e15911bb988a3063048c275818807454ab08b159cfe01cff7d6ae3a35"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/review.json",
+    "sha256": "713ca837a81c60c383e00bcecca2c0b9b711a2a3bce0992d70102b08ee1754f9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/task.json",
+    "sha256": "8cada3c660d5fac29ab9800da10eed212122d531da0faff53f7277ba53dfaf4b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/verification-0.log",
+    "sha256": "2e2127a2dbfde5d301d7c4afb78b66ced6d7edd6c3cb89007c1b9c022d47c1e1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/verify.py",
+    "sha256": "59013d068ca1d2150fa055436ae4dea2d4b56fc54691f61924fea72d7f392515"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-acquisition-feature-attribution-4-1795768163160276000/verify.sh",
+    "sha256": "c0f7a5a9334facf1003c87f89053bb1112512e8d4b110a05fb3db012743324ca"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-bootstrap-validation-separation-2-1795768724318826000/PUBLIC_FILES.json",
+    "sha256": "8b0b9a43f0632bf5ddf88eac205882db82f0d241a1888811770c3f8d27b83669"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-bootstrap-validation-separation-2-1795768724318826000/analysis.py",
+    "sha256": "620d70a0fd37dc91ea215c4d07e14e8764d9def47fd2dd24c2d33c3e1b4c4459"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-bootstrap-validation-separation-2-1795768724318826000/archive_data.py",
+    "sha256": "2109470ea4c031c7ff575acf579b8f377655fe4917d99ca16d218fb87b969452"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-bootstrap-validation-separation-2-1795768724318826000/initial-overlap.json",
+    "sha256": "3d92cc4c9ad228472d49918f9d8178d8ee3f8ec4388b75b87f2e590b83c44568"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-bootstrap-validation-separation-2-1795768724318826000/initial_overlap.py",
+    "sha256": "ea2efe7a478688ce8c01ecb6c8310b23374d84713c2765f04b264eadb8741abb"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-bootstrap-validation-separation-2-1795768724318826000/report.md",
+    "sha256": "62e945d9d04f7cd909aa16ce52439a130a93500b39ee494a050c4b1012b789f8"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-bootstrap-validation-separation-2-1795768724318826000/requirements.txt",
+    "sha256": "15e15a4e3b3515f6f7e80630bf98e60a076a2f751bdd79f9efacf8aaf2079c24"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-bootstrap-validation-separation-2-1795768724318826000/results.json",
+    "sha256": "31bd6b605a325d5eae254bc824c744b909f3ec63d2679fc1327fc3bf5222ea9f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-bootstrap-validation-separation-2-1795768724318826000/review.json",
+    "sha256": "23e30543ef084b59597b24a961f9e7b976a68c3753a18facdd49fe613eda05e0"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-bootstrap-validation-separation-2-1795768724318826000/task.json",
+    "sha256": "f7c3a9d3cb02820c03b721f76835e0ab62795713b921976efe4e49f0aa8773de"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-bootstrap-validation-separation-2-1795768724318826000/verification-0.log",
+    "sha256": "bbd77f8bcc01082a6e30ea079a88966b819ef9a81d1538dc6d0b44556e69ef58"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-bootstrap-validation-separation-2-1795768724318826000/verify.py",
+    "sha256": "86f8323a20063c563c5ceaf48c1f087cb580e6978dcdae1f2fa2c752982c61c9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-bootstrap-validation-separation-2-1795768724318826000/verify_replay.py",
+    "sha256": "e51b512453004f0419cfb7be20d400e7b95b1885ee448fbc8cd1682948bc158a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-1-1795802733627209000/PUBLIC_FILES.json",
+    "sha256": "ba798f43407b6489c52b7bad0a37ea2900de88a984cc4c7e2531714bf9820414"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-1-1795802733627209000/analysis.py",
+    "sha256": "0ee4aed67bbdc34bc59ef100e3270a2e7a867fab6ec5daaac35f12817995d3dd"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-1-1795802733627209000/report.md",
+    "sha256": "eeb2e1a7603d9e180f56c127b9f0a08ad1738674bae7e6f3fb0c29d99e6346f6"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-1-1795802733627209000/results.json",
+    "sha256": "932f9578c1bcdfdfe2c9393668b9f841ccb260ca86aa874767b5490a3615f53e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-1-1795802733627209000/review.json",
+    "sha256": "8a001d92742948a5ae3052285e3d8db1677abad63722c9897bf0b2caa8403c0b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-1-1795802733627209000/task.json",
+    "sha256": "cb5e8359f4c76355c1493d2e676a929538ebced28afb3d3f450b12b879d451e1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-1-1795802733627209000/verification-0.log",
+    "sha256": "72004b12365155aafb86a6f55d494a368108fb501bdfadff7711c0240f72e749"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-1-1795802733627209000/verify.py",
+    "sha256": "7e9ff7783fa581cfdfb3deeb98a40de6637e7913d7c24c3089dc050ee7b62a63"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-wt-lineage-control-1-1795803215663219000/PUBLIC_FILES.json",
+    "sha256": "7ed8024c56543ed020357079e1d163a16d89b85efac13639da12637b2b018de1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-wt-lineage-control-1-1795803215663219000/analysis.py",
+    "sha256": "9301bb8e562ce05a206a4d185f0d99a96f4fb719a15e133a2143a9c46a7bb8f9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-wt-lineage-control-1-1795803215663219000/report.md",
+    "sha256": "b43ec44219cc35d98d8a1d7bc51c4a466c36f720867991a900b992facd73ed8b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-wt-lineage-control-1-1795803215663219000/results.json",
+    "sha256": "590d21394bd4023be9dd75f0f57d9e7a41322fb9d75c95838eede702b6b94d6a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-wt-lineage-control-1-1795803215663219000/review.json",
+    "sha256": "0c2833a5e16b5d39227e97986f4971e33b2611635b44bacd12dd042257525e5d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-wt-lineage-control-1-1795803215663219000/task.json",
+    "sha256": "aa16b79a0647258bb24851bc3b39613fed6e0d52e07da3ebca18fb478a22a242"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-wt-lineage-control-1-1795803215663219000/verification-0.log",
+    "sha256": "ab284414b969756452b90857996d2f6e5bb33757850a55a201554cecaf4b4c90"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-fitness-time-transfer-wt-lineage-control-1-1795803215663219000/verify.py",
+    "sha256": "9b25a2d61790e862c343645e8db19facceedc2df2e2f8a87c32b22df47bbf279"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/PUBLIC_FILES.json",
+    "sha256": "679b5b9e43c3823fc8df3053fbf0dc9d1eb85822cb31a75db7a9ddd4a7a5dd89"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/analysis.py",
+    "sha256": "be201122b88f2d0b01fd4d5fc3f7623f39595bc6e0e084687c86be305b372edf"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/count_reads.c",
+    "sha256": "28fef6122f3c83c03609eaf32297143f77c20486b45f717cc05c1841f7eff397"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/extract_pooled.py",
+    "sha256": "9a3a550f646982c6869146e230116fcc027d87d26b6194f3c6a999d11a80d2f5"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/fetch_reads.py",
+    "sha256": "2970935cd992cea2fa6351b65a052ad8552ea1cd061cbd078b23e98af6549a97"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/hit-calls.csv",
+    "sha256": "3615d204cd4947bf69d6ff0ed0df194d23de9497e42d822944e2e6e777489708"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/methods.md",
+    "sha256": "0348f84ce1954e17332aaceb51bca0e69d2693cb3eb5f43952d0db4dc6849a9d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/report.md",
+    "sha256": "285954349002010f799663bb0bcc43c49a0a82bc22360ad7246a45702cc3f8a2"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/reproduction.md",
+    "sha256": "f228f6d78bedd2d3338c19a123a157cc9d870f3e51b290df187213b6c63a4e32"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/requirements.txt",
+    "sha256": "e7bfc414fe46971b53f8e12f03c7ff4a358efa4af2af87bac1a9c1c86ff0bc2f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/results.json",
+    "sha256": "70cf037a7ef79664484382abc97f336e9df678394738ae436647cac0c6aedd48"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/review.json",
+    "sha256": "503ae0dd50bea7328a8337374c3636096641ad1df0361b6f5f64b62c2fbcd07c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/sample-crosswalk.csv",
+    "sha256": "dd2c2d9ad5267dfeed8e343b5407c56cfd2042ab35fd27b43d31a528a04dedf1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/tally_reads.py",
+    "sha256": "8087989b8aa9c801579b5f478bc967f17f8e8fb3ea87a7c744889c02d907a681"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/task.json",
+    "sha256": "d3073de3065eecd7493a03f4dcc33a9b866c8a5f6daf550db8f4b8bad35bdca0"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/verification-0.log",
+    "sha256": "7488ca5f8bf27db5e6e7f83230c0a78470d4380d99faaf0281ed57fbe21a93e1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/verify-environment.sh",
+    "sha256": "a4b8fbcd8dafc0654e1ea26bb436fe154231f948c0dbfaa64d83c2cb5f8afd3a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/verify.py",
+    "sha256": "1732f3afdab3c2e1f345bcb2633d7dea74898dff83fe51f6bde3884e87251e1a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-hit-replicability-1-1795780891610312000/verify_reads.py",
+    "sha256": "a0097a512e2e2df807cd0f204c875107f628c895d338648328edaac999ba4639"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/PUBLIC_FILES.json",
+    "sha256": "d07eb73f688396054183452103103118bd8663312d9c7045a33cea7c3c121137"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/analysis.py",
+    "sha256": "150508dfd373984221c84aec2199083a602b19d4cf5b9f02108e47d31141fe44"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/archive_data.py",
+    "sha256": "2109470ea4c031c7ff575acf579b8f377655fe4917d99ca16d218fb87b969452"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/fixed-state-reference.json",
+    "sha256": "c2b4689f42d0e8eb0af8824605bc6874b5c9f766fc8c4d1b9330d181b672ea6f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/indicator_inputs.py",
+    "sha256": "e43ed70084ca4843d5ac635f693217f8b7784d4a9f379a0aa0669f8868218d8e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/report.md",
+    "sha256": "9f0678a954d090963058886a92ebd33666f72574a157636c9d8a0f515c468444"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/requirements.txt",
+    "sha256": "15e15a4e3b3515f6f7e80630bf98e60a076a2f751bdd79f9efacf8aaf2079c24"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/results.json",
+    "sha256": "c719cfc47750fdebac5cd9c9edbeec246f3ab3a3c3c6c7bf768f3fe6da281f3c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/review.json",
+    "sha256": "872258b0cf9e24fe71e7f1636164d41a1643b5ffcdb35d70a19da47c71fdce56"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/task.json",
+    "sha256": "e0742a82c4eaab6725ffeaa7a9ca957920033ccb179ca1e36720c27b3e251101"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/verification-0.log",
+    "sha256": "d158363967dad8bcbffe821b8af277e70436fabad9467f8bca59b5ec0d98c02d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/verify.py",
+    "sha256": "d8c8ee617ad69e05ef2a0e59179b9e93de4bd35726b79fded2acaf458964c29b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-closed-loop-budget-1-1795772318893285000/verify_replay.py",
+    "sha256": "d2970f80dc81e18578c1396e6a844cecc93c18088104cb771c263345ac7682e0"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/PUBLIC_FILES.json",
+    "sha256": "3d09d9a3034a251982c1762e54c5330ab49f0875faa782d3830a151692355ded"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/analysis.py",
+    "sha256": "adae69295c255c6662244561b5588618859970192be42d315d3c7e14cd489ab2"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/archive_data.py",
+    "sha256": "2109470ea4c031c7ff575acf579b8f377655fe4917d99ca16d218fb87b969452"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/indicator_inputs.py",
+    "sha256": "e43ed70084ca4843d5ac635f693217f8b7784d4a9f379a0aa0669f8868218d8e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/prior-split-results.json",
+    "sha256": "31bd6b605a325d5eae254bc824c744b909f3ec63d2679fc1327fc3bf5222ea9f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/report.md",
+    "sha256": "e86e978f74b117ddc05a17d25bf829b4ebde584ef13ec87e37aebe4b8f9ec092"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/requirements.txt",
+    "sha256": "15e15a4e3b3515f6f7e80630bf98e60a076a2f751bdd79f9efacf8aaf2079c24"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/results.json",
+    "sha256": "c2b4689f42d0e8eb0af8824605bc6874b5c9f766fc8c4d1b9330d181b672ea6f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/review.json",
+    "sha256": "c10c886c4ee7171a3a1966c8a44295fe09a2e4c11ed7c58039cb8a07dffb2c51"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/task.json",
+    "sha256": "6239faea5508674157c0997f8c6aef6187e41fe4fcf85349d0ec890ac4c2fb67"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/verification-0.log",
+    "sha256": "fbd27c784b3166317edfed5f97f5198cd06c473ee75233821a75094ab6034102"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/verify.py",
+    "sha256": "d8c8ee617ad69e05ef2a0e59179b9e93de4bd35726b79fded2acaf458964c29b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-out-of-bag-stopping-control-1-1795770346955410000/verify_replay.py",
+    "sha256": "58d82f0fc51b2c216943e0bcaf577b034732de0699cc8ae3b9551ee9bd7e9e8c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-replicated-sign-epistasis-1-1795801744939969000/PUBLIC_FILES.json",
+    "sha256": "2ec903f8227c7b83f9e8826c206c7904e43584b440db65e968d726da1f5471db"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-replicated-sign-epistasis-1-1795801744939969000/analysis.py",
+    "sha256": "e9b5492e83b23781b619cb6fdf8caa91c0f149c979334232ce4b593598e33a59"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-replicated-sign-epistasis-1-1795801744939969000/reconstruction.py",
+    "sha256": "27e240fd98d4067cf1ca9211ab49159648e4cdcde0bceea49674de64b5dcc574"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-replicated-sign-epistasis-1-1795801744939969000/report.md",
+    "sha256": "d647819679c0703aa976087f1e04867f33e63d930b203e58ed6f64da3d795da6"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-replicated-sign-epistasis-1-1795801744939969000/results.json",
+    "sha256": "c72cc079ee689999d26a669b954adcffad0f28d8cbbe24fd8c10c9bde93bae29"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-replicated-sign-epistasis-1-1795801744939969000/review.json",
+    "sha256": "51b88c76fb45fe71faf2f39db190ca67b7f02a3e79c9fcd26e8103bbb2d8ff45"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-replicated-sign-epistasis-1-1795801744939969000/task.json",
+    "sha256": "3fed41df3e4c153c388349b6f4d07ba8b9d90e0338484973a0846e84f9475295"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-replicated-sign-epistasis-1-1795801744939969000/verification-0.log",
+    "sha256": "8d707e2f6dc5676856d3735c6554bd76db01ce06af68ba76a42700a484418ce0"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-replicated-sign-epistasis-1-1795801744939969000/verify.py",
+    "sha256": "2eb7399f0d1ffb704e32a1e4d0af78efb47950521cbd370d6291698f9da0d589"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-sign-epistasis-barcode-holdout-control-1-1795802273720298000/PUBLIC_FILES.json",
+    "sha256": "2284889192243f2b66031c5befd17d194262b311e302267c5e5e93f4adb49a3b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-sign-epistasis-barcode-holdout-control-1-1795802273720298000/analysis.py",
+    "sha256": "a5b5bc401b844d00ded76365d9a8ded6f4159e14a26183c735aca8c2d8607f1d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-sign-epistasis-barcode-holdout-control-1-1795802273720298000/parent_analysis.py",
+    "sha256": "e9b5492e83b23781b619cb6fdf8caa91c0f149c979334232ce4b593598e33a59"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-sign-epistasis-barcode-holdout-control-1-1795802273720298000/reconstruction.py",
+    "sha256": "27e240fd98d4067cf1ca9211ab49159648e4cdcde0bceea49674de64b5dcc574"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-sign-epistasis-barcode-holdout-control-1-1795802273720298000/report.md",
+    "sha256": "86edf80f4ba605347a1465844de9cf026a5eef763695e55eb60a7f0ccf0511cf"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-sign-epistasis-barcode-holdout-control-1-1795802273720298000/results.json",
+    "sha256": "48840690ac0c9de8cb8745d9b6aa7488dc3338ca11a5644e10b719a19bb10b0e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-sign-epistasis-barcode-holdout-control-1-1795802273720298000/review.json",
+    "sha256": "42c52614eab098b3367786c077c80f698fb52e47a25d37774236f24d65311f67"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-sign-epistasis-barcode-holdout-control-1-1795802273720298000/task.json",
+    "sha256": "2f604992de104745dcdaf0e0c166475e73774356e7b0544c94cfb004a0b83568"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-sign-epistasis-barcode-holdout-control-1-1795802273720298000/verification-0.log",
+    "sha256": "60b3f4456e28bee53e4b661cbcd4af8a1a2f25b21ed3f4ab4fe9608305c9175f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-hoff-sign-epistasis-barcode-holdout-control-1-1795802273720298000/verify.py",
+    "sha256": "2137df5d3b576cde2f34877d49ae3f58031ddc56c6fae03538f7512e9d7b9f1b"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-donor-group-weighting-1-1795752241031637000/PUBLIC_FILES.json",
-    "sha256": "7a18a5ed9015af167836729d01e1d592fd8b603d12ec3b98221c70c287a00389"
+    "sha256": "f2be643f0c001e76eb9c6ee27e50258393df5a63f5ed2516283e9db0fc1fb807"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-donor-group-weighting-1-1795752241031637000/PUBLIC_STATUS.md",
@@ -5632,12 +7544,28 @@
     "sha256": "41190c02ad072f6b9ddfc1b61ea6d5e0880e050929c544fa3fd256f8821d16f7"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-donor-group-weighting-1-1795752241031637000/results.json",
+    "sha256": "c69ffc85db9498780318a00c42c06570ed37257014e5765a8d5ee3af4bf299e5"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-donor-group-weighting-1-1795752241031637000/review.json",
+    "sha256": "e8692e6f2de721add0437b57661ca9fa7c6d9bfaf7bec418043da68263f50b73"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-donor-group-weighting-1-1795752241031637000/task.json",
+    "sha256": "c9508b4231d182ade2cef024b21453eef2185c0d3053413954f2170a6d80aac6"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-donor-group-weighting-1-1795752241031637000/verification-0.log",
+    "sha256": "51465f9a38cbab1235bf7342ff7595bf7b61065f04a4a4d27fc949829ba43c94"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-donor-group-weighting-1-1795752241031637000/verify.py",
     "sha256": "8c7a4ee76ee36281d94a0238c8120953500beab6083e059c0ab3d94e0d61ba6d"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-group-inner-selection-1-1795757842950459000/PUBLIC_FILES.json",
-    "sha256": "d762065ec35ea5f6485ea6de957f52ac57a738f05da051028b7002777e0c7c6f"
+    "sha256": "c4e163c9b23839e810a1afa2214e875b011e10e48256cc8511540041b06141b2"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-group-inner-selection-1-1795757842950459000/PUBLIC_STATUS.md",
@@ -5652,12 +7580,28 @@
     "sha256": "1d8f226ab3a8511b5a3b76fc7b30bcd464dd97f65068d40de1bed2ad5a4971a4"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-group-inner-selection-1-1795757842950459000/results.json",
+    "sha256": "f416bc8b4b593c9b8671b5780bc8f43856b653af4a45c8ecdcb4dae2269b3b49"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-group-inner-selection-1-1795757842950459000/review.json",
+    "sha256": "848f69a32d62b83c8cf4cbd5e89c42bd7d2d9b4a4beb57801c377d187a1bbe83"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-group-inner-selection-1-1795757842950459000/task.json",
+    "sha256": "28334cca8ebe5baf8977ebb6a64a62e447413a87996f7d3cda10061cbc424a6d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-group-inner-selection-1-1795757842950459000/verification-0.log",
+    "sha256": "f08a00fda8030a9e35f90b5d602cd1c22b4b1d8db231de3539d09a0502c09f9f"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-group-inner-selection-1-1795757842950459000/verify.py",
     "sha256": "f991d05b92f32141eaf50430f0da1a8dba813031627502714eaf8da566f67b76"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-heldout-group-scoring-2-1795755970618333000/PUBLIC_FILES.json",
-    "sha256": "b9bf0c7b215b838ea5c33c33c7ab491f946c11854c5fa77292ce226df058be74"
+    "sha256": "f7918528d2eb4b4c1f7ea84b34ef6cc5aad9c221b92b420aae7607db46f2e4f2"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-heldout-group-scoring-2-1795755970618333000/PUBLIC_STATUS.md",
@@ -5672,12 +7616,28 @@
     "sha256": "5b6f07272de09e24654ac28140b19d84cba34ad338b373af4a396f4c3e1ea74f"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-heldout-group-scoring-2-1795755970618333000/results.json",
+    "sha256": "30e93877d17fee0e12416961023a60d4983252d4ac2ff4e42fbd38c3b859f229"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-heldout-group-scoring-2-1795755970618333000/review.json",
+    "sha256": "b37f5cabfbecd47882a73cf170172b08b090cf523e6400b798a8b5cb928ae520"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-heldout-group-scoring-2-1795755970618333000/task.json",
+    "sha256": "3333ba553f7ae78883b2a68623ebd7fae66381fc64a298a170e9d1999fe6b99b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-heldout-group-scoring-2-1795755970618333000/verification-0.log",
+    "sha256": "8491fc26e0ed793d51e1462537161433b02f15343774e4550d91ae30cc396777"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-equal-heldout-group-scoring-2-1795755970618333000/verify.py",
     "sha256": "38847982ee5b41b33404d52887075d8e7687cf9fa40c7a9f256a6c7015ac4c4e"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-inner-group-rmse-selection-1-1795758900990224000/PUBLIC_FILES.json",
-    "sha256": "c766ed0be745c1be30ea9e468e3b2ed9b8178a0a4af5b017511e062f2814a651"
+    "sha256": "e285987aa5411c87531d518112adf770e7c42b3c30191c952fa43326ec958ab7"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-inner-group-rmse-selection-1-1795758900990224000/PUBLIC_STATUS.md",
@@ -5692,12 +7652,28 @@
     "sha256": "2ce28e1249c16b7d8db87fc60e5661078d687afb875f2448df428e15e51696fd"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-inner-group-rmse-selection-1-1795758900990224000/results.json",
+    "sha256": "057cb9f1f48a8a2a74b0b0b98c5694f01f3468d043b94ef807d003f61c3f73ce"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-inner-group-rmse-selection-1-1795758900990224000/review.json",
+    "sha256": "1a93c2b68c3d189630170771ab811e69ca962d60e8c2c4a52dc7f53d769c9cdd"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-inner-group-rmse-selection-1-1795758900990224000/task.json",
+    "sha256": "6065c2994311ce7fd2aab2d916b523b8dcd99d320eb9301e6f8a8dd262fff0e1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-inner-group-rmse-selection-1-1795758900990224000/verification-0.log",
+    "sha256": "f08a00fda8030a9e35f90b5d602cd1c22b4b1d8db231de3539d09a0502c09f9f"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-inner-group-rmse-selection-1-1795758900990224000/verify.py",
     "sha256": "d56a41f35d9d708d0f7a115158150794de43dcc329069ca64ecac0867ca42df8"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-trimer-group-balanced-loss-1-1795754474534774000/PUBLIC_FILES.json",
-    "sha256": "bdfa0d778e0dac82091e5f8ba0ca6f25fae013eaa9f9c86f4cc92c1b98427375"
+    "sha256": "09d690ef0442bdc99f1360ac9af33cf6e81ab3abe7d54e5bbf1868beb520d9b0"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-trimer-group-balanced-loss-1-1795754474534774000/PUBLIC_STATUS.md",
@@ -5716,12 +7692,68 @@
     "sha256": "3ad8bca4f7764e564422ca1c34566004bc2f5be9a4e31b789c6da5238547f541"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-trimer-group-balanced-loss-1-1795754474534774000/results.json",
+    "sha256": "cb349cf78cd0c0585e163fe626bd3486027d17f6e09c60732ea3963e0b4e3742"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-trimer-group-balanced-loss-1-1795754474534774000/review.json",
+    "sha256": "5df38e16498f96209da16395047b87c3105704e418a0926109c280bd22d23cff"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-trimer-group-balanced-loss-1-1795754474534774000/task.json",
+    "sha256": "6387c783d30a129110dd2c9ed5d1f015c6afbccc7e3895c481cce8812ec54300"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-kc-trimer-group-balanced-loss-1-1795754474534774000/verification-0.log",
+    "sha256": "ab97750fc3fb2ca7e48aa10fb77d78da73b73dfe68780133584e4b4fb98713da"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-kc-trimer-group-balanced-loss-1-1795754474534774000/verify.py",
     "sha256": "938f5709a070ce39753ba182886264258f752631c1ee129876bd560449a0a8df"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-matched-study-heldout-enzyme-ranking-2-1795787536011372000/PUBLIC_FILES.json",
+    "sha256": "e25e85e0e993f46feab550fde41d6a25bffa67b3a6666fb070d7cae8595ed7d7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-matched-study-heldout-enzyme-ranking-2-1795787536011372000/analysis.py",
+    "sha256": "37f4398ff84f412d018f63bc7b485cc7e121d30e11a3c2a8e814d6dcf83b9786"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-matched-study-heldout-enzyme-ranking-2-1795787536011372000/report.md",
+    "sha256": "7caf3d7f870e0c0107041431599c7ad5b1f41087040e728e3536f71df9f9c64d"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-matched-study-heldout-enzyme-ranking-2-1795787536011372000/requirements.txt",
+    "sha256": "8532953aa6cef3597602c2a8763b6eeb59c3cc9034eaf19185bc58a6d72090ae"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-matched-study-heldout-enzyme-ranking-2-1795787536011372000/results.json",
+    "sha256": "510b4e422cd04124c14119b1cf1582d3676f7bc793838fe37e2629c7ed4c6019"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-matched-study-heldout-enzyme-ranking-2-1795787536011372000/review.json",
+    "sha256": "b942f7b92ae3469b72600e0e665e4f36e4217c6325977bc859dbbc241757e0de"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-matched-study-heldout-enzyme-ranking-2-1795787536011372000/task.json",
+    "sha256": "1f45cb7dde9ce26112d33c9666cea94a7bb6290521377b8374d50435f7aacd40"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-matched-study-heldout-enzyme-ranking-2-1795787536011372000/verification-0.log",
+    "sha256": "fcb09e83a9a1819617dae7175e66f127f688875bc1f0efada1cfc48477f3d4f4"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-matched-study-heldout-enzyme-ranking-2-1795787536011372000/verify-environment.sh",
+    "sha256": "a60286575376fb664ada60432d9e3087cfcc9dca168598fa321fcc343837fece"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-matched-study-heldout-enzyme-ranking-2-1795787536011372000/verify.py",
+    "sha256": "0ec754d4f92889aa9e94b441f7bf28942148368bc864545bf0ae2a363922cc85"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-peer-availability-stress-test-1-1795751846802515000/PUBLIC_FILES.json",
-    "sha256": "c41f81dc23e10d1a27ce17a2dc8cfac1243df5aac7ba8b782676924af3e5cd40"
+    "sha256": "35a61edafac126bb23e7da42562eb104795508b25faf36f4cae399e0d5a6661b"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-peer-availability-stress-test-1-1795751846802515000/PUBLIC_STATUS.md",
@@ -5740,12 +7772,104 @@
     "sha256": "098cfb2353c30b60a1c540fe0cb145a2dde2772afb11fcf1475bda388693c549"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-peer-availability-stress-test-1-1795751846802515000/results.json",
+    "sha256": "14f3ee17323dc091f22932c5f0a037631d6dcf87e4e3a2e6d8bc3766a8ddd8f3"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-peer-availability-stress-test-1-1795751846802515000/review.json",
+    "sha256": "a0c9a53ad51c4d141d9b10e0e4f313acd0079065042ae4d65d084d1134b4c21e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-peer-availability-stress-test-1-1795751846802515000/task.json",
+    "sha256": "87041b7f3f20392dfa5d1508590657a7245ae62d51f312dbd03283fdaecfe7a8"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-peer-availability-stress-test-1-1795751846802515000/verification-0.log",
+    "sha256": "572ca388750ef6c48a061f195b99bd4474384b62c8ba5597845ddd20767dc7c7"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-peer-availability-stress-test-1-1795751846802515000/verify.py",
     "sha256": "d2e65f352f4419096b5d31113399a968b2e989e30d5406a9ce08494c01a00c62"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/PUBLIC_FILES.json",
+    "sha256": "c7970da983c27acb1b3f10e6c0dd3b038a5d6aaa4cd66f8e1831d69fa52f52d8"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/analysis.py",
+    "sha256": "e1a8da03b86519c89088d75b2cdff1a84c931523395d7f03710135fa154073f1"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/build-tree.sh",
+    "sha256": "d74cd03e6b5659259f6244b071e2d162d349f2e208d2de558b620d8dd6c341b8"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/cohort.json",
+    "sha256": "260385a579ac41a5a6d3cb8d794596496387658ee5f12f10d66ffb4399709bb9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/inherited-results.json",
+    "sha256": "5ba2adbca457a37c1959f594f30c90bea970717be816b2637df2079bc2a6df20"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/inherited.py",
+    "sha256": "57dfb3f586d074240eb521915d6de1c6fa0918f79ec4f0e4ca08eba5881da385"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/matched.py",
+    "sha256": "31b0dde3ec4c23461883baeb7f5651affd276346c457390dd03afa357d12541b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/placement.py",
+    "sha256": "616821f3d5a5e17de3c18c4b9b51376ba3ea59059cec82167fab3b867f7caedd"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/placements.json",
+    "sha256": "39a5175ba12213335b88016bff91806c0ed3254e4227bca6cbd8823ef9d2aef7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/prepare.py",
+    "sha256": "b5b5cadae8d686ab8a16a1d7cbecee904df362923b4e0d1b9ba25f7384b448f7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/report.md",
+    "sha256": "e080309f81b80ec501a67207e648939f699b8f14c9e2a15b766e4f1a669e5946"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/requirements.txt",
+    "sha256": "dbe7e60344905362ef7ff19b9a4a89359fd3078a497fa01f4ef088353231a794"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/results.json",
+    "sha256": "b941e43afdf86f626b4271a7f2328536a7bbac477d16005868f175320442dbe9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/review.json",
+    "sha256": "815e3522ad9bb88ee73ef436e05fb2b6a539e95200cdf60334d1af082faef6a6"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/task.json",
+    "sha256": "bbf8cb0254bcbfae635c51436864d0c3ce6c1f76bc014ad159a1d50b8f09e8c9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/tree/placed.nwk",
+    "sha256": "304503fd587bafe9b436008b3270e5835b72f0b293c70b56d88d71282b293abd"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/verification-0.log",
+    "sha256": "b3a8899f55f4d8546f767f1c628a7491f29a52c92c41aa4379196168c96b38c7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/verify-environment.sh",
+    "sha256": "a285a1470910bf9e40bbf9b81a284088b93b47e29408e158c35af746727e40e0"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-phylogeny-fixed-row-tree-sensitivity-1-1795797311003608000/verify.py",
+    "sha256": "22a29b5d27a4d85f8d8b7339b494e6ce9708df41cfd594ef4b1245d12c2b4c01"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-reference-peer-shrinkage-label-holdback-1-1795750677704222000/PUBLIC_FILES.json",
-    "sha256": "67306b918dce7165522829d00ef439afcc1db91b0e8d854e5f86e162a7067498"
+    "sha256": "abb0c4aed8d3a066584b8dac68123d4fb6bde0291b5e64d4818a53dc2930aa84"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-reference-peer-shrinkage-label-holdback-1-1795750677704222000/PUBLIC_STATUS.md",
@@ -5764,12 +7888,28 @@
     "sha256": "fef79e3f3558ee67645803025ad641e29d3d59d6021bee14b5ee5504c0ef6009"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-reference-peer-shrinkage-label-holdback-1-1795750677704222000/results.json",
+    "sha256": "cb9f05647c9127c1aa6fb78398a6a231fd1a4407449a845bad3585f2d25b50e9"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-reference-peer-shrinkage-label-holdback-1-1795750677704222000/review.json",
+    "sha256": "4d5f8809bbe7183b084b651302194c7cf0f283722a3a85420e995d890b465287"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-reference-peer-shrinkage-label-holdback-1-1795750677704222000/task.json",
+    "sha256": "198c7e6413e22d83d4db67a39b5bd4024e9c7d4987eedacc6118b7ad7aea96f7"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-reference-peer-shrinkage-label-holdback-1-1795750677704222000/verification-0.log",
+    "sha256": "5a582642c706d1b57cc0fdf36b416074743dba2ca9beca633e4a01fabda8272f"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-reference-peer-shrinkage-label-holdback-1-1795750677704222000/verify.py",
     "sha256": "156278c149c2dd87c47eb3d3280887d9ea12ba391ef6b60306edaba2609c201a"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-repair-feature-path-2-1795738707035958000/PUBLIC_FILES.json",
-    "sha256": "15417b844b33e285966c28a78d877f5d4fda476034a0c7295d275a728f830fa8"
+    "sha256": "dd65b36e87464e80fc9a3cf94d14458000163ae00d764ffb9d4946ff4f1f109a"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-repair-feature-path-2-1795738707035958000/PUBLIC_STATUS.md",
@@ -5784,8 +7924,28 @@
     "sha256": "9999f05c05672ed139119652be12f43690c45521ad9e8ce8dfaadcecf08514f2"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-repair-feature-path-2-1795738707035958000/requirements-verify.txt",
+    "sha256": "0242e63763b906346de7074f350c43a4d15a42c90f688ab8469eab2a580b0241"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-repair-feature-path-2-1795738707035958000/requirements.txt",
     "sha256": "78b2d645a4046b05c0b8570b94e2e39184b03c5a619fead4c24d6ec3112cf852"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-repair-feature-path-2-1795738707035958000/results.json",
+    "sha256": "8b34dcd3185d144ffb0c65b96ea6594c994ebaca030d62568d4a3d8651ea6f34"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-repair-feature-path-2-1795738707035958000/review.json",
+    "sha256": "e126a090b5d5ecabd101f518ff45b34b79931844fb1b8ee93af869050e9ce808"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-repair-feature-path-2-1795738707035958000/task.json",
+    "sha256": "f3075125a02c0a877dcf1840dda83e885a4b84a8b8f602ec9270b318eac7ec49"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-repair-feature-path-2-1795738707035958000/verification-0.log",
+    "sha256": "6583e04a5ddf939a05319415bef74295c3dfb8e5c0f0ea9d0fb3957c01b3626b"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-repair-feature-path-2-1795738707035958000/verify.py",
@@ -5796,8 +7956,72 @@
     "sha256": "2312e2c67daa37d1372f3eb6c8ae0ed547f38d09720e2a9b65f7d87d9adf2bba"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-s1-cyanobacterial-strain-label-provenance-1-1795788627716744000/PUBLIC_FILES.json",
+    "sha256": "788718d8209ac10fb0ff036baa1604917cf8843138d0a427d88f206d95a5d03e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-s1-cyanobacterial-strain-label-provenance-1-1795788627716744000/analysis.py",
+    "sha256": "6bab38f6c724754c1d4ae7042e77f979455e16b2ff8fc9945fbe044b7532871b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-s1-cyanobacterial-strain-label-provenance-1-1795788627716744000/report.md",
+    "sha256": "a1fb7afb0edd106845a38c9b6b0f67a31693779dea25d6e50192b3c09dc014e2"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-s1-cyanobacterial-strain-label-provenance-1-1795788627716744000/results.json",
+    "sha256": "f7848769d570ef3ee535896ae23b1887a450921e3bf6a0730620b6acd0e8a16e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-s1-cyanobacterial-strain-label-provenance-1-1795788627716744000/review.json",
+    "sha256": "35c53552e362ecf2e9e6cd31e67f2e0c4ab0e8a38de2ac42f125e9bceccea785"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-s1-cyanobacterial-strain-label-provenance-1-1795788627716744000/task.json",
+    "sha256": "2b0128031bbcdce46233323e210099844c8d4e4b083662c4053123498df4d8f5"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-s1-cyanobacterial-strain-label-provenance-1-1795788627716744000/verification-0.log",
+    "sha256": "f69647d0ed196d4c39949bdd7056bdb63f3b7a95ccbc238dac14f79871349f04"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-s1-cyanobacterial-strain-label-provenance-1-1795788627716744000/verify.py",
+    "sha256": "c57a14672e49c842fbc563ffc47c71d11e5c640210696f654db7bcb1a6f09401"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-saldivar-pcc7002-model-input-sensitivity-1-1795789670304586000/PUBLIC_FILES.json",
+    "sha256": "0921f59fc9b424965ddc48cac4692217df742f1f1eb2bee6d7742a1032ce582b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-saldivar-pcc7002-model-input-sensitivity-1-1795789670304586000/analysis.py",
+    "sha256": "c4a4d14ff6693b38c8f980b1f827069d17404e0ae5edf421b3f58b417d8845ba"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-saldivar-pcc7002-model-input-sensitivity-1-1795789670304586000/report.md",
+    "sha256": "ebfb5d114d2a99f0a1817b270e62e71dcda7b0bdfd105448c72e18a2081e4d94"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-saldivar-pcc7002-model-input-sensitivity-1-1795789670304586000/results.json",
+    "sha256": "5b496ae510e6aabe499890f4e7800a2a8a1735677d92bcc435090fa7ee9b1eca"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-saldivar-pcc7002-model-input-sensitivity-1-1795789670304586000/review.json",
+    "sha256": "fd54891be67785bb52c82f2edcc384a1b541f8d5c9c21239ef0d90a9e013c68b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-saldivar-pcc7002-model-input-sensitivity-1-1795789670304586000/task.json",
+    "sha256": "e8ef9929bccba844c25ec4d3cda686b7b26f2309733bd75f62b701365cd4d23b"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-saldivar-pcc7002-model-input-sensitivity-1-1795789670304586000/verification-0.log",
+    "sha256": "dc32515c1b279e9e6983381f972552b71e3eda6e06a5e3f9fe8e742f5b9dbf65"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-saldivar-pcc7002-model-input-sensitivity-1-1795789670304586000/verify.py",
+    "sha256": "f4612c0c7e8e7fa24bcb7550e628d66fe6c04dbd6abfa7be8e1eb12e5c49e54a"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-selection-decision-1-1795738998090854000/PUBLIC_FILES.json",
-    "sha256": "14e0cd92ad6e5e796e980b88e1c7ea18e5f5a6ebda8f2c1da62588b3a73ae536"
+    "sha256": "83ba3511d6b7f18162155fbbf670a21a1acbfa6447ac7bea6dd3222ffbad1b00"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-selection-decision-1-1795738998090854000/PUBLIC_STATUS.md",
@@ -5816,12 +8040,28 @@
     "sha256": "79332bbf0be55948713cba1713cc7e1cd17972e4fe76247238cf0ac583d1795d"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-selection-decision-1-1795738998090854000/results.json",
+    "sha256": "e4270fb4f9d743fde3c0125d789eeb0cccf52e1e4ad50f04a66dd9b1ff966e56"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-selection-decision-1-1795738998090854000/review.json",
+    "sha256": "d05efb9186abf8e9afe0e68e9cb393030fe8338dd2ed3b42257276406e2ca175"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-selection-decision-1-1795738998090854000/task.json",
+    "sha256": "fb56bccd366f8e270270202f28d81e4ac42e604f0e498d0b531028f362e7b3ad"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-selection-decision-1-1795738998090854000/verification-0.log",
+    "sha256": "a37e709d948a3f35f986f43fcdd246b0492dee939a5afa0cf0183d6af11349d5"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-selection-decision-1-1795738998090854000/verify.py",
     "sha256": "fb8bd1dbbbd70f7685d68d85686fbeee9da0f297e7af113272843979879131fc"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-direct-purge-size-control-1-1795750116063429000/PUBLIC_FILES.json",
-    "sha256": "b436ed7d6eeae72150f571fbed7b26d302cbec5f58774ce6e64820e60aa3faa4"
+    "sha256": "883f90a642e44ebb025de7f996d68511baded0a454d9115ed8cbf7b8371753b7"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-direct-purge-size-control-1-1795750116063429000/PUBLIC_STATUS.md",
@@ -5852,6 +8092,22 @@
     "sha256": "18edda85a47057bac7920beea5535bd317f09bc8fb17e34037c72cf054121049"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-direct-purge-size-control-1-1795750116063429000/results.json",
+    "sha256": "6cc4d24c5c1d01af240359307667a5828eefd47da2508bfe9810bc627d9bf191"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-direct-purge-size-control-1-1795750116063429000/review.json",
+    "sha256": "5fdf74f0790c5582513744997aa25795a1ec3eb1a235625c0308c96e432f4bfc"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-direct-purge-size-control-1-1795750116063429000/task.json",
+    "sha256": "82ae47c42467b4ab411611512fec7f8692292eababb46f420f2de1f8bda71170"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-direct-purge-size-control-1-1795750116063429000/verification-0.log",
+    "sha256": "6e3a3d704b4a3e30d13642dd704c643d91c755b8e64fb138948ff8e99a0ba369"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-direct-purge-size-control-1-1795750116063429000/verify.py",
     "sha256": "c59a6232116854a38a4c71fb1cb9bcc954470e7962764458c3be71e58bd2e962"
   },
@@ -5861,7 +8117,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-genus-and-sequence-distance-holdout-1-1795746129959066000/PUBLIC_FILES.json",
-    "sha256": "2aa738d65a443ddc2d7f0f61bb12b4c8942615f22f200afdaa5f933140ba42c0"
+    "sha256": "48f77e39dab6fd23b8b484fbaaa45bb881a5fb1959f61061d3aba90afa91710c"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-genus-and-sequence-distance-holdout-1-1795746129959066000/PUBLIC_STATUS.md",
@@ -5888,6 +8144,22 @@
     "sha256": "18edda85a47057bac7920beea5535bd317f09bc8fb17e34037c72cf054121049"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-genus-and-sequence-distance-holdout-1-1795746129959066000/results.json",
+    "sha256": "8403965b12eb7fd71a7be4d66ae6e5bd7853bafbd1be29ad2e66eec73c36d63c"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-genus-and-sequence-distance-holdout-1-1795746129959066000/review.json",
+    "sha256": "f961f6fbaf89ec2ae63a3ba6f21d85ce2112e73dff7b8e4e70cce97c606dda9f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-genus-and-sequence-distance-holdout-1-1795746129959066000/task.json",
+    "sha256": "db7881a70b600ccac6b1b49898636d5e97d5264588efdcf8c609041331e5bf98"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-genus-and-sequence-distance-holdout-1-1795746129959066000/verification-0.log",
+    "sha256": "77ca0b59ffc896e38f585bcba14de3913efda15057b0afb913bc10164f878751"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-genus-and-sequence-distance-holdout-1-1795746129959066000/verify.py",
     "sha256": "5d2b49dc623050f764fb30c95d4e0a68fa6abbb65e4ff118fcf2ffebe8fd462f"
   },
@@ -5897,7 +8169,7 @@
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-kc-neighbor-transfer-attribution-1-1795751248744098000/PUBLIC_FILES.json",
-    "sha256": "c7f116df59a090931e0401f4c294eedf588b81fe21950263b60a158f28be4648"
+    "sha256": "04664aa8c4cc4dd0045cf26097471860b3e088c5079d756657394f3ad6d170a8"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-kc-neighbor-transfer-attribution-1-1795751248744098000/PUBLIC_STATUS.md",
@@ -5912,12 +8184,28 @@
     "sha256": "4e1dac7c808cc54dad81824d0926581f6f77b49f3bd44511d0dcd3b958ac2077"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-kc-neighbor-transfer-attribution-1-1795751248744098000/results.json",
+    "sha256": "af482d6a2396b7ee5346a30ac88510e3a6bd9580a3311d9ec0d9667b8a02fcaf"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-kc-neighbor-transfer-attribution-1-1795751248744098000/review.json",
+    "sha256": "9d541dd455d49ee2bff6a7b2fe5a2e85369c01454a3f157a0fdfd9e4065af914"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-kc-neighbor-transfer-attribution-1-1795751248744098000/task.json",
+    "sha256": "59a03fe705f40f4e1d44cfd4ab91db2bd79b4d35f502327192d9384981deb767"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-kc-neighbor-transfer-attribution-1-1795751248744098000/verification-0.log",
+    "sha256": "1b6598e69b89d48a4ef9a1a481de45399f4ede2395af2a0ec896d9ea1a6e8de7"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-kc-neighbor-transfer-attribution-1-1795751248744098000/verify.py",
     "sha256": "d1363dd0a8d4cd56dd7938595e743e96ec2af3871361d7c3ba6bd0289c7e396f"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-sequence-grouped-replay-1-1795743045206544000/PUBLIC_FILES.json",
-    "sha256": "7381c6c3da098cd59f7be440379b2fdd37668788c3a32251b747663a02922e88"
+    "sha256": "6e3fad5bc593613335e6b572f415c9331ad494e3e1c9277278a76cc04dfd45b6"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-sequence-grouped-replay-1-1795743045206544000/PUBLIC_STATUS.md",
@@ -5940,6 +8228,22 @@
     "sha256": "654caee407d1cae96094a011bdb04ae9d0e81c022dcd2b433c77e66417e89179"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-sequence-grouped-replay-1-1795743045206544000/results.json",
+    "sha256": "c7a9e43f01d0c375dc4c877b7f3122d0d4a430e468c4de8173121acc49e6aaf3"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-sequence-grouped-replay-1-1795743045206544000/review.json",
+    "sha256": "c289a0af2bf7b5736a9d3d4f43e000f062a07ed409aab0c12ce0cbbb163e14f3"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-sequence-grouped-replay-1-1795743045206544000/task.json",
+    "sha256": "47fdf28679fb4b055843968d01c53086b2ee54407dd72de74198e1d3bd7feffa"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-sequence-grouped-replay-1-1795743045206544000/verification-0.log",
+    "sha256": "9aa87dfbf02005a96f3f7693077dee3c13699cee75ba3a21c90430391b94bb25"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubisco-table3-sequence-grouped-replay-1-1795743045206544000/verify.py",
     "sha256": "c24e1aa0cc9485db360896058ecdd74819bf122b37fc8c754f1d91d8cde17ca9"
   },
@@ -5948,8 +8252,40 @@
     "sha256": "77a5bd33414cb2c765ed121930e51e63b2790cabc5467f8519c0664e8484d102"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-within-study-ranking-1-1795786587354309000/PUBLIC_FILES.json",
+    "sha256": "98d6d41f174709b20eb4a32589876848527abab30157059f696e32c1bf580fab"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-within-study-ranking-1-1795786587354309000/analysis.py",
+    "sha256": "f5de4f2262d8dc11499e9ab1df66fa7136814bbc27cb1fd417315f3b7e54ba9a"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-within-study-ranking-1-1795786587354309000/report.md",
+    "sha256": "bf04921c2404679096451c2f61442c5cdea94ba3c53059c78c18ad72f1d51588"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-within-study-ranking-1-1795786587354309000/results.json",
+    "sha256": "c4d5535c99a4c3c399318b1bca64bb5b7c4700ad4ed3e53b8ef4b4a8a42b848f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-within-study-ranking-1-1795786587354309000/review.json",
+    "sha256": "69c0a2e2e4e3ffa2561e9b4ed9d7bae4fb875c60e21a582609ed6328bda6a61f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-within-study-ranking-1-1795786587354309000/task.json",
+    "sha256": "a478615e7fdce24e5a3342644f58661e4757e18034fed871c9182c3404a62140"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-within-study-ranking-1-1795786587354309000/verification-0.log",
+    "sha256": "6c0b37dd74cb93f706119c350a3ede0e80c7658e594fc23a967bac9fbac3e0be"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubisco-table3-within-study-ranking-1-1795786587354309000/verify.py",
+    "sha256": "412282f25e91c7e404fd78e487bf2f0a3a932f453a19cd4453678c364fa16820"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubrum-prr1-sequence-lineage-1-1795743997590911000/PUBLIC_FILES.json",
-    "sha256": "493ffd939b5cd2131970ebebf1aacf75b3a0912c77aaee5f1932d4167f73f9f4"
+    "sha256": "9f442e125489418c72deea2f8d29ba2bd8a87bf6e4f513fd2471b63c812be008"
   },
   {
     "file": "research/standalone-2026-11-27/jobs/rubrum-prr1-sequence-lineage-1-1795743997590911000/PUBLIC_STATUS.md",
@@ -5964,8 +8300,60 @@
     "sha256": "5680d76cffba94c00d5d555cd9af3ac1d7913f489e5ce62e717159638bcb628f"
   },
   {
+    "file": "research/standalone-2026-11-27/jobs/rubrum-prr1-sequence-lineage-1-1795743997590911000/results.json",
+    "sha256": "35e853a05e8932086a16585f2f58981232220f3b8c11d7f0ee907e8f03a7e3e6"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubrum-prr1-sequence-lineage-1-1795743997590911000/review.json",
+    "sha256": "c58e7f9791d36624bc3d04b0432ba91995b3ca49796e7d4b080f0f23c1c0a539"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubrum-prr1-sequence-lineage-1-1795743997590911000/task.json",
+    "sha256": "8dcedb0e6612643995c8df237ae238d45c2803fd941f2e96597213fc76689292"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/rubrum-prr1-sequence-lineage-1-1795743997590911000/verification-0.log",
+    "sha256": "5d76fc749c8b15b52834f540efb6d715de81ed14bc47e9fb83476194dbd3912d"
+  },
+  {
     "file": "research/standalone-2026-11-27/jobs/rubrum-prr1-sequence-lineage-1-1795743997590911000/verify.py",
     "sha256": "efd776d1e896818ca83c9ad19a5345cd43262794f01fed5263d34922dcedbb1e"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/shi-2026-ysdc-cleavage-depth-bounds-1-1795784553026768000/PUBLIC_FILES.json",
+    "sha256": "242f931d0f94ef7a83ca2723882ef1e94c90cb042d78339db5f4582ac9a1b3ca"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/shi-2026-ysdc-cleavage-depth-bounds-1-1795784553026768000/analysis.py",
+    "sha256": "ec856bd9de3585d03eee8de8f5801ccdcdbce71ece02ca9c22f7e65bc92bd9b6"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/shi-2026-ysdc-cleavage-depth-bounds-1-1795784553026768000/digitize.py",
+    "sha256": "c2e6cfdbc047da199fc3e8fc41e349c811b51e5c69f5d4f2903fdf71b83ac504"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/shi-2026-ysdc-cleavage-depth-bounds-1-1795784553026768000/report.md",
+    "sha256": "d0acd54f01c99dedfbd5ec4455b27deb568d8199570e8103e3f09e9de2c50066"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/shi-2026-ysdc-cleavage-depth-bounds-1-1795784553026768000/results.json",
+    "sha256": "a3786981e95c79bc9c8c34a3b57ce1f9ae47c583a2747f4c169b19a6c20f2fd3"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/shi-2026-ysdc-cleavage-depth-bounds-1-1795784553026768000/review.json",
+    "sha256": "0e7f0b801ad000a3c1cf126ff1027674fd293b8a760b3625893ac19fee8fd8dd"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/shi-2026-ysdc-cleavage-depth-bounds-1-1795784553026768000/task.json",
+    "sha256": "ed56ad67ec1936f896b63af9b13646fe703a6789faeda6a4d01bd0763db0354f"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/shi-2026-ysdc-cleavage-depth-bounds-1-1795784553026768000/verification-0.log",
+    "sha256": "f3bcc06b54f7fd1069dde5ff777841156b7bead597446d339ba3821ccba1a840"
+  },
+  {
+    "file": "research/standalone-2026-11-27/jobs/shi-2026-ysdc-cleavage-depth-bounds-1-1795784553026768000/verify.py",
+    "sha256": "9b49e0a2447a8d66917815131ffae1d12adfd76f8fe4d9f16bf0b49219ff19da"
   },
   {
     "file": "research/standalone-2026-11-27/receipts.json",
@@ -5973,11 +8361,11 @@
   },
   {
     "file": "site/README.md",
-    "sha256": "f8f332a4daa2690d35aaee9f393eeb63fbd6edce38fb92b6388304ef954e40b2"
+    "sha256": "4368c7d5426187a586c907a1c1134580fcafb60b3e59a188427e06cb9f2a7654"
   },
   {
     "file": "site/api/account_views.py",
-    "sha256": "6f94aef08d1a1e7470dae40ccc3307b755981b7302e30ceb6e828239fcd3171a"
+    "sha256": "a39cf73a3735754405eeb42fcbbba4a4cb7f603f4d913b213de574277443c139"
   },
   {
     "file": "site/api/accounts.py",
@@ -6025,11 +8413,11 @@
   },
   {
     "file": "site/api/seed_investigations.json",
-    "sha256": "0e1e6db68b8a13ebc06f13472b4f99fdc5e61137232cf579a8e18630fae7a2f1"
+    "sha256": "f69472720586db472c549c060201c265ab5e7f60ae90321c357accd2357942f7"
   },
   {
     "file": "site/api/server.py",
-    "sha256": "b4a1b7233df826c76706b3736bc22f6f366ad8bb7ed9c727742fe14760d13863"
+    "sha256": "91ce3b5bf71f447106bf7bcdec52a075365f736991fe8a916eac8945e67d0a3b"
   },
   {
     "file": "site/api/test_accounts.py",
@@ -6057,7 +8445,7 @@
   },
   {
     "file": "site/api/work_views.py",
-    "sha256": "5d34a80f56ca9357c3de3b01a9ff717560af6035d0b0da2ba05b331948b910f2"
+    "sha256": "3a40e74bdff6efffc1eb346f9ec3d493813a46aa51713bd9e8378e8dfc313a55"
   },
   {
     "file": "site/deploy/add-api-route.py",
@@ -6086,6 +8474,10 @@
   {
     "file": "site/deploy/publish-source.sh",
     "sha256": "03295a40186d19315fcd2ffa23d1d1a0c1fdd9e1e41bef9da03293d50dfc4ac2"
+  },
+  {
+    "file": "site/dist/challenge/about/index.html",
+    "sha256": "0718256a20035d14094f0f9841e86593b95d60a3a177419ed76e6449a272ac6d"
   },
   {
     "file": "site/dist/challenge/app.js",
@@ -6149,7 +8541,7 @@
   },
   {
     "file": "site/dist/challenge/assets/og.png",
-    "sha256": "3baa11b28fa8b661e7f2644afe521fb074f027d46f7fcf89c99747ca05584489"
+    "sha256": "0499e495c8df74742eeaa35477b203581d2460b26fe3229b46e4305f77919d6a"
   },
   {
     "file": "site/dist/challenge/assets/patrick-hand.woff2",
@@ -6165,15 +8557,15 @@
   },
   {
     "file": "site/dist/challenge/go",
-    "sha256": "0ded3b1ae2be59864ee792ac71fc5721cb7997be96ffefa03230586b8366b534"
+    "sha256": "00eb9d3b3cf93d1210c2dcb7f830f7c777dc70088b74fac2110ce0a5df3688df"
   },
   {
     "file": "site/dist/challenge/home.css",
-    "sha256": "611b1ed02eb564eacc1f55764e265e8cac9e0b92f821b1e1d6857a0173a79a18"
+    "sha256": "b322a5bda5a24c403a1a13358160c6912093fc92d56c9c245f322f07350bddaa"
   },
   {
     "file": "site/dist/challenge/how/how.css",
-    "sha256": "6dde78fb48ab3d1794401200520c931e8d9a4faa14d98d4c1aa2174a575502c9"
+    "sha256": "694bf0f9054e67aac6f464b4d1c754a48221ace65fa18daa0c596351b9f51350"
   },
   {
     "file": "site/dist/challenge/how/how.js",
@@ -6181,11 +8573,11 @@
   },
   {
     "file": "site/dist/challenge/how/index.html",
-    "sha256": "57e3be52d5a0a41c53821677b52a335380ebee8e193bc24dfec433ea8ac2bcdd"
+    "sha256": "7ef2fa8968f77028f48dca49f43aa66e0ce0644dcc1b3f1ee9d4baa576d86f53"
   },
   {
     "file": "site/dist/challenge/index.html",
-    "sha256": "a65eb7d7690eea5306cb81f6e519c6bebea09d1ea26051aa190547785e04dde2"
+    "sha256": "032ea1d48d2abc9e96cd6d270c60d707959d38211202a902b51ceee3ea6b58ca"
   },
   {
     "file": "site/dist/challenge/join.txt",
@@ -6193,15 +8585,15 @@
   },
   {
     "file": "site/dist/challenge/process/index.html",
-    "sha256": "83f99022541c22c5fa3d34907040e41d2e3daa2dadae65ae6de64991a0763afc"
+    "sha256": "c730655da03b3ee8907a0bf0a35b54e108df2b9db79cc8384a99ac575f74cdf7"
   },
   {
     "file": "site/dist/challenge/research/index.html",
-    "sha256": "72249c14d9c1035130ce498896707a1c2f6dcd7e0ebaf7c4ff191f85d9d5fc0e"
+    "sha256": "9d452a48fd5818dcf3e8ab91750aadc9ce7f5b17f49cc8cbf0f91f33eec9dad2"
   },
   {
     "file": "site/dist/challenge/style.css",
-    "sha256": "5aacc533ce2ef6a790639ec9c11fd2c40f6de54a371e4cbae37512fe978a27c4"
+    "sha256": "aad5e72c18e73d43e6d77540fb76a6cf02ffa3c87a4c55e20ce340af28df717e"
   },
   {
     "file": "site/dist/challenge/tasks/index.json",
@@ -6229,15 +8621,15 @@
   },
   {
     "file": "site/dist/challenge/term.js",
-    "sha256": "6e56fc5da844ca6be340ad9013aa4192e23a36e4539eda4be2acdfa9bf1a7511"
+    "sha256": "72e3015e55e9864c2c738a368121667e152015886bfc5a9e1bbf1fe684296d86"
   },
   {
     "file": "site/dist/challenge/worker.Dockerfile",
-    "sha256": "ef3985b5e49a218a493447b3b201a571d7524d571c8224456e144e95f6899b84"
+    "sha256": "bae14a4307a64e01d4d8198f80c4c71d0eb5df1d0b85a1c533ec99a9513c2693"
   },
   {
     "file": "site/dist/challenge/worker.py",
-    "sha256": "62b7464343aa1a2afd0df54e8424f04f2c620d8484ed1f78ecea180f60ec9b8f"
+    "sha256": "0e685af83967282163cc1eb4ebe4f657b7226225287b6bceee01351d28056f47"
   },
   {
     "file": "site/docs/check-collaboration.mjs",
