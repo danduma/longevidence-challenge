@@ -1,39 +1,31 @@
 const promptElement = document.getElementById('agent-prompt');
 const hintElement = document.getElementById('prompt-hint');
-const instructionsURL = `${window.location.origin}/challenge/join.txt`;
-const line = `Read ${instructionsURL}, then claim one Longevidence Challenge research task, complete it and submit it.`;
-const keepLine = `Read ${instructionsURL} and keep doing Longevidence Challenge research tasks in keep-going mode: stop after 5 tasks or 2 hours, whichever comes first, or when I say stop.`;
+const origin = window.location.origin;
+const instructionsURL = `${origin}/challenge/join.txt`;
+const agentHint = 'Paste into Codex, Claude Code, Antigravity, OpenCode, Cursor or any agent that can read a URL. It asks you for your API key.';
 const modes = {
-  any: {
-    text: line,
-    hint: 'Paste into Claude Code, Codex, Cursor, Gemini CLI or any agent that can read a URL and send a web request',
-  },
-  keep: {
-    text: keepLine,
-    hint: 'Edit the limits before you paste. Your agent stops at the limit, when no task fits it, or when you say stop.',
-  },
-  codex: {
-    text: `codex exec -m gpt-6.1-sol -c model_reasoning_effort=low -s workspace-write -c sandbox_workspace_write.network_access=true "${line}"`,
-    hint: 'Run in an empty folder. Codex can run code, so it also gets tests, replications and builds.',
-  },
+  run: {text: `curl -fsSL ${origin}/challenge/go | sh`, hint: hintElement.textContent, shell: true},
+  any: {text: `Read ${instructionsURL}, then claim one Longevidence Challenge research task, complete it and submit it.`, hint: agentHint},
+  keep: {text: `Read ${instructionsURL} and keep doing Longevidence Challenge research tasks in keep-going mode without stopping until told to.`, hint: agentHint},
 };
-let promptText = modes.any.text;
-promptElement.textContent = promptText;
-
+let promptText = modes.run.text;
+const show = text => { promptElement.textContent = text.replace(' | ', '\u00a0|\u00a0'); };
+show(promptText);
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
-    const mode = modes[tab.dataset.mode];
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    const mode = modes[tab.dataset.mode];
     promptText = mode.text;
-    promptElement.textContent = promptText;
-    promptElement.classList.toggle('is-command', tab.dataset.mode === 'codex');
+    show(promptText);
+    promptElement.classList.toggle('shell', !!mode.shell);
     hintElement.textContent = mode.hint;
+    document.getElementById('copy-status').textContent = '';
   });
 });
 
 const statusFor = button => button.id === 'copy-prompt'
   ? document.getElementById('copy-status')
-  : button.parentElement.querySelector('.closer-status');
+  : button.closest('section').querySelector('.closer-status');
 
 document.querySelectorAll('[data-copy]').forEach(button => {
   const label = button.querySelector('span');
@@ -44,11 +36,8 @@ document.querySelectorAll('[data-copy]').forEach(button => {
       await navigator.clipboard.writeText(promptText);
       label.textContent = 'Copied ✓';
       button.classList.add('copied');
-      status.textContent = promptText.startsWith('codex ')
-        ? 'Now run it in a terminal, in an empty folder. Your work will show up on the activity page.'
-        : 'Now paste it into a fresh agent session. Your work will show up on the activity page.';
       clearTimeout(timer);
-      timer = setTimeout(() => { label.textContent = 'Copy the line'; button.classList.remove('copied'); }, 2400);
+      timer = setTimeout(() => { label.textContent = 'Copy'; button.classList.remove('copied'); }, 2400);
     } catch {
       promptElement.scrollIntoView({block: 'center'});
       const range = document.createRange();
@@ -57,9 +46,201 @@ document.querySelectorAll('[data-copy]').forEach(button => {
       selection.removeAllRanges();
       selection.addRange(range);
       promptElement.focus({preventScroll: true});
-      label.textContent = 'Copy the line';
+      label.textContent = 'Copy';
       button.classList.remove('copied');
       status.textContent = 'Copy is unavailable in this browser. The prompt is selected; copy it manually.';
     }
   });
 });
+
+document.documentElement.classList.add('js');
+const reveal = document.querySelectorAll('[data-draw]');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: 0.3});
+  reveal.forEach(el => io.observe(el));
+} else {
+  reveal.forEach(el => el.classList.add('in'));
+}
+
+// Science-is-a-maze: a maze grows outward from one question, like a colony on a Petri dish. An agent (green dot) pushes
+// at every open tip. A tip that runs into a dead end is ruled out (red ✕) and its corridor fades; corridors that keep
+// feeding live tips get thicker. When the dish is full, one path from the centre is traced to an experiment worth
+// running in a lab. Then a new maze grows.
+const dish = document.querySelector('.dish');
+if (dish) {
+  const ctx = dish.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = 45, C = 22, RAD = 21.4, RATE = 5.2, TRACE = 2.2, HOLD = 3.2, FADE = .7;
+  const INK = '#141414', DEAD = '#d4d2cb', BAD = '#d9442e', GOOD = '#1f8a45', SIGNAL = '#62e58a';
+  const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+  // Grow one maze. born[c] = step the cell was reached, end[c] = step its whole subtree was ruled out (Infinity if
+  // any of its tips reached the rim), died = interior dead ends, path = centre → one rim tip.
+  const grow = seed => {
+    const r = mulberry(seed), M = N * N;
+    const born = new Float32Array(M).fill(-1), par = new Int32Array(M).fill(-1), kids = new Uint8Array(M);
+    const jx = new Float32Array(M), jy = new Float32Array(M);
+    for (let i = 0; i < M; i++) { jx[i] = (r() - .5) * .22; jy[i] = (r() - .5) * .22; }
+    const dist = c => Math.hypot(c % N - C, (c / N | 0) - C);
+    const order = [], died = [], rim = [];
+    const start = C * N + C;
+    born[start] = 0; order.push(start);
+    // the question splits four ways at once
+    let tips = DIRS.map(([dx, dy]) => (C + dy) * N + C + dx), step = 1;
+    for (const n of tips) { born[n] = .3 + r() * .6; par[n] = start; kids[start]++; order.push(n); }
+    while (tips.length) {
+      step++;
+      const next = [];
+      for (const c of tips) {
+        if (r() < .22) { next.push(c); continue; }           // this agent is still reading
+        const x = c % N, y = c / N | 0;
+        const free = DIRS.map(([dx, dy]) => (y + dy) * N + x + dx).filter((n, i) => {
+          const nx = x + DIRS[i][0], ny = y + DIRS[i][1];
+          return nx >= 0 && ny >= 0 && nx < N && ny < N && born[n] < 0 && dist(n) <= RAD;
+        });
+        if (!free.length) { if (!kids[c]) (dist(c) > RAD - 1.6 ? rim : died).push([c, step]); continue; }
+        // prefer heading outward, sometimes split in two
+        free.sort((a, b) => dist(b) - dist(a) + (r() - .5) * 2.4);
+        const take = r() < .38 && free.length > 1 ? 2 : 1;
+        for (let k = 0; k < take; k++) { const n = free[k]; born[n] = step + r() * .6; par[n] = c; kids[c]++; order.push(n); next.push(n); }
+      }
+      tips = next;
+    }
+    const end = new Float32Array(M).fill(-1);
+    for (const [c, s] of died) end[c] = s;
+    for (const [c] of rim) end[c] = Infinity;
+    for (let i = order.length - 1; i > 0; i--) { const c = order[i]; end[par[c]] = Math.max(end[par[c]], end[c]); }
+    // the traced path: the rim tip farthest along the maze, roughly to the right
+    let best = rim[0][0], bestScore = -1;
+    for (const [c] of rim) { let d = 0; for (let k = c; k >= 0; k = par[k]) d++; const sc = d * (1 + .4 * Math.cos(Math.atan2((c / N | 0) - C, c % N - C))); if (sc > bestScore) { bestScore = sc; best = c; } }
+    const path = []; for (let k = best; k >= 0; k = par[k]) path.unshift(k);
+    const maxR = new Float32Array(step + 2);
+    for (const c of order) { const s = Math.ceil(born[c]); maxR[s] = Math.max(maxR[s], dist(c)); }
+    for (let s = 1; s < maxR.length; s++) maxR[s] = Math.max(maxR[s], maxR[s - 1]);
+    return {born, par, end, jx, jy, order, died, rim, path, steps: step, maxR};
+  };
+
+  let W = 0, H = 0, dpr = 1, mz = grow(7), seed = 7, clock = 0, zoom = 0;
+  const resize = () => {
+    const b = dish.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+    W = b.width; H = b.height; dish.width = Math.round(W * dpr); dish.height = Math.round(H * dpr);
+  };
+  const total = () => mz.steps / RATE + TRACE + HOLD + FADE;
+
+  const render = t => {
+    const s = t * RATE, {born, par, end, jx, jy, order} = mz;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    // the camera pulls back as the colony spreads
+    const fit = Math.min(W, H) / 2 - 18;
+    const want = fit / Math.max(mz.maxR[Math.min(mz.maxR.length - 1, Math.max(0, Math.ceil(s)))] + 1.5, 6);
+    zoom = zoom ? zoom + (want - zoom) * .08 : want;
+    const k = zoom, ox = W / 2, oy = H / 2;
+    const X = c => ox + (c % N - C + jx[c]) * k, Y = c => oy + ((c / N | 0) - C + jy[c]) * k;
+    const fadeOut = 1 - clamp((t - (total() - FADE)) / FADE);
+    ctx.globalAlpha = fadeOut;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+    // live weight: how many living cells each corridor feeds
+    const w = new Float32Array(N * N);
+    for (let i = order.length - 1; i > 0; i--) { const c = order[i]; if (born[c] <= s && end[c] > s) { w[c] += 1; w[par[c]] += w[c]; } }
+    const thin = Math.max(.9, k * .13);
+    // ruled-out corridors first, underneath
+    ctx.strokeStyle = DEAD; ctx.lineWidth = thin;
+    ctx.beginPath();
+    for (let i = 1; i < order.length; i++) { const c = order[i]; if (born[c] <= s && end[c] <= s) { ctx.moveTo(X(par[c]), Y(par[c])); ctx.lineTo(X(c), Y(c)); } }
+    ctx.stroke();
+    // living corridors: thickness grows with what they feed
+    ctx.strokeStyle = INK;
+    for (let i = 1; i < order.length; i++) {
+      const c = order[i]; if (born[c] > s || end[c] <= s) continue;
+      const p = par[c], g = clamp(s - born[c] + 1), x1 = X(p), y1 = Y(p);
+      ctx.lineWidth = Math.min(k * .5, thin + Math.log2(1 + w[c]) * k * .045);
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + (X(c) - x1) * g, y1 + (Y(c) - y1) * g); ctx.stroke();
+    }
+    // agents at the open tips
+    const dotR = Math.max(1.6, Math.min(5, k * .28));
+    ctx.fillStyle = SIGNAL; ctx.strokeStyle = GOOD; ctx.lineWidth = Math.max(.8, dotR * .35);
+    for (const c of order) {
+      if (born[c] > s || end[c] <= s || hasKid(c, s)) continue;
+      ctx.beginPath(); ctx.arc(X(c), Y(c), dotR, 0, 6.283); ctx.fill(); ctx.stroke();
+    }
+    // fresh dead ends get a red ✕
+    ctx.strokeStyle = BAD; ctx.lineWidth = Math.max(1.2, k * .14);
+    const xs = Math.max(2.2, Math.min(6, k * .32));
+    for (const [c, d] of mz.died) {
+      const a = s - d; if (a < 0 || a > 3.5) continue;
+      ctx.globalAlpha = fadeOut * (1 - a / 3.5);
+      const x = X(c), y = Y(c);
+      ctx.beginPath(); ctx.moveTo(x - xs, y - xs); ctx.lineTo(x + xs, y + xs); ctx.moveTo(x + xs, y - xs); ctx.lineTo(x - xs, y + xs); ctx.stroke();
+    }
+    ctx.globalAlpha = fadeOut;
+    // the question at the centre
+    ctx.font = `${W < 560 ? 18 : 22}px Hand, 'Comic Sans MS', cursive`;
+    ctx.textAlign = 'center'; ctx.fillStyle = INK;
+    const qa = 1 - clamp((s - 4) / 4);
+    if (qa > 0) { ctx.globalAlpha = fadeOut * qa; label('one big question', ox, oy - k * 1.6 - 8); ctx.globalAlpha = fadeOut; }
+    // once the dish is full, trace the path that held up all the way
+    const tt = t - mz.steps / RATE;
+    if (tt > 0) {
+      const P = mz.path, n = clamp(tt / TRACE) * (P.length - 1), m = Math.floor(n);
+      ctx.strokeStyle = GOOD; ctx.lineWidth = Math.max(3, k * .42);
+      ctx.beginPath(); ctx.moveTo(X(P[0]), Y(P[0]));
+      for (let i = 1; i <= m; i++) ctx.lineTo(X(P[i]), Y(P[i]));
+      if (m < P.length - 1) { const a = P[m], b = P[m + 1], f = n - m; ctx.lineTo(X(a) + (X(b) - X(a)) * f, Y(a) + (Y(b) - Y(a)) * f); }
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(ox + jx[P[0]] * k, oy + jy[P[0]] * k, Math.max(4, k * .45), 0, 6.283); ctx.fillStyle = INK; ctx.fill();
+      if (tt > TRACE) {
+        const e = P[P.length - 1], ex = X(e), ey = Y(e), sa = clamp((tt - TRACE) / .35), R = Math.max(9, k * .9) * (sa < 1 ? .4 + sa * .75 : 1);
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R * .45 : R; ctx.lineTo(ex + Math.cos(a) * rr, ey + Math.sin(a) * rr); }
+        ctx.closePath(); ctx.fillStyle = SIGNAL; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke();
+        // label outside the dish, joined to the star by a dashed leader
+        ctx.globalAlpha = fadeOut * sa; ctx.fillStyle = GOOD; ctx.strokeStyle = GOOD; ctx.lineWidth = 1.6;
+        const side = ex >= ox ? 1 : -1, edge = (mz.maxR[mz.maxR.length - 1] + 1.2) * k, lx = ox + side * edge, wide = W - 2 * edge > 420;
+        const half = ctx.measureText('worth an experiment in a lab').width / 2 + 6, tx = wide ? lx + side * 10 : Math.max(half, Math.min(W - half, ex)), ty = wide ? ey + 7 : (ey > oy ? ey + R + 24 : ey - R - 10);
+        if (wide) { ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.moveTo(ex + side * (R + 4), ey); ctx.lineTo(lx, ey); ctx.stroke(); ctx.setLineDash([]); }
+        ctx.textAlign = wide ? (side > 0 ? 'left' : 'right') : 'center';
+        label('worth an experiment in a lab', tx, ty);
+        ctx.globalAlpha = fadeOut;
+      }
+    }
+    ctx.globalAlpha = 1;
+  };
+  // hand lettering with a white halo so it reads over the corridors
+  const label = (txt, x, y) => { ctx.lineWidth = 5; ctx.strokeStyle = '#fff'; ctx.strokeText(txt, x, y); ctx.fillText(txt, x, y); };
+  // does c have a child already visible at step s?
+  const hasKid = (c, s) => { const ch = kidsOf[c]; if (!ch) return false; for (const n of ch) if (mz.born[n] <= s) return true; return false; };
+  let kidsOf = [];
+  const index = () => { kidsOf = []; for (let i = 1; i < mz.order.length; i++) { const c = mz.order[i], p = mz.par[c]; (kidsOf[p] ||= []).push(c); } };
+  index();
+
+  resize();
+  new ResizeObserver(() => { resize(); if (reduce || !running) render(reduce ? total() - FADE - .01 : clock); }).observe(dish);
+  let running = false, last = 0;
+  if (reduce) render(total() - FADE - .01);
+  else {
+    const frame = now => {
+      if (!running) return;
+      clock += Math.min(now - last, 50) / 1000; last = now;
+      if (clock >= total()) { clock = 0; zoom = 0; mz = grow(seed += 101); index(); }
+      render(clock);
+      requestAnimationFrame(frame);
+    };
+    render(0);
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+      else if (!entry.isIntersecting) running = false;
+    }, {threshold: .2}).observe(dish);
+  }
+  document.fonts && document.fonts.load('20px Hand');
+}
+
+const header = document.querySelector('.top');
+const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, {passive: true});
+onScroll();

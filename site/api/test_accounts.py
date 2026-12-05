@@ -1,0 +1,309 @@
+"""Contributor accounts over real HTTP: GitHub OAuth against a fake GitHub, anonymous credit, API keys on claim/submit,
+required keys, key rotation, CSRF and sign-out."""
+import json
+import re
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.parse
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+import accounts
+import fake_agent
+import server
+
+HERE = Path(__file__).resolve().parent
+
+
+class FakeGitHub(BaseHTTPRequestHandler):
+    users = {'good-code': {'id': 4242, 'login': 'octo-cat'}, 'admin-code': {'id': 1222380, 'login': 'danduma'}}
+
+    def log_message(self, *a):
+        pass
+
+    def reply(self, obj):
+        data = json.dumps(obj).encode()
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_POST(self):
+        form = urllib.parse.parse_qs(self.rfile.read(int(self.headers['Content-Length'])).decode())
+        code = form['code'][0]
+        ok = form['client_secret'][0] == 'shh' and code in self.users
+        self.reply({'access_token': 'tok-' + code} if ok else {'error': 'bad_verification_code'})
+
+    def do_GET(self):
+        code = self.headers['Authorization'].removeprefix('Bearer tok-')
+        self.reply(self.users[code])
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+class Fixture(unittest.TestCase):
+    def setUp(self):
+        server.ratelimit.buckets = server.ratelimit.Buckets()   # every test talks from 127.0.0.1
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        server.DB_PATH = str(Path(self.tmp.name) / 'accounts.db')
+        server.TASKS_DIR = HERE.parent / 'dist/challenge/tasks'
+        server.init_db()
+        self.gh = ThreadingHTTPServer(('127.0.0.1', 0), FakeGitHub)
+        threading.Thread(target=self.gh.serve_forever, daemon=True).start()
+        gh = f'http://127.0.0.1:{self.gh.server_port}'
+        patch = dict(GITHUB_CLIENT_ID='cid', GITHUB_CLIENT_SECRET='shh', GITHUB_OAUTH=gh, GITHUB_API=gh)
+        for k, v in patch.items():
+            old = getattr(accounts, k)
+            setattr(accounts, k, v)
+            self.addCleanup(setattr, accounts, k, old)
+        self.http = ThreadingHTTPServer(('127.0.0.1', 0), server.Handler)
+        threading.Thread(target=self.http.serve_forever, daemon=True).start()
+        self.base = f'http://127.0.0.1:{self.http.server_port}'
+        server.BASE = self.base
+        self.addCleanup(self.stop)
+
+    def stop(self):
+        for s in (self.http, self.gh):
+            s.shutdown()
+            s.server_close()
+
+    def req(self, path, data=None, form=None, cookie=None, key=None, ip='10.1.0.1'):
+        headers = {'X-Forwarded-For': ip}
+        raw = None
+        if data is not None:
+            raw, headers['Content-Type'] = json.dumps(data).encode(), 'application/json'
+        if form is not None:
+            raw, headers['Content-Type'] = urllib.parse.urlencode(form).encode(), 'application/x-www-form-urlencoded'
+        if cookie:
+            headers['Cookie'] = cookie
+        if key:
+            headers['Authorization'] = 'Bearer ' + key
+        opener = urllib.request.build_opener(NoRedirect)
+        try:
+            with opener.open(urllib.request.Request(self.base + path, data=raw, headers=headers)) as r:
+                return r.status, r.read().decode(), r.headers
+        except urllib.error.HTTPError as e:
+            with e:
+                return e.code, e.read().decode(), e.headers
+
+    @staticmethod
+    def cookies(headers):
+        return {c.split('=', 1)[0]: c.split(';', 1)[0].split('=', 1)[1] for c in headers.get_all('Set-Cookie') or []}
+
+    def github_signin(self, code='good-code', nxt=None):
+        status, _, h = self.req('/challenge/auth/github' + (f'?next={nxt}' if nxt else ''))
+        self.assertEqual(status, 303)
+        loc = urllib.parse.urlsplit(h['Location'])
+        q = urllib.parse.parse_qs(loc.query)
+        self.assertEqual(q['client_id'], ['cid'])
+        self.assertEqual(q['redirect_uri'], [self.base + '/challenge/auth/github/callback'])
+        state = self.cookies(h)['lc_oauth']
+        self.assertEqual(q['state'], [state])
+        jar = f'lc_oauth={state}' + (f'; lc_next={self.cookies(h)["lc_next"]}' if nxt else '')
+        status, _, h = self.req(f'/challenge/auth/github/callback?code={code}&state={state}', cookie=jar)
+        self.assertEqual(status, 303)
+        self.assertEqual(h['Location'], nxt if nxt and nxt.startswith('/challenge/') else '/challenge/account')
+        return 'lc_user=' + self.cookies(h)['lc_user']
+
+    def key_from(self, cookie):
+        status, body, _ = self.req('/challenge/account', cookie=cookie)
+        self.assertEqual(status, 200)
+        m = re.search(r'lck_[A-Za-z0-9_-]{20,}', body)
+        return m and m.group(0), body
+
+    def work(self, key=None, handle=None, ip='10.1.0.9'):
+        code, body, _ = self.req('/challenge/api/work/claim', dict(caps=['web'], minutes=120, types=['hypothesize'], handle=handle, model='m'), key=key, ip=ip)
+        claim = json.loads(body)
+        if code != 201:
+            return code, claim
+        env = fake_agent.envelope(claim['task'], 'pass', 1)
+        env.update(lease=claim['lease'], contributor=dict(handle=handle, model='m', agent='test'))
+        code, body, _ = self.req('/challenge/api/work/submit', env, ip=ip)  # key only on claim: the lease carries the account
+        return code, json.loads(body)
+
+class Accounts(Fixture):
+    def test_github_signin_keeps_key_visible_and_credits_work(self):
+        cookie = self.github_signin()
+        key, body = self.key_from(cookie)
+        self.assertTrue(key and 'octo-cat' in body)
+        again, body = self.key_from(cookie)
+        self.assertEqual(again, key, 'the full key remains visible after refresh')
+        self.assertIn(key[:8], body)
+        code, res = self.work(key=key, handle='someone-else')
+        self.assertEqual(code, 201, res)
+        with server.db() as c:
+            row = c.execute('SELECT handle, account_id FROM work_submissions WHERE id=?', (res['id'],)).fetchone()
+        self.assertEqual(row['handle'], 'octo-cat')
+        self.assertIsNotNone(row['account_id'])
+        # signing in again keeps the same account and key
+        self.assertEqual(self.key_from(self.github_signin())[0], key)
+        with server.db() as c:
+            self.assertEqual(c.execute('SELECT COUNT(*) FROM accounts').fetchone()[0], 1)
+
+    def test_existing_hash_only_key_keeps_working_after_migration(self):
+        cookie = self.github_signin()
+        original, _ = self.key_from(cookie)
+        with server.db() as c:
+            c.execute('UPDATE accounts SET key_value=NULL')
+            c.execute('UPDATE account_sessions SET new_key=NULL')
+        visible, body = self.key_from(cookie)
+        self.assertTrue(visible)
+        self.assertEqual(self.key_from(cookie)[0], visible)
+        self.assertIn('Copy account ID', body)
+        self.assertEqual(self.work(key=original)[0], 201)
+        self.assertEqual(self.work(key=visible, ip='10.1.0.10')[0], 201)
+        csrf = re.search(r'name="csrf" value="([^"]+)"', body).group(1)
+        self.req('/challenge/account/key', form={'csrf': csrf}, cookie=cookie)
+        self.assertEqual(self.work(key=original)[0], 401)
+        self.assertEqual(self.work(key=visible)[0], 401)
+
+    def test_oauth_state_and_bad_code_are_rejected(self):
+        status, body, _ = self.req('/challenge/auth/github/callback?code=good-code&state=forged', cookie='lc_oauth=other')
+        self.assertEqual(status, 400)
+        _, _, h = self.req('/challenge/auth/github')
+        state = self.cookies(h)['lc_oauth']
+        status, body, _ = self.req(f'/challenge/auth/github/callback?code=nope&state={state}', cookie=f'lc_oauth={state}')
+        self.assertEqual(status, 400)
+        self.assertIn('GitHub did not confirm', body)
+
+    def test_missing_and_bad_keys(self):
+        self.github_signin()
+        code, res = self.work(handle='Octo-Cat', ip='10.1.0.20')
+        self.assertEqual(code, 401, res)
+        code, res = self.work(key='lck_' + 'x' * 30, ip='10.1.0.21')
+        self.assertEqual(code, 401, res)
+        code, res = self.work(key='not-a-key', ip='10.1.0.22')
+        self.assertEqual(code, 401, res)
+        code, res = self.work(handle='anon-person', ip='10.1.0.23')
+        self.assertEqual(code, 401, res)
+
+    def test_anonymous_credit_key_rotation_and_logout(self):
+        cookie = self.github_signin()
+        key, body = self.key_from(cookie)
+        self.assertIn('Submit as anonymous', body)
+        self.assertNotIn('name="handle"', body, 'GitHub accounts keep their GitHub username')
+        csrf = re.search(r'name="csrf" value="([^"]+)"', body).group(1)
+        self.assertEqual(self.req('/challenge/account/handle', form={'csrf': csrf, 'handle': 'someone-else'}, cookie=cookie)[0], 400)
+        code, res = self.work(key=key)
+        self.assertEqual(code, 201, res)
+        self.req('/challenge/account/anonymous', form={'csrf': csrf, 'anonymous': '1'}, cookie=cookie)
+        self.assertIn('Show octo-cat instead', self.key_from(cookie)[1])
+        self.assertTrue(json.loads(self.req('/challenge/api/work/me', key=key)[1])['anonymous'])
+        code, anon = self.work(key=key)
+        self.assertEqual(code, 201, anon)
+        with server.db() as c:
+            handles = [c.execute('SELECT handle FROM work_submissions WHERE id=?', (i,)).fetchone()[0] for i in (res['id'], anon['id'])]
+        self.assertEqual(handles, ['octo-cat', None])
+        self.assertNotIn('octo-cat', self.req(f'/challenge/w/{anon["id"]}')[1].split('<main', 1)[1])
+        self.req('/challenge/account/anonymous', form={'csrf': csrf, 'anonymous': '0'}, cookie=cookie)
+        self.assertIn('Submit as anonymous', self.key_from(cookie)[1])
+        self.assertNotIn('inbox', self.req('/challenge/auth/email', form={'email': 'a@b.co'})[1], 'email sign-in is gone')
+        status, _, _ = self.req('/challenge/account/key', form={'csrf': 'wrong'}, cookie=cookie)
+        self.assertEqual(self.key_from(cookie)[0], key, 'no rotation without CSRF')
+        self.req('/challenge/account/key', form={'csrf': csrf}, cookie=cookie)
+        new, _ = self.key_from(cookie)
+        self.assertTrue(new and new != key)
+        self.assertEqual(self.work(key=key)[0], 401, 'old key stops working')
+        status, _, h = self.req('/challenge/account/logout', form={'csrf': csrf}, cookie=cookie)
+        self.assertEqual(status, 303)
+        status, body, _ = self.req('/challenge/account', cookie=cookie)
+        self.assertIn('Sign up with GitHub', body)
+
+
+class Roles(Fixture):
+    """Roles, GitHub admin sign-in, the live dashboard and flood limits."""
+
+    def test_admin_github_id_gets_admin_desk_and_live_dashboard(self):
+        status, body, _ = self.req('/challenge/admin')
+        self.assertIn('/challenge/auth/github?next=/challenge/admin', body)
+        self.assertEqual(self.req('/challenge/admin/live.json')[0], 401)
+        contributor = self.github_signin()
+        self.assertIn('Maintainer sign-in', self.req('/challenge/admin', cookie=contributor)[1])
+        self.assertEqual(self.req('/challenge/admin/live', cookie=contributor)[0], 200)   # the login page, not the dashboard
+        self.assertNotIn('Tasks requested', self.req('/challenge/admin/live', cookie=contributor)[1])
+
+        admin = self.github_signin('admin-code', nxt='/challenge/admin')
+        status, desk, _ = self.req('/challenge/admin', cookie=admin)
+        self.assertIn('Maintainer desk', desk)
+        self.assertIn('/challenge/admin/live', desk)
+        key, _ = self.key_from(self.github_signin())
+        self.work(key=key, handle='octo-cat')
+        status, body, h = self.req('/challenge/admin/live', cookie=admin)
+        self.assertEqual(status, 200)
+        self.assertIn('http-equiv="refresh"', body)
+        self.assertIn('Tasks requested', body)
+        self.assertIn('octo-cat', body)
+        self.assertEqual(h['X-Robots-Tag'], 'noindex, nofollow')
+        snap = json.loads(self.req('/challenge/admin/live.json', cookie=admin)[1])
+        self.assertGreaterEqual(snap['totals']['claims']['day'], 1)
+        self.assertGreaterEqual(snap['totals']['submissions']['day'], 1)
+        self.assertEqual(len(snap['hourly']), 48)
+        self.assertNotIn('ip_hash', json.dumps(snap))
+
+        # Owner actions work with the account session's CSRF token, and roles can be changed.
+        csrf = re.search(r'name="csrf" value="([^"]+)"', desk).group(1)
+        status, _, h = self.req('/challenge/admin/action', form=dict(csrf=csrf, do='set_role', handle='octo-cat', role='researcher'), cookie=admin)
+        self.assertEqual(status, 303, h)
+        with server.db() as c:
+            row = c.execute("SELECT role, seeder FROM accounts WHERE handle='octo-cat'").fetchone()
+        self.assertEqual((row['role'], row['seeder']), ('researcher', 1))
+        self.assertEqual(json.loads(self.req('/challenge/api/work/me', key=key)[1])['role'], 'researcher')
+        self.assertEqual(self.req('/challenge/admin/action', form=dict(csrf='wrong', do='set_role', handle='octo-cat', role='admin'), cookie=admin)[0], 403)
+        status, _, h = self.req('/challenge/admin/logout', form=dict(csrf=csrf), cookie=admin)
+        self.assertEqual(status, 303)
+        self.assertIn('Maintainer sign-in', self.req('/challenge/admin', cookie=admin)[1])
+
+    def test_next_only_goes_to_challenge_pages(self):
+        status, _, h = self.req('/challenge/auth/github?next=https://evil.example/')
+        self.assertIn('lc_next=;', h.get_all('Set-Cookie')[1])
+
+    def test_invites_and_seeder_flag_map_to_researcher(self):
+        with server.db() as c:
+            token = accounts.create_invite(c, 'Dr R', 1, 'cli')
+            acct, _ = accounts.accept_invite(c, token, 'Dr R')
+            self.assertEqual(acct['role'], 'researcher')
+            accounts.set_seeder(c, 'Dr-R', on=False)
+            self.assertEqual(c.execute("SELECT role FROM accounts WHERE handle='Dr-R'").fetchone()[0], 'contributor')
+            self.assertRaises(accounts.wt.Invalid, accounts.set_role, c, 'Dr-R', 'superuser', 'cli')
+
+    def test_rate_limits_answer_429_with_retry_after(self):
+        server.ratelimit.buckets = server.ratelimit.Buckets({'read': (60, 3), 'write': (60, 2), 'auth': (60, 1)})
+        codes = [self.req('/challenge/problems', ip='10.9.9.9')[0] for _ in range(4)]
+        self.assertEqual(codes[:3], [200, 200, 200])
+        status, body, h = self.req('/challenge/problems', ip='10.9.9.9')
+        self.assertEqual(status, 429)
+        self.assertGreaterEqual(int(h['Retry-After']), 1)
+        self.assertEqual(self.req('/challenge/problems', ip='10.9.9.10')[0], 200)   # other addresses are unaffected
+        self.assertEqual(self.req('/challenge/api/health', ip='10.9.9.9')[0], 200)  # health checks are never limited
+        self.assertEqual(self.req('/challenge/admin/login', form=dict(token='x'), ip='10.9.9.11')[0], 403)
+        self.assertEqual(self.req('/challenge/admin/login', form=dict(token='x'), ip='10.9.9.11')[0], 429)
+        self.assertGreaterEqual(server.ratelimit.traffic.total('limited'), 2)
+
+
+class Limits(unittest.TestCase):
+    def test_bucket_refills_over_time(self):
+        t = [0.0]
+        b = server.ratelimit.Buckets({'read': (60, 2)}, clock=lambda: t[0])
+        self.assertEqual([b.take('read', 'a') for _ in range(3)], [0, 0, 1])
+        t[0] += 1.0
+        self.assertEqual(b.take('read', 'a'), 0)
+        t[0] += 120
+        b.take('read', 'b')
+        self.assertNotIn(('read', 'a'), b.state)   # full buckets are swept
+
+    def test_tiers(self):
+        tier = server.ratelimit.tier
+        self.assertIsNone(tier('GET', '/challenge/api/health'))
+        self.assertEqual(tier('POST', '/challenge/api/work/claim'), 'write')
+        self.assertEqual(tier('POST', '/challenge/admin/login'), 'auth')
+        self.assertEqual(tier('GET', '/challenge/auth/github'), 'auth')
+        self.assertEqual(tier('GET', '/challenge/auth/email/verify'), 'read')
+        self.assertEqual(tier('GET', '/challenge/queue'), 'read')

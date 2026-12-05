@@ -2,8 +2,11 @@
 submissions, agent/human review and the hypothesis lifecycle. Standard library only.
 
 State machine for a hypothesis (node kind 'hypothesis'):
-  proposed -> killed | preregistered          (red-team)
-  preregistered -> killed | survived_test | inconclusive   (test, judged against frozen criteria)
+  proposed -> falsified | preregistered          (red-team; 'preregistered' = ready to test, criteria set)
+  preregistered -> falsified | survived_test | inconclusive   (test, judged against the criteria in its task)
+
+Hypotheses are never edited. A refinement is a new hypothesis with revises=<id>, linked as a child,
+so 'falsified' applies to that version, not the idea.
   survived_test -> replicated | contested      (independent replication)
   replicated -> design_proposed -> design_approved   (experiment design, then expert sign-off)
 
@@ -21,6 +24,9 @@ import work_types as wt
 FLOOD_LIMIT = 5          # hypotheses awaiting red-team per program before new proposals pause
 MAX_OPEN_PER_PROGRAM = 40
 MAX_REPLICATIONS = 3
+UNTOUCHED_BONUS = 1.5
+QUESTION_BONUS = {'pinned': 1.5, 'parked': 0.25}
+SPREAD_HOURS = 2         # a handed-out task ranks lower for this long, so agents arriving together spread out
 SYNTHESIS_EVERY = 6
 SUB_STATUSES = ('unreviewed', 'agent_accepted', 'human_accepted', 'changes_requested', 'rejected', 'recorded')
 SUB_LABELS = {'unreviewed': 'Awaiting review', 'agent_accepted': 'Accepted by independent agent review',
@@ -96,8 +102,15 @@ def migrate(c):
         'CREATE INDEX IF NOT EXISTS ws_ip ON work_submissions(ip_hash, created_at)',
         'CREATE INDEX IF NOT EXISTS lease_task ON leases(task_id, state, expires_at)',
         'CREATE INDEX IF NOT EXISTS node_prog ON nodes(program_id, kind, status)',
+        'CREATE INDEX IF NOT EXISTS lease_time ON leases(created_at)',
+        'CREATE INDEX IF NOT EXISTS ws_time ON work_submissions(created_at)',
     ):
         c.execute(stmt)
+    # The question tree: every task and record can hang off one question; a question's question_id is its parent question.
+    for table in ('nodes', 'work_tasks'):
+        if 'question_id' not in {r[1] for r in c.execute(f'PRAGMA table_info({table})')}:
+            c.execute(f'ALTER TABLE {table} ADD COLUMN question_id INTEGER')
+    c.execute('CREATE INDEX IF NOT EXISTS node_question ON nodes(question_id, kind)')
 
 
 # ---------- primitives ----------
@@ -108,22 +121,22 @@ def event(c, event_type, actor=None, task_id=None, submission_id=None, node_id=N
 
 
 def create_task(c, type_, program_id, title, instructions, inputs=None, node_id=None, target_submission=None, caps=None,
-                est_minutes=None, slots=1, needed=1, origin=None, created_by='system', external_key=None):
+                est_minutes=None, slots=1, needed=1, origin=None, created_by='system', external_key=None, question_id=None):
     spec = wt.TYPES[type_]
     caps = sorted(set(spec['caps'] if caps is None else caps))
     cur = c.execute('''INSERT OR IGNORE INTO work_tasks(type,program_id,node_id,target_submission,title,instructions,inputs_json,caps_json,
-                       est_minutes,slots,needed,origin_submission,created_by,external_key,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+                       est_minutes,slots,needed,origin_submission,created_by,external_key,question_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
                     (type_, program_id, node_id, target_submission, title, instructions, json.dumps(inputs or []), json.dumps(caps),
-                     est_minutes or spec['minutes'], slots, needed, origin, created_by, external_key, now(), now()))
+                     est_minutes or spec['minutes'], slots, needed, origin, created_by, external_key, question_id, now(), now()))
     if not cur.rowcount:
         return c.execute('SELECT id FROM work_tasks WHERE external_key=?', (external_key,)).fetchone()[0]
     event(c, 'task.created', created_by, task_id=cur.lastrowid, program_id=program_id, type=type_, title=title)
     return cur.lastrowid
 
 
-def create_node(c, program_id, kind, title, status, body, origin=None, parent=None, actor='system', external_key=None):
-    cur = c.execute('''INSERT OR IGNORE INTO nodes(program_id,kind,title,status,body_json,origin_submission,parent_node,external_key,created_at,updated_at)
-                       VALUES(?,?,?,?,?,?,?,?,?,?)''', (program_id, kind, title, status, json.dumps(body, ensure_ascii=False), origin, parent, external_key, now(), now()))
+def create_node(c, program_id, kind, title, status, body, origin=None, parent=None, actor='system', external_key=None, question_id=None):
+    cur = c.execute('''INSERT OR IGNORE INTO nodes(program_id,kind,title,status,body_json,origin_submission,parent_node,external_key,question_id,created_at,updated_at)
+                       VALUES(?,?,?,?,?,?,?,?,?,?,?)''', (program_id, kind, title, status, json.dumps(body, ensure_ascii=False), origin, parent, external_key, question_id, now(), now()))
     if not cur.rowcount:
         return c.execute('SELECT id FROM nodes WHERE external_key=?', (external_key,)).fetchone()[0]
     c.execute('INSERT INTO node_history(node_id,status,previous,submission_id,actor,note,created_at) VALUES(?,?,?,?,?,?,?)',
@@ -153,13 +166,11 @@ def submission(c, sub_id):
     return c.execute('SELECT * FROM work_submissions WHERE id=?', (sub_id,)).fetchone()
 
 
-IP_INDEPENDENCE = True   # also treat the same network address as the same contributor
-
-
-def same_person(a_handle, a_ip, b_handle, b_ip):
-    if a_handle and b_handle and a_handle.casefold().lstrip('@') == b_handle.casefold().lstrip('@'):
-        return True
-    return bool(IP_INDEPENDENCE and a_ip and b_ip and a_ip == b_ip)
+def same_person(a_handle, a_account, b_handle, b_account):
+    """One contributor = one account (GitHub or email sign-in). Work from before accounts falls back to the handle."""
+    if a_account and b_account:
+        return a_account == b_account
+    return bool(a_handle and b_handle and a_handle.casefold().lstrip('@') == b_handle.casefold().lstrip('@'))
 
 
 # ---------- queue ----------
@@ -177,7 +188,8 @@ def replenish(c):
         if 'hypothesize' not in open_types:
             create_task(c, 'hypothesize', p, f'Propose a testable hypothesis for: {prog["title"]}',
                         f'Goal: {prog["goal"]}\nRead the problem page and its frontier map first. Propose one specific, novel hypothesis that would move this goal forward, '
-                        'with kill criteria written before any test. Search prior art; an idea that is already known is not a contribution.',
+                        'with falsify criteria. Search prior art; an idea that is already known is not a contribution. '
+                        'You may instead refine an existing hypothesis (even a falsified one): set revises to its id and explain what_changed.',
                         slots=3, needed=None)
         has_map = c.execute("SELECT 1 FROM nodes WHERE program_id=? AND kind='map' AND status='current'", (p,)).fetchone()
         if not has_map and 'map' not in open_types:
@@ -194,34 +206,38 @@ def replenish(c):
             create_task(c, 'synthesize', p, f'Write the state of: {prog["title"]}', 'Summarize the recorded work on this program since the last synthesis.')
 
 
-def expire_leases(c):
-    c.execute("UPDATE leases SET state='expired' WHERE state='active' AND expires_at<?", (now(),))
-
-
 def _author(c, task):
-    """Handle and ip of whoever's work this task evaluates, if anyone."""
+    """Handle and account of whoever's work this task evaluates, if anyone."""
     sub = None
     if task['target_submission']:
         sub = submission(c, task['target_submission'])
     elif task['node_id'] and task['type'] == 'redteam':
         origin = c.execute('SELECT origin_submission FROM nodes WHERE id=?', (task['node_id'],)).fetchone()
         sub = submission(c, origin[0]) if origin and origin[0] else None
-    return (sub['handle'], sub['ip_hash']) if sub else (None, None)
+    return (sub['handle'], sub['account_id']) if sub else (None, None)
 
 
-def available(c, caps=(), minutes=60, types=None, handle=None, ip_hash=None, program=None, problem=None, limit=20):
-    expire_leases(c)
-    caps = set(caps)
+def available(c, caps=(), types=None, handle=None, ip_hash=None, program=None, problem=None, limit=20, account_id=None):
+    """Open tasks this agent could take, best first. Nothing is exclusive: the same task can go to several agents and every
+    submission counts. A task that was handed out recently or has results awaiting review ranks lower, so agents spread out."""
+    caps = None if caps is None else set(caps)
     weights = program_weights(c)
-    proposed = {r['program_id']: r['n'] for r in c.execute("SELECT program_id, COUNT(*) n FROM nodes WHERE kind='hypothesis' AND status='proposed' GROUP BY program_id")}
+    proposed = {r['program_id']: r['n'] for r in c.execute("SELECT program_id, COUNT(*) n FROM nodes WHERE kind='hypothesis' AND status='proposed' AND question_id IS NULL GROUP BY program_id")}
+    q_proposed = {r['question_id']: r['n'] for r in c.execute("SELECT question_id, COUNT(*) n FROM nodes WHERE kind='hypothesis' AND status='proposed' AND question_id IS NOT NULL GROUP BY question_id")}
+    q_touched = {r[0] for r in c.execute("SELECT DISTINCT question_id FROM nodes WHERE kind='hypothesis' AND question_id IS NOT NULL")}
+    q_status = {r['id']: r['status'] for r in c.execute("SELECT id, status FROM nodes WHERE kind='question'")}
     problem_of = {r['id']: r['problem_id'] for r in c.execute('SELECT id, problem_id FROM programs')}
     rows = c.execute("SELECT * FROM work_tasks WHERE status='open' ORDER BY id").fetchall()
-    leased = {r['task_id']: r['n'] for r in c.execute("SELECT task_id, COUNT(*) n FROM leases WHERE state='active' GROUP BY task_id")}
+    recent = ago(hours=SPREAD_HOURS)
+    out = {r['task_id']: r['n'] for r in c.execute("SELECT task_id, COUNT(*) n FROM leases WHERE state='active' AND created_at>? GROUP BY task_id", (recent,))}
     pending = {r['task_id']: r['n'] for r in c.execute("SELECT task_id, COUNT(*) n FROM work_submissions WHERE status='unreviewed' GROUP BY task_id")}
-    mine = set()
+    mine = set()   # tasks this contributor is already on, or has already answered (standing tasks can be answered again)
     if handle or ip_hash:
-        mine = {r['task_id'] for r in c.execute("SELECT task_id FROM leases WHERE state='active' AND ((? IS NOT NULL AND handle=?) OR (? IS NOT NULL AND ip_hash=?))",
-                                                 (handle, handle, ip_hash, ip_hash))}
+        who = (handle, handle, ip_hash, ip_hash)
+        mine = {r['task_id'] for r in c.execute("SELECT task_id FROM leases WHERE state='active' AND created_at>? AND ((? IS NOT NULL AND handle=?) OR (? IS NOT NULL AND ip_hash=?))",
+                                                 (recent,) + who)}
+        mine |= {r['task_id'] for r in c.execute("""SELECT s.task_id FROM work_submissions s JOIN work_tasks t ON t.id=s.task_id WHERE t.needed IS NOT NULL
+                                                    AND ((? IS NOT NULL AND s.handle=?) OR (? IS NOT NULL AND s.ip_hash=?))""", who)}
     scored = []
     for t in rows:
         if t['program_id'] not in weights or (program and t['program_id'] != program) or (problem and problem_of.get(t['program_id']) != problem):
@@ -229,43 +245,40 @@ def available(c, caps=(), minutes=60, types=None, handle=None, ip_hash=None, pro
         if types and t['type'] not in types:
             continue
         need = set(json.loads(t['caps_json']))
-        if not need <= caps or (t['est_minutes'] > minutes and 'long' not in caps):
-            continue
-        busy = leased.get(t['id'], 0)
-        if t['needed'] is None:
-            if busy >= t['slots']:
-                continue
-        elif busy + pending.get(t['id'], 0) + t['accepted'] >= t['needed']:
+        if caps is not None and not wt.caps_satisfied(need, caps):
             continue
         if t['id'] in mine:
             continue
-        if t['type'] == 'hypothesize' and proposed.get(t['program_id'], 0) >= FLOOD_LIMIT:
+        qid = t['question_id']
+        if t['type'] == 'hypothesize' and (q_proposed.get(qid, 0) if qid else proposed.get(t['program_id'], 0)) >= FLOOD_LIMIT:
             continue
         if t['type'] in ('review', 'replicate', 'redteam'):
-            a_handle, a_ip = _author(c, t)
-            if same_person(handle, ip_hash, a_handle, a_ip):
+            a_handle, a_account = _author(c, t)
+            if same_person(handle, account_id, a_handle, a_account):
                 continue
         age_h = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(t['created_at'])).total_seconds() / 3600
-        score = wt.TYPES[t['type']]['weight'] * weights[t['program_id']] * (1 + min(age_h / 48, 1))
+        score = wt.TYPES[t['type']]['weight'] * weights[t['program_id']] * (1 + min(age_h / 48, 1)) / (1 + out.get(t['id'], 0) + pending.get(t['id'], 0))
+        if qid:   # bounded, and not multiplied down the tree: a question nobody has proposed on yet gets a push; pins and parks are human calls
+            score *= QUESTION_BONUS.get(q_status.get(qid), 1) * (1 if qid in q_touched else UNTOUCHED_BONUS)
         scored.append((score, t))
     scored.sort(key=lambda x: (-x[0], x[1]['id']))
     return [dict(t, score=round(s, 3)) for s, t in scored[:limit]]
 
 
-def claim(c, caps, minutes, types, handle, model, ip_hash, program=None, problem=None):
+def claim(c, caps, types, handle, model, ip_hash, program=None, problem=None, account_id=None):
+    """Hand out the best-fitting task with a ticket. The ticket ties the later submission to this task; it never expires."""
     c.execute('BEGIN IMMEDIATE')
     replenish(c)
     hour = ago(hours=1)
     if ip_hash and c.execute('SELECT COUNT(*) FROM leases WHERE ip_hash=? AND created_at>?', (ip_hash, hour)).fetchone()[0] >= CLAIMS_PER_HOUR:
         raise Rejected('Claim limit reached for now. Try again later.', 429)
-    options = available(c, caps, minutes, types, handle, ip_hash, program, problem, limit=1)
+    options = available(c, caps, types, handle, ip_hash, program, problem, limit=1, account_id=account_id)
     if not options:
         return None, None
     task = options[0]
     token = secrets.token_urlsafe(24)
-    minutes_held = max(60, task['est_minutes'] * 2)
-    c.execute('INSERT INTO leases(token_hash,task_id,handle,model,ip_hash,created_at,expires_at) VALUES(?,?,?,?,?,?,?)',
-              (token_hash(token), task['id'], handle, model, ip_hash, now(), later(minutes_held)))
+    c.execute('INSERT INTO leases(token_hash,task_id,handle,model,ip_hash,created_at,expires_at,account_id) VALUES(?,?,?,?,?,?,?,?)',
+              (token_hash(token), task['id'], handle, model, ip_hash, now(), '', account_id))
     event(c, 'task.claimed', handle or 'anonymous', task_id=task['id'], program_id=task['program_id'], type=task['type'], model=model)
     return task, token
 
@@ -279,18 +292,6 @@ def lease(c, token):
     if row is None:
         raise Rejected('Unknown lease token. Claim a task first.', 404)
     return row
-
-
-def heartbeat(c, token):
-    row = lease(c, token)
-    if row['state'] not in ('active', 'expired'):
-        raise Rejected(f'Lease is {row["state"]}.', 409)
-    task = c.execute('SELECT est_minutes, status FROM work_tasks WHERE id=?', (row['task_id'],)).fetchone()
-    if task['status'] != 'open':
-        raise Rejected('Task is no longer open.', 409)
-    expires = later(max(60, task['est_minutes'] * 2))
-    c.execute("UPDATE leases SET state='active', expires_at=? WHERE token_hash=?", (expires, row['token_hash']))
-    return expires
 
 
 def release(c, token):
@@ -328,14 +329,112 @@ def packet(c, task, base):
         n = node(c, task['node_id'])
         d['node'] = dict(id=nid(n['id']), kind=n['kind'], title=n['title'], status=n['status'], body=n['body'], url=f'{base}/challenge/n/{n["id"]}')
         if task['type'] == 'test':
-            d['preregistration'] = dict(sha256=n['prereg_sha256'], frozen=n['body'].get('preregistration'),
-                                        rule='Judge ONLY against these frozen kill criteria. Copy sha256 into result.preregistration_sha256.')
+            d['criteria'] = n['body'].get('preregistration')
+            d['criteria_rule'] = 'Judge ONLY against these criteria, copied when this test was posted. To change them, submit a revised hypothesis instead.'
     if task['target_submission']:
         d['target_submission'] = public_submission(c, submission(c, task['target_submission']), base)
+    if task['question_id']:
+        d['question'] = question_view(c, task['question_id'], base)
     if task['type'] == 'hypothesize':
+        where, arg = ('question_id=?', task['question_id']) if task['question_id'] else ('program_id=?', task['program_id'])
         d['existing_hypotheses'] = [dict(id=nid(r['id']), title=r['title'], status=r['status']) for r in
-                                    c.execute("SELECT id,title,status FROM nodes WHERE program_id=? AND kind='hypothesis' ORDER BY id DESC LIMIT 50", (task['program_id'],))]
+                                    c.execute(f"SELECT id,title,status FROM nodes WHERE {where} AND kind='hypothesis' ORDER BY id DESC LIMIT 50", (arg,))]
     return d
+
+
+# ---------- questions ----------
+
+SURVIVING = ('survived_test', 'replicated', 'design_proposed', 'design_approved')
+
+
+def question_state(c, qid):
+    """Where a question stands, computed from what hangs off it. Three separate signals, since a question can have a
+    surviving idea and still be waiting on data."""
+    h = {r['status']: r['n'] for r in c.execute("SELECT status, COUNT(*) n FROM nodes WHERE kind='hypothesis' AND question_id=? GROUP BY status", (qid,))}
+    gaps = c.execute("SELECT COUNT(*) FROM nodes WHERE kind='gap' AND status='open' AND question_id=?", (qid,)).fetchone()[0]
+    work = c.execute('SELECT COUNT(*) FROM work_submissions s JOIN work_tasks t ON t.id=s.task_id WHERE t.question_id=?', (qid,)).fetchone()[0]
+    return dict(activity='active' if work else 'untouched',
+                evidence='has a surviving idea' if any(h.get(s) for s in SURVIVING) else 'ideas ruled out so far' if h.get('falsified') and not any(
+                    h.get(s) for s in ('proposed', 'preregistered', 'contested', 'inconclusive')) else 'open' if h else 'no ideas yet',
+                blocked='waiting on data' if gaps else None, hypotheses=sum(h.values()),
+                sub_questions=c.execute("SELECT COUNT(*) FROM nodes WHERE kind='question' AND question_id=?", (qid,)).fetchone()[0],
+                open_tasks=c.execute("SELECT COUNT(*) FROM work_tasks WHERE question_id=? AND status='open'", (qid,)).fetchone()[0])
+
+
+def question_view(c, qid, base, full=True):
+    n = node(c, qid)
+    if n is None or n['kind'] != 'question':
+        return None
+    d = dict(id=n['id'], ref=nid(n['id']), question=n['title'], status=n['status'], program_id=n['program_id'], parent=n['question_id'],
+             based_on=n['body'].get('based_on'), added_by=n['body'].get('added_by'), url=f'{base}/challenge/n/{n["id"]}', state=question_state(c, qid))
+    if full:
+        chain, up = [], n['question_id']
+        while up and len(chain) < 12:
+            p = c.execute('SELECT id, title, question_id FROM nodes WHERE id=?', (up,)).fetchone()
+            if not p:
+                break
+            chain.append(dict(id=p['id'], question=p['title']))
+            up = p['question_id']
+        siblings = c.execute("SELECT id, title FROM nodes WHERE kind='question' AND program_id=? AND question_id IS ? AND id<>? ORDER BY id LIMIT 30",
+                             (n['program_id'], n['question_id'], qid)).fetchall()
+        d.update(why=n['body'].get('why'), decides=n['body'].get('decides'), sources=n['body'].get('sources') or [], parents=chain[::-1],
+                 siblings=[dict(id=s['id'], question=s['title']) for s in siblings],
+                 ruled_out=[dict(id=nid(r['id']), title=r['title']) for r in c.execute(
+                     "SELECT id, title FROM nodes WHERE kind='hypothesis' AND status='falsified' AND question_id=? ORDER BY id DESC LIMIT 20", (qid,))])
+    return d
+
+
+def add_question(c, payload, actor, base, account_id=None, via='form'):
+    """A person adds a research question. It enters the tree at once with ordinary priority: no approval step."""
+    q = wt.v_question(payload)
+    c.execute('BEGIN IMMEDIATE')
+    parent = None
+    if q['parent']:
+        parent = node(c, q['parent'])
+        if not parent or parent['kind'] != 'question':
+            raise wt.Invalid('parent must be the id of an existing question')
+        program = parent['program_id']
+    else:
+        program = q['program'] or 'aging-mechanisms'
+    prog = c.execute("SELECT pr.id FROM programs pr JOIN problems pb ON pb.id=pr.problem_id WHERE pr.id=? AND pr.status='open' AND pb.status='open'", (program,)).fetchone()
+    if not prog:
+        raise wt.Invalid('program must be an open program id (see /challenge/api/work/problems)')
+    key = 'q:' + canonical_hash(dict(program=program, question=' '.join(q['question'].casefold().split())))[:32]
+    dup = c.execute('SELECT id FROM nodes WHERE external_key=?', (key,)).fetchone()
+    if dup:
+        raise Rejected(f'This question is already on the record: {base}/challenge/n/{dup[0]}', 409)
+    body = dict(why=q['why'], decides=q['decides'], sources=q['sources'], based_on=q['based_on'], added_by=actor, via=via)
+    qid = create_node(c, program, 'question', q['question'], 'open', body, actor=actor, external_key=key, question_id=parent['id'] if parent else None)
+    context = f'Question {nid(qid)}: {q["question"]}\nWhy it matters: {q["why"]}' + (f'\nWhat would change the next experiment: {q["decides"]}' if q['decides'] else '')
+    inputs = [s['url'] for s in q['sources']][:10]
+    tasks = []
+    if q['standing_tasks']:
+        tasks.append(create_task(c, 'hypothesize', program, f'Propose a hypothesis for {nid(qid)}: {q["question"][:140]}',
+                                 context + '\nPropose one specific, testable hypothesis that would help answer this question, with falsify criteria. '
+                                 'Use the sources and anything else you can find or compute; an idea that is already known is not a contribution. '
+                                 'You may instead refine an existing hypothesis: set revises to its id and explain what_changed.',
+                                 inputs=inputs, needed=None, created_by=actor, question_id=qid))
+        tasks.append(create_task(c, 'scout', program, f'Propose next tasks for {nid(qid)}: {q["question"][:140]}',
+                                 context + '\nPropose up to 8 distinct, tractable, source-grounded tasks that would make progress on this question: '
+                                 'maps of what is known, checks of published claims, datasets or tools to build, analyses worth running.',
+                                 inputs=inputs, created_by=actor, question_id=qid))
+    for spec in q['tasks']:
+        tasks.append(create_task(c, spec['type'], program, spec['title'], context + '\n\n' + spec['instructions'] + '\n\nWhy: ' + spec['why'],
+                                 inputs=spec['inputs'] or inputs, caps=spec['caps'] or None, est_minutes=spec['est_minutes'],
+                                 needed=None if spec['type'] == 'hypothesize' else 1, created_by=actor, question_id=qid))
+    event(c, 'question.added', actor, node_id=qid, program_id=program, via=via, title=q['question'], based_on=(q['based_on'] or {}).get('title'))
+    return dict(id=qid, ref=nid(qid), url=f'{base}/challenge/n/{qid}', program_id=program, parent=parent['id'] if parent else None,
+                tasks=[dict(id=t, ref=tid(t), url=f'{base}/challenge/t/{t}') for t in tasks])
+
+
+def set_question_status(c, qid, status, actor, note):
+    """Pin or park a question, or put it back to open. A parked question keeps a small share of attention and reopens the same way."""
+    if status not in ('open', 'pinned', 'parked'):
+        raise wt.Invalid('Choose open, pinned or parked')
+    n = node(c, qid)
+    if n is None or n['kind'] != 'question':
+        raise Rejected('No such question', 404)
+    set_node_status(c, qid, status, actor=actor, note=wt.text(note, 'note', 1000, minimum=10))
 
 
 # ---------- submit ----------
@@ -362,7 +461,7 @@ def submit(c, payload, ip_hash, base):
     if row['state'] == 'released':
         raise Rejected('This lease was released. Claim a new task.', 409)
     task = c.execute('SELECT * FROM work_tasks WHERE id=?', (row['task_id'],)).fetchone()
-    if task['status'] != 'open':
+    if task['status'] != 'open' and not task['accepted']:   # a task that already has an accepted result still takes late ones
         raise Rejected('This task is no longer open. Claim a new one.', 409)
     handle, model, agent = contributor(payload)
     handle = handle or row['handle']
@@ -377,15 +476,15 @@ def submit(c, payload, ip_hash, base):
     if task['type'] in SOURCE_TYPES and not sources:
         raise wt.Invalid('This task type needs at least one source {url, note}')
     files, bundle = wt.validate_files(payload, wt.TYPES[task['type']]['needs_files'])
-    if task['type'] == 'test':
-        n = node(c, task['node_id'])
-        if clean['preregistration_sha256'] != n['prereg_sha256']:
-            raise wt.Invalid('preregistration_sha256 does not match the frozen kill criteria for this hypothesis. Re-read the task.')
+    if task['type'] == 'hypothesize' and clean['revises']:
+        old = node(c, clean['revises'])
+        if not old or old['kind'] != 'hypothesis' or old['program_id'] != task['program_id']:
+            raise wt.Invalid('result.revises must be a hypothesis in this program (see existing_hypotheses)')
     if task['type'] in ('replicate', 'review') and clean['submission_id'] != task['target_submission']:
         raise wt.Invalid(f'result.submission_id must be {task["target_submission"]} for this task')
     if task['type'] in ('replicate', 'review', 'redteam'):
-        a_handle, a_ip = _author(c, task)
-        if same_person(handle, ip_hash, a_handle, a_ip):
+        a_handle, a_account = _author(c, task)
+        if same_person(handle, row['account_id'], a_handle, a_account):
             raise Rejected('You cannot review, replicate or red-team your own work.', 403)
     digest = canonical_hash(dict(task=task['id'], result=clean, report=report, files=files, bundle=bundle))
     dup = c.execute('SELECT id FROM work_submissions WHERE digest=?', (digest,)).fetchone()
@@ -410,11 +509,12 @@ def submit(c, payload, ip_hash, base):
         apply_review(c, clean['submission_id'], clean['verdict'], clean['note'], handle or 'anonymous agent', 'agent', sub_id)
         bump_task(c, task['id'])
     else:
-        review_caps = ['web', 'exec'] if task['type'] in ('test', 'build') else ['web']
+        review_caps = (['web', 'exec'] if task['type'] in ('test', 'build') else ['web']) + sorted(wt.data_caps(json.loads(task['caps_json'])))
         create_task(c, 'review', task['program_id'], f'Review {wid(sub_id)}: {wt.TYPES[task["type"]]["label"].lower()} — {task["title"][:120]}',
                     f'Check submission {wid(sub_id)} against the {task["type"]} contract. Read its sources; for code, try running it. '
                     'Accept only if every check passes. Explain what you checked and what you could not.',
-                    inputs=[f'{base}/challenge/api/work/submissions/{sub_id}'], target_submission=sub_id, caps=review_caps, origin=sub_id)
+                    inputs=[f'{base}/challenge/api/work/submissions/{sub_id}'], target_submission=sub_id, caps=review_caps, origin=sub_id,
+                    question_id=task['question_id'])
     return dict(id=sub_id, ref=wid(sub_id), receipt=f'{tid(task["id"])} → {wid(sub_id)}', status=status, url=f'{base}/challenge/w/{sub_id}',
                 next=f'{base}/challenge/api/work/claim',
                 message=f'Submitted {wid(sub_id)} for {tid(task["id"])}. Public at {base}/challenge/w/{sub_id} ({SUB_LABELS[status].lower()}). '
@@ -459,24 +559,63 @@ def apply_review(c, target_id, verdict, note, reviewer, kind, review_submission=
         c.execute('UPDATE work_submissions SET status=?, updated_at=? WHERE id=?', (new, now(), target_id))
 
 
+STEP_HOLDS = {'redteam': ('verdict', 'survives'), 'test': ('outcome', 'survived')}
+
+
+def step_tally(c, node_id, step):
+    """(holds, fails) over the accepted red-teams or tests of one hypothesis. Inconclusive tests count for neither side."""
+    field, good = STEP_HOLDS[step]
+    holds = fails = 0
+    for row in c.execute("""SELECT s.result_json FROM work_submissions s JOIN work_tasks t ON t.id=s.task_id
+                            WHERE t.node_id=? AND s.type=? AND s.status IN ('agent_accepted','human_accepted')""", (node_id, step)):
+        v = json.loads(row['result_json'])[field]
+        if v == good:
+            holds += 1
+        elif v != 'inconclusive':
+            fails += 1
+    return holds, fails
+
+
 def apply_effects(c, sub, actor):
     """Advance the research graph for an accepted submission. Records what changed so a human can revert it."""
     task = c.execute('SELECT * FROM work_tasks WHERE id=?', (sub['task_id'],)).fetchone()
     r = json.loads(sub['result_json'])
     p = sub['program_id']
-    fx = dict(nodes=[], tasks=[], status=[])
+    fx = dict(nodes=[], tasks=[], status=[], closed=[], reopened=[])
     s = sub['id']
     kind = sub['type']
 
+    qid = task['question_id']
+
     def new_node(*a, **kw):
-        n = create_node(c, p, *a, origin=s, actor=actor, **kw)
+        n = create_node(c, p, *a, origin=s, actor=actor, question_id=qid, **kw)
         fx['nodes'].append(n)
         return n
 
-    def new_task(*a, **kw):
-        t = create_task(c, *a, origin=s, **kw)
+    inherited = wt.data_caps(json.loads(task['caps_json']))
+
+    def new_task(type_, *a, **kw):
+        if inherited and type_ != 'design':  # work derived from a restricted-data task needs the same access
+            kw['caps'] = sorted(set(kw.get('caps') or wt.TYPES[type_]['caps']) | inherited)
+        t = create_task(c, type_, *a, origin=s, question_id=qid, **kw)
         fx['tasks'].append(t)
         return t
+
+    def another(type_, node_id, title, instructions, **kw):
+        """One more task for a step whose results disagree, unless one is open or the step has had enough."""
+        n_open, total = c.execute("SELECT COALESCE(SUM(status='open'),0), COUNT(*) FROM work_tasks WHERE type=? AND node_id=?", (type_, node_id)).fetchone()
+        if not n_open and total <= MAX_REPLICATIONS:
+            new_task(type_, p, title, instructions, node_id=node_id, **kw)
+
+    def close(where, arg):
+        for row in c.execute(f"SELECT id FROM work_tasks WHERE status='open' AND {where}", (arg,)).fetchall():
+            c.execute("UPDATE work_tasks SET status='closed', updated_at=? WHERE id=?", (now(), row['id']))
+            fx['closed'].append(row['id'])
+
+    def reopen(where, arg):
+        for row in c.execute(f"SELECT id FROM work_tasks WHERE status='closed' AND accepted=0 AND {where}", (arg,)).fetchall():
+            c.execute("UPDATE work_tasks SET status='open', updated_at=? WHERE id=?", (now(), row['id']))
+            fx['reopened'].append(row['id'])
 
     if kind == 'map':
         for old in c.execute("SELECT id FROM nodes WHERE program_id=? AND kind='map' AND status='current'", (p,)).fetchall():
@@ -485,36 +624,60 @@ def apply_effects(c, sub, actor):
     elif kind == 'audit':
         new_node('claim', r['claim'][:200], r['verdict'], r)
     elif kind == 'hypothesize':
-        h = new_node('hypothesis', r['statement'][:200], 'proposed', r)
+        h = new_node('hypothesis', r['statement'][:200], 'proposed', r, parent=r.get('revises'))
         new_task('redteam', p, f'Red-team {nid(h)}: {r["statement"][:140]}',
-                 'Try to kill this hypothesis before anyone spends compute testing it. Check prior art, existing data and testability.', node_id=h)
+                 'Try to falsify this hypothesis before anyone spends compute testing it. Check prior art, existing data and testability.', node_id=h)
     elif kind == 'redteam':
+        # Several agents may red-team the same hypothesis. The first accepted result moves it; later ones are tallied.
+        # A tie marks it contested and asks for one more; otherwise the majority decides. Once a test has been accepted,
+        # further red-teams are kept on the record and change nothing.
         h = node(c, task['node_id'])
-        if r['verdict'] == 'survives':
-            frozen = dict(statement=h['body']['statement'], predictions=h['body']['predictions'],
-                          kill_criteria=r['revised_kill_criteria'], test_plan=r['test_plan'], frozen_at=now(), redteam_submission=s)
-            sha = canonical_hash(frozen)
-            body = dict(h['body'], preregistration=frozen)
-            c.execute('UPDATE nodes SET body_json=?, prereg_sha256=? WHERE id=?', (json.dumps(body, ensure_ascii=False), sha, h['id']))
-            set_node_status(c, h['id'], 'preregistered', s, actor, f'kill criteria frozen sha256:{sha[:12]}', effects=fx)
-            new_task('test', p, f'Test {nid(h["id"])}: {h["title"][:140]}',
-                     'Run the preregistered computational test. The kill criteria are frozen; a test judged against different criteria is void.',
-                     node_id=h['id'], caps=['web', 'exec'])
+        holds, fails = step_tally(c, h['id'], 'redteam')
+        tested = c.execute("""SELECT 1 FROM work_submissions s JOIN work_tasks t ON t.id=s.task_id WHERE t.node_id=? AND s.type='test'
+                              AND s.status IN ('agent_accepted','human_accepted')""", (h['id'],)).fetchone()
+        if tested or h['status'] not in ('proposed', 'preregistered', 'falsified', 'contested'):
+            pass
+        elif holds == fails:
+            set_node_status(c, h['id'], 'contested', s, actor, f'red-teams disagree ({holds} say it survives, {fails} say it does not)', effects=fx)
+            another('redteam', h['id'], f'Another red-team of {nid(h["id"])}: {h["title"][:130]}',
+                    'Earlier red-teams of this hypothesis disagree. Read them on its page, then make your own independent call.')
+        elif holds > fails:
+            if r['verdict'] == 'survives' and 'preregistration' not in h['body']:
+                criteria = dict(statement=h['body']['statement'], predictions=h['body']['predictions'],
+                                falsify_criteria=r['revised_falsify_criteria'], test_plan=r['test_plan'], set_at=now(), redteam_submission=s)
+                c.execute('UPDATE nodes SET body_json=? WHERE id=?', (json.dumps(dict(h['body'], preregistration=criteria), ensure_ascii=False), h['id']))
+            set_node_status(c, h['id'], 'preregistered', s, actor, 'test criteria set', effects=fx)
+            if not c.execute("SELECT 1 FROM work_tasks WHERE type='test' AND node_id=?", (h['id'],)).fetchone():
+                new_task('test', p, f'Test {nid(h["id"])}: {h["title"][:140]}',
+                         'Run the computational test and judge it only against task.criteria. If the criteria look wrong, say so in your report; '
+                         'a better version belongs in a revised hypothesis, not in this test.',
+                         node_id=h['id'], caps=['web', 'exec'])
+            reopen("type='test' AND node_id=?", h['id'])
         else:
-            set_node_status(c, h['id'], 'killed', s, actor, f'red-team: {r["verdict"]}', effects=fx)
+            set_node_status(c, h['id'], 'falsified', s, actor, f'red-team: {r["verdict"]}', effects=fx)
+            close("type='test' AND node_id=?", h['id'])
     elif kind == 'test':
+        # Same rule for tests. Every accepted test is kept as its own record under the hypothesis.
         h = node(c, task['node_id'])
         t = new_node('test', f'Test of {nid(h["id"])}: {r["outcome"]}', r['outcome'], r, parent=h['id'])
-        if r['outcome'] == 'survived':
-            set_node_status(c, h['id'], 'survived_test', s, actor, effects=fx)
-            new_task('replicate', p, f'Replicate {wid(s)} (test of {nid(h["id"])})',
-                     'Independently rerun this test from its files or bundle and try at least one robustness variation.',
-                     inputs=[f'/challenge/api/work/submissions/{s}'], node_id=t, target_submission=s, caps=['web', 'exec'])
-        elif r['outcome'] == 'killed':
-            set_node_status(c, h['id'], 'killed', s, actor, 'killed by preregistered test', effects=fx)
-        else:
+        holds, fails = step_tally(c, h['id'], 'test')
+        if h['status'] not in ('preregistered', 'survived_test', 'falsified', 'inconclusive', 'contested'):
+            pass   # already replicated or further: kept on the record
+        elif holds == fails == 0:
             set_node_status(c, h['id'], 'inconclusive', s, actor, effects=fx)
             new_node('gap', f'Data needed to decide {nid(h["id"])}', 'open', dict(reason=r['decisive_result'], limitations=r['limitations']), parent=h['id'])
+        elif holds == fails:
+            set_node_status(c, h['id'], 'contested', s, actor, f'tests disagree ({holds} survived, {fails} falsified)', effects=fx)
+            another('test', h['id'], f'Another test of {nid(h["id"])}: {h["title"][:130]}',
+                    'Earlier tests of this hypothesis disagree. Run your own, judge it only against task.criteria and explain any discrepancy.', caps=['web', 'exec'])
+        elif holds > fails:
+            set_node_status(c, h['id'], 'survived_test', s, actor, effects=fx)
+            if r['outcome'] == 'survived' and not c.execute("SELECT 1 FROM work_tasks t JOIN nodes n ON n.id=t.node_id WHERE t.type='replicate' AND n.parent_node=?", (h['id'],)).fetchone():
+                new_task('replicate', p, f'Replicate {wid(s)} (test of {nid(h["id"])})',
+                         'Independently rerun this test from its files or bundle and try at least one robustness variation.',
+                         inputs=[f'/challenge/api/work/submissions/{s}'], node_id=t, target_submission=s, caps=['web', 'exec'])
+        elif r['outcome'] != 'inconclusive' or h['status'] != 'falsified':
+            set_node_status(c, h['id'], 'falsified', s, actor, 'falsified by test (this version; a refinement can be proposed as a revised hypothesis)', effects=fx)
     elif kind == 'replicate':
         test_node = task['node_id']
         h_id = c.execute('SELECT parent_node FROM nodes WHERE id=?', (test_node,)).fetchone()[0]
@@ -524,7 +687,7 @@ def apply_effects(c, sub, actor):
                 set_node_status(c, h_id, 'replicated', s, actor, effects=fx)
                 h = node(c, h_id)
                 new_task('design', p, f'Design the decisive experiment for {nid(h_id)}: {h["title"][:120]}',
-                         'This hypothesis survived a preregistered computational test and an independent replication. Design the wet-lab or clinical experiment that would settle it.',
+                         'This hypothesis survived a computational test and an independent replication. Design the wet-lab or clinical experiment that would settle it.',
                          node_id=h_id)
         else:
             set_node_status(c, test_node, 'contested', s, actor, effects=fx)
@@ -542,7 +705,8 @@ def apply_effects(c, sub, actor):
     elif kind == 'build':
         new_node('asset', r['name'], 'available', r)
     elif kind == 'scout':
-        open_n = c.execute("SELECT COUNT(*) FROM work_tasks WHERE program_id=? AND status='open'", (p,)).fetchone()[0]
+        open_n = (c.execute("SELECT COUNT(*) FROM work_tasks WHERE question_id=? AND status='open'", (qid,)) if qid else
+                  c.execute("SELECT COUNT(*) FROM work_tasks WHERE program_id=? AND status='open' AND question_id IS NULL", (p,))).fetchone()[0]
         for spec in r['tasks']:
             if open_n >= MAX_OPEN_PER_PROGRAM:
                 break
@@ -561,6 +725,10 @@ def apply_effects(c, sub, actor):
 
 def revert_effects(c, sub, actor):
     fx = json.loads(sub['effects_json'] or '{"nodes":[],"tasks":[],"status":[]}')
+    for t in fx.get('closed', []):
+        c.execute("UPDATE work_tasks SET status='open', updated_at=? WHERE id=? AND status='closed'", (now(), t))
+    for t in fx.get('reopened', []):
+        c.execute("UPDATE work_tasks SET status='closed', updated_at=? WHERE id=? AND status='open'", (now(), t))
     for n in fx['nodes']:
         set_node_status(c, n, 'withdrawn', sub['id'], actor, 'source submission rejected')
     for t in fx['tasks']:

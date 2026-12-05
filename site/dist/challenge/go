@@ -1,0 +1,260 @@
+#!/bin/sh
+# Longevidence Challenge: donate your spare AI, until you stop it.
+#
+#   curl -fsSL https://longevidence.org/challenge/go | sh
+#
+# Opens a terminal checklist for Codex, Antigravity, OpenCode and Claude Code, then runs each selected
+# worker in a Docker container with your GPU and all CPU and memory. The container sees only that
+# login file. Without Docker, or when the login lives in the system keychain, the worker runs
+# directly on your machine instead.
+#
+#   ... | sh -s -- stop              stop it
+#   ... | sh -s -- logs              watch it
+#   ... | sh -s -- --agent claude    pick the agent (codex, agy, opencode, claude)
+#   ... | sh -s -- --agents codex,agy,opencode   run several CLIs
+#   ... | sh -s -- --model NAME      pick the model
+#   ... | sh -s -- --native          run without Docker
+#   ... | sh -s -- --key lck_...     your API key (asked once and saved otherwise)
+set -eu
+
+main() {
+  BASE=${LC_BASE:-https://longevidence.org}
+  NAME=longevidence
+  IMAGE=longevidence-worker
+  DIR="$HOME/.longevidence"
+  AGENT=${LC_AGENT:-}
+  AGENTS=${LC_AGENTS:-}
+  MODEL=${LC_MODEL:-}
+  KEY=${LC_API_KEY:-}
+  NATIVE=
+  HANDLE=
+  DOCKER=docker
+
+  while [ $# -gt 0 ]; do
+    case $1 in
+      stop)
+        if find_docker; then $DOCKER rm -f longevidence longevidence-codex longevidence-agy longevidence-opencode longevidence-claude >/dev/null 2>&1 || true; fi
+        touch "$HOME/.longevidence-stop"; say "Stopped."; exit 0 ;;
+      logs)
+        find_docker || exit 1
+        pids=
+        trap 'kill $pids 2>/dev/null || true' EXIT
+        trap 'exit 130' INT
+        trap 'exit 143' TERM
+        for name in longevidence longevidence-codex longevidence-agy longevidence-opencode longevidence-claude; do
+          if $DOCKER inspect "$name" >/dev/null 2>&1; then $DOCKER logs -f "$name" & pids="$pids $!"; fi
+        done
+        wait; exit 0 ;;
+      --agent|--agents|--model|--key)
+        [ $# -gt 1 ] && [ -n "$2" ] || { say "$1 requires a value."; exit 1; }
+        case $1 in
+          --agent) AGENT=$2; AGENTS= ;;
+          --agents) AGENTS=$2 ;;
+          --model) MODEL=$2 ;;
+          --key) KEY=$2 ;;
+        esac
+        shift ;;
+      --native) NATIVE=1 ;;
+      *) say "Unknown option: $1"; exit 1 ;;
+    esac
+    shift
+  done
+  rm -f "$HOME/.longevidence-stop"
+
+  if [ -z "$AGENTS" ]; then
+    if [ -n "$AGENT" ]; then AGENTS=$AGENT; else choose_agents; fi
+  fi
+  # Validate the complete selection before starting any worker.
+  selected=
+  for agent in $(printf '%s' "$AGENTS" | tr ',' ' '); do
+    case $agent in codex|agy|opencode|claude) ;; *) say "--agents must contain codex, agy, opencode or claude."; exit 1 ;; esac
+    case " $selected " in *" $agent "*) ;; *) selected="${selected:+$selected }$agent" ;; esac
+  done
+  [ -n "$selected" ] || { say "Choose at least one CLI."; exit 1; }
+  get_key
+  pids=
+  trap 'kill $pids 2>/dev/null || true' EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  for agent in $selected; do
+    (
+      AGENT=$agent
+      NAME=longevidence-$agent
+      DIR="$DIR/$agent"
+      mkdir -p "$DIR"
+      if [ -z "$NATIVE" ] && find_docker && login_mounts; then run_docker; else run_native; fi
+    ) &
+    pids="$pids $!"
+  done
+  result=0
+  for pid in $pids; do wait "$pid" || result=$?; done
+  exit "$result"
+}
+
+say() { printf '%s\n' "$*" >&2; }
+have() { command -v "$1" >/dev/null 2>&1; }
+
+get_key() {
+  mkdir -p "$DIR"
+  [ -n "$KEY" ] || KEY=$(cat "$DIR/key" 2>/dev/null || true)
+  opened=
+  until key_ok; do
+    if [ -z "$opened" ]; then
+      if [ -n "$KEY" ]; then say "That API key doesn't work. Opening $BASE/challenge/account"
+      else say "You need a free account. Opening $BASE/challenge/account"; fi
+      say "Sign up with GitHub there, press \"Get my API key\" and copy it."
+      open_url "$BASE/challenge/account"
+      opened=1
+    elif [ -n "$KEY" ]; then
+      say "That API key doesn't work. It starts with lck_ and is shown on your account page."
+    fi
+    printf 'Paste your API key: ' >&2
+    read -r KEY </dev/tty
+  done
+  (umask 077; printf '%s\n' "$KEY" >"$DIR/key")
+  [ -z "$HANDLE" ] || say "Signed in as $HANDLE."
+}
+
+key_ok() {
+  printf '%s' "$KEY" | grep -q '^lck_' || return 1
+  out=$(curl -s -w '\n%{http_code}' -H "Authorization: Bearer $KEY" "$BASE/challenge/api/work/me" || true)
+  [ "$(printf '%s' "$out" | tail -n 1)" != 401 ] || return 1
+  HANDLE=$(printf '%s' "$out" | sed -n 's/.*"handle": *"\([^"]*\)".*/\1/p' | head -n 1)
+}
+
+open_url() {
+  if [ "$(uname -s)" = Darwin ]; then open "$1"
+  elif uname -r | grep -qi microsoft; then { have wslview && wslview "$1"; } || cmd.exe /c start "" "$1"
+  elif [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && have xdg-open; then xdg-open "$1"
+  else false
+  fi >/dev/null 2>&1 || say "Open that link in your browser."
+}
+
+codex_auth() { echo "${CODEX_HOME:-$HOME/.codex}/auth.json"; }
+claude_auth() { echo "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.credentials.json"; }
+
+restore_terminal() {
+  stty "$tty_state" </dev/tty
+  printf '\033[?1049l' >&2
+}
+
+choose_agents() {
+  tty_state=$(stty -g </dev/tty 2>/dev/null) || {
+    say "Run this in a terminal to choose your CLIs, or pass --agents codex,agy,opencode,claude."
+    exit 1
+  }
+  trap 'restore_terminal' EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  stty -echo -icanon min 1 time 0 </dev/tty
+  printf '\033[?1049h' >&2
+  choices=
+  message=
+  while :; do
+    printf '\033[H\033[2J\n  Longevidence · Local sandbox\n\n  Choose your CLIs — select one or more\n\n' >&2
+    number=0
+    for item in codex agy opencode claude; do
+      number=$((number + 1))
+      case $item in codex) label=Codex ;; agy) label='Antigravity (agy)' ;; opencode) label=OpenCode ;; claude) label='Claude Code' ;; esac
+      mark=' '
+      case " $choices " in *" $item "*) mark=x ;; esac
+      installed=
+      have "$item" && installed=' · installed'
+      printf '  %s  [%s]  %s%s\n' "$number" "$mark" "$label" "$installed" >&2
+    done
+    printf '\n  1–4 toggle · A select all · Enter start · Q quit\n  %s\n' "$message" >&2
+    key=$(dd bs=1 count=1 </dev/tty 2>/dev/null)
+    case $key in
+      1) item=codex ;; 2) item=agy ;; 3) item=opencode ;; 4) item=claude ;;
+      a|A) choices='codex agy opencode claude'; continue ;;
+      q|Q) exit 130 ;;
+      '')
+        [ -n "$choices" ] && break
+        message='Select at least one CLI to start.'; continue ;;
+      *) continue ;;
+    esac
+    case " $choices " in
+      *" $item "*)
+        next=
+        for choice in $choices; do [ "$choice" = "$item" ] || next="$next $choice"; done
+        choices=$next ;;
+      *) choices="$choices $item" ;;
+    esac
+    message=
+  done
+  restore_terminal
+  trap - EXIT INT TERM
+  AGENTS=
+  for item in $choices; do AGENTS="${AGENTS:+$AGENTS,}$item"; done
+  say "Selected CLIs: $AGENTS"
+}
+
+find_docker() {
+  have docker || return 1
+  docker info >/dev/null 2>&1 && return 0
+  if [ "$(uname -s)" = Linux ] && have sudo && sudo docker info >/dev/null 2>&1 </dev/tty; then DOCKER="sudo docker"; return 0; fi
+  say "Docker is installed but not running. Start it for the container, or carry on to run directly."
+  return 1
+}
+
+# Share the agent's existing login with the container. The file is mounted read-write, never copied:
+# the agent renews its token from time to time and both sides must keep seeing the current one.
+login_mounts() {
+  MOUNTS=; ENVS=
+  case $AGENT in
+    codex)
+      for v in CODEX_API_KEY OPENAI_API_KEY; do eval "[ -n \"\${$v:-}\" ]" && ENVS="$ENVS -e $v"; done
+      if [ -f "$(codex_auth)" ]; then MOUNTS="-v $(codex_auth):/home/lc/.codex/auth.json"; return 0; fi
+      [ -n "$ENVS" ] ;;
+    claude)
+      for v in CLAUDE_CODE_OAUTH_TOKEN ANTHROPIC_API_KEY; do eval "[ -n \"\${$v:-}\" ]" && ENVS="$ENVS -e $v"; done
+      if [ -f "$(claude_auth)" ]; then MOUNTS="-v $(claude_auth):/home/lc/.claude/.credentials.json"; return 0; fi
+      [ -n "$ENVS" ] || { say "Your Claude login is in the system keychain, so the worker runs directly on this machine."; return 1; } ;;
+    opencode)
+      say "OpenCode runs directly on this machine with your existing provider configuration."
+      return 1 ;;
+    agy)
+      say "Antigravity keeps its login in the system keychain, so the worker runs directly on this machine."
+      return 1 ;;
+  esac
+}
+
+gpu_caps() {
+  if have nvidia-smi; then
+    mem=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits 2>/dev/null | head -1 | tr -dc 0-9)
+    [ -n "$mem" ] && { echo ",gpu:$((mem / 1024))gb"; return; }
+  fi
+  [ "${1:-}" = native ] && [ "$(uname -s)-$(uname -m)" = Darwin-arm64 ] && echo ",gpu"
+  return 0
+}
+
+run_docker() {
+  GPU=; CAPS=web,exec
+  if have nvidia-smi && { $DOCKER info 2>/dev/null | grep -qi nvidia || uname -r | grep -qi microsoft; }; then
+    GPU="--gpus all"; CAPS="$CAPS$(gpu_caps)"
+  fi
+  say "Preparing the worker image (the first run takes a few minutes)..."
+  curl -fsSL "$BASE/challenge/worker.Dockerfile" | $DOCKER build -q -t $IMAGE - >/dev/null
+  $DOCKER rm -f $NAME >/dev/null 2>&1 || true
+  # shellcheck disable=SC2086
+  $DOCKER run -d --name $NAME --restart unless-stopped --user "$(id -u):$(id -g)" $GPU $MOUNTS $ENVS \
+    -e LC_API_KEY="$KEY" -e LC_AGENT="$AGENT" -e LC_MODEL="$MODEL" -e LC_CAPS="$CAPS" -e LC_BASE="$BASE" \
+    $IMAGE >/dev/null
+  say "Running $AGENT in Docker${GPU:+ with your GPU}. It keeps going, also after restarts, until you stop it."
+  say "  Stop:  curl -fsSL $BASE/challenge/go | sh -s -- stop"
+  say "  Watch: docker logs -f $NAME"
+  say "Showing its log now. Ctrl-C stops watching; the worker keeps running."
+  exec $DOCKER logs -f $NAME
+}
+
+run_native() {
+  have python3 || { say "Install Python 3, or Docker, then run this again."; exit 1; }
+  curl -fsSL "$BASE/challenge/worker.py" -o "$DIR/worker.py"
+  mkdir -p "$DIR/work"
+  cd "$DIR/work"
+  say "Running $AGENT on this machine until you stop it (Ctrl-C)."
+  LC_API_KEY="$KEY" LC_AGENT="$AGENT" LC_MODEL="$MODEL" LC_CAPS="web,exec$(gpu_caps native)" \
+    exec python3 "$DIR/worker.py" --base "$BASE" </dev/null
+}
+
+main "$@"

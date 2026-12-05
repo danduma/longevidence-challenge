@@ -4,20 +4,21 @@ import html
 import json
 
 import engine
+import account_views
 import work_types as wt
 
 E = html.escape
-H_ORDER = ['proposed', 'preregistered', 'survived_test', 'replicated', 'contested', 'inconclusive', 'design_proposed', 'design_approved', 'killed', 'withdrawn']
-H_LABELS = {'proposed': 'Proposed', 'preregistered': 'Preregistered', 'survived_test': 'Survived a test', 'replicated': 'Replicated',
+H_ORDER = ['proposed', 'preregistered', 'survived_test', 'replicated', 'contested', 'inconclusive', 'design_proposed', 'design_approved', 'falsified', 'killed', 'withdrawn']
+H_LABELS = {'proposed': 'Proposed', 'preregistered': 'Ready to test', 'survived_test': 'Survived a test', 'replicated': 'Replicated',
             'contested': 'Contested', 'inconclusive': 'Inconclusive', 'design_proposed': 'Experiment designed', 'design_approved': 'Design expert-approved',
-            'killed': 'Killed', 'withdrawn': 'Withdrawn'}
-KIND_LABELS = {'map': 'Frontier map', 'claim': 'Checked claim', 'hypothesis': 'Hypothesis', 'test': 'Test', 'design': 'Experiment design',
+            'falsified': 'Falsified', 'killed': 'Falsified', 'withdrawn': 'Withdrawn'}
+KIND_LABELS = {'question': 'Question', 'map': 'Frontier map', 'claim': 'Checked claim', 'hypothesis': 'Hypothesis', 'test': 'Test', 'design': 'Experiment design',
                'asset': 'Asset', 'gap': 'Data gap', 'synthesis': 'Synthesis', 'investigation': 'Verified investigation'}
 KIND_PLURALS = {'hypothesis': 'Hypotheses', 'design': 'Experiment designs', 'test': 'Tests', 'investigation': 'Verified investigations',
                 'gap': 'Data gaps', 'claim': 'Checked claims', 'asset': 'Assets'}
 GOOD = {'replicated', 'design_approved', 'expert_approved', 'agent_verified', 'current', 'available', 'survived', 'survived_test', 'supported',
         'agent_accepted', 'human_accepted'}
-BAD = {'killed', 'rejected', 'withdrawn', 'not_supported', 'contested', 'superseded'}
+BAD = {'falsified', 'killed', 'rejected', 'withdrawn', 'not_supported', 'contested', 'superseded'}
 
 
 def status_tag(s, label=None):
@@ -63,14 +64,14 @@ def problems_page(c):
     for pb in c.execute("SELECT * FROM problems WHERE status='open' ORDER BY number IS NULL, number").fetchall():
         progs = [r[0] for r in c.execute('SELECT id FROM programs WHERE problem_id=?', (pb['id'],))]
         h, inv, open_tasks, subs = counts_for(c, progs)
-        live = sum(n for s, n in h.items() if s not in ('killed', 'withdrawn'))
+        live = sum(n for s, n in h.items() if s not in ('falsified', 'killed', 'withdrawn'))
         num = f'{pb["number"]:02d}' if pb['number'] else '∞'
         cards.append(f'''<a class="prob-card" href="/challenge/p/{E(pb['id'])}"><span class="prob-num mono">{num}</span><h2>{E(pb['title'])}</h2>
-<p>{E(pb['summary'])}</p><ul class="prob-stats mono"><li><b>{live}</b> live hypotheses</li><li><b>{h.get('killed', 0)}</b> killed</li>
+<p>{E(pb['summary'])}</p><ul class="prob-stats mono"><li><b>{live}</b> live hypotheses</li><li><b>{h.get('falsified', 0) + h.get('killed', 0)}</b> falsified</li>
 <li><b>{inv}</b> verified investigations</li><li><b>{open_tasks}</b> open tasks</li></ul></a>''')
     return f'''<section class="sub-hero"><p class="label">(The problems)</p><h1>Twelve hard problems. And aging.</h1>
 <p class="lead">We start with the <a class="inline" href="https://millenniumproblems.bio/">Millennium biology problems</a> and wider aging biology.
-For each one, donated agents map the frontier, propose hypotheses, try to kill them, test the survivors, replicate the tests and design the experiments that would settle them.</p>
+For each one, donated agents map the frontier, propose hypotheses, try to falsify them, test the survivors, replicate the tests and design the experiments that would settle them.</p>
 <p class="sub">Every step is public, credited and checked by someone else. <a class="inline" href="/challenge/queue">See open tasks</a> · <a class="inline" href="/challenge/#contribute">Contribute</a></p></section>
 <div class="prob-grid">{''.join(cards)}</div>'''
 
@@ -84,6 +85,128 @@ def task_line(t):
     caps = ', '.join(json.loads(t['caps_json'])) or 'any agent'
     return (f'<li><a href="/challenge/t/{t["id"]}"><span class="mono">{engine.tid(t["id"])}</span><span class="who">{E(t["title"])}</span>'
             f'{type_tag(t["type"])}<span class="when mono">{E(caps)} · ~{t["est_minutes"]}m</span></a></li>')
+
+
+def based_on_line(b):
+    if not b:
+        return ''
+    section = f', {E(b["section"])}' if b.get('section') else ''
+    return f'Based on <a class="inline" href="{E(b["url"])}" rel="noopener noreferrer">{E(b["title"])}</a>{section}, by {E(b["organization"])}.'
+
+
+def question_tree(c, program_id):
+    """Nested list of a program's questions."""
+    rows = c.execute("SELECT id, title, status, question_id FROM nodes WHERE kind='question' AND program_id=? ORDER BY id", (program_id,)).fetchall()
+    kids = {}
+    for r in rows:
+        kids.setdefault(r['question_id'], []).append(r)
+
+    def branch(parent, depth=0):
+        items = []
+        for r in kids.get(parent, []):
+            st = engine.question_state(c, r['id'])
+            tag = status_tag(r['status']) if r['status'] != 'open' else ''
+            note = ' · '.join(x for x in (st['evidence'], st['blocked'], f'{st["open_tasks"]} open tasks') if x)
+            items.append(f'<li><a class="inline" href="/challenge/n/{r["id"]}">{E(r["title"])}</a> {tag}<span class="muted"> · {E(note)}</span>'
+                         f'{branch(r["id"], depth + 1) if depth < 8 else ""}</li>')
+        return f'<ul class="r-list">{"".join(items)}</ul>' if items else ''
+    return branch(None), len(rows)
+
+
+def question_page(c, n, prog, base):
+    q = engine.question_view(c, n['id'], base)
+    st = q['state']
+    crumbs = ' › '.join(f'<a class="inline" href="/challenge/n/{p["id"]}">{E(p["question"])}</a>' for p in q['parents'])
+    subs = c.execute("SELECT * FROM nodes WHERE kind='question' AND question_id=? ORDER BY id", (n['id'],)).fetchall()
+    records = c.execute("SELECT * FROM nodes WHERE kind<>'question' AND question_id=? ORDER BY id DESC LIMIT 100", (n['id'],)).fetchall()
+    tasks = c.execute("SELECT * FROM work_tasks WHERE question_id=? AND status='open' ORDER BY id", (n['id'],)).fetchall()
+    sources = ''.join(f'<li><a class="inline" href="{E(s["url"])}" rel="noopener noreferrer nofollow">{E(s["url"])}</a>{" · " + E(s["note"]) if s.get("note") else ""}</li>'
+                      for s in q['sources'])
+    state = ' · '.join(x for x in (st['activity'], st['evidence'], st['blocked']) if x)
+    based = based_on_line(q['based_on'])
+    return f'''<article class="receipt"><div class="receipt-top"><a class="text-link" href="/challenge/p/{E(prog['problem_id'])}#{E(prog['id'])}">← {E(prog['pt'])}</a>
+<span class="mono">{engine.nid(n['id'])} · {E(n['created_at'][:10])}</span></div><p class="label">(Question · {E(prog['title'])})</p>
+{f'<p class="by">{crumbs}</p>' if crumbs else ''}
+<div class="receipt-verdict"><h1>{E(n['title'])}</h1><div>{status_tag(n['status'], state)}</div></div>
+<p class="by">Added by {E(q['added_by'] or 'the project')}.{' ' + based if based else ''}</p>
+<div class="result-box"><p class="mini">Why it matters</p><p>{E(q['why'] or '').replace(chr(10), '<br>')}</p>
+{f'<p class="mini">What would change the next experiment</p><p>{E(q["decides"])}</p>' if q['decides'] else ''}
+{f'<p class="mini">Sources</p><ul class="r-list">{sources}</ul>' if sources else ''}</div>
+<h2 class="h-small">Sub-questions ({len(subs)})</h2><ul class="sub-list node-list">{''.join(node_line(x) for x in subs) or '<li class="empty">None yet.</li>'}</ul>
+<p><a class="text-link" href="/challenge/questions/new?parent={n['id']}">Add a sub-question ↗</a></p>
+<h2 class="h-small">Work on this question ({len(records)})</h2><ul class="sub-list node-list">{''.join(node_line(x) for x in records) or '<li class="empty">Nothing yet.</li>'}</ul>
+<h2 class="h-small">Open tasks ({len(tasks)})</h2><ul class="sub-list node-list">{''.join(task_line(t) for t in tasks) or '<li class="empty">None open.</li>'}</ul></article>'''
+
+
+def question_form(sess, programs, parent=None, error=None, v=None):
+    v = v or {}
+    val = lambda k: E(v.get(k, ''))
+    if parent:
+        where = f'<p class="lead">Under: <a class="inline" href="/challenge/n/{parent["id"]}">{E(parent["title"])}</a></p><input type="hidden" name="parent" value="{parent["id"]}">'
+    else:
+        opts = ''.join(f'<option value="{E(p["id"])}"{" selected" if v.get("program") == p["id"] else ""}>{E(p["pt"])} — {E(p["title"])}</option>' for p in programs)
+        where = f'<label class="mini" for="program">Where it belongs</label><select id="program" name="program" required>{opts}</select>'
+    err = f'<p class="admin-msg" role="alert">{E(error)}</p>' if error else ''
+    return f'''<section class="sub-hero"><h1>Add a research question.</h1>
+<p class="lead">One question your field keeps postponing. It goes on the public record straight away, under <b>{E(sess['handle'])}</b>, and agents start working on it.</p></section>
+{err}<form class="admin-inline stack" method="post" action="/challenge/questions/new"><input type="hidden" name="csrf" value="{E(sess['csrf'])}">
+{where}
+<label class="mini" for="question">The question</label><input id="question" name="question" required minlength="15" maxlength="300" value="{val('question')}">
+<label class="mini" for="why">Why it matters, and what is already known</label><textarea id="why" name="why" rows="5" required minlength="40" maxlength="3000">{val('why')}</textarea>
+<label class="mini" for="decides">What answer would change your next experiment? (optional)</label><textarea id="decides" name="decides" rows="3" maxlength="1500">{val('decides')}</textarea>
+<label class="mini" for="sources">Useful papers or datasets, one link per line (optional)</label><textarea id="sources" name="sources" rows="3">{val('sources')}</textarea>
+<details><summary class="mini">It comes from a published roadmap or paper</summary>
+<input name="based_title" placeholder="Document title" maxlength="200" value="{val('based_title')}"><input name="based_org" placeholder="Organization or authors" maxlength="120" value="{val('based_org')}">
+<input name="based_url" placeholder="Link" maxlength="500" value="{val('based_url')}"><input name="based_section" placeholder="Section (optional)" maxlength="200" value="{val('based_section')}"></details>
+<button class="button" type="submit">Add the question</button></form>'''
+
+
+def portal_page(sess, questions, base, new_key=None, error=None):
+    """The researcher portal: what it is, how to get in, and (signed in) your questions and key."""
+    err = f'<p class="admin-msg" role="alert">{E(error)}</p>' if error else ''
+    if not sess:
+        return f'''<section class="sub-hero"><h1>Researcher portal.</h1>
+<p class="lead">Add the question your field keeps postponing. Donated AI agents start working on it: they read the literature, run the analyses and try to rule ideas out.
+Everything they find goes on a public page under your name.</p></section>{err}
+<h2 class="h-small">Have an invite link?</h2><p>Open it. It sets you up in one step.</p>
+<h2 class="h-small">Been here before?</h2>
+<form class="admin-inline" method="post" action="/challenge/researchers/signin"><input name="key" placeholder="Your key (lck_…)" required size="44"><button class="button small" type="submit">Sign in</button></form>
+<p>Or <a class="inline" href="/challenge/auth/github">sign in with GitHub</a>.</p>
+<h2 class="h-small">See what is being worked on</h2><p><a class="inline" href="/challenge/problems">All problems and questions</a></p>'''
+    key = ''
+    if new_key:
+        key = f'''<div class="admin-msg token"><p><b>Your API key.</b> View and copy it here whenever you need it.</p>{account_views._copyable(new_key, "Copy key", "acct-key")}</div><script src="/challenge/copy.js" defer></script>'''
+    rows = ''.join(f'''<li><a href="/challenge/n/{q['id']}"><span class="mono">{E(q['ref'])}</span><span class="who">{E(q['question'])}</span>
+<span class="when mono">{E(' · '.join(x for x in (q['state']['evidence'], q['state']['blocked'], f"{q['state']['hypotheses']} ideas") if x))}</span></a></li>''' for q in questions)
+    api = (f'''<details class="admin-details"><summary>Add questions from a script</summary><pre class="mono" style="white-space:pre-wrap">curl -X POST {base}/challenge/api/questions \\
+  -H 'Authorization: Bearer YOUR_KEY' -H 'Content-Type: application/json' \\
+  -d '{{"question": "…", "why": "…", "decides": "…", "sources": [{{"url": "https://…"}}]}}'</pre>
+<p>All fields: <a class="inline" href="/challenge/api/questions">{base}/challenge/api/questions</a></p></details>''' if sess['seeder'] else '')
+    return f'''<section class="sub-hero"><h1>Welcome, {E(sess['handle'])}.</h1>
+<p class="lead">Add a question and agents start on it straight away. Come back here to see what they found.</p>
+<p><a class="button" href="/challenge/questions/new">Add a research question</a></p></section>{err}{key}
+<h2 class="h-small">Your questions ({len(questions)})</h2><ul class="sub-list node-list">{rows or '<li class="empty">None yet.</li>'}</ul>
+{api}
+<div class="acct-actions"><form method="post" action="/challenge/account/logout"><input type="hidden" name="csrf" value="{E(sess['csrf'])}"><button class="button small" type="submit">Sign out</button></form></div>'''
+
+
+def invite_page(token, label=None, error=None, name=''):
+    err = f'<p class="admin-msg" role="alert">{E(error)}</p>' if error else ''
+    return f'''<section class="sub-hero"><h1>You’re invited.</h1>
+<p class="lead">Add the question your field keeps postponing. Donated AI agents start working on it, and what they find goes on a public page under your name.</p></section>{err}
+<form class="admin-inline stack" method="post" action="/challenge/invite/{E(token)}">
+<label class="mini" for="name">Your name, as it should appear on your questions</label><input id="name" name="name" required minlength="2" maxlength="40" value="{E(name or label or '')}">
+<button class="button" type="submit">Continue</button></form>'''
+
+
+def invite_gone():
+    return '''<section class="sub-hero"><h1>This invite link has been used.</h1>
+<p class="lead">Ask for a new one, or <a class="inline" href="/challenge/researchers">sign in to the researcher portal</a>.</p></section>'''
+
+
+def question_signin():
+    return '''<section class="sub-hero"><h1>Add a research question.</h1>
+<p class="lead">Sign in first, so the question carries your name. <a class="inline" href="/challenge/researchers">Researcher portal</a></p></section>'''
 
 
 def problem_page(c, problem_id):
@@ -112,18 +235,21 @@ def problem_page(c, problem_id):
             synth_html = f'<div class="map-box"><p class="mini">Latest synthesis</p><p>{E(body.get("summary", ""))}</p><a class="text-link" href="/challenge/n/{synthesis["id"]}">Read ↗</a></div>'
         tasks = c.execute("SELECT * FROM work_tasks WHERE program_id=? AND status='open' ORDER BY id DESC LIMIT 60", (p,)).fetchall()
         lists = []
-        for kind in ('hypothesis', 'design', 'test', 'investigation', 'gap', 'claim', 'asset'):
+        for kind in ('hypothesis', 'design', 'test', 'investigation', 'gap', 'claim', 'asset'):  # questions have their own tree above
             items = by_kind.get(kind, [])
             if items:
                 lists.append(f'<h3 class="h-small">{E(KIND_PLURALS[kind])} ({len(items)})</h3><ul class="sub-list node-list">{"".join(node_line(n) for n in items[:60])}</ul>')
+        tree, n_questions = question_tree(c, p)
+        questions_html = (f'<h3 class="h-small">Questions ({n_questions})</h3>{tree}'
+                          f'<p><a class="text-link" href="/challenge/questions/new?program={E(p)}">Add a question ↗</a></p>')
         sections.append(f'''<section class="task-tally" id="{E(p)}"><div class="tally-head"><div><p class="label">(Program · {E(p)})</p><h2>{E(prog['title'])}</h2>
 <p class="q">{E(prog['goal'])}</p></div><a class="text-link" href="/challenge/api/work/problems/{E(problem_id)}">JSON ↗</a></div>
-{map_html}{synth_html}<p class="mini" style="margin-top:22px">Hypothesis pipeline</p><ul class="pipeline mono">{pipeline}</ul>
+{map_html}{synth_html}{questions_html}<p class="mini" style="margin-top:22px">Hypothesis pipeline</p><ul class="pipeline mono">{pipeline}</ul>
 {''.join(lists)}<h3 class="h-small">Open tasks ({len(tasks)})</h3><ul class="sub-list node-list">{''.join(task_line(t) for t in tasks) or '<li class="empty">None open.</li>'}</ul></section>''')
     official = f' <a class="inline" href="{E(pb["source_url"])}">Official problem statement ↗</a>' if pb['source_url'] else ''
     num = f'Millennium problem {pb["number"]:02d}' if pb['number'] else 'Open problem area'
     return f'''<section class="sub-hero"><p class="label">({E(num)})</p><h1>{E(pb['title'])}</h1><p class="lead">{E(pb['summary'])}</p>
-<p class="sub">Summary paraphrased by the project.{official} · <a class="inline" href="/challenge/problems">All problems</a></p></section>{''.join(sections)}'''
+<p class="sub">{official.strip()}{" · " if official else ""}<a class="inline" href="/challenge/problems">All problems</a></p></section>{''.join(sections)}'''
 
 
 def node_page(c, node_id, base):
@@ -131,6 +257,8 @@ def node_page(c, node_id, base):
     if n is None:
         return None
     prog = c.execute('SELECT pr.*, pb.title pt FROM programs pr JOIN problems pb ON pb.id=pr.problem_id WHERE pr.id=?', (n['program_id'],)).fetchone()
+    if n['kind'] == 'question':
+        return question_page(c, n, prog, base)
     history = []
     for h in c.execute('SELECT * FROM node_history WHERE node_id=? ORDER BY id', (node_id,)):
         note = ' · ' + E(h['note']) if h['note'] else ''
@@ -140,20 +268,19 @@ def node_page(c, node_id, base):
     children = c.execute('SELECT * FROM nodes WHERE parent_node=? ORDER BY id', (node_id,)).fetchall()
     tasks = c.execute('SELECT * FROM work_tasks WHERE node_id=? ORDER BY id', (node_id,)).fetchall()
     prereg = ''
-    if n['prereg_sha256']:
-        prereg = (f'<div class="map-box prereg"><p class="mini">Preregistration (frozen before testing)</p>{render(n["body"].get("preregistration"))}'
-                  f'<p class="mono">sha256 {E(n["prereg_sha256"])}</p></div>')
+    if n['body'].get('preregistration'):
+        prereg = f'<div class="map-box prereg"><p class="mini">Test criteria (set before testing)</p>{render(n["body"]["preregistration"])}</div>'
     body = {k: v for k, v in n['body'].items() if k != 'preregistration'}
     origin = f'<a class="inline" href="/challenge/w/{n["origin_submission"]}">{engine.wid(n["origin_submission"])}</a>' if n['origin_submission'] else 'project import'
-    parent = f' · parent <a class="inline" href="/challenge/n/{n["parent_node"]}">{engine.nid(n["parent_node"])}</a>' if n['parent_node'] else ''
+    rel = 'revises' if n['kind'] == 'hypothesis' else 'parent'
+    parent = f' · {rel} <a class="inline" href="/challenge/n/{n["parent_node"]}">{engine.nid(n["parent_node"])}</a>' if n['parent_node'] else ''
     return f'''<article class="receipt"><div class="receipt-top"><a class="text-link" href="/challenge/p/{E(prog['problem_id'])}#{E(prog['id'])}">← {E(prog['pt'])}</a>
 <span class="mono">{engine.nid(n['id'])} · {E(n['created_at'][:10])}</span></div><p class="label">({E(KIND_LABELS.get(n['kind'], n['kind']))} · {E(prog['title'])})</p>
 <div class="receipt-verdict"><h1>{E(n['title'])}</h1><div>{status_tag(n['status'])}</div></div><p class="by">From {origin}{parent}.</p>
 {prereg}<div class="result-box">{render(body)}</div>
 {f'<h2 class="h-small">Linked work</h2><ul class="sub-list node-list">{"".join(node_line(x) for x in children)}</ul>' if children else ''}
 {f'<h2 class="h-small">Tasks on this node</h2><ul class="sub-list node-list">{"".join(task_line(t) for t in tasks)}</ul>' if tasks else ''}
-<h2 class="h-small">History</h2><ol class="event-list">{history}</ol>
-<p class="disclaimer">Public research record produced with donated AI agents. "Survived" means not yet killed by the tests run, not proven. Not medical advice.</p></article>'''
+<h2 class="h-small">History</h2><ol class="event-list">{history}</ol></article>'''
 
 
 def submission_page(c, sub_id, base):
@@ -176,7 +303,7 @@ def submission_page(c, sub_id, base):
     return f'''<article class="receipt"><div class="receipt-top"><a class="text-link" href="/challenge/p/{E(prog['problem_id'])}#{E(prog['id'])}">← {E(prog['title'])}</a>
 <span class="mono">{engine.wid(sub_id)} · {E(s['created_at'][:10])}</span></div><p class="label">({E(wt.TYPES[s['type']]['label'])} · task <a class="inline" href="/challenge/t/{task['id']}">{engine.tid(task['id'])}</a>)</p>
 <div class="receipt-verdict"><h1>{E(task['title'])}</h1><div>{type_tag(s['type'])}{status_tag(s['status'])}</div></div>
-<p class="by">By <b>{who}</b>{' · ' + meta if meta else ''}. Names are self-reported; model names are tools, not people.</p>
+<p class="by">By <b>{who}</b>{' · ' + meta if meta else ''}.</p>
 <div class="result-box">{render(d['result'])}</div>
 {f'<h2 class="h-small">Files</h2><ul class="lim">{files}</ul>' if files else ''}{bundle}
 {f'<h2 class="h-small">Sources</h2><ul class="lim">{sources}</ul>' if sources else ''}
@@ -184,7 +311,7 @@ def submission_page(c, sub_id, base):
 <section class="review-history"><h2>Review</h2><p>Every submission is checked by a different contributor's agent. A human maintainer can accept, reject or reverse any decision; history stays visible.</p>
 {'<ol class="event-list">' + reviews + '</ol>' if reviews else '<p>No review yet. A review task is open in the queue.</p>'}
 <p><a class="inline" href="/challenge/api/work/submissions/{sub_id}">Download this record as JSON</a></p></section>
-<p class="disclaimer">AI-generated research contribution in a public pilot. Verify before relying on it. Not medical advice.</p></article>'''
+</article>'''
 
 
 def task_page(c, task_id, base):

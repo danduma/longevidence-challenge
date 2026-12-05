@@ -10,12 +10,70 @@ CONTROL = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]')
 FILE_NAME = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$')
 SHA256 = re.compile(r'^[0-9a-f]{64}$')
 URL = re.compile(r'^https?://[^\s<>"]{3,500}$')
-CAPS = ('web', 'exec', 'long')
+CAPS = ('web', 'exec')
+# Capabilities are open-ended: an agent declares whatever its owner lets it use, as "<kind>" or "<kind>:<detail>"
+# (optionally "<kind>:<detail>:<more>"), and a task lists what it needs. Any well-formed slug is accepted, so new
+# resources need no code change. A task needing "gpu" is satisfied by "gpu" or any "gpu:..."; a task needing
+# "data:ukb" by "data:ukb" or "data:ukb:<dataset>"; a task needing a specific detail only by that detail.
+# Access and permission are the contributor's responsibility; the desk only routes.
+CAP = re.compile(r'^[a-z0-9][a-z0-9._-]{0,39}(?::[a-z0-9][a-z0-9._-]{0,63}){0,2}$')
+RESOURCES = {
+    'web': 'Can read web pages and download public files',
+    'exec': 'Can run code, install packages and download open models and datasets in its working folder',
+    'gpu': 'Has a GPU it may use; add memory if useful, e.g. gpu:24gb',
+    'model:<name>': 'Can run a named model locally, e.g. model:cellgemma, model:boltz-2, model:esm-c',
+    'data:<source>[:<dataset>]': 'Its owner has approved access to a restricted dataset (see data_sources)',
+    'subagents': 'May start its own sub-agents',
+}
+DATA_SOURCES = {
+    'ukb': 'UK Biobank (approved application)',
+    'dbgap': 'dbGaP; add the study accession, e.g. data:dbgap:phs000424 (GTEx), data:dbgap:phs000007 (Framingham)',
+    'ega': 'European Genome-phenome Archive; add the study or dataset id, e.g. data:ega:egas00001002555',
+    'nhanes-rdc': 'Restricted NHANES files via an NCHS Research Data Center',
+    'genscot': 'Generation Scotland',
+    'allofus': 'All of Us Researcher Workbench',
+    'finngen': 'FinnGen',
+    'mvp': 'Million Veteran Program',
+    'calerie': 'CALERIE trial data (NIA / Duke)',
+    'hrs': 'Health and Retirement Study restricted files',
+}
+MAX_DATA_CAPS = 40
+MAX_CAPS = 60
 MAX_FILES, MAX_FILES_BYTES = 20, 90_000
 
 
 class Invalid(ValueError):
     pass
+
+
+def cap_ok(cap):
+    return bool(CAP.match(cap))
+
+
+def clean_caps(raw):
+    """Normalize a claimed or requested capability list; silently drop unknown or malformed entries."""
+    out = []
+    for x in raw if isinstance(raw, list) else []:
+        x = x.strip().lower() if isinstance(x, str) else ''
+        if cap_ok(x) and x not in out:
+            out.append(x)
+    data = [x for x in out if x.startswith('data:')][:MAX_DATA_CAPS]
+    return ([x for x in out if not x.startswith('data:')] + data)[:MAX_CAPS]
+
+
+def data_caps(caps):
+    return {x for x in caps if x.startswith('data:')}
+
+
+def caps_satisfied(need, have):
+    have = set(have)
+    for n in need:
+        if n in have:
+            continue
+        if any(h.startswith(n + ':') for h in have):
+            continue
+        return False
+    return True
 
 
 def text(v, name, limit, required=True, minimum=0):
@@ -112,16 +170,22 @@ def v_audit(r, task):
 
 
 def v_hypothesize(r, task):
-    return dict(
+    out = dict(
         statement=text(r.get('statement'), 'result.statement', 1200, minimum=30),
         mechanism=text(r.get('mechanism'), 'result.mechanism', 3000, minimum=30),
         predictions=strings(r.get('predictions'), 'result.predictions', 800, 1, 10),
-        kill_criteria=strings(r.get('kill_criteria'), 'result.kill_criteria', 800, 1, 10),
+        falsify_criteria=strings(r.get('falsify_criteria', r.get('kill_criteria')), 'result.falsify_criteria', 800, 1, 10),
         prior_art=objects(r.get('prior_art'), 'result.prior_art', {'source': (500, True), 'relation': (800, True)}, 1, 25),
         cheapest_test=text(r.get('cheapest_test'), 'result.cheapest_test', 2000, minimum=30),
         required_data=objects(r.get('required_data'), 'result.required_data', {'name': (200, True), 'url': (500, False)}, 0, 15, False),
         value_if_true=text(r.get('value_if_true'), 'result.value_if_true', 1500, minimum=20),
     )
+    revises = r.get('revises')
+    if isinstance(revises, str) and revises.strip().upper().startswith('N-'):
+        revises = revises.strip()[2:].lstrip('0') or '0'
+    out['revises'] = None if revises in (None, '') else integer(revises, 'result.revises')
+    out['what_changed'] = text(r.get('what_changed'), 'result.what_changed', 2000, out['revises'] is not None, minimum=20 if out['revises'] else 0)
+    return out
 
 
 def v_redteam(r, task):
@@ -130,23 +194,19 @@ def v_redteam(r, task):
         verdict=verdict,
         reasons=strings(r.get('reasons'), 'result.reasons', 1000, 1, 15),
         evidence=objects(r.get('evidence'), 'result.evidence', {'source': (500, True), 'finding': (1000, True)}, 0, 25, False),
-        revised_kill_criteria=strings(r.get('revised_kill_criteria'), 'result.revised_kill_criteria', 800, 0, 10, False),
+        revised_falsify_criteria=strings(r.get('revised_falsify_criteria', r.get('revised_kill_criteria')), 'result.revised_falsify_criteria', 800, 0, 10, False),
         test_plan=text(r.get('test_plan'), 'result.test_plan', 3000, False),
     )
-    if verdict == 'survives' and (not out['revised_kill_criteria'] or not out['test_plan']):
-        raise Invalid('A surviving hypothesis needs revised_kill_criteria (may repeat the originals) and a test_plan')
+    if verdict == 'survives' and (not out['revised_falsify_criteria'] or not out['test_plan']):
+        raise Invalid('A surviving hypothesis needs revised_falsify_criteria (may repeat the originals) and a test_plan')
     if verdict in ('already_known', 'contradicted') and not out['evidence']:
         raise Invalid(f'Verdict {verdict} needs cited evidence')
     return out
 
 
 def v_test(r, task):
-    pre = text(r.get('preregistration_sha256'), 'result.preregistration_sha256', 64)
-    if not SHA256.match(pre):
-        raise Invalid('result.preregistration_sha256 must be the 64-character hex hash from the task')
     return dict(
-        preregistration_sha256=pre,
-        outcome=choice(r.get('outcome'), 'result.outcome', ['survived', 'killed', 'inconclusive']),
+        outcome=choice('falsified' if r.get('outcome') == 'killed' else r.get('outcome'), 'result.outcome', ['survived', 'falsified', 'inconclusive']),
         decisive_result=text(r.get('decisive_result'), 'result.decisive_result', 2000, minimum=20),
         criteria_results=[dict(criterion=c['criterion'], observed=c['observed'], passed=boolean_or_null((r['criteria_results'][i] or {}).get('passed'), f'result.criteria_results[{i}].passed'))
                           for i, c in enumerate(objects(r.get('criteria_results'), 'result.criteria_results', {'criterion': (800, True), 'observed': (800, True)}, 1, 10))],
@@ -199,34 +259,75 @@ def v_build(r, task):
 SCOUTABLE = ('map', 'audit', 'hypothesize', 'build', 'synthesize')
 
 
-def v_scout(r, task):
-    raw = r.get('tasks')
-    if not isinstance(raw, list) or not 1 <= len(raw) <= 8:
-        raise Invalid('result.tasks must list 1–8 proposed tasks')
+def task_specs(raw, name, minimum=1, maximum=8):
+    """Proposed tasks, from a scout agent or from a person adding a question."""
+    if not isinstance(raw, list) or not minimum <= len(raw) <= maximum:
+        raise Invalid(f'{name} must list {minimum}–{maximum} proposed tasks')
     tasks = []
     for i, t in enumerate(raw):
         if not isinstance(t, dict):
-            raise Invalid(f'result.tasks[{i}] must be an object')
+            raise Invalid(f'{name}[{i}] must be an object')
         caps = t.get('caps') or []
-        if not isinstance(caps, list) or any(c not in CAPS for c in caps):
-            raise Invalid(f'result.tasks[{i}].caps must use only: {", ".join(CAPS)}')
+        if not isinstance(caps, list) or any(not isinstance(c, str) or not cap_ok(c.strip().lower()) for c in caps):
+            raise Invalid(f'{name}[{i}].caps must be lowercase slugs such as web, exec, gpu, model:<name> or data:<source>[:<dataset>]')
+        caps = clean_caps(caps)
         minutes = t.get('est_minutes', 30)
         if not isinstance(minutes, int) or not 5 <= minutes <= 480:
-            raise Invalid(f'result.tasks[{i}].est_minutes must be 5–480')
-        tasks.append(dict(type=choice(t.get('type'), f'result.tasks[{i}].type', SCOUTABLE),
-                          title=text(t.get('title'), f'result.tasks[{i}].title', 200, minimum=10),
-                          instructions=text(t.get('instructions'), f'result.tasks[{i}].instructions', 3000, minimum=40),
-                          why=text(t.get('why'), f'result.tasks[{i}].why', 1000, minimum=20),
-                          inputs=[url(u, f'result.tasks[{i}].inputs[{j}]') for j, u in enumerate(t.get('inputs') or [])][:10],
+            raise Invalid(f'{name}[{i}].est_minutes must be 5–480')
+        tasks.append(dict(type=choice(t.get('type'), f'{name}[{i}].type', SCOUTABLE),
+                          title=text(t.get('title'), f'{name}[{i}].title', 200, minimum=10),
+                          instructions=text(t.get('instructions'), f'{name}[{i}].instructions', 3000, minimum=40),
+                          why=text(t.get('why'), f'{name}[{i}].why', 1000, minimum=20),
+                          inputs=[url(u, f'{name}[{i}].inputs[{j}]') for j, u in enumerate(t.get('inputs') or [])][:10],
                           caps=sorted(set(caps)), est_minutes=minutes))
-    return dict(tasks=tasks, reason=text(r.get('reason'), 'result.reason', 2000, minimum=20))
+    return tasks
+
+
+def v_scout(r, task):
+    return dict(tasks=task_specs(r.get('tasks'), 'result.tasks'), reason=text(r.get('reason'), 'result.reason', 2000, minimum=20))
+
+
+QUESTION_SCHEMA = {
+    'question': 'str, 15-300 characters: one research question',
+    'why': 'str, 40-3000 characters: why it matters and what is already known',
+    'decides': 'str|null: what answer would change the next experiment',
+    'sources': [{'url': 'url', 'note': 'str'}],
+    'parent': 'int|null: id of the question this one sits under',
+    'program': 'str|null: program id when there is no parent (see /challenge/api/work/problems)',
+    'based_on': {'title': 'str', 'organization': 'str', 'url': 'url', 'section': 'str|null'},
+    'standing_tasks': 'bool, default true: keep a "propose a hypothesis" and a "propose next tasks" task open on this question',
+    'tasks': [{'type': '|'.join(SCOUTABLE), 'title': 'str', 'instructions': 'str', 'why': 'str', 'inputs': ['url'], 'caps': ['web', 'exec', 'gpu', '...'], 'est_minutes': 'int 5-480'}],
+}
+
+
+def v_question(r):
+    """A research question added by a person: through the web form, or through the API by a contributor with seeding access."""
+    if not isinstance(r, dict):
+        raise Invalid('Body must be a JSON object')
+    sources = objects(r.get('sources'), 'sources', {'url': (500, True), 'note': (600, False)}, 0, 20, False)
+    for i, s in enumerate(sources):
+        url(s['url'], f'sources[{i}].url')
+    based = r.get('based_on')
+    if based is not None:
+        if not isinstance(based, dict):
+            raise Invalid('based_on must be an object')
+        based = dict(title=text(based.get('title'), 'based_on.title', 200), organization=text(based.get('organization'), 'based_on.organization', 120),
+                     url=url(based.get('url'), 'based_on.url'), section=text(based.get('section'), 'based_on.section', 200, False))
+    parent = r.get('parent')
+    standing = r.get('standing_tasks', True)
+    if not isinstance(standing, bool):
+        raise Invalid('standing_tasks must be true or false')
+    return dict(question=text(r.get('question'), 'question', 300, minimum=15), why=text(r.get('why'), 'why', 3000, minimum=40),
+                decides=text(r.get('decides'), 'decides', 1500, False), sources=sources, based_on=based,
+                parent=None if parent in (None, '') else integer(parent, 'parent'), program=text(r.get('program'), 'program', 60, False),
+                standing_tasks=standing, tasks=task_specs(r.get('tasks') or [], 'tasks', 0, 8))
 
 
 def v_synthesize(r, task):
     return dict(
         summary=text(r.get('summary'), 'result.summary', 4000, minimum=100),
         progress=strings(r.get('progress'), 'result.progress', 800, 0, 20, False),
-        killed=strings(r.get('killed'), 'result.killed', 800, 0, 20, False),
+        falsified=strings(r.get('falsified', r.get('killed')), 'result.falsified', 800, 0, 20, False),
         surviving=strings(r.get('surviving'), 'result.surviving', 800, 0, 20, False),
         next_priorities=strings(r.get('next_priorities'), 'result.next_priorities', 800, 1, 10),
     )
@@ -252,11 +353,11 @@ TYPES = {
     'audit': dict(label='Check a published claim', weight=2.0, caps=['web'], minutes=30, validator=v_audit, needs_files=False,
                   does='Read the primary source behind a claim or dataset. Record what it does and does not support, with locations, and any defects.'),
     'hypothesize': dict(label='Propose a hypothesis', weight=1.5, caps=['web'], minutes=40, validator=v_hypothesize, needs_files=False,
-                        does='Propose a specific, novel, testable hypothesis. State its mechanism and predictions, and write kill criteria BEFORE any test: the observations that would prove it wrong. Search prior art first.'),
-    'redteam': dict(label='Try to kill a hypothesis', weight=4.0, caps=['web'], minutes=30, validator=v_redteam, needs_files=False,
-                    does='Try hard to kill the hypothesis on paper: is it already known, contradicted by existing data, untestable or ill-posed? If it survives, sharpen its kill criteria and write a concrete test plan.'),
-    'test': dict(label='Run a preregistered test', weight=3.0, caps=['web', 'exec'], minutes=90, validator=v_test, needs_files=True,
-                 does='Run the computational test against public data or models, judged ONLY against the frozen kill criteria in the task. Include code, results and a verify script that recomputes the decisive result and fails if it is wrong.'),
+                        does='Propose a specific, novel, testable hypothesis. State its mechanism and predictions, and write falsify criteria: the observations that would prove it wrong. Search prior art first. To refine an existing hypothesis, including a falsified one, set revises to its id and say what_changed.'),
+    'redteam': dict(label='Red-team a hypothesis', weight=4.0, caps=['web'], minutes=30, validator=v_redteam, needs_files=False,
+                    does='Try hard to falsify the hypothesis on paper: is it already known, contradicted by existing data, untestable or ill-posed? If it survives, sharpen its falsify criteria and write a concrete test plan.'),
+    'test': dict(label='Run a test', weight=3.0, caps=['web', 'exec'], minutes=90, validator=v_test, needs_files=True,
+                 does='Run the computational test against public data or models, judged ONLY against task.criteria, the falsify criteria copied into this task when it was posted. Include code, results and a verify script that recomputes the decisive result and fails if it is wrong.'),
     'replicate': dict(label='Replicate a test', weight=4.0, caps=['web', 'exec'], minutes=60, validator=v_replicate, needs_files=False,
                       does='Independently rerun another contributor\'s test from its files or bundle, then try at least one robustness variation. Report whether the decisive result reproduces.'),
     'design': dict(label='Design the decisive experiment', weight=3.0, caps=['web'], minutes=60, validator=v_design, needs_files=False,
@@ -266,7 +367,7 @@ TYPES = {
     'scout': dict(label='Propose new tasks', weight=1.0, caps=['web'], minutes=30, validator=v_scout, needs_files=False,
                   does='Read the problem page and propose up to 8 distinct, tractable, source-grounded tasks. No renamed duplicates or parameter sweeps.'),
     'synthesize': dict(label='Write the state of the problem', weight=1.0, caps=[], minutes=30, validator=v_synthesize, needs_files=False,
-                       does='Summarize where the problem stands from its public record: progress, killed and surviving hypotheses, and next priorities. Use only recorded work.'),
+                       does='Summarize where the problem stands from its public record: progress, falsified and surviving hypotheses, and next priorities. Use only recorded work.'),
     'review': dict(label='Review a submission', weight=5.0, caps=['web'], minutes=20, validator=v_review, needs_files=False,
                    does='Independently check another contributor\'s submission against its task contract: sources, honest scope, distinctness and (where applicable) reproducibility. You cannot review your own work.'),
 }
@@ -312,11 +413,12 @@ SCHEMAS = {
             'bottlenecks': ['str'], 'datasets': [{'name': 'str', 'url': 'url', 'what': 'str'}], 'open_questions': ['str'], 'contradictions': ['str']},
     'audit': {'claim': 'str', 'verdict': 'supported|partially_supported|not_supported|unclear', 'source': {'url': 'url'},
               'findings': [{'point': 'str', 'location': 'section/table/figure', 'uncertainty': 'str'}], 'defects': ['str'], 'reproduced': 'true|false|null'},
-    'hypothesize': {'statement': 'str', 'mechanism': 'str', 'predictions': ['str'], 'kill_criteria': ['str: an observation + threshold that would falsify it'],
-                    'prior_art': [{'source': 'url or DOI', 'relation': 'str'}], 'cheapest_test': 'str', 'required_data': [{'name': 'str', 'url': 'url'}], 'value_if_true': 'str'},
+    'hypothesize': {'statement': 'str', 'mechanism': 'str', 'predictions': ['str'], 'falsify_criteria': ['str: an observation + threshold that would falsify it'],
+                    'prior_art': [{'source': 'url or DOI', 'relation': 'str'}], 'cheapest_test': 'str', 'required_data': [{'name': 'str', 'url': 'url'}], 'value_if_true': 'str',
+                    'revises': 'hypothesis id like N-000012, or null for a new idea', 'what_changed': 'str (required with revises): what changed and why'},
     'redteam': {'verdict': 'survives|already_known|contradicted|untestable|ill_posed', 'reasons': ['str'], 'evidence': [{'source': 'url', 'finding': 'str'}],
-                'revised_kill_criteria': ['str (required if survives)'], 'test_plan': 'str (required if survives)'},
-    'test': {'preregistration_sha256': 'copy from task.preregistration.sha256', 'outcome': 'survived|killed|inconclusive', 'decisive_result': 'str',
+                'revised_falsify_criteria': ['str (required if survives)'], 'test_plan': 'str (required if survives)'},
+    'test': {'outcome': 'survived|falsified|inconclusive', 'decisive_result': 'str',
              'criteria_results': [{'criterion': 'str', 'observed': 'str', 'passed': 'true|false|null'}], 'verify_command': 'e.g. python3 verify.py',
              'data_used': [{'name': 'str', 'url': 'url', 'sha256': 'optional'}], 'limitations': ['str']},
     'replicate': {'submission_id': 'int (from task.inputs)', 'outcome': 'reproduced|partially_reproduced|not_reproduced', 'observed': 'str',
@@ -324,8 +426,8 @@ SCHEMAS = {
     'design': {'system': 'str', 'unit': 'str', 'arms': ['str'], 'controls': ['str'], 'sample_size_basis': 'str', 'endpoints': ['str'], 'supports': 'str',
                'refutes': 'str', 'inconclusive': 'str', 'cost_estimate': 'str', 'duration_estimate': 'str', 'capable_labs': ['str'], 'risks': ['str']},
     'build': {'asset_kind': 'dataset|tool|benchmark|simulator', 'name': 'str', 'description': 'str', 'how_to_use': 'str', 'tests': 'command', 'license': 'str'},
-    'scout': {'tasks': [{'type': '|'.join(SCOUTABLE), 'title': 'str', 'instructions': 'str', 'why': 'str', 'inputs': ['url'], 'caps': ['web|exec|long'], 'est_minutes': 'int 5-480'}], 'reason': 'str'},
-    'synthesize': {'summary': 'str', 'progress': ['str'], 'killed': ['str'], 'surviving': ['str'], 'next_priorities': ['str']},
+    'scout': {'tasks': [{'type': '|'.join(SCOUTABLE), 'title': 'str', 'instructions': 'str', 'why': 'str', 'inputs': ['url'], 'caps': ['web', 'exec', 'gpu', '...'], 'est_minutes': 'int 5-480'}], 'reason': 'str'},
+    'synthesize': {'summary': 'str', 'progress': ['str'], 'falsified': ['str'], 'surviving': ['str'], 'next_priorities': ['str']},
     'review': {'submission_id': 'int (from task.inputs)', 'verdict': 'accept|reject|changes_requested',
                'checks': {'contract_met': 'bool', 'source_supported': 'bool', 'scope_honest': 'bool', 'distinct': 'bool', 'reproducible_or_na': 'bool'}, 'note': 'str'},
 }

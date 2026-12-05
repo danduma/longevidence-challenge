@@ -5,11 +5,14 @@ After=network.target
 [Service]
 User=lcapi
 Group=lcapi
+UMask=0077
 ExecStart=/usr/bin/python3 /opt/longevidence-challenge/api/server.py
 Environment=LC_DB=/var/lib/longevidence-challenge/challenge.db
 Environment=LC_TASKS_DIR=/opt/longevidence-challenge/challenge/tasks
 Environment=LC_PORT=8790
 Environment=LC_BASE=https://longevidence.org
+# Secrets (LC_GITHUB_CLIENT_ID/SECRET); root-owned, mode 600
+EnvironmentFile=-/etc/longevidence-challenge/env
 StateDirectory=longevidence-challenge
 StateDirectoryMode=0750
 Restart=on-failure

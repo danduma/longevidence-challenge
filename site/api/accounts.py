@@ -1,0 +1,279 @@
+"""Contributor accounts: GitHub sign-in, each with one research submission API key.
+Researchers invited by link get a key-only account.
+
+Agents send the key as `Authorization: Bearer lck_...` on /api/work/claim and /api/work/submit.
+Claims and submissions need the key; the lease from a keyed claim carries the account to submit.
+
+Config (environment):
+  LC_GITHUB_CLIENT_ID, LC_GITHUB_CLIENT_SECRET   GitHub OAuth app (callback: <LC_BASE>/challenge/auth/github/callback)
+  LC_ADMIN_GITHUB_IDS                            comma-separated GitHub user ids that sign in as admin (default: danduma)
+
+Roles: contributor (everyone), researcher (adds questions, by form or API) and admin (the maintainer desk and live dashboard).
+Each account either shows its handle on its work or appears as "anonymous" (the `anonymous` flag).
+"""
+import json, os, re, secrets, urllib.parse, urllib.request
+
+import engine
+import work_types as wt
+
+GITHUB_CLIENT_ID = os.environ.get('LC_GITHUB_CLIENT_ID', '')
+GITHUB_CLIENT_SECRET = os.environ.get('LC_GITHUB_CLIENT_SECRET', '')
+GITHUB_OAUTH = os.environ.get('LC_GITHUB_OAUTH_BASE', 'https://github.com').rstrip('/')
+GITHUB_API = os.environ.get('LC_GITHUB_API_BASE', 'https://api.github.com').rstrip('/')
+
+HANDLE = re.compile(r'^[A-Za-z0-9_.\-]{2,40}$')
+KEY = re.compile(r'^lck_[A-Za-z0-9_-]{20,60}$')
+SESSION_HOURS = 24 * 30
+ROLES = ('contributor', 'researcher', 'admin')
+ADMIN_GITHUB_IDS = {int(x) for x in os.environ.get('LC_ADMIN_GITHUB_IDS', '1222380').replace(' ', '').split(',') if x.isdigit()}
+
+
+def github_ready():
+    return bool(GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET)
+
+
+def migrate(c):
+    c.executescript('''
+    CREATE TABLE IF NOT EXISTS accounts(id INTEGER PRIMARY KEY AUTOINCREMENT, handle TEXT NOT NULL UNIQUE COLLATE NOCASE,
+      github_id INTEGER UNIQUE, github_login TEXT, email TEXT UNIQUE COLLATE NOCASE, key_hash TEXT UNIQUE, key_hint TEXT,
+      created_at TEXT NOT NULL, last_used_at TEXT);
+    CREATE TABLE IF NOT EXISTS account_sessions(id_hash TEXT PRIMARY KEY, account_id INTEGER NOT NULL, csrf TEXT NOT NULL,
+      new_key TEXT, expires_at TEXT NOT NULL);
+    DROP TABLE IF EXISTS email_links;
+    ''')
+    for table in ('leases', 'work_submissions'):
+        cols = {r[1] for r in c.execute(f'PRAGMA table_info({table})')}
+        if 'account_id' not in cols:
+            c.execute(f'ALTER TABLE {table} ADD COLUMN account_id INTEGER')
+    c.execute('''CREATE TABLE IF NOT EXISTS invites(token_hash TEXT PRIMARY KEY, label TEXT, uses_left INTEGER NOT NULL, created_by TEXT,
+                 created_at TEXT NOT NULL)''')
+    if 'seeder' not in {r[1] for r in c.execute('PRAGMA table_info(accounts)')}:
+        c.execute('ALTER TABLE accounts ADD COLUMN seeder INTEGER NOT NULL DEFAULT 0')   # may add questions through the API
+    cols = {r[1] for r in c.execute('PRAGMA table_info(accounts)')}
+    for column in ('key_value', 'legacy_key_hash'):
+        if column not in cols:
+            c.execute(f'ALTER TABLE accounts ADD COLUMN {column} TEXT')
+    if 'anonymous' not in cols:
+        c.execute('ALTER TABLE accounts ADD COLUMN anonymous INTEGER NOT NULL DEFAULT 0')   # credit work to "anonymous" instead of the handle
+    if 'role' not in cols:
+        c.execute("ALTER TABLE accounts ADD COLUMN role TEXT NOT NULL DEFAULT 'contributor'")
+        c.execute("UPDATE accounts SET role='researcher' WHERE seeder=1")
+    # GitHub accounts are credited under their GitHub username (or as anonymous).
+    c.execute('''UPDATE accounts SET handle=github_login WHERE github_login IS NOT NULL AND handle<>github_login
+                 AND NOT EXISTS(SELECT 1 FROM accounts b WHERE b.handle=accounts.github_login COLLATE NOCASE AND b.id<>accounts.id)''')
+    if ADMIN_GITHUB_IDS:
+        q = ','.join('?' * len(ADMIN_GITHUB_IDS))
+        c.execute(f"UPDATE accounts SET role='admin', seeder=1 WHERE github_id IN ({q}) AND role<>'admin'", sorted(ADMIN_GITHUB_IDS))
+
+
+# ---------- roles ----------
+
+def set_role(c, handle, role, actor):
+    """Researchers and admins can add questions through the API too (the seeder flag follows the role)."""
+    if role not in ROLES:
+        raise wt.Invalid('Role must be one of: ' + ', '.join(ROLES))
+    handle = (handle or '').strip().lstrip('@')
+    if not c.execute('UPDATE accounts SET role=?, seeder=? WHERE handle=?', (role, int(role != 'contributor'), handle)).rowcount:
+        raise wt.Invalid('No account with that handle. They sign in once first.')
+    engine.event(c, 'account.role', actor, handle=handle, role=role)
+
+
+# ---------- keys ----------
+
+def new_key(c, account_id):
+    """Issue a fresh, retrievable key and revoke all previously issued keys."""
+    key = 'lck_' + secrets.token_urlsafe(30)
+    c.execute('UPDATE accounts SET key_hash=?, key_hint=?, key_value=?, legacy_key_hash=NULL WHERE id=?',
+              (engine.token_hash(key), key[:8] + '…' + key[-4:], key, account_id))
+    return key
+
+
+def by_key(c, header):
+    """Resolve an Authorization header. None when absent; Rejected when present but wrong."""
+    if not header:
+        return None
+    scheme, _, key = header.strip().partition(' ')
+    key = key.strip()
+    if scheme.lower() != 'bearer' or not KEY.match(key):
+        raise engine.Rejected('Authorization must be "Bearer lck_..." with your API key from https://longevidence.org/challenge/account', 401)
+    hashed = engine.token_hash(key)
+    row = c.execute('SELECT * FROM accounts WHERE key_hash=? OR legacy_key_hash=?', (hashed, hashed)).fetchone()
+    if not row:
+        raise engine.Rejected('That API key is not valid. Get a new one at https://longevidence.org/challenge/account', 401)
+    c.execute('UPDATE accounts SET last_used_at=? WHERE id=?', (engine.now(), row['id']))
+    if not row['key_value'] and row['key_hash'] == hashed:
+        c.execute('UPDATE accounts SET key_value=? WHERE id=? AND key_value IS NULL', (key, row['id']))
+    return row
+
+
+def set_seeder(c, handle, on=True, create=False):
+    """Give or remove API access for adding questions. With create, make a key-only account (for an organization) first.
+    Returns the plaintext key when one was issued."""
+    handle = (handle or '').strip().lstrip('@')
+    row = c.execute('SELECT * FROM accounts WHERE handle=?', (handle,)).fetchone()
+    key = None
+    if not row:
+        if not create:
+            raise wt.Invalid('No account with that handle. They sign in once first, or pass --create for a key-only account.')
+        if not HANDLE.match(handle):
+            raise wt.Invalid('Handles use 2–40 letters, numbers, _ . or -')
+        cur = c.execute('INSERT INTO accounts(handle,created_at) VALUES(?,?)', (handle, engine.now()))
+        key = new_key(c, cur.lastrowid)
+        engine.event(c, 'account.created', handle, via='operator')
+    if c.execute('SELECT role FROM accounts WHERE handle=?', (handle,)).fetchone()['role'] != 'admin':
+        set_role(c, handle, 'researcher' if on else 'contributor', 'operator')
+    return key
+
+
+# ---------- researcher invites ----------
+
+def create_invite(c, label, uses, by):
+    """An invite link for researchers. Whoever opens it picks a name and gets an account that can add questions, by form or API."""
+    token = 'lci_' + secrets.token_urlsafe(18)
+    c.execute('INSERT INTO invites VALUES(?,?,?,?,?)', (engine.token_hash(token), (label or '').strip()[:80] or None, max(1, min(500, int(uses or 1))), by, engine.now()))
+    engine.event(c, 'invite.created', by, label=label, uses=uses)
+    return token
+
+
+def invite(c, token):
+    return c.execute('SELECT * FROM invites WHERE token_hash=? AND uses_left>0', (engine.token_hash(token or ''),)).fetchone()
+
+
+def accept_invite(c, token, name):
+    """Returns (account row, plaintext key). The key signs them back in later and works with the API."""
+    inv = invite(c, token)
+    if not inv:
+        raise engine.Rejected('This invite link has been used or is not valid. Ask for a new one.', 404)
+    handle = re.sub(r'\s+', '-', (name or '').strip().lstrip('@'))
+    if not HANDLE.match(handle):
+        raise wt.Invalid('Use 2–40 letters, numbers, spaces, _ . or - for your name')
+    if c.execute('SELECT 1 FROM accounts WHERE handle=?', (handle,)).fetchone():
+        raise wt.Invalid('That name is taken. Add an initial or your lab.')
+    cur = c.execute("INSERT INTO accounts(handle,seeder,role,created_at) VALUES(?,1,'researcher',?)", (handle, engine.now()))
+    key = new_key(c, cur.lastrowid)
+    c.execute('UPDATE invites SET uses_left=uses_left-1 WHERE token_hash=?', (inv['token_hash'],))
+    engine.event(c, 'account.created', handle, via='invite', invite=inv['label'])
+    return c.execute('SELECT * FROM accounts WHERE id=?', (cur.lastrowid,)).fetchone(), key
+
+
+# ---------- accounts ----------
+
+def _free_handle(c, wanted):
+    base = re.sub(r'[^A-Za-z0-9_.\-]', '', wanted)[:32] or 'contributor'
+    if len(base) < 2:
+        base = 'contributor'
+    handle, n = base, 1
+    while c.execute('SELECT 1 FROM accounts WHERE handle=?', (handle,)).fetchone():
+        n += 1
+        handle = f'{base}-{n}'
+    return handle
+
+
+def github_account(c, gh_id, login):
+    """Find or create the account for a GitHub user. Returns (row, created)."""
+    row = c.execute('SELECT * FROM accounts WHERE github_id=?', (gh_id,)).fetchone()
+    created = row is None
+    if row:
+        if row['github_login'] != login:   # renamed on GitHub: the handle follows when the new name is free
+            c.execute('UPDATE accounts SET github_login=? WHERE id=?', (login, row['id']))
+            if not c.execute('SELECT 1 FROM accounts WHERE handle=? AND id<>?', (login, row['id'])).fetchone():
+                c.execute('UPDATE accounts SET handle=? WHERE id=?', (login, row['id']))
+    else:
+        cur = c.execute('INSERT INTO accounts(handle,github_id,github_login,created_at) VALUES(?,?,?,?)',
+                        (_free_handle(c, login), gh_id, login, engine.now()))
+        engine.event(c, 'account.created', login, via='github')
+        row = c.execute('SELECT * FROM accounts WHERE id=?', (cur.lastrowid,)).fetchone()
+    if gh_id in ADMIN_GITHUB_IDS and row['role'] != 'admin':
+        c.execute("UPDATE accounts SET role='admin', seeder=1 WHERE id=?", (row['id'],))
+    return c.execute('SELECT * FROM accounts WHERE id=?', (row['id'],)).fetchone(), created
+
+
+def public_handle(account):
+    """The name work is credited to: the handle, or None (shown as anonymous)."""
+    return None if account['anonymous'] else account['handle']
+
+
+def set_anonymous(c, account_id, on):
+    c.execute('UPDATE accounts SET anonymous=? WHERE id=?', (1 if on else 0, account_id))
+
+
+def set_handle(c, account, handle):
+    handle = (handle or '').strip().lstrip('@')
+    if not HANDLE.match(handle):
+        raise wt.Invalid('Handles use 2–40 letters, numbers, _ . or -')
+    if account['github_login']:
+        raise wt.Invalid('GitHub accounts use their GitHub username. To hide it, choose anonymous.')
+    taken = c.execute('SELECT id FROM accounts WHERE handle=? AND id<>?', (handle, account['id'])).fetchone()
+    if taken:
+        raise wt.Invalid('That handle is taken')
+    c.execute('UPDATE accounts SET handle=? WHERE id=?', (handle, account['id']))
+
+
+# ---------- sessions ----------
+
+def new_session(c, account_id, key=None):
+    sid = secrets.token_urlsafe(32)
+    c.execute('INSERT INTO account_sessions(id_hash,account_id,csrf,new_key,expires_at) VALUES(?,?,?,?,?)',
+              (engine.token_hash(sid), account_id, secrets.token_urlsafe(18), key, engine.later(SESSION_HOURS * 60)))
+    return sid
+
+
+def session(c, sid):
+    if not sid:
+        return None
+    return c.execute('''SELECT s.id_hash, s.csrf, s.new_key, a.* FROM account_sessions s JOIN accounts a ON a.id=s.account_id
+                        WHERE s.id_hash=? AND s.expires_at>?''', (engine.token_hash(sid), engine.now())).fetchone()
+
+
+def visible_key(c, sess):
+    """Return the account's key on every visit, including across sign-ins.
+
+    Recover older keys from a pending session when possible. For hash-only accounts,
+    create a visible key while accepting the old key until the owner explicitly rotates it.
+    """
+    if not sess:
+        return None
+    row = c.execute('SELECT * FROM accounts WHERE id=?', (sess['id'],)).fetchone()
+    if row['key_value']:
+        return row['key_value']
+    key = sess['new_key']
+    if not key or engine.token_hash(key) != row['key_hash']:
+        key = 'lck_' + secrets.token_urlsafe(30)
+    hashed = engine.token_hash(key)
+    c.execute('''UPDATE accounts SET key_value=?, key_hint=?,
+                 legacy_key_hash=CASE WHEN key_hash=? THEN legacy_key_hash ELSE key_hash END,
+                 key_hash=? WHERE id=? AND key_value IS NULL''',
+              (key, key[:8] + '…' + key[-4:], hashed, hashed, sess['id']))
+    return c.execute('SELECT key_value FROM accounts WHERE id=?', (sess['id'],)).fetchone()[0]
+
+
+def end_session(c, sid):
+    if sid:
+        c.execute('DELETE FROM account_sessions WHERE id_hash=?', (engine.token_hash(sid),))
+
+
+# ---------- GitHub OAuth ----------
+
+def github_authorize_url(base, state):
+    return f'{GITHUB_OAUTH}/login/oauth/authorize?' + urllib.parse.urlencode({
+        'client_id': GITHUB_CLIENT_ID, 'redirect_uri': f'{base}/challenge/auth/github/callback', 'state': state,
+        'scope': '', 'allow_signup': 'true'})
+
+
+def _http_json(url, data=None, headers=None):
+    req = urllib.request.Request(url, data=data, headers={'Accept': 'application/json', 'User-Agent': 'longevidence-challenge', **(headers or {})})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        return json.loads(r.read().decode())
+
+
+def github_user(base, code):
+    """Exchange an OAuth code for the user's numeric id and login."""
+    token = _http_json(f'{GITHUB_OAUTH}/login/oauth/access_token', urllib.parse.urlencode({
+        'client_id': GITHUB_CLIENT_ID, 'client_secret': GITHUB_CLIENT_SECRET, 'code': code,
+        'redirect_uri': f'{base}/challenge/auth/github/callback'}).encode())
+    if not token.get('access_token'):
+        raise engine.Rejected('GitHub did not confirm the sign-in. Try again.', 400)
+    user = _http_json(f'{GITHUB_API}/user', headers={'Authorization': 'Bearer ' + token['access_token']})
+    if not isinstance(user.get('id'), int) or not user.get('login'):
+        raise engine.Rejected('GitHub did not return a user. Try again.', 400)
+    return user['id'], user['login']

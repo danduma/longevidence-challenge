@@ -1,5 +1,5 @@
 """Deterministic stand-in for a donor's agent, used by tests. Reads a worker prompt on stdin and prints
-a valid submission envelope for the task type. FAKE_OUTCOME=kill makes red-teams and tests kill hypotheses."""
+a valid submission envelope for the task type. FAKE_OUTCOME=falsify makes red-teams and tests falsify hypotheses."""
 import json
 import os
 import re
@@ -25,26 +25,26 @@ def result_for(task, outcome='pass', serial=0):
         return dict(statement='Higher loop flexibility near the active site predicts faster turnover across measured enzyme variants' + tag,
                     mechanism='Flexible loops speed product release, which limits turnover in the measured variants.',
                     predictions=['Variants with higher predicted flexibility show higher kcat'],
-                    kill_criteria=['Spearman correlation between predicted flexibility and kcat below 0.2 on the public set'],
+                    falsify_criteria=['Spearman correlation between predicted flexibility and kcat below 0.2 on the public set'],
                     prior_art=[dict(source='https://doi.org/10.1000/c', relation='related but does not test this predictor')],
                     cheapest_test='Correlate a public flexibility score with released kcat values.',
                     required_data=[dict(name='Released kinetics', url='https://example.org/data')],
                     value_if_true='Gives a cheap screen for candidate variants before expensive assays.')
     if t == 'redteam':
-        if outcome == 'kill':
+        if outcome == 'falsify':
             return dict(verdict='already_known', reasons=['Published in 2019 with the same predictor'],
                         evidence=[dict(source='https://doi.org/10.1000/d', finding='Same correlation reported')])
         return dict(verdict='survives', reasons=['No prior test found; data exist'], evidence=[],
-                    revised_kill_criteria=['Spearman rho below 0.2, or a negative sign, on the 120 released variants'],
+                    revised_falsify_criteria=['Spearman rho below 0.2, or a negative sign, on the 120 released variants'],
                     test_plan='Compute the score for each released variant and correlate with kcat; bootstrap the interval.')
     if t == 'test':
-        return dict(preregistration_sha256=task['preregistration']['sha256'], outcome='killed' if outcome == 'kill' else 'survived',
+        return dict(outcome='falsified' if outcome == 'falsify' else 'survived',
                     decisive_result='Spearman rho = 0.41 (95% CI 0.25–0.55) on 120 variants.' + tag,
-                    criteria_results=[dict(criterion='rho >= 0.2', observed='0.41', passed=outcome != 'kill')],
+                    criteria_results=[dict(criterion='rho >= 0.2', observed='0.41', passed=outcome != 'falsify')],
                     verify_command='python3 verify.py', data_used=[dict(name='Released kinetics', url='https://example.org/data')],
                     limitations=['Single assay format'])
     if t == 'replicate':
-        return dict(submission_id=task['target_submission']['id'], outcome='not_reproduced' if outcome == 'kill' else 'reproduced',
+        return dict(submission_id=task['target_submission']['id'], outcome='not_reproduced' if outcome == 'falsify' else 'reproduced',
                     observed='rho = 0.40 on rerun' + tag, robustness_variation='Dropped the 10 most extreme variants; rho = 0.37.',
                     environment='Python 3.12, standard library', discrepancies=[])
     if t == 'design':
@@ -60,7 +60,7 @@ def result_for(task, outcome='pass', serial=0):
                                 why='The claim drives several hypotheses.', inputs=['https://doi.org/10.1000/e'], caps=['web'], est_minutes=30)],
                     reason='The program lacks any checked premises; this one is cited most.')
     if t == 'synthesize':
-        return dict(summary='Summary of recorded work. ' * 6 + tag, progress=['One hypothesis replicated'], killed=[], surviving=['Loop flexibility'],
+        return dict(summary='Summary of recorded work. ' * 6 + tag, progress=['One hypothesis replicated'], falsified=[], surviving=['Loop flexibility'],
                     next_priorities=['Run the designed experiment'])
     if t == 'review':
         return dict(submission_id=task['target_submission']['id'], verdict='accept',

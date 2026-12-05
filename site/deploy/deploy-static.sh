@@ -19,3 +19,6 @@ done
 local_sha=$(shasum -a 256 dist/challenge/index.html | cut -d' ' -f1)
 live_sha=$(curl -s https://longevidence.org/challenge/ | shasum -a 256 | cut -d' ' -f1)
 [ "$local_sha" = "$live_sha" ] && echo "Live index.html matches local ($local_sha)" || { echo "MISMATCH: live $live_sha local $local_sha"; exit 1; }
+
+# GitHub carries exactly what is live.
+sh deploy/publish-source.sh

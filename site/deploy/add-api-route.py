@@ -19,12 +19,20 @@ new = '''\t\theader Content-Security-Policy "default-src 'self'; style-src 'self
 dynamic = '/challenge/review /challenge/review/ /challenge/activity /challenge/activity/ /challenge/credits /challenge/credits/'
 engine = ('/challenge/problems /challenge/problems/ /challenge/queue /challenge/queue/ /challenge/p/* /challenge/n/* /challenge/t/* /challenge/w/* '
           '/challenge/admin /challenge/admin/*')
+auth = '/challenge/auth/* /challenge/account /challenge/account/*'
 legacy_new = new
 review_new = new.replace('/challenge/submit/\n', '/challenge/submit/ '+dynamic+'\n')
-new = new.replace('/challenge/submit/\n', '/challenge/submit/ '+dynamic+' '+engine+'\n')
+engine_new = new.replace('/challenge/submit/\n', '/challenge/submit/ '+dynamic+' '+engine+'\n')
+people = '/challenge/questions/* /challenge/researchers /challenge/researchers/* /challenge/invite/*'
+auth_new = new.replace('/challenge/submit/\n', '/challenge/submit/ '+dynamic+' '+engine+' '+auth+'\n')
+new = new.replace('/challenge/submit/\n', '/challenge/submit/ '+dynamic+' '+engine+' '+auth+' '+people+'\n')
 if new in text:
     print('API route already present; no config change.'); raise SystemExit(0)
-if review_new in text:
+if auth_new in text:
+    old = auth_new
+elif engine_new in text:
+    old = engine_new
+elif review_new in text:
     old = review_new
 elif legacy_new in text:
     old = legacy_new

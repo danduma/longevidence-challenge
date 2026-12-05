@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" color="#121212"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 24 16 14Q12 9 7 14L3.5 19Q0 24 3.5 29L7 34Q12 39 17 33L31 15Q36 9 41 14L44.5 19Q48 24 44.5 29L41 34Q36 39 31 33Z"/><circle cx="12" cy="4" r="2.2" fill="currentColor" stroke="none"/><circle cx="36" cy="44" r="2.2" fill="currentColor" stroke="none"/><path d="M12 11V6m24 31v5" stroke-width="1.8"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Longevidence DNA torch">
+  <defs>
+    <linearGradient id="flame" x1="0" y1="100" x2="0" y2="445" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f9a31a"/>
+      <stop offset=".45" stop-color="#f76c20"/>
+      <stop offset="1" stop-color="#eb3c29"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(-55 -46)">
+    <path fill="url(#flame)" d="M392 90 C451 138 403 188 350 220 C317 241 300 267 310 303 C266 280 266 231 297 199 C330 165 368 161 389 135 C400 121 404 106 392 90Z M444 142 C520 207 512 272 415 315 C361 339 302 360 291 394 C285 413 290 430 301 445 C258 431 238 397 257 361 C287 307 381 298 430 257 C467 228 468 185 444 142Z M408 337 C448 338 482 360 488 387 C495 421 465 446 425 444 C459 417 451 363 408 337Z M374 214H442L435 227H353Z M332 252H414C402 262 394 266 382 266H326Z M350 369H418L427 382H326Z M308 410H429L423 423H312Z"/>
+    <path fill="#08264b" d="M236 457H514L466 501H284Z M302 517H448C421 545 410 585 404 626H433A8.5 8.5 0 0 1 433 643H317A8.5 8.5 0 0 1 317 626H345C341 585 327 546 302 517Z"/>
+  </g>
+</svg>

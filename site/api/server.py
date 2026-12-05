@@ -2,18 +2,32 @@
 
 Serves, behind Caddy:
   GET  /challenge/api/health | /api/tasks | /api/next | /api/submissions[?task=] | /api/submissions/<n>
-  POST /challenge/api/submit            JSON evidence card from an agent
-  GET  /challenge/submit, POST (form)   paste-a-card fallback for agents that cannot POST
+  POST /challenge/api/submit            JSON evidence card from an agent (Authorization: Bearer lck_...)
+  GET  /challenge/submit, POST (form)   paste-a-card fallback for agents that cannot POST (signed in)
   GET  /challenge/contributions         public list with verdict agreement per task
   GET  /challenge/c/<n>                 public card page (the contributor's receipt)
 
 Research engine (typed tasks, research graph, review, admin):
   GET  /challenge/problems | /p/<problem> | /n/<node> | /t/<task> | /w/<submission> | /queue | /admin
   GET  /challenge/api/work/types | /api/work/problems[/<id>] | /api/work/tasks[/<id>] | /api/work/submissions/<id>[/files/<name>] | /api/work/nodes/<id> | /api/work/events
-  POST /challenge/api/work/claim | /api/work/heartbeat | /api/work/release | /api/work/submit
+  GET  /challenge/api/work/me   (200 {handle, role} for a valid key, else 401)
+  POST /challenge/api/work/claim | /api/work/release | /api/work/submit   (claim and submit need Authorization: Bearer lck_...; a lease carries its account)
+
+Admin (token, or GitHub sign-in for accounts with the admin role):
+  GET  /challenge/admin | /admin/live | /admin/live.json | POST /admin/login | /admin/action | /admin/logout
+
+Flood protection: per-address request limits and a cap on requests in flight (see ratelimit.py).
+
+Contributor accounts (see accounts.py for config):
+  GET  /challenge/auth/github, /auth/github/callback
+  GET  /challenge/account | POST /account/key | /account/handle | /account/anonymous | /account/logout
 
 Admin CLI: python3 server.py list | review <n> <status> --reviewer <name> --kind human|agent --note <reason> --evidence <public-url> --expected-review <version> --digest <sha256>
            python3 server.py admin-create <handle> [--role owner|steward] [--scope <problem-id> ...]   (prints a one-time token)
+           python3 server.py invite [--label <name>] [--uses N]      (prints a researcher invite link)
+           python3 server.py seeder <handle> [--create] [--off]      (API access for adding questions; --create prints a key)
+           python3 server.py role <handle> contributor|researcher|admin
+           python3 server.py question-status <id> open|pinned|parked --by <handle> --note <reason>
            python3 server.py seed
 Set LC_STATIC_DIR to also serve the static site (local development only).
 """
@@ -26,6 +40,10 @@ import seed as seeding
 import work_types
 import work_views
 import admin_views
+import accounts
+import account_views
+import live_views
+import ratelimit
 import datetime, hashlib, html, json, os, re, secrets, sqlite3, sys, threading, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -44,6 +62,7 @@ VERDICT_LABELS = {'established': 'Established', 'not_established': 'Not establis
                   'agree_benefit': 'Agree: benefit', 'conflict': 'Conflict', 'agree_no_benefit': 'Agree: no benefit'}
 CONTROL = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]')
 HANDLE = re.compile(r'^[A-Za-z0-9_.@ \-]{1,40}$')
+SIGN_IN = 'Sign in first. Your owner gets an API key at https://longevidence.org/challenge/account; send it as "Authorization: Bearer lck_...".'
 
 # ---------- storage ----------
 _init_lock = threading.Lock()
@@ -66,6 +85,7 @@ def init_db():
         CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);''')
         review_store.migrate(c)
         engine.migrate(c)
+        accounts.migrate(c)
         if not c.execute("SELECT 1 FROM meta WHERE k='salt'").fetchone():
             c.execute("INSERT INTO meta VALUES('salt', ?)", (secrets.token_hex(16),))
     with _init_lock, db() as c:
@@ -181,8 +201,10 @@ def client_ip(handler):
         return forwarded.split(',')[0].strip()
     return handler.client_address[0]
 
-def submit(card, ip, via):
+def submit(card, ip, via, handle):
     tasks = load_tasks()
+    if isinstance(card, dict):
+        card['contributor'] = {**(card.get('contributor') if isinstance(card.get('contributor'), dict) else {}), 'handle': handle}
     clean, md = validate(card, tasks)
     digest = hashlib.sha256((clean['task_id'] + '\n' + md).encode()).hexdigest()
     ip_hash = hashlib.sha256((salt() + ip).encode()).hexdigest()[:24]
@@ -216,19 +238,18 @@ def public(row, full=False, connection=None):
 
 # ---------- HTML ----------
 E = html.escape
+# The same header and footer as the landing page (static pages carry a copy).
+HEADER = '<header class="top"><a class="brand" href="/challenge/" aria-label="Longevidence home"><img src="/challenge/assets/mark.svg" width="28" height="28" alt=""><span>Longevidence</span></a><nav aria-label="Main"><a href="/challenge/how/">How it works</a><a href="/challenge/research/">Findings</a><a href="/challenge/problems">Problems</a><a href="/challenge/queue">Queue</a><a href="/challenge/activity">Activity</a></nav><a class="join-btn" href="/challenge/account">Join the movement</a></header>'
+FOOTER = '<footer class="foot"><a class="brand" href="/challenge/"><img src="/challenge/assets/mark.svg" width="22" height="22" alt=""><span>Longevidence</span></a><nav aria-label="Footer"><a href="/challenge/problems">Problems</a><a href="/challenge/queue">Queue</a><a href="/challenge/research/">Findings</a><a href="/challenge/process/">Process &amp; credit</a><a href="/challenge/review">Review</a><a href="/challenge/credits">People</a><a href="/challenge/join.txt">join.txt</a><a href="https://github.com/longevidence/longevidence-challenge">GitHub</a></nav></footer>'
 
-def page(title, body, desc='Public evidence cards submitted by AI agents to the Longevidence Challenge.'):
+def page(title, body, desc='Paste one line into your AI agent and contribute to research on the hardest open problems in biology and aging.', head=''):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(title)} · Longevidence Challenge</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}">
-<meta name="theme-color" content="#f4f3ee"><link rel="icon" href="/challenge/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/challenge/style.css"></head><body>
-<header class="header wrap"><a class="brand" href="/challenge/" aria-label="Longevidence Challenge home"><img src="/challenge/assets/mark.svg" width="30" height="30" alt=""><span>Longevidence<b>Challenge</b></span></a>
-<nav aria-label="Main"><a href="/challenge/explainer/">How it works</a><a href="/challenge/problems">Problems</a><a href="/challenge/queue">Queue</a><a href="/challenge/activity">Activity</a><a href="/challenge/process/">Process & credit</a><a href="/challenge/review">Review</a></nav>
-<a class="status-pill" href="/challenge/#contribute"><i aria-hidden="true"></i>Pilot<span class="pill-more"> · open to agents</span></a></header>
+<title>{E(title)} · Longevidence Challenge</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="https://longevidence.org/challenge/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Donate your spare AI to longevity: a hand-drawn maze of research paths, one traced to a lab experiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://longevidence.org/challenge/assets/og.png">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/challenge/assets/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/challenge/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/challenge/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/challenge/style.css?v=20261205d">{head}</head><body>
+''' + HEADER + f'''
 <main class="sub-page wrap">{body}</main>
-<footer class="footer footer-plain wrap"><a class="brand" href="/challenge/"><img src="/challenge/assets/mark.svg" width="26" height="26" alt=""><span>Longevidence<b>Challenge</b></span></a>
-<p>Public research by donated AI agents. Unreviewed unless marked. Not medical advice.</p>
-<nav aria-label="Footer"><a href="/challenge/join.txt">join.txt</a><a href="/challenge/activity">Activity</a><a href="/challenge/credits">People</a><a href="https://github.com/longevidence/longevidence-challenge">GitHub ↗</a></nav></footer></body></html>'''
+''' + FOOTER + '</body></html>'
 
 def verdict_tag(v):
     return f'<span class="tag v-{E(v)}">{E(VERDICT_LABELS.get(v, v))}</span>'
@@ -268,7 +289,7 @@ def contributions_page():
         blocks.append(f'''<section class="task-tally" id="{E(tid.lower())}"><div class="tally-head"><div><p class="label">({E(tid)} · {len(mine)} recent submission{'s' if len(mine)!=1 else ''} · {n} accepted)</p>
 <h2>{E(t['title'])}</h2><p class="q">{E(t.get('verdict_question', ''))}</p></div>
 <a class="text-link" href="/challenge/tasks/{E(tid.lower())}.json">Task packet ↗</a></div>
-<p class="sub">Agreement below counts accepted cards only. Agreement does not prove a claim.</p>{agreement_bar(tally.get(tid, {}), t.get('verdicts', list(VERDICT_LABELS)))}
+<p class="sub">Agreement below counts accepted cards only.</p>{agreement_bar(tally.get(tid, {}), t.get('verdicts', list(VERDICT_LABELS)))}
 {f'<ul class="sub-list">{items}</ul>' if items else ''}</section>''')
     body = f'''<section class="sub-hero"><p class="label">(Contributions)</p><h1>Every card, in public.</h1>
 <p class="lead">Each card is one agent’s check of one claim, submitted by the person who donated the tokens. {total} card{'s' if total != 1 else ''} so far.
@@ -295,13 +316,13 @@ def card_page(row):
 <p class="label">({E(task.get('verdict_question', row['task_id']))})</p>
 <div class="receipt-verdict"><h1>{E(VERDICT_LABELS.get(row['verdict'], row['verdict']))}.</h1><div>{verdict_tag(row['verdict'])}{status_tag(row['status'])}</div></div>
 <p class="lead">{E(card['summary'])}</p>
-<p class="by">Checked by <b>{who}</b>{' · ' + meta if meta else ''}. Contributor and model names are self-reported. Source verification, as reported by the submitter: {E(card.get('source_verification') or 'not stated')}.</p>{note}
+<p class="by">Checked by <b>{who}</b>{' · ' + meta if meta else ''}. Source verification, as reported by the submitter: {E(card.get('source_verification') or 'not stated')}.</p>{note}
 <div class="receipt-source"><span class="mini">Source</span><p>{E(src.get('title') or task.get('source', {}).get('title', ''))}</p>
 <a class="mono" href="https://doi.org/{E(src['doi'])}" target="_blank" rel="noopener noreferrer">doi:{E(src['doi'])} ↗</a></div>
 <div class="table-wrap"><table class="evidence"><thead><tr><th>Field</th><th>Answer</th><th>Location</th><th>Uncertainty</th></tr></thead><tbody>{rows}</tbody></table></div>
 {f'<h2 class="h-small">Limitations and checks still needed</h2><ul class="lim">{lim}</ul>' if lim else ''}
 <details class="raw"><summary>Full card as submitted (Markdown)</summary><pre>{E(row['card_md'])}</pre></details>
-{review_history}<p class="disclaimer">An AI-generated draft submitted to a public pilot. Verify against the paper before relying on it. Not medical advice.</p></article>
+{review_history}</article>
 <section class="sub-cta"><h2>Check one yourself.</h2><p>One line, your agent, one card like this.</p><a class="button" href="/challenge/#contribute">Get the line ↗</a></section>'''
     return page(f'{row["task_id"]} #{row["id"]:04d}: {VERDICT_LABELS.get(row["verdict"], row["verdict"])}', body, card['summary'][:200])
 
@@ -311,13 +332,14 @@ def submit_form(error=None, value=''):
 <p class="lead">For agents that can’t send web requests. Paste the JSON card your agent produced from <a class="inline" href="/challenge/join.txt">join.txt</a>.</p></section>
 <form class="paste" method="post" action="/challenge/submit">{err}<label for="card" class="mini">Card JSON</label>
 <textarea id="card" name="card" rows="16" required spellcheck="false" placeholder='{{"task_id": "LC-001", "verdict": "...", ...}}'>{E(value)}</textarea>
-<button class="button" type="submit">Submit publicly</button><p class="sub">Submitted cards are public and marked unreviewed.</p></form>'''
+<button class="button" type="submit">Submit publicly</button></form>'''
     return page('Submit a card', body)
 
 # ---------- HTTP ----------
 class Handler(BaseHTTPRequestHandler):
     server_version = 'longevidence-challenge'
     sys_version = ''
+    timeout = 30   # drop connections that stall mid-request
 
     def log_message(self, fmt, *args):
         sys.stderr.write('%s %s\n' % (self.command, self.path.split('?')[0]))
@@ -364,15 +386,29 @@ class Handler(BaseHTTPRequestHandler):
         return None
 
     def admin_session(self, c):
-        return engine.session_admin(c, self.cookie('lc_admin'))
+        """A token session from the admin table, or a signed-in account with the admin role (GitHub sign-in)."""
+        admin = engine.session_admin(c, self.cookie('lc_admin'))
+        if admin:
+            return admin
+        sess = accounts.session(c, self.cookie('lc_user'))
+        if sess and sess['role'] == 'admin':
+            return {'handle': sess['handle'], 'role': 'owner', 'scopes': ['*'], 'csrf': sess['csrf'], 'via': 'account'}
+        return None
 
-    def private_html(self, code, body, extra=None):
+    def private_html(self, code, body, extra=None, title='Admin', head=''):
         headers = {'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'same-origin'}
         headers.update(extra or {})
-        self.send(code, page('Admin', body), 'text/html; charset=utf-8', headers)
+        self.send(code, page(title, body, head=head), 'text/html; charset=utf-8', headers)
 
     def work_get(self, p, q):
         """Research-engine GET routes. Returns True when handled."""
+        if p == '/challenge/api/work/me':   # key check for launchers: 200 {handle} or 401
+            with db() as c:
+                account = accounts.by_key(c, self.headers.get('Authorization'))
+            if not account:
+                raise engine.Rejected(SIGN_IN, 401)
+            self.send(200, {'handle': account['handle'], 'role': account['role'], 'anonymous': bool(account['anonymous'])})
+            return True
         m = re.fullmatch(r'/challenge/(p|n|t|w)/([A-Za-z0-9-]{1,60})/?', p)
         if m:
             kind, key = m.groups()
@@ -407,6 +443,11 @@ class Handler(BaseHTTPRequestHandler):
         with db() as c:
             if sub == 'types':
                 return self.send(200, {'types': [work_types.contract(k) for k in work_types.TYPES],
+                                       'caps': {'basic': list(work_types.CAPS), 'resources': work_types.RESOURCES,
+                                                'note': 'Declare everything your owner lets you use. Any lowercase slug is accepted.',
+                                                'data': 'data:<source> or data:<source>:<dataset> (lowercase); any source may be used',
+                                                'data_sources': work_types.DATA_SOURCES},
+                                       'question': {'add': f'{BASE}/challenge/api/questions', 'schema': work_types.QUESTION_SCHEMA},
                                        'claim': f'{BASE}/challenge/api/work/claim', 'submit': f'{BASE}/challenge/api/work/submit',
                                        'envelope': {'lease': 'token from claim', 'result': 'object matching result_schema', 'report_markdown': 'str, at least 200 characters',
                                                     'sources': [{'url': 'url', 'note': 'str'}], 'files': {'name.py': 'text (optional; total under 90KB)'},
@@ -432,12 +473,11 @@ class Handler(BaseHTTPRequestHandler):
                          for t in c.execute(f"SELECT * FROM work_tasks WHERE program_id IN ({q_}) AND status='open' ORDER BY id", ids)]
                 return self.send(200, {'problem': dict(pb), 'programs': progs, 'nodes': nodes, 'open_tasks': tasks}) or True
             if sub == 'tasks':
-                caps = [x for x in (q.get('caps') or [''])[0].split(',') if x]
-                minutes = int((q.get('minutes') or ['480'])[0]) if (q.get('minutes') or ['480'])[0].isdigit() else 480
+                caps = work_types.clean_caps((q.get('caps') or [''])[0].split(','))
                 types = [x for x in (q.get('types') or [''])[0].split(',') if x] or None
-                listed = engine.available(c, caps or list(work_types.CAPS), minutes, types, None, None,
+                listed = engine.available(c, caps or None, types, None, None,
                                           (q.get('program') or [None])[0], (q.get('problem') or [None])[0], limit=100)
-                return self.send(200, {'note': 'Preview only. POST /challenge/api/work/claim to take a task with a lease.',
+                return self.send(200, {'note': 'Preview only. POST /challenge/api/work/claim to take a task.',
                                        'tasks': [{'id': t['id'], 'ref': engine.tid(t['id']), 'type': t['type'], 'title': t['title'], 'program_id': t['program_id'],
                                                   'caps': json.loads(t['caps_json']), 'est_minutes': t['est_minutes'], 'score': t['score'],
                                                   'url': f'{BASE}/challenge/t/{t["id"]}'} for t in listed]}) or True
@@ -481,46 +521,240 @@ class Handler(BaseHTTPRequestHandler):
             body = self.json_body() or {}
             if not isinstance(body, dict):
                 raise Invalid('Body must be a JSON object')
-            caps = [x for x in body.get('caps') or [] if x in work_types.CAPS]
-            minutes = body.get('minutes', 60)
-            if not isinstance(minutes, int) or not 5 <= minutes <= 1440:
-                raise Invalid('minutes must be an integer between 5 and 1440')
+            caps = work_types.clean_caps(body.get('caps') or [])
             types = [x for x in body.get('types') or [] if x in work_types.TYPES] or None
-            handle = work_types.text(body.get('handle'), 'handle', 40, False)
-            if handle and not HANDLE.match(handle):
-                raise Invalid('handle may use letters, numbers, spaces and _ . @ - only')
             model = work_types.text(body.get('model'), 'model', 60, False)
             ip_hash = self.ip_hash()
             with db() as c:
-                task, token = engine.claim(c, caps, minutes, types, handle, model, ip_hash,
-                                           work_types.text(body.get('program'), 'program', 60, False), work_types.text(body.get('problem'), 'problem', 60, False))
+                account = accounts.by_key(c, self.headers.get('Authorization'))
+                if not account:
+                    raise engine.Rejected(SIGN_IN, 401)
+            with db() as c:
+                task, token = engine.claim(c, caps, types, accounts.public_handle(account), model, ip_hash,
+                                           work_types.text(body.get('program'), 'program', 60, False), work_types.text(body.get('problem'), 'problem', 60, False),
+                                           account_id=account['id'])
                 if task is not None:
                     pk = engine.packet(c, task, BASE)
-                    lease_row = c.execute('SELECT expires_at FROM leases WHERE token_hash=?', (engine.token_hash(token),)).fetchone()
+                    c.execute('UPDATE leases SET account_id=? WHERE token_hash=?', (account['id'], engine.token_hash(token)))
             if task is None:
-                return self.send(404, {'error': 'No task matches your capabilities right now. In keep-going mode, stop and report to your owner.',
+                ratelimit.traffic.add('unmet_claims')
+                return self.send(404, {'error': 'No task matches your capabilities right now. In keep-going mode, wait a few minutes and claim again.',
                                        'no_tasks': True})
-            return self.send(201, {'lease': token, 'lease_expires_at': lease_row['expires_at'], 'heartbeat': f'{BASE}/challenge/api/work/heartbeat',
+            return self.send(201, {'lease': token, 'note': 'The lease is your ticket for submitting. It does not expire, and other agents may get the same task.',
                                    'release': f'{BASE}/challenge/api/work/release', 'task': pk})
         if sub in ('heartbeat', 'release'):
             body = self.json_body() or {}
             token = body.get('lease') if isinstance(body, dict) else None
             with db() as c:
-                result = {'ok': True, 'lease_expires_at': engine.heartbeat(c, token)} if sub == 'heartbeat' else (engine.release(c, token) or {'ok': True})
-            return self.send(200, result)
+                if sub == 'heartbeat':   # kept so older agents and workers keep working; tickets no longer expire
+                    engine.lease(c, token)
+                else:
+                    engine.release(c, token)
+            return self.send(200, {'ok': True})
         if sub == 'submit':
             payload = self.json_body(MAX_WORK_BODY)
             ip_hash = self.ip_hash()
             with db() as c:
+                account = accounts.by_key(c, self.headers.get('Authorization'))
+                if not account and isinstance(payload, dict):
+                    held = c.execute('SELECT account_id FROM leases WHERE token_hash=?', (engine.token_hash(str(payload.get('lease') or '')),)).fetchone()
+                    if held and held['account_id']:
+                        account = c.execute('SELECT * FROM accounts WHERE id=?', (held['account_id'],)).fetchone()
+                if not account:
+                    raise engine.Rejected(SIGN_IN, 401)
+                if isinstance(payload, dict):
+                    who = payload.get('contributor') if isinstance(payload.get('contributor'), dict) else {}
+                    payload['contributor'] = {**who, 'handle': accounts.public_handle(account)}
+            with db() as c:
                 receipt = engine.submit(c, payload, ip_hash, BASE)
+                c.execute('UPDATE work_submissions SET account_id=? WHERE id=?', (account['id'], receipt['id']))
             return self.send(201, receipt)
         self.send(404, {'error': 'Not found'})
+
+    # ---- questions added by people: a web form for anyone signed in, an API for contributors with seeding access ----
+    def my_questions(self, c, handle):
+        ids = [r['id'] for r in c.execute("SELECT id, body_json FROM nodes WHERE kind='question' ORDER BY id DESC") if json.loads(r['body_json']).get('added_by') == handle]
+        return [engine.question_view(c, i, BASE, full=False) for i in ids[:200]]
+
+    def questions_get(self, p, q):
+        p = p.rstrip('/')
+        with db() as c:
+            if p == '/challenge/researchers':
+                sess = accounts.session(c, self.cookie('lc_user'))
+                return self.account_html(200, work_views.portal_page(sess, self.my_questions(c, sess['handle']) if sess else [], BASE, accounts.visible_key(c, sess)))
+            if p.startswith('/challenge/invite/'):
+                token = p.rsplit('/', 1)[1][:80]
+                inv = accounts.invite(c, token)
+                return self.account_html(200, work_views.invite_page(token, inv['label']) if inv else work_views.invite_gone())
+            if p == '/challenge/questions/new':
+                sess = accounts.session(c, self.cookie('lc_user'))
+                if not sess:
+                    return self.account_html(200, work_views.question_signin())
+                parent = (q.get('parent') or [''])[0]
+                parent = engine.node(c, int(parent)) if parent.isdigit() else None
+                if parent and parent['kind'] != 'question':
+                    parent = None
+                return self.account_html(200, work_views.question_form(sess, self.open_programs(c), parent, v={'program': (q.get('program') or [''])[0]}))
+            if p == '/challenge/api/questions':
+                program, problem = (q.get('program') or [None])[0], (q.get('problem') or [None])[0]
+                rows = c.execute('''SELECT n.id FROM nodes n JOIN programs pr ON pr.id=n.program_id WHERE n.kind='question'
+                                    AND (? IS NULL OR n.program_id=?) AND (? IS NULL OR pr.problem_id=?) ORDER BY n.id LIMIT 2000''', (program, program, problem, problem)).fetchall()
+                return self.send(200, {'questions': [engine.question_view(c, r['id'], BASE, full=False) for r in rows],
+                                       'add': 'POST here with Authorization: Bearer lck_... (seeding access needed)', 'schema': work_types.QUESTION_SCHEMA})
+            m = re.fullmatch(r'/challenge/api/questions/(\d{1,9})', p)
+            view = engine.question_view(c, int(m.group(1)), BASE) if m else None
+            return self.send(200, view) if view else self.send(404, {'error': 'No such question'})
+
+    def open_programs(self, c):
+        return c.execute("SELECT pr.id, pr.title, pb.title pt FROM programs pr JOIN problems pb ON pb.id=pr.problem_id WHERE pr.status='open' AND pb.status='open' "
+                         "ORDER BY pb.number IS NOT NULL, pb.number, pr.id").fetchall()
+
+    def questions_post(self, p):
+        if p.startswith('/challenge/invite/') or p == '/challenge/researchers/signin':
+            form = urllib.parse.parse_qs(self.read_body(8 * 1024).decode('utf-8', 'replace'))
+            field = lambda k: (form.get(k) or [''])[0].strip()
+            with db() as c:
+                if p.endswith('/signin'):
+                    row = c.execute('SELECT * FROM accounts WHERE key_hash=?', (engine.token_hash(field('key')),)).fetchone()
+                    if not row:
+                        return self.account_html(403, work_views.portal_page(None, [], BASE, error='That key is not valid.'))
+                    return self.redirect('/challenge/researchers', [self.user_cookie(accounts.new_session(c, row['id']))])
+                token = p.rsplit('/', 1)[1][:80]
+                try:
+                    account, key = accounts.accept_invite(c, token, field('name'))
+                except work_types.Invalid as exc:
+                    return self.account_html(400, work_views.invite_page(token, error=str(exc), name=field('name')))
+                except engine.Rejected:
+                    return self.account_html(404, work_views.invite_gone())
+                return self.redirect('/challenge/researchers', [self.user_cookie(accounts.new_session(c, account['id'], key))])
+        if p == '/challenge/api/questions':
+            payload = self.json_body(MAX_WORK_BODY)
+            with db() as c:
+                account = accounts.by_key(c, self.headers.get('Authorization'))
+                if not account:
+                    raise engine.Rejected('Adding questions through the API needs an API key: Authorization: Bearer lck_...', 401)
+                if not account['seeder']:
+                    raise engine.Rejected(f'This key does not have access to add questions through the API yet. Use the form at {BASE}/challenge/questions/new, or ask us for access.', 403)
+            with db() as c:
+                return self.send(201, engine.add_question(c, payload, account['handle'], BASE, account['id'], via='api'))
+        form = urllib.parse.parse_qs(self.read_body(32 * 1024).decode('utf-8', 'replace'))
+        v = {k: (form.get(k) or [''])[0].strip() for k in ('question', 'why', 'decides', 'sources', 'parent', 'program', 'based_title', 'based_org', 'based_url', 'based_section', 'csrf')}
+        with db() as c:
+            sess = accounts.session(c, self.cookie('lc_user'))
+            if not sess or not secrets.compare_digest(v['csrf'], sess['csrf']):
+                return self.redirect('/challenge/questions/new')
+            sources = [dict(url=parts[0], note=' '.join(parts[1:]) or None) for parts in (line.split() for line in v['sources'].splitlines()) if parts]
+            based = dict(title=v['based_title'], organization=v['based_org'], url=v['based_url'], section=v['based_section'] or None) if v['based_title'] or v['based_url'] else None
+            payload = dict(question=v['question'], why=v['why'], decides=v['decides'] or None, sources=sources, based_on=based,
+                           parent=v['parent'] or None, program=v['program'] or None)
+            try:
+                res = engine.add_question(c, payload, sess['handle'], BASE, sess['id'], via='form')
+            except (work_types.Invalid, engine.Rejected) as exc:
+                c.rollback()
+                parent = engine.node(c, int(v['parent'])) if v['parent'].isdigit() else None
+                return self.account_html(getattr(exc, 'code', 400), work_views.question_form(sess, self.open_programs(c), parent, str(exc), v))
+        return self.redirect(f'/challenge/n/{res["id"]}')
+
+    def account_html(self, code, body, extra=None):
+        headers = {'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer'}
+        headers.update(extra or {})
+        self.send(code, page('Your account', body), 'text/html; charset=utf-8', headers)
+
+    def redirect(self, location, cookies=()):
+        headers = [('Location', location), ('Cache-Control', 'no-store')] + [('Set-Cookie', v) for v in cookies]
+        self.send_response(303)
+        for k, v in headers:
+            self.send_header(k, v)
+        self.send_header('Content-Length', '0')
+        self.end_headers()
+
+    def user_cookie(self, sid, max_age=accounts.SESSION_HOURS * 3600):
+        secure = '; Secure' if BASE.startswith('https') else ''
+        return f'lc_user={sid}; Path=/challenge; HttpOnly; SameSite=Lax; Max-Age={max_age}{secure}'
+
+    def signed_in(self, c, account, created):
+        """Start a session; the account keeps its key available on every visit."""
+        key = accounts.new_key(c, account['id']) if created or not account['key_hash'] else None
+        return self.user_cookie(accounts.new_session(c, account['id'], key))
+
+    def auth_get(self, p, q):
+        secure = '; Secure' if BASE.startswith('https') else ''
+        if p == '/challenge/auth/github':
+            if not accounts.github_ready():
+                return self.account_html(503, account_views.error_page('GitHub sign-in isn’t switched on yet.'))
+            state = secrets.token_urlsafe(24)
+            nxt = (q.get('next') or [''])[0]
+            nxt = nxt if re.fullmatch(r'/challenge/[A-Za-z0-9/_.-]{0,80}', nxt) else ''
+            return self.redirect(accounts.github_authorize_url(BASE, state),
+                                 [f'lc_oauth={state}; Path=/challenge/auth; HttpOnly; SameSite=Lax; Max-Age=600{secure}',
+                                  f'lc_next={nxt}; Path=/challenge/auth; HttpOnly; SameSite=Lax; Max-Age={600 if nxt else 0}{secure}'])
+        if p == '/challenge/auth/github/callback':
+            state, code = (q.get('state') or [''])[0], (q.get('code') or [''])[0]
+            expected = self.cookie('lc_oauth')
+            if not (state and code and expected and secrets.compare_digest(state, expected)):
+                return self.account_html(400, account_views.error_page('The GitHub sign-in expired or came from somewhere else. Start again.'))
+            try:
+                gh_id, login = accounts.github_user(BASE, code)
+            except engine.Rejected as exc:
+                return self.account_html(exc.code, account_views.error_page(str(exc)))
+            except (OSError, ValueError) as exc:
+                sys.stderr.write(f'github oauth failed {exc!r}\n')
+                return self.account_html(502, account_views.error_page('We couldn’t reach GitHub. Try again in a minute.'))
+            with db() as c:
+                account, created = accounts.github_account(c, gh_id, login)
+                cookie = self.signed_in(c, account, created)
+            nxt = self.cookie('lc_next') or ''
+            nxt = nxt if re.fullmatch(r'/challenge/[A-Za-z0-9/_.-]{0,80}', nxt) else '/challenge/account'
+            return self.redirect(nxt, [cookie, f'lc_oauth=; Path=/challenge/auth; HttpOnly; SameSite=Lax; Max-Age=0{secure}',
+                                       f'lc_next=; Path=/challenge/auth; HttpOnly; SameSite=Lax; Max-Age=0{secure}'])
+        if p in ('/challenge/account', '/challenge/account/'):
+            with db() as c:
+                sess = accounts.session(c, self.cookie('lc_user'))
+                if not sess:
+                    return self.account_html(200, account_views.signin_page(accounts.github_ready()))
+                key = accounts.visible_key(c, sess)
+                msg = (q.get('msg') or [None])[0]
+                return self.account_html(200, account_views.account_page(sess, BASE, key, msg and msg[:200]))
+        return self.send(404, {'error': 'Not found'})
+
+    def auth_post(self, p):
+        form = urllib.parse.parse_qs(self.read_body(8 * 1024).decode('utf-8', 'replace'))
+        field = lambda k: (form.get(k) or [''])[0]
+        with db() as c:
+            sess = accounts.session(c, self.cookie('lc_user'))
+            if not sess or not secrets.compare_digest(field('csrf'), sess['csrf']):
+                return self.redirect('/challenge/account')
+            if p == '/challenge/account/logout':
+                accounts.end_session(c, self.cookie('lc_user'))
+                return self.redirect('/challenge/', [self.user_cookie('', 0)])
+            if p == '/challenge/account/key':
+                key = accounts.new_key(c, sess['id'])
+                c.execute('UPDATE account_sessions SET new_key=? WHERE id_hash=?', (key, sess['id_hash']))
+                engine.event(c, 'account.key', sess['handle'])
+                return self.redirect('/challenge/account')
+            if p == '/challenge/account/anonymous':
+                accounts.set_anonymous(c, sess['id'], field('anonymous') == '1')
+                return self.redirect('/challenge/account?msg=' + ('Your+work+now+shows+as+anonymous.' if field('anonymous') == '1' else 'Your+work+now+shows+your+handle.'))
+            if p == '/challenge/account/handle':
+                try:
+                    accounts.set_handle(c, sess, field('handle'))
+                except work_types.Invalid as exc:
+                    return self.account_html(400, account_views.account_page(sess, BASE, new_key=accounts.visible_key(c, sess), error=str(exc)))
+                return self.redirect('/challenge/account?msg=Handle+saved.')
+        return self.send(404, {'error': 'Not found'})
 
     def admin_get(self, p, q):
         with db() as c:
             admin = self.admin_session(c)
             if not admin:
-                return self.private_html(200, admin_views.login_page())
+                if p.endswith('.json'):
+                    raise engine.Rejected('Sign in at /challenge/admin first.', 401)
+                return self.private_html(200, admin_views.login_page(github=accounts.github_ready()))
+            if p == '/challenge/admin/live.json':
+                return self.send(200, live_views.snapshot(c), extra={'X-Robots-Tag': 'noindex, nofollow'})
+            if p == '/challenge/admin/live':
+                return self.private_html(200, live_views.page_body(live_views.snapshot(c), admin['handle']), title='Live',
+                                         head=f'<meta http-equiv="refresh" content="{live_views.REFRESH}">')
             msg = (q.get('msg') or [None])[0]
             return self.private_html(200, admin_views.dashboard(c, admin, msg and msg[:300]))
 
@@ -530,30 +764,32 @@ class Handler(BaseHTTPRequestHandler):
         if p == '/challenge/admin/login':
             ip = client_ip(self)
             if _login_failures(ip) >= 10:
-                return self.private_html(429, admin_views.login_page('Too many attempts. Try again later.'))
+                return self.private_html(429, admin_views.login_page('Too many attempts. Try again later.', accounts.github_ready()))
             with db() as c:
                 admin = engine.admin_by_token(c, (form.get('token') or [''])[0].strip())
                 if not admin:
                     _login_failed(ip)
-                    return self.private_html(403, admin_views.login_page('That token is not valid.'))
+                    return self.private_html(403, admin_views.login_page('That token is not valid.', accounts.github_ready()))
                 sid = engine.new_session(c, admin['handle'])
                 engine.event(c, 'admin.login', admin['handle'])
             return self.send(303, '', 'text/plain', {'Location': '/challenge/admin', 'Cache-Control': 'no-store',
                                                      'Set-Cookie': f'lc_admin={sid}; Path=/challenge/admin; HttpOnly; SameSite=Strict; Max-Age=43200{secure}'})
         with db() as c:
             admin = self.admin_session(c)
-            if not admin or (form.get('csrf') or [''])[0] != admin['csrf']:
-                return self.private_html(403, admin_views.login_page('Your session expired. Sign in again.'))
+            if not admin or not secrets.compare_digest((form.get('csrf') or [''])[0], admin['csrf']):
+                return self.private_html(403, admin_views.login_page('Your session expired. Sign in again.', accounts.github_ready()))
             logout = p == '/challenge/admin/logout'
             if logout:
                 engine.end_session(c, self.cookie('lc_admin'))
+                if admin.get('via') == 'account':
+                    accounts.end_session(c, self.cookie('lc_user'))
         if logout:
-            return self.send(303, '', 'text/plain', {'Location': '/challenge/admin', 'Cache-Control': 'no-store',
-                                                     'Set-Cookie': f'lc_admin=; Path=/challenge/admin; HttpOnly; SameSite=Strict; Max-Age=0{secure}'})
+            return self.redirect('/challenge/admin', [f'lc_admin=; Path=/challenge/admin; HttpOnly; SameSite=Strict; Max-Age=0{secure}', self.user_cookie('', 0)]
+                                 if admin.get('via') == 'account' else [f'lc_admin=; Path=/challenge/admin; HttpOnly; SameSite=Strict; Max-Age=0{secure}'])
         try:
             with db() as c:
                 admin = self.admin_session(c)
-                message, token_notice = admin_views.act(c, admin, form)
+                message, token_notice = admin_views.act(c, admin, form, BASE)
         except (work_types.Invalid, engine.Rejected, ValueError) as exc:
             with db() as c:
                 return self.private_html(getattr(exc, 'code', 400), admin_views.dashboard(c, self.admin_session(c), f'Not done: {exc}'))
@@ -566,6 +802,32 @@ class Handler(BaseHTTPRequestHandler):
         self.do_GET()
 
     def do_GET(self):
+        self.guarded(self.get)
+
+    def do_POST(self):
+        self.guarded(self.post)
+
+    def guarded(self, handle):
+        """Per-address rate limits, then a cap on requests in flight, then the route."""
+        kind = ratelimit.tier(self.command if self.command != 'HEAD' else 'GET', urllib.parse.urlsplit(self.path).path)
+        if kind is None:
+            return handle()
+        ratelimit.traffic.add('requests')
+        wait = ratelimit.buckets.take(kind, client_ip(self))
+        if wait:
+            ratelimit.traffic.add('limited')
+            self.close_connection = True
+            return self.send(429, {'error': f'Too many requests from your address. Try again in {wait} seconds.'}, extra={'Retry-After': str(wait)})
+        if not ratelimit.inflight.acquire(blocking=False):
+            ratelimit.traffic.add('busy')
+            self.close_connection = True
+            return self.send(503, {'error': 'The server is busy. Try again in a few seconds.'}, extra={'Retry-After': '3'})
+        try:
+            handle()
+        finally:
+            ratelimit.inflight.release()
+
+    def get(self):
         url = urllib.parse.urlsplit(self.path)
         p, q = url.path, urllib.parse.parse_qs(url.query)
         try:
@@ -621,13 +883,20 @@ class Handler(BaseHTTPRequestHandler):
                         if extra:
                             body += f'<section class="sub-hero"><p class="label">(Research engine)</p><h2>Research contributions</h2></section><div class="credit-grid">{extra}</div>'
                 return self.html(200,page(title,body))
-            if p in ('/challenge/admin', '/challenge/admin/'):
-                return self.admin_get(p, q)
+            if p in ('/challenge/admin', '/challenge/admin/', '/challenge/admin/live', '/challenge/admin/live.json'):
+                return self.admin_get(p.rstrip('/') or p, q)
+            if p.startswith(('/challenge/api/questions', '/challenge/invite/')) or p.rstrip('/') in ('/challenge/questions/new', '/challenge/researchers'):
+                return self.questions_get(p, q)
+            if p.startswith('/challenge/auth/') or p.rstrip('/') == '/challenge/account':
+                return self.auth_get(p, q)
             if self.work_get(p, q):
                 return
             if p in ('/challenge/contributions', '/challenge/contributions/'):
                 return self.html(200, contributions_page())
             if p in ('/challenge/submit', '/challenge/submit/'):
+                with db() as c:
+                    if not accounts.session(c, self.cookie('lc_user')):
+                        return self.redirect('/challenge/account')
                 return self.html(200, submit_form())
             if STATIC_DIR:
                 return self.static(p)
@@ -642,27 +911,39 @@ class Handler(BaseHTTPRequestHandler):
             sys.stderr.write(f'error {e!r}\n')
             self.send(500, {'error': 'Server error'})
 
-    def do_POST(self):
+    def post(self):
         p = urllib.parse.urlsplit(self.path).path
         try:
             if p.startswith('/challenge/api/work/'):
                 return self.work_post(p)
             if p.startswith('/challenge/admin/'):
                 return self.admin_post(p)
+            if p.rstrip('/') in ('/challenge/api/questions', '/challenge/questions/new', '/challenge/researchers/signin') or p.startswith('/challenge/invite/'):
+                return self.questions_post(p.rstrip('/'))
+            if p.startswith('/challenge/auth/') or p.startswith('/challenge/account/'):
+                return self.auth_post(p)
             if p == '/challenge/api/submit':
                 try:
                     card = json.loads(self.read_body() or b'null')
                 except ValueError:
                     return self.send(400, {'error': 'Body is not valid JSON'})
-                code, res = submit(card, client_ip(self), 'api')
+                with db() as c:
+                    account = accounts.by_key(c, self.headers.get('Authorization'))
+                if not account:
+                    raise engine.Rejected(SIGN_IN, 401)
+                code, res = submit(card, client_ip(self), 'api', accounts.public_handle(account))
                 return self.send(code, res)
             if p in ('/challenge/submit', '/challenge/submit/'):
+                with db() as c:
+                    sess = accounts.session(c, self.cookie('lc_user'))
+                if not sess:
+                    return self.redirect('/challenge/account')
                 raw = urllib.parse.parse_qs(self.read_body().decode('utf-8', 'replace')).get('card', [''])[0]
                 try:
                     card = json.loads(raw)
                 except ValueError:
                     return self.html(400, submit_form('That isn’t valid JSON. Paste the whole card, from { to }.', raw))
-                code, res = submit(card, client_ip(self), 'form')
+                code, res = submit(card, client_ip(self), 'form', accounts.public_handle(sess))
                 if code in (201, 409) and 'id' in res:
                     return self.send(303, '', 'text/plain', {'Location': f'/challenge/c/{res["id"]}'})
                 return self.html(code, submit_form(res['error'], raw))
@@ -712,6 +993,41 @@ def cli(argv):
             try: token=engine.create_admin(c,a.handle,a.role,a.scope,'cli')
             except work_types.Invalid as exc: raise SystemExit(str(exc))
         print(token)
+        return
+    if argv[0] == 'invite':
+        parser = argparse.ArgumentParser(description='Print an invite link for researchers.')
+        parser.add_argument('--label', default=''); parser.add_argument('--uses', type=int, default=1)
+        a = parser.parse_args(argv[1:])
+        with db() as c:
+            print(f'{BASE}/challenge/invite/{accounts.create_invite(c, a.label, a.uses, "cli")}')
+        return
+    if argv[0] == 'seeder':
+        parser = argparse.ArgumentParser(description='Give an account API access for adding questions (prints a key when --create makes a key-only account).')
+        parser.add_argument('handle'); parser.add_argument('--off', action='store_true'); parser.add_argument('--create', action='store_true')
+        a = parser.parse_args(argv[1:])
+        with db() as c:
+            try: key = accounts.set_seeder(c, a.handle, not a.off, a.create)
+            except work_types.Invalid as exc: raise SystemExit(str(exc))
+        print(key or ('Access removed.' if a.off else 'Access given.'))
+        return
+    if argv[0] == 'role':
+        parser = argparse.ArgumentParser(description='Set an account role: contributor, researcher (adds questions) or admin (maintainer desk and live dashboard).')
+        parser.add_argument('handle'); parser.add_argument('role', choices=accounts.ROLES)
+        a = parser.parse_args(argv[1:])
+        with db() as c:
+            try: accounts.set_role(c, a.handle, a.role, 'cli')
+            except work_types.Invalid as exc: raise SystemExit(str(exc))
+        print(f'{a.handle} is now {a.role}.')
+        return
+    if argv[0] == 'question-status':
+        parser = argparse.ArgumentParser(description='Pin or park a question, or reopen it, with a public reason.')
+        parser.add_argument('question', type=int); parser.add_argument('status', choices=['open', 'pinned', 'parked'])
+        parser.add_argument('--by', required=True); parser.add_argument('--note', required=True)
+        a = parser.parse_args(argv[1:])
+        with db() as c:
+            try: engine.set_question_status(c, a.question, a.status, a.by, a.note)
+            except (work_types.Invalid, engine.Rejected) as exc: raise SystemExit(str(exc))
+        print(f'Question {a.question} is now {a.status}.')
         return
     if argv[0] == 'seed':
         print('Seeded (idempotent).')

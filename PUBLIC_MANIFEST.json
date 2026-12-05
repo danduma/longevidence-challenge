@@ -29,7 +29,7 @@
   },
   {
     "file": "CITATION.cff",
-    "sha256": "ce2bc97ff0386061b39c77b4b79357d72aaed2e9b03168c1383e166932e0d158"
+    "sha256": "755ab294b91124cff4e6d6fc6050cdac100245d730c5614823cbbe108b748f27"
   },
   {
     "file": "CONTENT_LICENSE.md",
@@ -45,7 +45,7 @@
   },
   {
     "file": "README.md",
-    "sha256": "c8b65c50b726d8d7438071828bf8d834d16211ce3ba8d057328a37423d77270b"
+    "sha256": "9ea6aa008121877fe8a8786811e1fe8d135c992207e78bce3e49233fecfbeee5"
   },
   {
     "file": "REVIEWING.md",
@@ -54,6 +54,54 @@
   {
     "file": "THIRD_PARTY_NOTICES.md",
     "sha256": "a4abb140e1a68b90c85c518fcdf76d0b0ba54f307a486b7a8e95584753fd3bf8"
+  },
+  {
+    "file": "docs/readme/agent.png",
+    "sha256": "51e0cddade6c0aa7c7a49c3eeefde527496dbfe738784185a65cd92ffb8e9942"
+  },
+  {
+    "file": "docs/readme/agents.png",
+    "sha256": "3ad4edef59657da7eb07330b01b3490308ebe8e2dadb8c33a8fe1d74e567b890"
+  },
+  {
+    "file": "docs/readme/banner.png",
+    "sha256": "99b8644d9c7da76fbeb3860be606bd6291a304e13175958009085dac81d83178"
+  },
+  {
+    "file": "docs/readme/credit.png",
+    "sha256": "0057e4c7e7e550f876cea87d6d6b72d6cdbbd685ad92fa3a01fc4aceecf4a81a"
+  },
+  {
+    "file": "docs/readme/desk.png",
+    "sha256": "dd107b857c1ac8f81c442d9aaeff07da59fa874f4965fa0e179a6f24976f6f14"
+  },
+  {
+    "file": "docs/readme/how.png",
+    "sha256": "09caefdb6f8ef27b81524cc6c9f920b4fb16a3660a22b14ab6827ff7d6f7c71a"
+  },
+  {
+    "file": "docs/readme/idea.png",
+    "sha256": "b842b45a7d5bd6007b943eb8f25c737fedd62fe3d32958888a37d42bb479b997"
+  },
+  {
+    "file": "docs/readme/maze.png",
+    "sha256": "37ac8561e8c778ac4bb5ffbd9e64f636b2abb0ac50b91448e336976eb06e5d68"
+  },
+  {
+    "file": "docs/readme/questions.png",
+    "sha256": "a32019ed5b0559a052cb654c229b0556bfa3a114884f6f8412e567e2ae19dafd"
+  },
+  {
+    "file": "docs/readme/review.png",
+    "sha256": "b305cde4dbd249489f2ba477151dc9b9d4f35d9cf2e4670b6c2f90f8c2572fc6"
+  },
+  {
+    "file": "docs/readme/steps.png",
+    "sha256": "723c43c5cde9e9e39d79507b28c4e001b6494df7b5c448c577ed0a6f81f21740"
+  },
+  {
+    "file": "docs/readme/tasks.png",
+    "sha256": "dd37a3335cc866aad95722759bbcb058e939f8df3fe14a8835a9ab109f71dc51"
   },
   {
     "file": "docs/superpowers/plans/2026-11-26-research-reassessment-publication.md",
@@ -2900,6 +2948,10 @@
     "sha256": "d2fb6eb043f55e9bf3ba8e868036f77cb816a806e175a24988af581e3beb702e"
   },
   {
+    "file": "research/contributions-2026-11-26/c03_patches/results/scalar.input",
+    "sha256": "b5fcb2b841110e0baa70b416db1487f9d2e854cceaf53cdc7a0bc2f360d4284b"
+  },
+  {
     "file": "research/contributions-2026-11-26/c03_patches/results/scalar.voxels.csv",
     "sha256": "7b8f5c1004fe746a30c51f6531f8ec0dea1a0a361b05b319c6c66fe2719615b1"
   },
@@ -2956,6 +3008,10 @@
     "sha256": "cc7b8ae444a9b7f7828a56220d9613bd33c863303a351633457e1d168af123fb"
   },
   {
+    "file": "research/contributions-2026-11-26/c03_patches/solver",
+    "sha256": "2af28d58d0ae96849d68bd4d73f6821e023c367a961d889d86d961b833cbdd0d"
+  },
+  {
     "file": "research/contributions-2026-11-26/c03_patches/solver.cpp",
     "sha256": "2e413ee7e7770315d438785166a34d7c715a89743dc34202f3ac5bcc86783996"
   },
@@ -3004,16 +3060,16 @@
     "sha256": "a8983625e5d58f0df559e6cce1bd8b0ffef0642fccb69014526ef78a1fab6429"
   },
   {
-    "file": "research/contributions-2026-11-26/c04_properties/inputs.sha256",
-    "sha256": "515b833b908ef67dbded27fedff295f5336659ccb696efe60ad2668d042f0673"
-  },
-  {
     "file": "research/contributions-2026-11-26/c04_properties/inputs/baselines.csv",
     "sha256": "99732d588175d0ee9175b2056c78878df4355c0832573ec9c1b7f90635f6ce8b"
   },
   {
     "file": "research/contributions-2026-11-26/c04_properties/inputs/grid_convergence_margin.json",
     "sha256": "4c4ae2002afa5a38fef921574b65d59945cf836bd1e9a0f50781553c6528bbf9"
+  },
+  {
+    "file": "research/contributions-2026-11-26/c04_properties/inputs.sha256",
+    "sha256": "515b833b908ef67dbded27fedff295f5336659ccb696efe60ad2668d042f0673"
   },
   {
     "file": "research/contributions-2026-11-26/c04_properties/manifest.sha256",
@@ -3356,10 +3412,6 @@
     "sha256": "e537d4d49b797c1ff4f87d4dbd60c05693d57335af478741fb94513d75e7d729"
   },
   {
-    "file": "research/contributions-2026-11-26/c05_domains/sources.md",
-    "sha256": "39fa5d195b4e7c452bbd7532aa10f5990f8e9fe946a387911a2b6ca32bedd346"
-  },
-  {
     "file": "research/contributions-2026-11-26/c05_domains/sources/LONGEVIDENCE_CONTENT_LICENSE.md",
     "sha256": "deeb083a503af85900e42860797f7d39a28c4735c10c62521107589fbb772409"
   },
@@ -3390,6 +3442,10 @@
   {
     "file": "research/contributions-2026-11-26/c05_domains/sources/upstream_workflow.py",
     "sha256": "1d3e134fedabd6be2083a4f56b3fb25d32672fcdcadd95cbfaae1abb217198a5"
+  },
+  {
+    "file": "research/contributions-2026-11-26/c05_domains/sources.md",
+    "sha256": "39fa5d195b4e7c452bbd7532aa10f5990f8e9fe946a387911a2b6ca32bedd346"
   },
   {
     "file": "research/contributions-2026-11-26/c05_domains/vendor/VITRIFY-LICENSE",
@@ -3498,22 +3554,6 @@
   {
     "file": "research/contributions-2026-11-26/c06_temperature/sources.md",
     "sha256": "1c47dcc890ec4a2d16fa20b312c4648364ff717e829e63595c58ea18dcc6cbae"
-  },
-  {
-    "file": "research/contributions-2026-11-26/c06_temperature/vendor/pypdf-7.1.1.dist-info/METADATA",
-    "sha256": "ba172e01943c9bf5452fa33a2de42d90284f18f5505d8dc17567f8533079c345"
-  },
-  {
-    "file": "research/contributions-2026-11-26/c06_temperature/vendor/pypdf-7.1.1.dist-info/RECORD",
-    "sha256": "f6c8625840284f12f2481cb933019e67141a4a38aa47fd6a6a1acdea882c3c33"
-  },
-  {
-    "file": "research/contributions-2026-11-26/c06_temperature/vendor/pypdf-7.1.1.dist-info/WHEEL",
-    "sha256": "acb244f0e2cf0596f3eedab1b35c83fb003e0036b511ce4fb9853e63f3cd5832"
-  },
-  {
-    "file": "research/contributions-2026-11-26/c06_temperature/vendor/pypdf-7.1.1.dist-info/licenses/LICENSE",
-    "sha256": "a97ac230e5f33ef10a5367a850eb01f91f1a0b064e34742c7794d2294557f524"
   },
   {
     "file": "research/contributions-2026-11-26/c06_temperature/vendor/pypdf/__init__.py",
@@ -3754,6 +3794,22 @@
   {
     "file": "research/contributions-2026-11-26/c06_temperature/vendor/pypdf/xmp.py",
     "sha256": "4c4956bab086ca99c75624096326f5a577d78b0a010d48b7fa12df50e5dce07c"
+  },
+  {
+    "file": "research/contributions-2026-11-26/c06_temperature/vendor/pypdf-7.1.1.dist-info/METADATA",
+    "sha256": "ba172e01943c9bf5452fa33a2de42d90284f18f5505d8dc17567f8533079c345"
+  },
+  {
+    "file": "research/contributions-2026-11-26/c06_temperature/vendor/pypdf-7.1.1.dist-info/RECORD",
+    "sha256": "f6c8625840284f12f2481cb933019e67141a4a38aa47fd6a6a1acdea882c3c33"
+  },
+  {
+    "file": "research/contributions-2026-11-26/c06_temperature/vendor/pypdf-7.1.1.dist-info/WHEEL",
+    "sha256": "acb244f0e2cf0596f3eedab1b35c83fb003e0036b511ce4fb9853e63f3cd5832"
+  },
+  {
+    "file": "research/contributions-2026-11-26/c06_temperature/vendor/pypdf-7.1.1.dist-info/licenses/LICENSE",
+    "sha256": "a97ac230e5f33ef10a5367a850eb01f91f1a0b064e34742c7794d2294557f524"
   },
   {
     "file": "research/contributions-2026-11-26/c06_temperature/verify.py",
@@ -4802,6 +4858,14 @@
   {
     "file": "research/reassessment-2026-11-26/SKILL_EVALUATION.md",
     "sha256": "f2202553300ac2ee42fe6bd99894c1532aad65444e084ce9ceeb99e8d55a6107"
+  },
+  {
+    "file": "research/reassessment-2026-11-26/downloaded-inputs/Supplementary_Data_3.csv",
+    "sha256": "432b433f1e593a5a78d55306887730916e1a37f9a41cbc586a1e7eec83fd7207"
+  },
+  {
+    "file": "research/reassessment-2026-11-26/downloaded-inputs/rubisco_library.csv",
+    "sha256": "5e3116dbf5aa4cdc77b01b326e291170692eac1032c9dc8e8db8e1e69690acdf"
   },
   {
     "file": "research/reassessment-2026-11-26/requirements.txt",
@@ -5909,31 +5973,47 @@
   },
   {
     "file": "site/README.md",
-    "sha256": "8ebcef38625a6bef6720c3c642b287b2993133ea3b59ce6268993d749fd1f8f6"
+    "sha256": "4bdbf4a86dc6c2949eedbcaf69b49450875b0738725576f8c1a652fbe72abcb1"
+  },
+  {
+    "file": "site/api/account_views.py",
+    "sha256": "1ffbaa2e2faf6daec6626ab2b6cba7e7d91839edb691deec03e5fed836d3a620"
+  },
+  {
+    "file": "site/api/accounts.py",
+    "sha256": "bde21112c4f85122672e9d84d50476ffce89468123d7cab0423d19193f42d303"
   },
   {
     "file": "site/api/admin_views.py",
-    "sha256": "98adc2ee2c08e2fc56847fed8f5bb1708d89cd667337f4d98e9e0aeaba9646a1"
+    "sha256": "86aa06e3a648a8b4d420c1ef60b7ad06bd345df44aa7e01424f64fb53a643c19"
   },
   {
     "file": "site/api/engine.py",
-    "sha256": "29e1b8b43f728ac829e13d70a31a001082e3a030fea9c587d9afe86e11d1d577"
+    "sha256": "af78cdc84d907b8df693bab35903b901ca78e8d27c57280fa94516c1d4fe9100"
   },
   {
     "file": "site/api/fake_agent.py",
-    "sha256": "1300a305945900ba4fd0c49e2d981c9dd642e37112d24c9401f50db57064650f"
+    "sha256": "91fdb635c521363de8c79096be8746179de3c693203cbde9af43db6f063cff5e"
+  },
+  {
+    "file": "site/api/live_views.py",
+    "sha256": "3f44176589a3a3925c72464e05952a4d094ac76f62dedbcd05e49c0e7e426c27"
+  },
+  {
+    "file": "site/api/ratelimit.py",
+    "sha256": "7da5a1ad4ca34fef354a1ed6acdc3dbb41cb3c0a73419da6541b41c83ee62fe9"
   },
   {
     "file": "site/api/review_store.py",
-    "sha256": "663995799372a712994c44303b5378459b320496ccaee545dac98365fbb4f6a7"
+    "sha256": "618c7f1d5c47f3123bb8e26f78b904e5cc4f3c1132b60f333a87d167796489ec"
   },
   {
     "file": "site/api/review_views.py",
-    "sha256": "035ba149588a728a011ae9c0eda246c70fa1e5f563680fd8fcddf678b1edae83"
+    "sha256": "dadb40af84acd1867509c56f920c010ee897083a97343124552ffd352cfa8be4"
   },
   {
     "file": "site/api/seed.py",
-    "sha256": "6da5c6a57798c33e9a181ca4cd03aaf087946c48e6e3134e55a68406621090ad"
+    "sha256": "fb56837aa25aa0d9bed84ab91386bc74b45f60a454240efe9daee1de9be48921"
   },
   {
     "file": "site/api/seed_investigations.json",
@@ -5941,51 +6021,71 @@
   },
   {
     "file": "site/api/server.py",
-    "sha256": "5a288cbaf3897cf46f55d7bdd53504b43db19fb1c6df119c580a7ed714480ccf"
+    "sha256": "fb10afc5f1efa49d2005d28dd44df5057f94a75762911bedf28104b076752c3f"
+  },
+  {
+    "file": "site/api/test_accounts.py",
+    "sha256": "a565122551bd63bee53120d3626b5a0b56521cc499f7f9a8361c349d671db461"
   },
   {
     "file": "site/api/test_engine.py",
-    "sha256": "0bcc6e9fb38b6e73c5a6c002b712dbc563dcb8642c6bdc541afb9ad903a9d79a"
+    "sha256": "13ee137897511c3d12d9f01cbbccb805229c0386d1d4ec3f6734a58a1bd875a5"
+  },
+  {
+    "file": "site/api/test_launcher.py",
+    "sha256": "58c63f8e14c6fc029ba0d0d409b862425033ffc70097df2eb776d52131f7f920"
   },
   {
     "file": "site/api/test_review.py",
-    "sha256": "66c652eddcb7fc15359d5ac5ddb52840ce9416a25b51e2e9d5d0cc94c9899ca1"
+    "sha256": "24dcbd62866529be50242fbf20a4ba6a6cd9233fba77c7777ff546f2b63cdc68"
   },
   {
     "file": "site/api/test_server.py",
-    "sha256": "2e4e3da1623841aa39a37a61cb38650541df81a505e4ea84194184a1e2c88630"
+    "sha256": "4cb81a7b40572a8f6f8d4031304c9889440245307c773123ebcdf3e6d6d1ffe7"
   },
   {
     "file": "site/api/work_types.py",
-    "sha256": "d2157926e6795b3bdf208ac769ebbf16f053ee84d2e3008622ada443361b2a1c"
+    "sha256": "994d33a48346dfb37bfa03c111292d5cf6bfa02537aeda647170d996682aa622"
   },
   {
     "file": "site/api/work_views.py",
-    "sha256": "51c3dd551b6ac503a5eb56a5e49c1621a7a2c0246c9468291065e96ad6805711"
+    "sha256": "d917a6e443efcf13063fab525b013f3e6ea26021c54e970fb760e0f8463d7cde"
   },
   {
     "file": "site/deploy/add-api-route.py",
-    "sha256": "d2dc9efbd35281af9c73ef5a0f0d0bb3caabe8036443fb134199f900cc234ad4"
+    "sha256": "fe5c3bcd7e5e412419cd7043e186227605f205e1cbc12d09d63e6cc00da5edc0"
   },
   {
     "file": "site/deploy/add-caddy-route.py",
     "sha256": "eb677301b51deebbc5a9fbbc0e7c63769ad96cf78596cda029951f0516af9ab8"
   },
   {
+    "file": "site/deploy/add-root-route.py",
+    "sha256": "96b1695db05cd5c44800738cdda4074e501a48200c517b5cc7db79b7c0af28a9"
+  },
+  {
     "file": "site/deploy/deploy-api.sh",
-    "sha256": "6fed23097c5ab917c330e8f43cb499930fa12d0400e7e04c21a234ac130ea7c9"
+    "sha256": "8b90088e04609788b714d7f608cbd57b4bd2727334b2542cb248840694b918fa"
   },
   {
     "file": "site/deploy/deploy-static.sh",
-    "sha256": "0cb7e9b2e81506d0af3944545afc15811cdebaadd650376dcc7febc8b7d96ced"
+    "sha256": "c83b5c7d8a870e919b6ef12b8c91bcc6678814ef781dede6752512e06acc75c5"
   },
   {
     "file": "site/deploy/longevidence-challenge-api.service",
-    "sha256": "a319a7dce8e780b9b792970d8a4b060683e8d416c0cfb3c450728810b4b77c5f"
+    "sha256": "a517dc82e6f2799450b0abaeed63805d355efa66fb11543738dff7502157e9e4"
+  },
+  {
+    "file": "site/deploy/publish-source.sh",
+    "sha256": "03295a40186d19315fcd2ffa23d1d1a0c1fdd9e1e41bef9da03293d50dfc4ac2"
   },
   {
     "file": "site/dist/challenge/app.js",
-    "sha256": "40f96c96d9110be67212c8bec524b351a50d410d830214ff72c21f9e06126fc5"
+    "sha256": "abc454ee4df722e538e29a90ef1799d5c8018bd4930b868f8609b6450a5d5823"
+  },
+  {
+    "file": "site/dist/challenge/assets/apple-touch-icon.png",
+    "sha256": "04e13464dee0af23cfd1cd3873365fcf8259cbdb178298a6266d2eeb060b8d6f"
   },
   {
     "file": "site/dist/challenge/assets/archivo-OFL.txt",
@@ -5996,8 +6096,12 @@
     "sha256": "86b5bbe21404f45ba87916a7bfd68f3377200ac9927009c1180dd67e1ab58358"
   },
   {
+    "file": "site/dist/challenge/assets/favicon.ico",
+    "sha256": "fe8f6f9dbe0686659b5e60cc05321668fb4fb860ce046df6b0735dbc6c9ab9cc"
+  },
+  {
     "file": "site/dist/challenge/assets/favicon.svg",
-    "sha256": "6bd9f90ed43e4d6b328815805f4fee865682469e191082a9be1a9b04fa68021e"
+    "sha256": "7e6e6323e6e31cec82fb89d940d939475cd34d530247fdfd7b0b8cee7212134c"
   },
   {
     "file": "site/dist/challenge/assets/inter-OFL.txt",
@@ -6017,51 +6121,79 @@
   },
   {
     "file": "site/dist/challenge/assets/logo-dark.svg",
-    "sha256": "85a80b34b7aa291d5b85ca0a6c3b9ce836afbe67a81223c32f7b516e79d4c431"
+    "sha256": "c1645306fa55a23fe0531a35185995760dcbbafa4464640c85405fc2b913c73a"
   },
   {
     "file": "site/dist/challenge/assets/logo-light.svg",
-    "sha256": "b9898c3c7fd972260b8cea294806a47480d04f11339c5aee3b302e30bd2f6362"
+    "sha256": "e836901b4ce66bbf9fbb7ebaea4c627cf36fd6b974c98a1f8ce731d922856cc0"
   },
   {
     "file": "site/dist/challenge/assets/logo.png",
-    "sha256": "db23d2c2a9dcb927fc7073728c684063a9f41ca2b0356f6f99dc73f9686baf68"
+    "sha256": "7605241b931c096861f87eaaa7dc446f4b5b19ee4de2725ebaa10ae13c9c4676"
+  },
+  {
+    "file": "site/dist/challenge/assets/longevidence-challenge-logo.jpeg",
+    "sha256": "2d751f646e384d4ddad6d0669b36d659b3a35865e2574c047ff827027a12e990"
   },
   {
     "file": "site/dist/challenge/assets/mark.svg",
-    "sha256": "7e1adc4c4ee66419aea1d119fbd17dbe142f3108c3cca788c80ee220f87d64a2"
+    "sha256": "c1645306fa55a23fe0531a35185995760dcbbafa4464640c85405fc2b913c73a"
   },
   {
-    "file": "site/dist/challenge/explainer/explainer.css",
-    "sha256": "5b76c170411e66ce1e1d1c5471b1aee1dea72edc0348a56ca41ce69bbd706c58"
+    "file": "site/dist/challenge/assets/og.png",
+    "sha256": "1531d0f1acfb8757cd90e7e3f2286ecea1ff7f54ffff78d0a528473e147f0447"
   },
   {
-    "file": "site/dist/challenge/explainer/explainer.js",
-    "sha256": "39e7e8da1033d1b1d1e562dcee0f3bc5eac02e69c12ff4d205771a3e63e55955"
+    "file": "site/dist/challenge/assets/patrick-hand.woff2",
+    "sha256": "ac5bc9033b2572bf84d39f7150c1634e37ed16e8dbee632d6d0bceac0bbf0199"
   },
   {
-    "file": "site/dist/challenge/explainer/index.html",
-    "sha256": "fd9bac4fef1c8e5658ebc65594b18866785232e1e5e702ccdf3322657b1463a8"
+    "file": "site/dist/challenge/assets/patrickhand-OFL.txt",
+    "sha256": "65b0eee0bc9e40f201d7ec14d872095fc7d0c64279d6f03d5b83f6c87426b6f1"
+  },
+  {
+    "file": "site/dist/challenge/copy.js",
+    "sha256": "098b7a39707c9d6cbf614c8a884e96b70d201be6adadf2d9660ebf51805f757a"
+  },
+  {
+    "file": "site/dist/challenge/go",
+    "sha256": "0ded3b1ae2be59864ee792ac71fc5721cb7997be96ffefa03230586b8366b534"
+  },
+  {
+    "file": "site/dist/challenge/home.css",
+    "sha256": "611b1ed02eb564eacc1f55764e265e8cac9e0b92f821b1e1d6857a0173a79a18"
+  },
+  {
+    "file": "site/dist/challenge/how/how.css",
+    "sha256": "6dde78fb48ab3d1794401200520c931e8d9a4faa14d98d4c1aa2174a575502c9"
+  },
+  {
+    "file": "site/dist/challenge/how/how.js",
+    "sha256": "3e0631898edbf1a46e86b6370ad735d1fda2cbf4ef89c6f3c3e97e88f49c675b"
+  },
+  {
+    "file": "site/dist/challenge/how/index.html",
+    "sha256": "0ebdc4d7c62addf78db3d5f3310949afa9b9c8e1ffd3557bdfe512afbce62950"
   },
   {
     "file": "site/dist/challenge/index.html",
-    "sha256": "d948cc2310a9cbf1f196d83c7dd6612ef5d4b473ef0356f53347217c1db55d10"
+    "sha256": "28896efbe3ae179c7e4e86b791ff6f4f9cde756017de8f9c5a374e6c0640216a"
   },
   {
     "file": "site/dist/challenge/join.txt",
-    "sha256": "5985c9f15b6be32bcbb2198cac9dc5aa341c88173c76c87cf1635f18fe47537e"
+    "sha256": "53f863414a6df4d4d74f1b933a35d419b816b3cbedd1de0cf6b841440e8b158c"
   },
   {
     "file": "site/dist/challenge/process/index.html",
-    "sha256": "e34b094515a073cddd32b84b577b6d4c81e3f5f3b3ae090057cd6d312d5dc306"
+    "sha256": "a2b883b3d5ed64f97bd436df9935cd00323e4eb9f50a3d6de073151a2d83dd14"
   },
   {
     "file": "site/dist/challenge/research/index.html",
-    "sha256": "860a31539df6377cc80680ee649fd73c5c902840edadd19eccc766157c8098df"
+    "sha256": "759b0db5356d91fce39a66d23039ee646128ae2a9f4a06de4145cb0a03dea3a1"
   },
   {
     "file": "site/dist/challenge/style.css",
-    "sha256": "4b654fc0f46e991901a111f08cc9c13995e73dce8f515c6cecfa1ee63874a86c"
+    "sha256": "b237bf37f1ce4e7b39fa7cbd5d8afbfbc9bc94d1727cb539a6c4625cdc28f1da"
   },
   {
     "file": "site/dist/challenge/tasks/index.json",
@@ -6088,8 +6220,12 @@
     "sha256": "152756444a06c20f71ae4c5bef31c3e1e186ec1481d04d1dd4a44fb5649bd351"
   },
   {
+    "file": "site/dist/challenge/worker.Dockerfile",
+    "sha256": "ef3985b5e49a218a493447b3b201a571d7524d571c8224456e144e95f6899b84"
+  },
+  {
     "file": "site/dist/challenge/worker.py",
-    "sha256": "6d20d4dcc67451ae1740b20e0f6a4824bc54abee042e354fed4ca8b688ac4e9b"
+    "sha256": "62b7464343aa1a2afd0df54e8424f04f2c620d8484ed1f78ecea180f60ec9b8f"
   },
   {
     "file": "site/docs/check-collaboration.mjs",
@@ -6101,7 +6237,7 @@
   },
   {
     "file": "site/docs/collaboration-live-checks.json",
-    "sha256": "0818bd7d92f735f93102d16d3b204e1d1e0b05cb0ab363a9213c305e583fc9ed"
+    "sha256": "d59cd4aad4ae3e115b2bd1131244065725bdafc994b4e3fd20e09401b6e7d870"
   },
   {
     "file": "skills/auditing-research-contributions/SKILL.md",
@@ -6113,7 +6249,7 @@
   },
   {
     "file": "skills/auditing-research-contributions/references/longevidence-case.md",
-    "sha256": "7cd18c0d0730915ec61e824374cbb5d3ac8fa78fb3c293a450dbdf07e5b45bcb"
+    "sha256": "4aff624284b3b0a1015d55bc1d16104d704d7ae400962674609da6bf6c8618f9"
   },
   {
     "file": "standalone/.gitignore",
@@ -6133,7 +6269,7 @@
   },
   {
     "file": "standalone/protocol.py",
-    "sha256": "22e6ef5d3722768b8845292acd4ae060942ff50ab5f4a4e7743d353cc9a1557f"
+    "sha256": "367a0566c282ead6f9b78da47e3bac412cce00fecb1c36e8afd983a329bf7576"
   },
   {
     "file": "standalone/seeds.json",

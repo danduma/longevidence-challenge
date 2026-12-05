@@ -6,11 +6,14 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from http.server import ThreadingHTTPServer
+import accounts
+import engine
 import server
 import review_store
 
 class PublicWorkflow(unittest.TestCase):
     def setUp(self):
+        server.ratelimit.buckets = server.ratelimit.Buckets()   # every test talks from 127.0.0.1
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         server.DB_PATH=str(Path(self.tmp.name)/'cards.db')
         server.TASKS_DIR=Path(__file__).resolve().parents[1]/'dist/challenge/tasks'
@@ -23,16 +26,20 @@ class PublicWorkflow(unittest.TestCase):
         self.card=dict(task_id='LC-001',verdict='not_established',source=dict(doi=task['source']['doi']),
           summary='A test of a specific source-based conclusion.',fields=[dict(field=f,answer='Unknown',location='Methods') for f in task['fields']],
           contributor=dict(handle='alice',model='test-agent'),card_markdown='Source-linked evidence draft. '*15)
+        with server.db() as c:
+            self.key=accounts.new_key(c,c.execute("INSERT INTO accounts(handle,created_at) VALUES('alice',?)",(engine.now(),)).lastrowid)
     def stop(self):
         self.http.shutdown();self.http.server_close();self.thread.join()
-    def request(self,path,data=None):
+    def request(self,path,data=None,key=True):
         raw=None if data is None else json.dumps(data).encode()
-        req=urllib.request.Request(self.base+path,data=raw,headers={'Content-Type':'application/json'})
+        headers={'Content-Type':'application/json',**({'Authorization':'Bearer '+self.key} if key else {})}
+        req=urllib.request.Request(self.base+path,data=raw,headers=headers)
         try:
             with urllib.request.urlopen(req) as r:return r.status,r.read().decode()
         except urllib.error.HTTPError as e:
             with e: return e.code,e.read().decode()
     def test_submit_review_and_readback_use_real_public_event_contract(self):
+        self.assertEqual(self.request('/challenge/api/submit',self.card,key=False)[0],401)
         status,body=self.request('/challenge/api/submit',self.card);self.assertEqual(status,201)
         card=json.loads(self.request('/challenge/api/submissions/1')[1])
         self.assertEqual(card['status'],'unreviewed');self.assertEqual(card['review_version'],0)

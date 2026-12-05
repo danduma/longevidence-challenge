@@ -6,6 +6,7 @@ import re
 import sqlite3
 
 REPOSITORY = 'https://github.com/longevidence/longevidence-challenge'
+REPOSITORY_PATTERN = r'https://github\.com/(?:longevidence|danduma)/longevidence-challenge'   # moved to the longevidence org on 2026-12-05; old links redirect
 STATUSES = ('unreviewed', 'under_review', 'changes_requested', 'accepted', 'rejected')
 STATUS_LABELS = {'unreviewed':'Awaiting review','under_review':'Review in progress',
                  'changes_requested':'Changes requested','accepted':'Accepted for this task','rejected':'Not accepted'}
@@ -64,7 +65,7 @@ def record_review(connect,card_id,status,reviewer,kind,note,evidence_url,expecte
         raise ReviewError('Name the reviewer using a public handle.')
     if not isinstance(note,str) or not 20<=len(note.strip())<=4000:
         raise ReviewError('Explain what was checked, the outcome and its limits (20–4000 characters).')
-    prefix=re.escape(REPOSITORY)
+    prefix=REPOSITORY_PATTERN
     if not isinstance(evidence_url,str) or not re.fullmatch(prefix+r'/(issues|pull)/[1-9][0-9]*(#[A-Za-z0-9_-]+)?',evidence_url):
         raise ReviewError('Link the public review discussion or pull request in the project repository.')
     if not isinstance(expected_review_id,int) or expected_review_id<0:
@@ -87,7 +88,7 @@ def record_review(connect,card_id,status,reviewer,kind,note,evidence_url,expecte
     return dict(id=review_id,submission_id=card_id,status=status)
 
 def correct_credit(connect,card_id,expected_handle,new_handle,recorded_by,note,evidence_url):
-    if not re.fullmatch(re.escape(REPOSITORY)+r'/issues/[1-9][0-9]*(#[A-Za-z0-9_-]+)?',evidence_url):
+    if not re.fullmatch(REPOSITORY_PATTERN+r'/issues/[1-9][0-9]*(#[A-Za-z0-9_-]+)?',evidence_url):
         raise ReviewError('Link a public attribution request in the project repository.')
     for value in [new_handle,recorded_by]:
         if not re.fullmatch(r'[A-Za-z0-9_.@ -]{1,80}',value): raise ReviewError('Use a public handle.')

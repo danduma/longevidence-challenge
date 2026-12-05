@@ -2,6 +2,7 @@
 the full hypothesis lifecycle, human reversal, admin sessions and scopes, pages and the keep-going worker."""
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,7 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
+import accounts
 import engine
 import fake_agent
 import server
@@ -28,6 +30,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 class Engine(unittest.TestCase):
     def setUp(self):
+        server.ratelimit.buckets = server.ratelimit.Buckets()   # every test talks from 127.0.0.1
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         server.DB_PATH = str(Path(self.tmp.name) / 'engine.db')
@@ -39,14 +42,25 @@ class Engine(unittest.TestCase):
         server.BASE = self.base
         self.addCleanup(self.stop)
         self.serial = 0
+        self.keys = {}
 
     def stop(self):
         self.http.shutdown()
         self.http.server_close()
 
     # ---- helpers ----
-    def req(self, path, data=None, ip='10.0.0.1', form=None, cookie=None, method=None):
+    def key(self, who):
+        """An account and API key per contributor handle (claim and submit need one)."""
+        if who not in self.keys:
+            with server.db() as c:
+                cur = c.execute('INSERT INTO accounts(handle,created_at) VALUES(?,?)', (who, engine.now()))
+                self.keys[who] = accounts.new_key(c, cur.lastrowid)
+        return self.keys[who]
+
+    def req(self, path, data=None, ip='10.0.0.1', form=None, cookie=None, method=None, key=None):
         headers = {'X-Forwarded-For': ip}
+        if key:
+            headers['Authorization'] = f'Bearer {key}'
         raw = None
         if data is not None:
             raw, headers['Content-Type'] = json.dumps(data).encode(), 'application/json'
@@ -66,8 +80,8 @@ class Engine(unittest.TestCase):
         code, body, _ = self.req(*a, **k)
         return code, json.loads(body)
 
-    def claim(self, who, types=None, caps=('web',), problem='mp-04', minutes=120):
-        return self.j('/challenge/api/work/claim', dict(caps=list(caps), minutes=minutes, types=types or [], handle=who, model='test-model', problem=problem), ip=f'10.0.0.{abs(hash(who)) % 200 + 1}')
+    def claim(self, who, types=None, caps=('web',), problem='mp-04'):
+        return self.j('/challenge/api/work/claim', dict(caps=list(caps), types=types or [], model='test-model', problem=problem), ip=f'10.0.0.{abs(hash(who)) % 200 + 1}', key=self.key(who))
 
     def do(self, who, types, caps=('web',), outcome='pass', problem='mp-04'):
         code, claim = self.claim(who, types, caps, problem)
@@ -106,6 +120,19 @@ class Engine(unittest.TestCase):
     def test_full_hypothesis_lifecycle_with_independence_rules(self):
         self.lifecycle()
 
+    def test_independence_is_per_account(self):
+        # Two people behind one address are two contributors; one person with a new handle is still one.
+        ip = '10.0.9.9'
+        claim = lambda who, types: self.j('/challenge/api/work/claim', dict(caps=['web'], types=types, model='m', problem='mp-04'), ip=ip, key=self.key(who))
+        code, c1 = claim('alice', ['hypothesize'])
+        env = fake_agent.envelope(c1['task'], 'pass', 99)
+        env['lease'] = c1['lease']
+        self.assertEqual(self.j('/challenge/api/work/submit', env, ip=ip)[0], 201)
+        with server.db() as c:
+            c.execute("UPDATE accounts SET handle='alice-renamed' WHERE handle='alice'")
+        self.assertEqual(claim('alice', ['review'])[0], 404)
+        self.assertEqual(claim('bob', ['review'])[0], 201)
+
     def lifecycle(self):
         task, hyp = self.do('alice', ['hypothesize'])
         self.assertEqual(task['type'], 'hypothesize')
@@ -120,21 +147,14 @@ class Engine(unittest.TestCase):
         self.do('bob', ['redteam'])
         self.do('carol', ['review'])
         self.assertEqual(self.node_status(h['id']), 'preregistered')
-        with server.db() as c:
-            sha = c.execute('SELECT prereg_sha256 FROM nodes WHERE id=?', (h['id'],)).fetchone()[0]
-        self.assertEqual(len(sha), 64)
         # tests need exec; a web-only agent is not offered the test
         self.assertEqual(self.claim('dave', ['test'], caps=('web',))[0], 404)
         code, claim = self.claim('dave', ['test'], caps=('web', 'exec'))
         self.assertEqual(code, 201)
-        self.assertEqual(claim['task']['preregistration']['sha256'], sha)
+        # the criteria travel inside the task packet; no hash to copy
+        self.assertEqual(claim['task']['criteria']['falsify_criteria'], ['Spearman rho below 0.2, or a negative sign, on the 120 released variants'])
         env = fake_agent.envelope(claim['task'])
-        env['result']['preregistration_sha256'] = '0' * 64
         env['lease'] = claim['lease']
-        code, res = self.j('/challenge/api/work/submit', env, ip=f'10.0.0.{abs(hash("dave")) % 200 + 1}')
-        self.assertEqual(code, 400)
-        self.assertIn('preregistration', res['error'])
-        env['result']['preregistration_sha256'] = sha
         code, res = self.j('/challenge/api/work/submit', env, ip=f'10.0.0.{abs(hash("dave")) % 200 + 1}')
         self.assertEqual(code, 201, res)
         test_sub = res['id']
@@ -160,29 +180,200 @@ class Engine(unittest.TestCase):
                      '/challenge/activity', '/challenge/credits', '/challenge/contributions']:
             code, body, _ = self.req(path)
             self.assertEqual(code, 200, path)
-        self.assertIn('Preregistration', self.req(f'/challenge/n/{h["id"]}')[1])
+        self.assertIn('Test criteria', self.req(f'/challenge/n/{h["id"]}')[1])
         code, body, headers = self.req(f'/challenge/api/work/submissions/{test_sub}/files/verify.py')
         self.assertEqual((code, body, headers['X-Content-Type-Options']), (200, 'print("ok")\n', 'nosniff'))
         code, events = self.j('/challenge/api/work/events')
         self.assertTrue(any(e['event_type'] == 'submission.accepted' for e in events['events']))
         return h, design
 
-    def test_kill_paths(self):
+    def test_falsify_paths(self):
         self.do('alice', ['hypothesize'])
         self.do('bob', ['review'])
         h = self.latest_hypothesis()
-        self.do('bob', ['redteam'], outcome='kill')
+        self.do('bob', ['redteam'], outcome='falsify')
         self.do('carol', ['review'])
-        self.assertEqual(self.node_status(h['id']), 'killed')
-        # a test can also kill a preregistered hypothesis
+        self.assertEqual(self.node_status(h['id']), 'falsified')
+        # a test can also falsify a preregistered hypothesis
         self.do('alice', ['hypothesize'])
         self.do('bob', ['review'])
         h2 = self.latest_hypothesis()
         self.do('bob', ['redteam'])
         self.do('carol', ['review'])
-        self.do('dave', ['test'], caps=('web', 'exec'), outcome='kill')
+        self.do('dave', ['test'], caps=('web', 'exec'), outcome='falsify')
         self.do('erin', ['review'], caps=('web', 'exec'))
-        self.assertEqual(self.node_status(h2['id']), 'killed')
+        self.assertEqual(self.node_status(h2['id']), 'falsified')
+
+    def submit_as(self, who, claim, outcome):
+        self.serial += 1
+        env = fake_agent.envelope(claim['task'], outcome, self.serial)
+        env.update(lease=claim['lease'], contributor=dict(handle=who, model='test-model', agent='test'))
+        code, res = self.j('/challenge/api/work/submit', env, ip=f'10.0.0.{abs(hash(who)) % 200 + 1}')
+        self.assertEqual(code, 201, res)
+
+    def open_tasks(self, type_, node_id):
+        with server.db() as c:
+            return c.execute("SELECT COUNT(*) FROM work_tasks WHERE type=? AND node_id=? AND status='open'", (type_, node_id)).fetchone()[0]
+
+    def test_disagreeing_results_contest_then_majority_decides(self):
+        self.do('alice', ['hypothesize'])
+        self.do('bob', ['review'])
+        h = self.latest_hypothesis()['id']
+        # two agents red-team the same hypothesis at once and disagree
+        yes, no = self.claim('bob', ['redteam'])[1], self.claim('carol', ['redteam'])[1]
+        self.assertEqual(yes['task']['id'], no['task']['id'])
+        self.submit_as('bob', yes, 'pass')
+        self.do('dave', ['review'])
+        self.assertEqual(self.node_status(h), 'preregistered')    # the first accepted result moves the idea
+        self.assertEqual(self.open_tasks('test', h), 1)
+        self.submit_as('carol', no, 'falsify')
+        self.do('dave', ['review'])
+        self.assertEqual(self.node_status(h), 'contested')        # a tie asks for one more red-team
+        self.assertEqual(self.open_tasks('redteam', h), 1)
+        self.do('erin', ['redteam'])
+        self.do('dave', ['review'])
+        self.assertEqual(self.node_status(h), 'preregistered')    # two to one: it survives, with a single test task
+        with server.db() as c:
+            self.assertEqual(c.execute("SELECT COUNT(*) FROM work_tasks WHERE type='test' AND node_id=?", (h,)).fetchone()[0], 1)
+        # tests follow the same rule
+        a, b = self.claim('frank', ['test'], caps=('web', 'exec'))[1], self.claim('gina', ['test'], caps=('web', 'exec'))[1]
+        self.submit_as('frank', a, 'falsify')
+        self.do('dave', ['review'], caps=('web', 'exec'))
+        self.assertEqual(self.node_status(h), 'falsified')
+        self.submit_as('gina', b, 'pass')
+        self.do('dave', ['review'], caps=('web', 'exec'))
+        self.assertEqual(self.node_status(h), 'contested')
+        self.assertEqual(self.open_tasks('test', h), 1)
+        self.do('hank', ['test'], caps=('web', 'exec'))
+        self.do('dave', ['review'], caps=('web', 'exec'))
+        self.assertEqual(self.node_status(h), 'survived_test')
+        with server.db() as c:
+            self.assertEqual(c.execute("SELECT COUNT(*) FROM nodes WHERE kind='test' AND parent_node=?", (h,)).fetchone()[0], 3)
+            self.assertEqual(c.execute("SELECT COUNT(*) FROM work_tasks t JOIN nodes n ON n.id=t.node_id WHERE t.type='replicate' AND n.parent_node=?", (h,)).fetchone()[0], 1)
+
+    def test_people_add_questions_by_form_and_api_and_work_hangs_off_them(self):
+        import accounts
+        with server.db() as c:
+            key = accounts.set_seeder(c, 'roadmap-org', create=True)
+            cur = c.execute("INSERT INTO accounts(handle,created_at) VALUES('plain',?)", (engine.now(),))
+            plain = accounts.new_key(c, cur.lastrowid)
+            sid = accounts.new_session(c, cur.lastrowid)
+
+        def post(body, k=None):
+            headers = {'Content-Type': 'application/json', **({'Authorization': f'Bearer {k}'} if k else {})}
+            req = urllib.request.Request(self.base + '/challenge/api/questions', data=json.dumps(body).encode(), headers=headers)
+            try:
+                with urllib.request.urlopen(req) as r:
+                    return r.status, json.loads(r.read())
+            except urllib.error.HTTPError as e:
+                with e:
+                    return e.code, json.loads(e.read())
+        q = dict(question='Which surrogate endpoints could shorten trials of drugs that slow aging?', program='aging-interventions',
+                 why='A mortality trial would take decades. The field needs measures that move earlier and still predict later health.',
+                 decides='A ranked list of endpoints with the trial length each would allow.',
+                 sources=[dict(url='https://example.org/roadmap', note='the roadmap section')],
+                 based_on=dict(title='An example roadmap', organization='Example Foundation', url='https://example.org/roadmap', section='Priority 1'),
+                 tasks=[dict(type='build', title='Simulate trial length under different endpoints', why='Makes the bottleneck measurable for everyone.',
+                             instructions='Build a small simulator of trial length versus effect size for mortality and for two surrogate endpoints, with tests.',
+                             caps=['web', 'exec', 'gpu'])])
+        self.assertEqual(post(q)[0], 401)
+        self.assertEqual(post(q, plain)[0], 403)       # a normal key cannot seed through the API
+        code, top = post(q, key)
+        self.assertEqual((code, len(top['tasks'])), (201, 3), top)
+        self.assertEqual(post(q, key)[0], 409)
+        code, child = post(dict(question='Does grip strength predict later mortality well enough to act as an endpoint?', parent=top['id'],
+                                why='Functional measures are cheap and already collected in many cohorts, so they are candidates for earlier endpoints.'), key)
+        self.assertEqual((code, child['program_id'], child['parent']), (201, 'aging-interventions', top['id']))
+        # the web form does the same for any signed-in person, with no approval step
+        cookie = f'lc_user={sid}'
+        code, page, _ = self.req(f'/challenge/questions/new?parent={top["id"]}', cookie=cookie)
+        self.assertEqual(code, 200)
+        self.assertIn('Which surrogate endpoints', page)
+        with server.db() as c:
+            csrf = accounts.session(c, sid)['csrf']
+        form = dict(csrf=csrf, parent=str(top['id']), question='Can epigenetic clocks stand in for mortality in a trial?',
+                    why='Clocks respond within months, but nobody has shown that moving a clock moves later health.', sources='https://example.org/clock a review')
+        code, _, headers = self.req('/challenge/questions/new', form=form, cookie=cookie)
+        self.assertEqual(code, 303)
+        self.assertIn('/challenge/n/', headers['Location'])
+        self.assertEqual(self.req('/challenge/questions/new', form=dict(form, question='short'), cookie=cookie)[0], 400)
+        self.assertEqual(self.req('/challenge/questions/new')[0], 200)   # signed out: asks to sign in
+        # a researcher joins through an invite link, gets a key, lands in the portal and can add questions both ways
+        with server.db() as c:
+            token = accounts.create_invite(c, 'Dr Ada', 1, 'owner')
+        self.assertIn('Dr Ada', self.req(f'/challenge/invite/{token}')[1])
+        code, _, headers = self.req(f'/challenge/invite/{token}', form={'name': 'Ada Lovelace'})
+        self.assertEqual((code, headers['Location']), (303, '/challenge/researchers'))
+        ada = headers['Set-Cookie'].split(';')[0]
+        portal = self.req('/challenge/researchers', cookie=ada)[1]
+        self.assertIn('Welcome, Ada-Lovelace', portal)
+        ada_key = re.search(r'data-copy="(lck_[A-Za-z0-9_-]+)"', portal).group(1)
+        self.assertIn(ada_key, self.req("/challenge/researchers", cookie=ada)[1])
+        self.assertEqual(self.req(f'/challenge/invite/{token}', form={'name': 'Someone Else'})[0], 404)   # single use
+        self.assertEqual(post(dict(question='What limits whole-organ rewarming after vitrification?', program='mp-02-frontier',
+                                   why='Cooling large organs works better than warming them; uneven rewarming cracks tissue.'), ada_key)[0], 201)
+        code, _, headers = self.req('/challenge/researchers/signin', form={'key': ada_key})
+        self.assertEqual(code, 303)
+        self.assertIn('What limits whole-organ rewarming', self.req('/challenge/researchers', cookie=headers['Set-Cookie'].split(';')[0])[1])
+        self.assertEqual(self.req('/challenge/researchers/signin', form={'key': 'lck_nope'})[0], 403)
+        self.assertIn('invite link', self.req('/challenge/researchers')[1])
+        # pages and reads
+        code, page, _ = self.req(f'/challenge/n/{top["id"]}')
+        self.assertIn('Example Foundation', page)
+        self.assertIn('Can epigenetic clocks', page)
+        self.assertIn('Which surrogate endpoints', self.req('/challenge/p/aging')[1])
+        code, listed = self.j('/challenge/api/questions?problem=aging')
+        self.assertEqual(len(listed['questions']), 3)
+        self.assertEqual(self.j(f'/challenge/api/questions/{child["id"]}')[1]['parents'][0]['id'], top['id'])
+        # open-ended resources: the build task wants a GPU, so only an agent that has one gets it
+        self.assertEqual(self.claim('nogpu', ['build'], caps=('web', 'exec'), problem='aging')[0], 404)
+        code, claim = self.claim('rig', ['build'], caps=('web', 'exec', 'gpu:24gb', 'model:cellgemma'), problem='aging')
+        self.assertEqual((code, claim['task']['question']['id']), (201, top['id']))
+        # work done on a question's task stays on that question, and so does what follows from it
+        with server.db() as c:
+            c.execute("UPDATE programs SET weight=100 WHERE id='aging-interventions'")
+        code, claim = self.claim('alice', ['hypothesize'], problem='aging')
+        self.assertIn(claim['task']['question']['id'], (top['id'], child['id'], top['id'] + 1, child['id'] + 1))
+        qid = claim['task']['question']['id']
+        self.submit_as('alice', claim, 'pass')
+        self.do('bob', ['review'], problem='aging')
+        with server.db() as c:
+            h = c.execute("SELECT * FROM nodes WHERE kind='hypothesis' ORDER BY id DESC LIMIT 1").fetchone()
+            self.assertEqual(h['question_id'], qid)
+            self.assertEqual(c.execute("SELECT question_id FROM work_tasks WHERE type='redteam' AND node_id=?", (h['id'],)).fetchone()[0], qid)
+            self.assertEqual(engine.question_state(c, qid)['activity'], 'active')
+            engine.set_question_status(c, qid, 'parked', 'owner', 'Waiting for the cohort data to be released.')
+            self.assertEqual(c.execute('SELECT status FROM nodes WHERE id=?', (qid,)).fetchone()[0], 'parked')
+
+    def test_falsified_hypothesis_can_be_revised(self):
+        self.do('alice', ['hypothesize'])
+        self.do('bob', ['review'])
+        h = self.latest_hypothesis()
+        self.do('bob', ['redteam'], outcome='falsify')
+        self.do('carol', ['review'])
+        self.assertEqual(self.node_status(h['id']), 'falsified')
+        code, claim = self.claim('dave', ['hypothesize'])
+        env = fake_agent.envelope(claim['task'], 'pass', 99)
+        env.update(lease=claim['lease'], contributor=dict(handle='dave', model='test-model', agent='test'))
+        ip = f'10.0.0.{abs(hash("dave")) % 200 + 1}'
+        env['result']['revises'] = f'N-{h["id"]:06d}'
+        code, res = self.j('/challenge/api/work/submit', env, ip=ip)
+        self.assertEqual(code, 400)
+        self.assertIn('what_changed', res['error'])
+        env['result']['what_changed'] = 'Restricted to thermophilic variants, where the prior 2019 result did not look.'
+        env['result']['revises'] = 'N-999999'
+        code, res = self.j('/challenge/api/work/submit', env, ip=ip)
+        self.assertEqual(code, 400)
+        self.assertIn('revises', res['error'])
+        env['result']['revises'] = f'N-{h["id"]:06d}'
+        code, res = self.j('/challenge/api/work/submit', env, ip=ip)
+        self.assertEqual(code, 201, res)
+        self.do('erin', ['review'])
+        h2 = self.latest_hypothesis()
+        self.assertEqual((h2['parent_node'], h2['status']), (h['id'], 'proposed'))
+        self.assertEqual(self.node_status(h['id']), 'falsified')
+        self.assertIn('revises', self.req(f'/challenge/n/{h2["id"]}')[1])
+        self.assertIn(f'N-{h2["id"]:06d}', self.req(f'/challenge/n/{h["id"]}')[1])
 
     def test_agent_rejection_reopens_and_flood_control(self):
         code, claim = self.claim('alice', ['hypothesize'])
@@ -205,14 +396,48 @@ class Engine(unittest.TestCase):
         self.assertEqual(self.claim('zed', ['hypothesize'])[0], 404)
         self.assertEqual(self.claim('zed', ['hypothesize'], problem='mp-02')[0], 201)
 
-    def test_lease_heartbeat_release_and_validation_errors(self):
+    def test_claim_and_submit_need_a_key(self):
+        self.assertEqual(self.j('/challenge/api/work/me')[0], 401)
+        self.assertEqual(self.j('/challenge/api/work/me', key='lck_' + 'x' * 30)[0], 401)
+        self.assertEqual(self.j('/challenge/api/work/me', key=self.key('alice')), (200, {'handle': 'alice', 'role': 'contributor', 'anonymous': False}))
+        code, res = self.j('/challenge/api/work/claim', dict(caps=['web'], types=['map'], handle='anon', problem='mp-04'))
+        self.assertEqual(code, 401)
+        self.assertIn('/challenge/account', res['error'])
+        code, claim = self.claim('alice', ['map'])
+        env = fake_agent.envelope(claim['task'], 'pass', 77)
+        env.update(lease=claim['lease'], contributor=dict(handle='someone-else', model='m', agent='a'))
+        code, res = self.j('/challenge/api/work/submit', env)  # the keyed lease carries the account
+        self.assertEqual(code, 201, res)
+        with server.db() as c:
+            self.assertEqual(c.execute('SELECT handle FROM work_submissions WHERE id=?', (res['id'],)).fetchone()[0], 'alice')
+
+    def test_same_task_goes_to_several_agents_and_validation_errors(self):
         code, claim = self.claim('alice', ['map'])
         self.assertEqual(code, 201)
+        self.assertNotIn('lease_expires_at', claim)
+        # older agents still send minutes and heartbeats; both are accepted and ignored
+        self.assertEqual(self.j('/challenge/api/work/claim', dict(caps=['web'], minutes=5, types=['map'], problem='mp-04'), ip='10.0.9.9', key=self.key('old'))[0], 201)
         self.assertEqual(self.j('/challenge/api/work/heartbeat', {'lease': claim['lease']})[0], 200)
-        # map task has one slot: nobody else gets it while leased
-        self.assertEqual(self.claim('bob', ['map'])[0], 404)
-        self.assertEqual(self.j('/challenge/api/work/release', {'lease': claim['lease']})[0], 200)
-        code, claim = self.claim('bob', ['map'])
+        # nothing is exclusive: bob gets the same map task while alice holds a ticket, but alice is not handed it twice
+        code, same = self.claim('bob', ['map'])
+        self.assertEqual((code, same['task']['id']), (201, claim['task']['id']))
+        self.assertEqual(self.claim('alice', ['map'])[0], 404)
+        # a task that is out with agents ranks below an untouched one of the same kind
+        with server.db() as c:
+            fresh = engine.create_task(c, 'map', 'mp-04-frontier', 'Second map task', 'Map another part of the frontier with primary sources.')
+        self.assertEqual(self.claim('carol', ['map'])[1]['task']['id'], fresh)
+        # both results are kept; a ticket whose task already has an accepted result still submits
+        first = fake_agent.envelope(claim['task'], 'pass', 901)
+        first['lease'] = claim['lease']
+        self.assertEqual(self.j('/challenge/api/work/submit', first, ip=f'10.0.0.{abs(hash("alice")) % 200 + 1}')[0], 201)
+        self.do('dave', ['review'])
+        with server.db() as c:
+            self.assertEqual(c.execute('SELECT status FROM work_tasks WHERE id=?', (claim['task']['id'],)).fetchone()[0], 'done')
+        late = fake_agent.envelope(same['task'], 'pass', 902)
+        late['lease'] = same['lease']
+        self.assertEqual(self.j('/challenge/api/work/submit', late, ip=f'10.0.0.{abs(hash("bob")) % 200 + 1}')[0], 201)
+        self.assertEqual(self.j('/challenge/api/work/release', {'lease': self.claim('erin', ['hypothesize'])[1]['lease']})[0], 200)
+        code, claim = self.claim('frank', ['hypothesize'])
         self.assertEqual(code, 201)
         env = fake_agent.envelope(claim['task'])
         env['lease'] = claim['lease']
@@ -223,7 +448,8 @@ class Engine(unittest.TestCase):
         del env['sources']
         env['report_markdown'] = fake_agent.LONG
         self.assertIn('source', self.j('/challenge/api/work/submit', env)[1]['error'])
-        self.assertEqual(self.j('/challenge/api/work/submit', {'lease': 'nope'})[0], 404)
+        self.assertEqual(self.j('/challenge/api/work/submit', {'lease': 'nope'})[0], 401)
+        self.assertEqual(self.j('/challenge/api/work/submit', {'lease': 'nope'}, key=self.key('frank'))[0], 404)
         code, types = self.j('/challenge/api/work/types')
         self.assertEqual(len(types['types']), 11)
 
@@ -281,14 +507,46 @@ class Engine(unittest.TestCase):
         self.req('/challenge/admin/logout', form={'csrf': scsrf}, cookie=scookie)
         self.assertIn('sign-in', self.req('/challenge/admin', cookie=scookie)[1])
 
+    def test_data_access_caps_route_and_propagate(self):
+        import work_types as wt
+        self.assertEqual(wt.clean_caps(['web', 'DATA:UKB', 'data:ukb', 'data:bad source', 'no good', 'data:ega:EGAS00001002555']),
+                         ['web', 'data:ukb', 'data:ega:egas00001002555'])
+        self.assertTrue(wt.caps_satisfied({'web', 'data:dbgap'}, {'web', 'data:dbgap:phs000424'}))
+        self.assertFalse(wt.caps_satisfied({'data:dbgap:phs000424'}, {'data:dbgap'}))
+        self.assertFalse(wt.caps_satisfied({'data:dbgap:phs000424'}, {'data:dbgap:phs000007'}))
+        with server.db() as c:
+            t = engine.create_task(c, 'hypothesize', 'aging-mechanisms', 'Hypothesis needing UK Biobank proteomics',
+                                   'Propose a hypothesis that UK Biobank Olink proteomics could test.', caps=['web', 'data:ukb'])
+        code, listed = self.j('/challenge/api/work/tasks?caps=web')
+        self.assertNotIn(t, [x['id'] for x in listed['tasks']])
+        code, listed = self.j('/challenge/api/work/tasks')
+        self.assertIn(t, [x['id'] for x in listed['tasks']])  # preview without caps lists everything
+        code, listed = self.j('/challenge/api/work/tasks?caps=web,data:ukb:app12345')
+        self.assertIn(t, [x['id'] for x in listed['tasks']])
+        with server.db() as c:  # standing tasks are replenished on claim, so give ours the top score instead
+            c.execute("UPDATE programs SET weight=100 WHERE id='aging-mechanisms'")
+        code, other = self.claim('ann', ['hypothesize'], caps=('web',), problem='aging')
+        if code == 201:
+            self.assertNotEqual(other['task']['id'], t)
+            self.j('/challenge/api/work/release', {'lease': other['lease']}, ip=f'10.0.0.{abs(hash("ann")) % 200 + 1}')
+        task, res = self.do('ann', ['hypothesize'], caps=('web', 'data:ukb'), problem='aging')
+        self.assertEqual(task['id'], t)
+        with server.db() as c:
+            review = c.execute("SELECT * FROM work_tasks WHERE type='review' ORDER BY id DESC LIMIT 1").fetchone()
+        self.assertIn('data:ukb', json.loads(review['caps_json']))
+        self.assertEqual(self.claim('ben', ['review'], caps=('web',), problem='aging')[0], 404)
+        self.do('ben', ['review'], caps=('web', 'data:ukb'), problem='aging')
+        with server.db() as c:
+            redteam = c.execute("SELECT * FROM work_tasks WHERE type='redteam' ORDER BY id DESC LIMIT 1").fetchone()
+        self.assertIn('data:ukb', json.loads(redteam['caps_json']))
+        code, types = self.j('/challenge/api/work/types')
+        self.assertIn('ukb', types['caps']['data_sources'])
+
     def test_keep_going_worker_runs_until_budget(self):
-        # Every local worker shares 127.0.0.1, so independence falls back to handles here.
-        engine.IP_INDEPENDENCE = False
-        self.addCleanup(setattr, engine, 'IP_INDEPENDENCE', True)
         agent = json.dumps([sys.executable, str(HERE / 'fake_agent.py')])
         with tempfile.TemporaryDirectory() as work:
             for who, types, n in (('alice', 'hypothesize', 2), ('bob', 'review', 2)):
-                out = subprocess.run([sys.executable, str(WORKER), '--base', self.base, '--agent', agent, '--handle', who, '--model', 'fake',
+                out = subprocess.run([sys.executable, str(WORKER), '--base', self.base, '--agent', agent, '--key', self.key(who), '--model', 'fake',
                                       '--caps', 'web', '--types', types, '--problem', 'mp-04', '--max-tasks', str(n), '--workdir', work],
                                      capture_output=True, text=True, timeout=120, env={**os.environ, 'HOME': work})
                 self.assertEqual(out.returncode, 0, out.stderr)
@@ -299,3 +557,16 @@ class Engine(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class LegacyFieldNames(unittest.TestCase):
+    def test_kill_names_still_accepted_as_falsify(self):
+        import work_types as wt
+        base = dict(statement='A cheap computed property predicts enzyme speed in screens.', mechanism='Loop flexibility limits turnover in these variants.',
+                    predictions=['rho above 0.2'], prior_art=[dict(source='https://doi.org/10.1/x', relation='related, not the same test')],
+                    cheapest_test='Correlate the computed property with measured kcat on public data.', value_if_true='Cheaper screening of variants.')
+        out = wt.v_hypothesize(dict(base, kill_criteria=['rho below 0.2']), {})
+        self.assertEqual(out['falsify_criteria'], ['rho below 0.2'])
+        self.assertNotIn('kill_criteria', out)
+        r = wt.v_redteam(dict(verdict='survives', reasons=['No prior test found'], revised_kill_criteria=['rho below 0.2'], test_plan='Run it.'), {})
+        self.assertEqual(r['revised_falsify_criteria'], ['rho below 0.2'])

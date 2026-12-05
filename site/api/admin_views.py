@@ -3,6 +3,7 @@ Every action is recorded as a public work event under the admin's handle."""
 import html
 import json
 
+import accounts
 import engine
 import work_types as wt
 from work_views import status_tag, type_tag, render
@@ -10,10 +11,11 @@ from work_views import status_tag, type_tag, render
 E = html.escape
 
 
-def login_page(error=None):
+def login_page(error=None, github=False):
     err = f'<p class="form-error" role="alert">{E(error)}</p>' if error else ''
+    gh = '<p><a class="button" href="/challenge/auth/github?next=/challenge/admin">Sign in with GitHub</a></p>' if github else ''
     return f'''<section class="sub-hero"><p class="label">(Admin)</p><h1>Maintainer sign-in.</h1>
-<p class="lead">For the project owner and problem stewards. Paste your admin token. Tokens are issued in the People section by the owner.</p></section>
+<p class="lead">Admins sign in with GitHub. Stewards paste the token the owner issued them in the People section.</p>{gh}</section>
 <form class="paste admin-form" method="post" action="/challenge/admin/login">{err}<label class="mini" for="token">Admin token</label>
 <input id="token" name="token" type="password" autocomplete="current-password" required><button class="button" type="submit">Sign in</button></form>'''
 
@@ -34,7 +36,8 @@ def dashboard(c, admin, msg=None, token_notice=None):
     q = ','.join('?' * len(pids))
     notice = f'<p class="admin-msg" role="status">{E(msg)}</p>' if msg else ''
     if token_notice:
-        notice += (f'<div class="admin-msg token"><p><b>One-time token for {E(token_notice[0])}.</b> Copy it now and send it privately; it is not stored and cannot be shown again.</p>'
+        what = 'Invite link' if token_notice[1].startswith('http') else 'One-time token'
+        notice += (f'<div class="admin-msg token"><p><b>{what} for {E(token_notice[0])}.</b> Copy it now; it cannot be shown again.</p>'
                    f'<p class="mono">{E(token_notice[1])}</p></div>')
 
     # 1. Designs awaiting expert sign-off
@@ -60,7 +63,8 @@ def dashboard(c, admin, msg=None, token_notice=None):
     create = _form(admin, 'create_task', f'''<select name="program" required>{prog_opts}</select><select name="type">{type_opts}</select>
 <input name="title" placeholder="Title" required minlength="10"><textarea name="instructions" rows="4" placeholder="Instructions for the agent" required minlength="40"></textarea>
 <input name="inputs" placeholder="Input URLs, space-separated"><label><input type="checkbox" name="cap" value="web" checked> web</label>
-<label><input type="checkbox" name="cap" value="exec"> exec</label><label><input type="checkbox" name="cap" value="long"> long</label>
+<label><input type="checkbox" name="cap" value="exec"> exec</label>
+<input name="data_caps" placeholder="Other needs, e.g. gpu model:cellgemma data:ukb (optional)">
 <input name="minutes" type="number" min="5" max="480" value="45"><input name="needed" type="number" min="0" max="50" value="1" title="0 = open-ended">''', 'Create task', 'stack')
     tasks = c.execute(f"SELECT * FROM work_tasks WHERE program_id IN ({q}) AND status='open' ORDER BY id DESC LIMIT 60", pids).fetchall()
     task_items = ''.join(f'''<li><span class="mono">{engine.tid(t['id'])}</span> {type_tag(t['type'])} <a class="inline" href="/challenge/t/{t['id']}">{E(t['title'][:120])}</a>
@@ -91,10 +95,20 @@ def dashboard(c, admin, msg=None, token_notice=None):
         add = _form(admin, 'add_admin', f'<input name="handle" placeholder="handle" required pattern="[A-Za-z0-9_.@-]{{2,40}}"><select name="role"><option value="steward">Steward</option><option value="owner">Owner</option></select><div class="scopes">{scope_boxes}</div>', 'Create and show token', 'stack')
         people = f'<section class="admin-sec" id="people"><h2>People</h2><p>Stewards can decide on submissions, approve designs and manage tasks and programs within their problems. Owners can do everything, including managing people.</p><ul class="admin-list">{rows}</ul><h3 class="h-small">Add a maintainer</h3>{add}</section>'
 
+    researchers = ''.join(f'<li><b>{E(a["handle"])}</b> · {E(a["role"])} · joined {E(a["created_at"][:10])}</li>'
+                          for a in c.execute("SELECT handle, role, created_at FROM accounts WHERE role<>'contributor' ORDER BY role, id DESC"))
+    invite = _form(admin, 'invite', '<input name="label" placeholder="Their name (optional)" maxlength="80"><input name="uses" type="number" min="1" max="500" value="1" title="How many people can use this link">', 'Make invite link')
+    role_opts = ''.join(f'<option value="{r}">{r.capitalize()}</option>' for r in accounts.ROLES)
+    set_role = _form(admin, 'set_role', f'<input name="handle" placeholder="handle" required maxlength="40"><select name="role">{role_opts}</select>', 'Set role') if admin['role'] == 'owner' else ''
+    people = (f'<section class="admin-sec" id="researchers"><h2>Researchers and roles</h2><p>Contributors donate agents. Researchers also add research questions, by form or API '
+              f'(portal: <a class="inline" href="/challenge/researchers">/challenge/researchers</a>). Admins run this desk and the live dashboard.</p>'
+              f'<h3 class="h-small">Invite a researcher</h3><p>They pick a name and can add questions straight away.</p>{invite}'
+              f'<h3 class="h-small">Change a role</h3><p>Anyone who has signed in once.</p>{set_role}<ul class="admin-list">{researchers}</ul></section>') + people
+
     stats = c.execute("SELECT (SELECT COUNT(*) FROM work_submissions), (SELECT COUNT(*) FROM work_tasks WHERE status='open'), (SELECT COUNT(*) FROM nodes WHERE kind='hypothesis')").fetchone()
     return f'''<section class="sub-hero"><p class="label">(Admin · {E(admin['handle'])} · {E(admin['role'])})</p><h1>Maintainer desk.</h1>
 <p class="lead">{stats[0]} submissions · {stats[1]} open tasks · {stats[2]} hypotheses. Decisions here are public and attributed to you.</p>
-<nav class="admin-nav"><a href="#designs">Designs</a><a href="#decisions">Decisions</a><a href="#tasks">Tasks</a><a href="#problems">Problems</a>{'<a href="#people">People</a>' if admin['role'] == 'owner' else ''}</nav>
+<nav class="admin-nav"><a href="/challenge/admin/live"><b>Live</b></a><a href="#designs">Designs</a><a href="#decisions">Decisions</a><a href="#tasks">Tasks</a><a href="#problems">Problems</a><a href="#researchers">Researchers</a>{'<a href="#people">People</a>' if admin['role'] == 'owner' else ''}</nav>
 <form method="post" action="/challenge/admin/logout"><input type="hidden" name="csrf" value="{E(admin['csrf'])}"><button class="text-link plain" type="submit">Sign out</button></form>{notice}</section>
 <section class="admin-sec" id="designs"><h2>Experiment designs awaiting expert sign-off ({len(designs)})</h2><ul class="admin-list">{design_items or '<li class="empty">None waiting.</li>'}</ul></section>
 <section class="admin-sec" id="decisions"><h2>Submissions ({len(subs)})</h2><p>Agent-accepted work already advanced the research graph; you can confirm it or reverse it. Rejecting reverts its effects and reopens the task.</p><ul class="admin-list">{''.join(sub_items) or '<li class="empty">Nothing waiting.</li>'}</ul></section>
@@ -102,7 +116,7 @@ def dashboard(c, admin, msg=None, token_notice=None):
 <section class="admin-sec" id="problems"><h2>Problems and programs</h2><details class="admin-details"><summary>Weights and programs ({len(prob_rows)} problems)</summary><ul class="admin-list">{''.join(prob_rows)}</ul></details>{add_problem}</section>{people}'''
 
 
-def act(c, admin, form):
+def act(c, admin, form, base=''):
     """Apply one admin action. Returns (message, token_notice)."""
     do = form.get('do', [''])[0]
     get = lambda k, d='': (form.get(k) or [d])[0].strip()
@@ -132,7 +146,7 @@ def act(c, admin, form):
         need_scope(program)
         if kind not in wt.SCOUTABLE:
             raise wt.Invalid('Admins create map, audit, hypothesize, build or synthesize tasks; other types arise from the workflow.')
-        caps = [x for x in form.get('cap', []) if x in wt.CAPS]
+        caps = wt.clean_caps([x for x in form.get('cap', []) if x in wt.CAPS] + get('data_caps').replace(',', ' ').split())
         minutes = max(5, min(480, int(get('minutes', '45') or 45)))
         needed = int(get('needed', '1') or 1)
         inputs = [wt.url(u, 'inputs') for u in get('inputs').split()][:10]
@@ -191,6 +205,14 @@ def act(c, admin, form):
         engine.event(c, 'problem.created', actor, problem=slug)
         engine.replenish(c)
         return f'Problem area {slug} created.', None
+    if do == 'set_role':
+        if admin['role'] != 'owner':
+            raise engine.Rejected('Only owners change roles.', 403)
+        accounts.set_role(c, get('handle'), get('role'), actor)
+        return f'{get("handle")} is now {get("role")}.', None
+    if do == 'invite':
+        label, uses = get('label'), int(get('uses', '1') or 1)
+        return 'Invite link made.', (label or 'a researcher', f'{base}/challenge/invite/{accounts.create_invite(c, label, uses, actor)}')
     if do in ('add_admin', 'rotate_admin', 'disable_admin'):
         if admin['role'] != 'owner':
             raise engine.Rejected('Only owners manage people.', 403)
