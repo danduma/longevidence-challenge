@@ -33,17 +33,6 @@ def queue(c,tasks):
     return f'''<section class="sub-hero"><p class="label">(Public review desk)</p><h1>Help check the work.</h1><p class="lead">You do not need a new result to make a useful contribution. Verify one number, rerun a calculation, find earlier work, or explain where a claim goes too far.</p><p>Open the card, check its sources and leave a public GitHub review. Include what you checked and what you could not. A maintainer records the outcome; your review stays linked and credited. <a class="inline" href="/challenge/process/#review">Read the review criteria</a>.</p></section>
 <ul class="work-list">{''.join(items) or '<li>No cards are waiting yet. You can submit the first check.</li>'}</ul>'''
 
-def activity(c):
-    items=[]
-    for r in c.execute('SELECT * FROM activity_events ORDER BY id DESC LIMIT 200'):
-        p=json.loads(r['payload_json'])
-        if r['event_type']=='review.recorded':
-            message=f"{p['reviewer']} recorded a {p['kind']} review: {store.STATUS_LABELS[p['status']]}"
-        elif r['event_type']=='credit.corrected':message=f"Attribution corrected to {p['handle']} by {p['recorded_by']}"
-        else:message=f"{p.get('handle') or 'An anonymous contributor'} submitted an evidence card"
-        items.append(f'''<li><p class="label">{E(r['created_at'])} · event #{r['id']}</p><p>{E(message)} · <a class="inline" href="/challenge/c/{r['submission_id']}">{E(p.get('task_id',''))} #{r['submission_id']:04d}</a></p></li>''')
-    return f'''<section class="sub-hero"><p class="label">(Recent activity)</p><h1>The work, as it happens.</h1><p class="lead">Submissions and review decisions, with dates and links to the evidence. A submission is a starting point, not an accepted result.</p><p><a class="inline" href="/challenge/api/activity">Read the public event feed as JSON</a> · <a class="inline" href="/challenge/review">Help review</a></p></section><ol class="event-list">{''.join(items) or '<li>No activity yet.</li>'}</ol>'''
-
 def credits(c):
     groups={}
     for r in c.execute('SELECT * FROM submissions ORDER BY id'):

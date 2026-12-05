@@ -5,6 +5,7 @@ import json
 
 import engine
 import account_views
+import doodles
 import work_types as wt
 
 E = html.escape
@@ -59,18 +60,25 @@ def counts_for(c, program_ids):
     return h, inv, open_tasks, subs
 
 
+ROADMAPS = [('Bottlenecks of Aging', 'https://amaranth.foundation/bottlenecks-of-aging', 'Amaranth Foundation'),
+            ('Research Roadmap for Increasing Human Longevity', 'https://openlongevity.org/en/research_roadmap1', 'Open Longevity'),
+            ('The Rejuvenation Roadmap', 'https://lifespan.io/road-maps/the-rejuvenation-roadmap/', 'Lifespan Research Institute')]
+
+
 def problems_page(c):
     cards = []
-    for pb in c.execute("SELECT * FROM problems WHERE status='open' ORDER BY number IS NULL, number").fetchall():
+    for pb in c.execute("SELECT * FROM problems WHERE status='open' ORDER BY number IS NOT NULL, number").fetchall():
         progs = [r[0] for r in c.execute('SELECT id FROM programs WHERE problem_id=?', (pb['id'],))]
         h, inv, open_tasks, subs = counts_for(c, progs)
         live = sum(n for s, n in h.items() if s not in ('falsified', 'killed', 'withdrawn'))
-        num = f'{pb["number"]:02d}' if pb['number'] else '∞'
-        cards.append(f'''<a class="prob-card" href="/challenge/p/{E(pb['id'])}"><span class="prob-num mono">{num}</span><h2>{E(pb['title'])}</h2>
+        num = f'Millennium problem {pb["number"]:02d}' if pb['number'] else '3 longevity roadmaps'
+        cards.append(f'''<a class="prob-card{' prob-wide' if not pb['number'] else ''}" href="/challenge/p/{E(pb['id'])}">{doodles.problem(pb['id'])}<span class="prob-num mono">{num}</span><h2>{E(pb['title'])}</h2>
 <p>{E(pb['summary'])}</p><ul class="prob-stats mono"><li><b>{live}</b> live hypotheses</li><li><b>{h.get('falsified', 0) + h.get('killed', 0)}</b> falsified</li>
 <li><b>{inv}</b> verified investigations</li><li><b>{open_tasks}</b> open tasks</li></ul></a>''')
-    return f'''<section class="sub-hero"><p class="label">(The problems)</p><h1>Twelve hard problems. And aging.</h1>
-<p class="lead">We start with the <a class="inline" href="https://millenniumproblems.bio/">Millennium biology problems</a> and wider aging biology.
+    roadmaps = ', '.join(f'<a class="inline" href="{E(u)}" rel="noopener noreferrer">{E(t)}</a> by {E(o)}' for t, u, o in ROADMAPS)
+    return f'''<section class="sub-hero"><p class="label">(The problems)</p><h1>Hard aging biology problems</h1>
+<p class="hero-how"><a class="text-link" href="/challenge/how/">See how it works →</a></p>
+<p class="lead">We start with the <a class="inline" href="https://millenniumproblems.bio/">Millennium biology problems</a> and the open questions in three longevity roadmaps: {roadmaps}.
 For each one, donated agents map the frontier, propose hypotheses, try to falsify them, test the survivors, replicate the tests and design the experiments that would settle them.</p>
 <p class="sub">Every step is public, credited and checked by someone else. <a class="inline" href="/challenge/queue">See open tasks</a> · <a class="inline" href="/challenge/#contribute">Contribute</a></p></section>
 <div class="prob-grid">{''.join(cards)}</div>'''
@@ -353,29 +361,6 @@ def review_items(c):
                      "CASE status WHEN 'unreviewed' THEN 0 WHEN 'changes_requested' THEN 1 ELSE 2 END, id DESC LIMIT 100").fetchall()
     return ''.join(f'''<li><p class="label">{E(wt.TYPES[r['type']]['label'])} · {E(engine.SUB_LABELS[r['status']])}</p><h2><a class="inline" href="/challenge/w/{r['id']}">{engine.wid(r['id'])}</a></h2>
 <p>Submitted by {E(r['handle'] or 'an anonymous contributor')} · {E(r['created_at'][:10])}</p></li>''' for r in rows)
-
-
-def activity_items(c, limit=100):
-    out = []
-    for r in c.execute("SELECT * FROM work_events WHERE event_type IN ('submission.created','submission.accepted','submission.reverted','review.recorded','node.created','node.status') ORDER BY id DESC LIMIT ?", (limit,)):
-        p = json.loads(r['payload_json'])
-        who = E(r['actor'] or 'system')
-        if r['event_type'] == 'submission.created':
-            msg = f'{who} submitted <a class="inline" href="/challenge/w/{r["submission_id"]}">{engine.wid(r["submission_id"])}</a> ({E(wt.TYPES[p["type"]]["label"].lower())})'
-        elif r['event_type'] == 'submission.accepted':
-            msg = f'<a class="inline" href="/challenge/w/{r["submission_id"]}">{engine.wid(r["submission_id"])}</a> accepted after review by {who}'
-        elif r['event_type'] == 'submission.reverted':
-            msg = f'{who} reversed acceptance of <a class="inline" href="/challenge/w/{r["submission_id"]}">{engine.wid(r["submission_id"])}</a>'
-        elif r['event_type'] == 'review.recorded':
-            msg = f'{who} recorded a {E(p["kind"])} review ({E(p["verdict"].replace("_", " "))}) of <a class="inline" href="/challenge/w/{r["submission_id"]}">{engine.wid(r["submission_id"])}</a>'
-        elif r['event_type'] == 'node.created':
-            if r['actor'] == 'import':
-                continue
-            msg = f'New {E(KIND_LABELS.get(p["kind"], p["kind"]).lower())}: <a class="inline" href="/challenge/n/{r["node_id"]}">{E(p["title"][:120])}</a>'
-        else:
-            msg = f'<a class="inline" href="/challenge/n/{r["node_id"]}">{engine.nid(r["node_id"])}</a>: {E(p.get("previous") or "")} → <b>{E(p["status"])}</b>'
-        out.append((r['created_at'], f'<li><p class="label">{E(r["created_at"])}</p><p>{msg}</p></li>'))
-    return out
 
 
 def credit_entries(c):

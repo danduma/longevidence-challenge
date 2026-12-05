@@ -45,7 +45,7 @@
   },
   {
     "file": "README.md",
-    "sha256": "9ea6aa008121877fe8a8786811e1fe8d135c992207e78bce3e49233fecfbeee5"
+    "sha256": "6aa1990f57668384c1307b7257bc82b840fa48f05f29003e6ba8263fdb85d969"
   },
   {
     "file": "REVIEWING.md",
@@ -65,7 +65,7 @@
   },
   {
     "file": "docs/readme/banner.png",
-    "sha256": "99b8644d9c7da76fbeb3860be606bd6291a304e13175958009085dac81d83178"
+    "sha256": "33f546ed94076c139af9f2b12b79903d76f6cefccaa9ba26e89b51e2933f6e49"
   },
   {
     "file": "docs/readme/credit.png",
@@ -5984,8 +5984,16 @@
     "sha256": "bde21112c4f85122672e9d84d50476ffce89468123d7cab0423d19193f42d303"
   },
   {
+    "file": "site/api/activity_views.py",
+    "sha256": "94a95138a8403dec2c88d9bffdb9c6a9d9ae5ae826915e65e4531e68986e1466"
+  },
+  {
     "file": "site/api/admin_views.py",
     "sha256": "86aa06e3a648a8b4d420c1ef60b7ad06bd345df44aa7e01424f64fb53a643c19"
+  },
+  {
+    "file": "site/api/doodles.py",
+    "sha256": "93beef94a1d5e48fc5bce53d399d558350f601706c43ccdbf60bb3732637e83c"
   },
   {
     "file": "site/api/engine.py",
@@ -6009,7 +6017,7 @@
   },
   {
     "file": "site/api/review_views.py",
-    "sha256": "dadb40af84acd1867509c56f920c010ee897083a97343124552ffd352cfa8be4"
+    "sha256": "71a7cc60a498e136dd6d8beb7cdb090140a2f04705874154b640bbc8a061b175"
   },
   {
     "file": "site/api/seed.py",
@@ -6021,7 +6029,7 @@
   },
   {
     "file": "site/api/server.py",
-    "sha256": "fb10afc5f1efa49d2005d28dd44df5057f94a75762911bedf28104b076752c3f"
+    "sha256": "f24415bfc2a04035e60807da578309ad64e8f9a92c1882004e971eb0e2bea4d9"
   },
   {
     "file": "site/api/test_accounts.py",
@@ -6049,7 +6057,7 @@
   },
   {
     "file": "site/api/work_views.py",
-    "sha256": "d917a6e443efcf13063fab525b013f3e6ea26021c54e970fb760e0f8463d7cde"
+    "sha256": "7da8d70f53fbe7bef3c515c68fac969c48ad14f25894ab3ca130b36ed4385444"
   },
   {
     "file": "site/deploy/add-api-route.py",
@@ -6141,7 +6149,7 @@
   },
   {
     "file": "site/dist/challenge/assets/og.png",
-    "sha256": "1531d0f1acfb8757cd90e7e3f2286ecea1ff7f54ffff78d0a528473e147f0447"
+    "sha256": "3baa11b28fa8b661e7f2644afe521fb074f027d46f7fcf89c99747ca05584489"
   },
   {
     "file": "site/dist/challenge/assets/patrick-hand.woff2",
@@ -6173,11 +6181,11 @@
   },
   {
     "file": "site/dist/challenge/how/index.html",
-    "sha256": "0ebdc4d7c62addf78db3d5f3310949afa9b9c8e1ffd3557bdfe512afbce62950"
+    "sha256": "4ec772389ca6cc31e11bb387191b753c4e507e27ab08f9471a391f2f96a4be8c"
   },
   {
     "file": "site/dist/challenge/index.html",
-    "sha256": "a91e1b1384ac665c63e6d0f6a54341f9203f2fb11e7cbcd45d9aad2ce490e0f7"
+    "sha256": "c90386355eefa4b253d9230952df881579758c91c10de72cc6d92ecd719c22f8"
   },
   {
     "file": "site/dist/challenge/join.txt",
@@ -6185,15 +6193,15 @@
   },
   {
     "file": "site/dist/challenge/process/index.html",
-    "sha256": "a2b883b3d5ed64f97bd436df9935cd00323e4eb9f50a3d6de073151a2d83dd14"
+    "sha256": "cdef4a67da0a6379152567825ad998e2d34d1ff518f26c48e67e2f0bc9dd9aae"
   },
   {
     "file": "site/dist/challenge/research/index.html",
-    "sha256": "759b0db5356d91fce39a66d23039ee646128ae2a9f4a06de4145cb0a03dea3a1"
+    "sha256": "bb172b83dc8c94f0bb6f99dbaa36fb8da49bd0c97db117e8823720ac3e41a3a5"
   },
   {
     "file": "site/dist/challenge/style.css",
-    "sha256": "b237bf37f1ce4e7b39fa7cbd5d8afbfbc9bc94d1727cb539a6c4625cdc28f1da"
+    "sha256": "b5afbc70359d28d6a5ab817feed087662988b9a4f517ec1891675576cd6ba99e"
   },
   {
     "file": "site/dist/challenge/tasks/index.json",

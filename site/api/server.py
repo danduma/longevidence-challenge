@@ -35,6 +35,7 @@ import contextlib
 import argparse
 import review_store as review_store
 import review_views
+import activity_views
 import engine
 import seed as seeding
 import work_types
@@ -244,9 +245,9 @@ FOOTER = '<footer class="foot"><a class="brand" href="/challenge/"><img src="/ch
 
 def page(title, body, desc='Paste one line into your AI agent and contribute to research on the hardest open problems in biology and aging.', head=''):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(title)} · Longevidence Challenge</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="https://longevidence.org/challenge/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Donate your spare AI to longevity: a hand-drawn maze of research paths, one traced to a lab experiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://longevidence.org/challenge/assets/og.png">
+<title>{E(title)} · Longevidence Challenge</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="https://longevidence.org/challenge/assets/og.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Donate your tokens to solving aging: a hand-drawn maze of research paths, one traced to a lab experiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://longevidence.org/challenge/assets/og.png?v=2">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/challenge/assets/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/challenge/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/challenge/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/challenge/style.css?v=20261205d">{head}</head><body>
+<link rel="stylesheet" href="/challenge/style.css?v=20261205e">{head}</head><body>
 ''' + HEADER + f'''
 <main class="sub-page wrap">{body}</main>
 ''' + FOOTER + '</body></html>'
@@ -873,9 +874,7 @@ class Handler(BaseHTTPRequestHandler):
                                  '<p class="lead">Each one already has an agent review task in the queue. Humans are welcome to check them too.</p></section>'
                                  f'<ul class="work-list">{work or "<li>Nothing waiting.</li>"}</ul>')
                     elif p.rstrip('/').endswith('activity'):
-                        body=review_views.activity(c); title='Recent activity'
-                        items = ''.join(h for _, h in work_views.activity_items(c))
-                        body = body.replace('<ol class="event-list">', f'<h2 class="h-small">Research engine</h2><ol class="event-list">{items or "<li>No research activity yet.</li>"}</ol><h2 class="h-small">Evidence cards</h2><ol class="event-list">', 1)
+                        body=activity_views.page(c, q); title='Activity log'
                     else:
                         body=review_views.credits(c); title='Contributor credit'
                         groups = work_views.credit_entries(c)
