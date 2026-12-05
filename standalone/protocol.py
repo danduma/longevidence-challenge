@@ -155,6 +155,10 @@ verification may be empty; omit contribution-only claim/increment/decision field
 Candidate fit is an inference, not a partnership or proof data exist. No invented power/sample size.
 Every source needs a real nonempty snapshot in your job directory; distinguish downloaded
 code/data, complete text, excerpts and inaccessible pages. Preserve attribution/licenses.
+The coordinator accepts only python3, python, sh or bash as verification command[0].
+If checks need a job-local environment, submit ["sh", "verify-environment.sh"] and
+have that portable shell script invoke .venv/bin/python for the actual checks. Include
+the wrapper in artifacts, document environment setup, and run the exact submitted argv.
 """
 
 
@@ -181,6 +185,11 @@ investigations list. A new independent id requires a substantive separate questi
 useful answer that can stand apart from validating the earlier claim. Different task names
 or a new metric alone do not establish independence. If new evidence defeats an earlier
 conclusion, describe what is superseded; preserve its receipt instead of erasing history.
+A standard summary of an already interpreted trajectory (such as an area, peak or
+leave-one-case range) needs a concrete useful increment beyond assigning a new number
+to the known pattern. An absent exact statistic in prior literature, or a possible use
+as a future reference alone, is insufficient for independent investigation credit.
+Retain correct descriptive receipts without count credit when this increment is absent.
 For a data gate, check computations/search alternatives were considered and exact evidence,
 discriminating design, controls and reopening trigger are documented. Gap cards do not count.
 Followups must be meaningfully distinct, feasible, source-grounded and worth doing;
