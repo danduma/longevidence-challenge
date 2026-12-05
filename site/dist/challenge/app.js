@@ -70,7 +70,20 @@ if (dish) {
     // and reaches the rim right as its last cell appears, not after the last stragglers stop
     const when = Array.from(order, c => born[c]).sort((a, b) => a - b);
     const ready = Math.max(when[Math.floor(when.length * .7)], born[best] - TRACE * RATE * .8);
-    return {born, par, end, jx, jy, order, died, rim, path, steps: step, maxR, ready};
+    // one instance of each legend item gets a hand-lettered callout: an agent pushing out on the left, a dead end
+    // ruled out mid-growth, and a thick corridor that feeds many live tips
+    const ang = c => Math.atan2((c / N | 0) - C, c % N - C), depth = c => { let d = 0; for (let k = c; k >= 0; k = par[k]) d++; return d; };
+    let lead = rim[0][0], leadScore = -1;
+    for (const [c] of rim) { const sc = depth(c) * (1 - .6 * Math.cos(ang(c))); if (sc > leadScore) { leadScore = sc; lead = c; } }
+    const agent = []; for (let k = lead; k >= 0; k = par[k]) agent.unshift(k);
+    const dead = died.filter(([, d]) => d >= ready * .3 && d <= ready * .55).sort((a, b) => dist(b[0]) - Math.sin(ang(b[0])) * 3 - dist(a[0]) + Math.sin(ang(a[0])) * 3)[0]
+      || died.slice().sort((a, b) => dist(b[0]) - dist(a[0]))[0];
+    const feeds = new Uint16Array(M); for (const [c] of rim) feeds[c] = 1;
+    for (let i = order.length - 1; i > 0; i--) { const c = order[i]; feeds[par[c]] += feeds[c]; }
+    const taken = new Set([...path, ...agent]);
+    let holds = path[Math.min(3, path.length - 1)], holdScore = -1;
+    for (const c of order) { const d = dist(c); if (d < 4 || d > 9 || taken.has(c) || end[c] !== Infinity) continue; const sc = feeds[c] * (1 + .5 * Math.sin(ang(c))); if (sc > holdScore) { holdScore = sc; holds = c; } }
+    return {born, par, end, jx, jy, order, died, rim, path, steps: step, maxR, ready, agent, dead, holds};
   };
 
   let W = 0, H = 0, dpr = 1, mz = grow(7), seed = 7, clock = 0, zoom = 0;
@@ -133,6 +146,35 @@ if (dish) {
     ctx.textAlign = 'center'; ctx.fillStyle = INK;
     const qa = 1 - clamp((s - 4) / 4);
     if (qa > 0) { ctx.globalAlpha = fadeOut * qa; label('one big question', ox, oy - k * 1.6 - 8); ctx.globalAlpha = fadeOut; }
+    // callouts: each legend item, once, on one real instance, joined by a dashed leader to a label outside the maze
+    const edge = (mz.maxR[Math.min(mz.maxR.length - 1, Math.max(0, Math.ceil(s)))] + 1.2) * k;
+    const win = (a, b) => clamp((s - a) / 1.5) * clamp((b - s) / 1.5);
+    const callout = (c, text, a, color) => {
+      if (a <= 0) return;
+      const x = X(c), y = Y(c), side = x >= ox ? 1 : -1, lx = ox + side * edge, wide = W - 2 * edge > 380;
+      ctx.globalAlpha = fadeOut * a; ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineWidth = 1.6;
+      if (wide) {
+        ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.moveTo(x + side * 9, y); ctx.lineTo(lx, y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.textAlign = side > 0 ? 'left' : 'right'; label(text, lx + side * 10, y + 7);
+      } else {
+        const half = ctx.measureText(text).width / 2 + 6;
+        ctx.textAlign = 'center'; label(text, Math.max(half, Math.min(W - half, x)), y < oy ? y - 16 : y + 28);
+      }
+      ctx.globalAlpha = fadeOut;
+    };
+    const A = mz.agent; let head = 0; while (head < A.length - 1 && born[A[head + 1]] <= s) head++;
+    callout(A[head], 'an agent at work', win(4, mz.ready * .3 + 2), GOOD);
+    if (mz.dead) {
+      const [dc, dd] = mz.dead, da = win(dd, dd + 7);
+      if (da > 0) {   // keep its ✕ visible for as long as the label is up
+        ctx.globalAlpha = fadeOut * da; ctx.strokeStyle = BAD; ctx.lineWidth = Math.max(1.2, k * .14);
+        const x = X(dc), y = Y(dc); ctx.beginPath(); ctx.moveTo(x - xs, y - xs); ctx.lineTo(x + xs, y + xs); ctx.moveTo(x + xs, y - xs); ctx.lineTo(x - xs, y + xs); ctx.stroke();
+        callout(dc, 'dead end, ruled out', da, BAD);
+      }
+    }
+    const hs = Math.max(mz.dead ? mz.dead[1] + 7.5 : 0, mz.ready * .55);
+    callout(mz.holds, 'holds up, others build on it', win(hs, mz.ready + TRACE * RATE + 2), INK);
+    ctx.textAlign = 'center';
     // once the dish is full, trace the path that held up all the way
     const tt = t - mz.ready / RATE;
     if (tt > 0) {
