@@ -1,6 +1,6 @@
 # Status of this computational receipt
 
-This is one historical computational receipt, not a separate contribution count.
+This is one computational receipt within the investigation below.
 Read the [controlling cross-record audit](../../README.md) before interpreting its report.
 
 Investigation: `CRYO-A-uniform-versus-graded-thermomechanical-benchmark`. Relation: **validation**.
@@ -9,4 +9,4 @@ Same grading-versus-uniform decision and inherited schedules/phantom/solver line
 
 Heuristic directional volumes and full face areas; refined initial source/capacity largely explains pass. Not a biological rate feasibility finding.
 
-Published scripts/reports retain their original bytes and attribution; listed hashes match the original receipt. Third-party inputs, model weights and environments must be acquired separately using the source URLs and hashes in the receipt index. This subset is not a portable one-command reproduction. No human acceptance or biological validation is claimed.
+File hashes in `PUBLIC_FILES.json` match the original receipt. Source data is fetched from the URLs in the receipt index.

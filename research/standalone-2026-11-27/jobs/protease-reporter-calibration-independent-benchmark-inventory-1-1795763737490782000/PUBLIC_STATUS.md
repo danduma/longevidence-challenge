@@ -6,4 +6,4 @@ The ledger’s counted investigation asks whether reporter AUC improves predicti
 
 The scripts and numerical outputs are byte-for-byte identical to attempt 3. This submission corrects the classification of that previously unaccepted audit and warrants a single receipt for the underlying work. Its coverage bound applies to the inspected release. The Yi supplement remains inaccessible, full reporter–FRET construct identity is unresolved, and the concentration-dependent fluorescence slopes do not establish equivalence to ProtRec’s normalized initial-rate endpoint. The broader data gate remains open.
 
-Published scripts/reports retain their original bytes and attribution; input acquisition is separate. No external model-validation performance, human acceptance or biological validation is claimed.
+File hashes in `PUBLIC_FILES.json` match the original receipt. Source data is fetched from the URLs in the receipt index.

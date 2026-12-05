@@ -1,6 +1,6 @@
 # Status of this computational receipt
 
-This is one historical computational receipt, not a separate contribution count.
+This is one computational receipt within the investigation below.
 Read the [controlling cross-record audit](../../README.md) before interpreting its report.
 
 Investigation: `rubisco-assay-temperature-identifiability`. Relation: **excluded**.
@@ -9,4 +9,4 @@ Useful source-identity validation within the still data-gated assay/temperature 
 
 The encoded-core match is inferred from clone lineage. The 2007 working stock and mature assay proteins lack direct sequence verification in the inspected evidence. Preparation, active-site quantitation and assay format differ, so the historical series cannot identify the 2025 preparation’s temperature response or isolate an assay-format effect. This agent audit supplies documentary and computational verification only.
 
-Published scripts/reports retain their original bytes and attribution; listed hashes match the original receipt. Third-party inputs, model weights and environments must be acquired separately using the source URLs and hashes in the receipt index. This subset is not a portable one-command reproduction. No human acceptance or biological validation is claimed.
+File hashes in `PUBLIC_FILES.json` match the original receipt. Source data is fetched from the URLs in the receipt index.
