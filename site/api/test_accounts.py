@@ -157,7 +157,7 @@ class Accounts(Fixture):
         visible, body = self.key_from(cookie)
         self.assertTrue(visible)
         self.assertEqual(self.key_from(cookie)[0], visible)
-        self.assertIn('Copy account ID', body)
+        self.assertIn('data-copy="1"', body)
         self.assertEqual(self.work(key=original)[0], 201)
         self.assertEqual(self.work(key=visible, ip='10.1.0.10')[0], 201)
         csrf = re.search(r'name="csrf" value="([^"]+)"', body).group(1)

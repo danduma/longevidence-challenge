@@ -183,7 +183,7 @@ Everything they find goes on a public page under your name.</p></section>{err}
 <h2 class="h-small">See what is being worked on</h2><p><a class="inline" href="/challenge/problems">All problems and questions</a></p>'''
     key = ''
     if new_key:
-        key = f'''<div class="admin-msg token"><p><b>Your API key.</b> View and copy it here whenever you need it.</p>{account_views._copyable(new_key, "Copy key", "acct-key")}</div><script src="/challenge/copy.js" defer></script>'''
+        key = f'''<div class="admin-msg token"><p><b>Your API key.</b> View and copy it here whenever you need it.</p>{account_views._copyable(new_key, "Copy", "acct-key")}</div><script src="/challenge/copy.js" defer></script>'''
     rows = ''.join(f'''<li><a href="/challenge/n/{q['id']}"><span class="mono">{E(q['ref'])}</span><span class="who">{E(q['question'])}</span>
 <span class="when mono">{E(' · '.join(x for x in (q['state']['evidence'], q['state']['blocked'], f"{q['state']['hypotheses']} ideas") if x))}</span></a></li>''' for q in questions)
     api = (f'''<details class="admin-details"><summary>Add questions from a script</summary><pre class="mono" style="white-space:pre-wrap">curl -X POST {base}/challenge/api/questions \\
