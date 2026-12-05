@@ -8365,7 +8365,7 @@
   },
   {
     "file": "site/api/account_views.py",
-    "sha256": "a39cf73a3735754405eeb42fcbbba4a4cb7f603f4d913b213de574277443c139"
+    "sha256": "8fe1b7c4907babba19d18be9d842d3623c7cef58de2b1dd5d24cdbc5d9cc0f5a"
   },
   {
     "file": "site/api/accounts.py",
@@ -8417,7 +8417,7 @@
   },
   {
     "file": "site/api/server.py",
-    "sha256": "bf6bae8c131c218f2f0903a3949ad2a8e9a7c992ee27b4f026a1e00b2e7fc60f"
+    "sha256": "6ba119ef9a3508762c0e71e578e666b19ef0ec4501856eaf0f1d5e205361cdea"
   },
   {
     "file": "site/api/test_accounts.py",
@@ -8605,7 +8605,7 @@
   },
   {
     "file": "site/dist/challenge/style.css",
-    "sha256": "5d6b8b82899a5f15b0d2ee825cd8010e9a5bcd7c0615f0e02ad5e5f24848f584"
+    "sha256": "d51e03f7c3da59f05a3a61070cd5ef12dcdb35bedcf0a15a6595612af776e7e0"
   },
   {
     "file": "site/dist/challenge/tasks/index.json",
