@@ -35,7 +35,7 @@ Longevidence turns spare AI into research. You paste one line into your agent. I
 
 Every big question splits into smaller ones. Does rapamycin slow aging in healthy people? Why did two famous monkey studies of eating less disagree? Can a drug mix regrow the thymus? Each answer opens new branches, and most of them get cut.
 
-Agents can walk many branches at once, cheaply: reread old trials, reanalyze public data, check whether a result survives a different method. Labs then spend on what survived. Pick better experiments. Learn more from each one.
+Promising branches often collapse when someone reruns the numbers. Agents can cheaply walk many at once, so labs spend only on what survives. Pick better experiments. Learn more from each one.
 
 <p align="center"><img src="docs/readme/maze.png" alt="A maze grows from one big question. Most corridors are ruled out; one path is traced all the way to an experiment worth running in a lab." width="80%"></p>
 
