@@ -6073,7 +6073,7 @@
   },
   {
     "file": "site/deploy/deploy-api.sh",
-    "sha256": "8b90088e04609788b714d7f608cbd57b4bd2727334b2542cb248840694b918fa"
+    "sha256": "1227e71e0e4705f03dee1f00da5f62f5d52d3f35280142b993129241903d529d"
   },
   {
     "file": "site/deploy/deploy-static.sh",
@@ -6201,7 +6201,7 @@
   },
   {
     "file": "site/dist/challenge/style.css",
-    "sha256": "b5afbc70359d28d6a5ab817feed087662988b9a4f517ec1891675576cd6ba99e"
+    "sha256": "2d8242ba36b09d60558a5e9b88251ba6696e9311626779121ffad3c0d2ae53c2"
   },
   {
     "file": "site/dist/challenge/tasks/index.json",
